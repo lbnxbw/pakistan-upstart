@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootTabBar"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Fragment 容器 -->
+    <FrameLayout
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="70dp"/> <!-- 给 tabBar 留空间 -->
+
+    <!-- 自定义底部 TabBar -->
+    <LinearLayout
+        android:id="@+id/tabBarLayout"
+        android:orientation="horizontal"
+        android:paddingBottom="20dp"
+        android:paddingTop="7dp"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_gravity="bottom"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:background="@android:color/white"
+        android:elevation="8dp">
+
+        <!-- Tab Home -->
+        <LinearLayout
+            android:id="@+id/tab_home"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/icon_home"
+                android:layout_width="22.5dp"
+                android:layout_height="22.5dp"
+                android:src="@drawable/ic_sy0"/>
+
+            <TextView
+                android:layout_marginTop="5dp"
+                android:id="@+id/text_home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="首页"
+                android:textSize="14sp"/>
+        </LinearLayout>
+
+        <!-- Tab Order -->
+        <LinearLayout
+            android:id="@+id/tab_order"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/icon_order"
+                android:layout_width="22.5dp"
+                android:layout_height="22.5dp"
+                android:src="@drawable/ic_dd0"/>
+
+            <TextView
+                android:layout_marginTop="5dp"
+                android:id="@+id/text_order"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="订单"
+                android:textSize="14sp"/>
+        </LinearLayout>
+
+        <!-- Tab My -->
+        <LinearLayout
+            android:id="@+id/tab_my"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/icon_my"
+                android:layout_width="22.5dp"
+                android:layout_height="22.5dp"
+                android:src="@drawable/ic_wd0"/>
+
+            <TextView
+                android:layout_marginTop="5dp"
+                android:id="@+id/text_my"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="我的"
+                android:textSize="14sp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</FrameLayout>

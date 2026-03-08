@@ -1,0 +1,65 @@
+package com.pakistan.loan.api;
+
+import android.content.Context;
+import android.content.Intent;
+
+import com.pakistan.loan.utils.PrefsUtil;
+
+import org.json.JSONObject;
+import java.io.IOException;
+import okhttp3.Interceptor;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+
+public class TokenInterceptor implements Interceptor {
+    private Context context;
+
+    public TokenInterceptor(Context context) {
+        this.context = context.getApplicationContext();
+    }
+
+    @Override
+    public Response intercept(Chain chain) throws IOException {
+        Request original = chain.request();
+        String token = PrefsUtil.getToken(context);
+        Request.Builder builder = original.newBuilder();
+
+        if (token != null && !token.isEmpty()) {
+            builder.header("accessToken", token);
+        }
+
+        Request request = builder.build();
+
+        Response response = chain.proceed(request);
+
+        // 打印日志
+        System.out.println("loan-> 请求接口：" + response);
+
+        ResponseBody body = response.body();
+
+        if (body != null) {
+            String json = body.string(); // body 只能读一次
+            try {
+                JSONObject obj = new JSONObject(json);
+                int code = obj.optInt("code", 200);
+                System.out.println("voice-> code码："+code);
+                if (code == 401) {
+                    Intent intent = new Intent("com.pakistan.loan");
+                    intent.setPackage(context.getPackageName());
+                    context.getApplicationContext().sendBroadcast(intent);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            return response.newBuilder()
+                    .body(ResponseBody.create(json, response.body().contentType()))
+                    .build();
+        }
+
+        return response;
+    }
+
+
+}
