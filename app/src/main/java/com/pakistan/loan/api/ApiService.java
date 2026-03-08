@@ -22,5 +22,5 @@ public interface ApiService {
     Call<ResultData<LoginToken>> login(@Body LoginQo loginQo);
 
     @GET("info/getInfo")
-    Call<ResultData<Object>> getInfo();
+    Call<ResultData<Object>> getInfo(@Query("id") Integer id);
 }
