@@ -18,6 +18,7 @@ import com.pakistan.loan.databinding.ActivityMainBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.pages.tabbar.TabBar;
+import com.pakistan.loan.pages.login.RegisterActivity;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 
@@ -27,9 +28,7 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-
 public class MainActivity extends AppCompatActivity {
-
     // 视图绑定
     ActivityMainBinding binding;
 
@@ -39,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
 
         RetrofitClient.createService(this);
 
-        startActivity(new Intent(this, TabBar.class));
+        startActivity(new Intent(this, RegisterActivity.class));
 
 
 

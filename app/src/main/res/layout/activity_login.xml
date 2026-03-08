@@ -24,12 +24,14 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:paddingLeft="30dp"
             android:paddingRight="30dp">
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
@@ -123,8 +125,8 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="100dp"
-                >
+                android:layout_marginTop="100dp">
+
                 <Button
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
@@ -140,25 +142,28 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_marginTop="15dp"
                 android:gravity="center_horizontal"
-                android:layout_marginTop="15dp">
+                android:orientation="horizontal">
+
                 <ImageView
                     android:layout_width="19dp"
                     android:layout_height="19dp"
                     android:layout_gravity="center_horizontal"
                     android:scaleType="fitXY"
                     android:src="@drawable/ic_loginyes" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="已阅读并同意"
-                    android:layout_marginStart="5dp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="《用户协议》" />
+                    android:layout_marginStart="5dp"
+                    android:text="已阅读并同意" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="《用户协议》"
+                    android:textColor="#016839"/>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -168,7 +173,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="《隐私协议》" />
+                    android:text="《隐私协议》"
+                    android:textColor="#016839"/>
             </LinearLayout>
         </LinearLayout>
     </RelativeLayout>
