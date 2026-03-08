@@ -1,7 +1,10 @@
 package com.pakistan.loan.pages.login;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,7 +27,13 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-
-
+        binding.btnRegister.setOnClickListener(view -> {
+            System.out.println("qwdmwqd");
+            Intent intent = new Intent(binding.btnRegister.getContext(), RegisterActivity.class);
+            startActivity(intent);
+            Toast.makeText(this, "注册按钮点击", Toast.LENGTH_SHORT).show();
+        });
     }
+
+
 }
