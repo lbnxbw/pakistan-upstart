@@ -30,26 +30,26 @@
                     android:layout_height="wrap_content"
                     android:text="首页"
                     android:textColor="#ffffffff"
-                    android:textStyle="bold"
-                    android:textSize="18sp"/>
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="100%在线贷款"
                     android:layout_marginTop="10dp"
+                    android:text="100%在线贷款"
                     android:textColor="#ffffffff"
-                    android:textStyle="bold"
-                    android:textSize="23sp"/>
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="两步完成贷款申请"
                     android:layout_marginTop="5dp"
-                    android:textStyle="bold"
+                    android:text="两步完成贷款申请"
                     android:textColor="#ffffffff"
-                    android:textSize="15sp"/>
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
@@ -76,7 +76,7 @@
             android:layout_height="wrap_content">
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="300dp"
+                android:layout_height="330dp"
                 android:background="@drawable/ic_shadow_box0"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
@@ -95,9 +95,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Upstart"
-                        android:textStyle="bold"
                         android:textColor="#ff016839"
-                        android:textSize="22sp"/>
+                        android:textSize="24sp"/>
                 </LinearLayout>
 
 
@@ -105,35 +104,36 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
+                    android:layout_marginBottom="4dp"
                     android:text="灵活额度，快速审批！"
                     android:paddingStart="5dp"
                     android:textColor="#ff016839"
-                    android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textSize="15sp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="81sp"
                     android:text="200000"
                     android:textColor="#ff016839"
-                    android:textSize="60sp"
+                    android:textSize="66sp"
                     android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="您可借款的最大金额"
+                    android:layout_marginBottom="13.5dp"
                     android:textColor="#ff016839"
                     android:textSize="16sp"
                     android:textStyle="bold"/>
 
                 <Button
                     android:layout_width="248dp"
-                    android:layout_height="45dp"
+                    android:layout_height="49dp"
                     android:background="@drawable/detailsbutton"
                     android:text="申请贷款"
                     android:textColor="#ffffff"
-                    android:textSize="16sp"
+                    android:textSize="19sp"
                     android:textStyle="bold"
                     app:backgroundTint="@null"
                     android:layout_marginTop="5dp"
@@ -145,7 +145,8 @@
                     android:layout_height="wrap_content"
                     android:text="可自由选择贷款额度"
                     android:textColor="#ff016839"
-                    android:textSize="16sp"
+                    android:layout_marginTop="4dp"
+                    android:textSize="15sp"
                     android:textStyle="bold"/>
             </LinearLayout>
 
@@ -155,12 +156,12 @@
                 android:gravity="center_horizontal"
                 android:layout_alignParentTop="true"
                 android:layout_alignParentRight="true"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="30dp"
                 android:layout_marginRight="30dp"
                 android:orientation="vertical">
                 <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:adjustViewBounds="true"
                     android:scaleType="fitXY"
                     android:src="@drawable/ic_customer_icon" />
@@ -169,6 +170,9 @@
                     android:id="@+id/text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:textColor="#ff016839"
+                    android:textSize="13sp"
+                    android:layout_marginTop="3dp"
                     android:text="在线客服" />
             </LinearLayout>
         </RelativeLayout>
@@ -180,11 +184,12 @@
             android:layout_height="match_parent"
             android:background="#F8F8F8"
             android:orientation="vertical"
+            android:layout_marginTop="-12.5dp"
             tools:context=".MainActivity">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="122.5dp"
+                android:layout_height="148dp"
                 android:background="@drawable/ic_shadow_box1"
                 android:gravity="center_vertical"
                 >
@@ -197,8 +202,8 @@
                     android:orientation="vertical">
 
                     <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
+                        android:layout_width="55dp"
+                        android:layout_height="55dp"
                         android:src="@drawable/ic_quickreview" />
 
                     <TextView
@@ -219,8 +224,8 @@
                     android:orientation="vertical">
 
                     <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
+                        android:layout_width="55dp"
+                        android:layout_height="55dp"
                         android:src="@drawable/ic_stable" />
 
                     <TextView
@@ -241,8 +246,8 @@
                     android:orientation="vertical">
 
                     <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
+                        android:layout_width="55dp"
+                        android:layout_height="55dp"
                         android:src="@drawable/ic_privacy" />
 
                     <TextView
@@ -257,8 +262,9 @@
             </LinearLayout>
 
             <LinearLayout
+                android:layout_marginTop="-12.5dp"
                 android:layout_width="match_parent"
-                android:layout_height="235dp"
+                android:layout_height="230dp"
                 android:background="@drawable/ic_shadow_box2"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
@@ -282,14 +288,12 @@
                         android:textColor="#ff016839"
                         android:textSize="20sp"
                         android:textStyle="bold" />
-
-
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="11dp"
+                    android:layout_marginTop="5dp"
                     android:gravity="center">
 
                     <TextView
@@ -305,7 +309,6 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
                     android:gravity="center">
 
                     <TextView
@@ -329,7 +332,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="3dp"
                     android:gravity="center">
 
                     <TextView
@@ -356,8 +360,8 @@
                     android:layout_marginTop="10dp"
                     android:gravity="center">
                     <Button
-                        android:layout_width="212dp"
-                        android:layout_height="wrap_content"
+                        android:layout_width="232dp"
+                        android:layout_height="41dp"
                         android:background="@drawable/detailsbutton"
                         android:text="查看详细账单"
                         android:textColor="#ffffff"

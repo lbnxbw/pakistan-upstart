@@ -28,10 +28,13 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.btnRegister.setOnClickListener(view -> {
-            System.out.println("qwdmwqd");
             Intent intent = new Intent(binding.btnRegister.getContext(), RegisterActivity.class);
             startActivity(intent);
-            Toast.makeText(this, "注册按钮点击", Toast.LENGTH_SHORT).show();
+        });
+
+        binding.btnForgot.setOnClickListener(view -> {
+            Intent intent = new Intent(binding.btnForgot.getContext(), ForgotActivity.class);
+            startActivity(intent);
         });
     }
 
