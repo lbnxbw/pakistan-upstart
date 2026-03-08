@@ -20,7 +20,7 @@ import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
-
+import com.pakistan.loan.pages.login.LoginActivity;
 import java.io.IOException;
 
 import okhttp3.RequestBody;
@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
 
         RetrofitClient.createService(this);
 
-        startActivity(new Intent(this, TabBar.class));
+        startActivity(new Intent(this, LoginActivity.class));
 
 
 

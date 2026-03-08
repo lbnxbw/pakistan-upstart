@@ -35,7 +35,6 @@ public class HomeFragment extends Fragment {
         super.onCreate(savedInstanceState);
 
     }
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
 
@@ -58,7 +57,6 @@ public class HomeFragment extends Fragment {
 //                    }else{
 //                        MyToast.showCustom(requireContext(),response.body().getMsg());
 //                    }
-//
 //                }
 //
 //                @Override
