@@ -2,6 +2,7 @@ package com.pakistan.loan.pages.home;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -16,6 +17,7 @@ import com.pakistan.loan.databinding.FragmentHomeBinding;
 import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
@@ -41,29 +43,28 @@ public class HomeFragment extends Fragment {
 
         binding.text.setOnClickListener(view -> {
 
+            Intent intent = new Intent(requireActivity(), LoginActivity.class);
+            startActivity(intent);
 
-            if(ClickUtils.isFastClick(1000)) return;
-
-            LoginQo loginQo = LoginQo.builder().email("123123123").password("12313123").build();
-            System.out.println("123456789");
-            apiService.login(loginQo).enqueue(new Callback<ResultData<LoginToken>>() {
-                @Override
-                public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
-                    System.out.println("11212121212121");
-
-                    if(Common.isValidReq(response)){
-                        LoginToken loginToken = response.body().getData();
-                    }else{
-                        MyToast.showCustom(requireContext(),response.body().getMsg());
-                    }
-
-                }
-
-                @Override
-                public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                    System.out.println("dwqdqdwqdw");
-                }
-            });
+//            if(ClickUtils.isFastClick(1000)) return;
+//
+//            LoginQo loginQo = LoginQo.builder().email("123123123").password("12313123").build();
+//            apiService.login(loginQo).enqueue(new Callback<ResultData<LoginToken>>() {
+//                @Override
+//                public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
+//
+//                    if(Common.isValidReq(response)){
+//                        LoginToken loginToken = response.body().getData();
+//                    }else{
+//                        MyToast.showCustom(requireContext(),response.body().getMsg());
+//                    }
+//
+//                }
+//
+//                @Override
+//                public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
+//                }
+//            });
 
         });
 
