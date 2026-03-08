@@ -41,13 +41,15 @@ public class HomeFragment extends Fragment {
 
         binding.text.setOnClickListener(view -> {
 
+
             if(ClickUtils.isFastClick(1000)) return;
 
             LoginQo loginQo = LoginQo.builder().email("123123123").password("12313123").build();
-
+            System.out.println("123456789");
             apiService.login(loginQo).enqueue(new Callback<ResultData<LoginToken>>() {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
+                    System.out.println("11212121212121");
 
                     if(Common.isValidReq(response)){
                         LoginToken loginToken = response.body().getData();
@@ -59,7 +61,7 @@ public class HomeFragment extends Fragment {
 
                 @Override
                 public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-
+                    System.out.println("dwqdqdwqdw");
                 }
             });
 
