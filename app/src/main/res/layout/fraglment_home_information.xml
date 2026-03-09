@@ -8,6 +8,16 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/btn_finish"
+            android:layout_width="10dp"
+            android:scaleType="fitXY"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="19dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginLeft="27dp"
+            android:src="@drawable/ic_return"/>
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_alignParentTop="true"
@@ -21,10 +31,9 @@
                 android:src="@drawable/ic_logintop"/>
         </LinearLayout>
     </RelativeLayout>
-    <RelativeLayout
+      <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -134,6 +143,7 @@
                 android:textSize="15sp" />
 
             <Button
+                android:id="@+id/GoLoan"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginTop="50dp"
@@ -144,7 +154,6 @@
                 android:textSize="16sp"
                 android:textStyle="bold"
                 app:backgroundTint="@null"
-
                 />
 
         </LinearLayout>

@@ -16,6 +16,9 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".pages.home.NumberLoans"
+            android:exported="false" />
+        <activity
             android:name=".pages.home.Information"
             android:exported="false" />
         <activity

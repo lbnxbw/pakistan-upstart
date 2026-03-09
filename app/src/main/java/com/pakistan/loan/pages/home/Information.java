@@ -1,6 +1,8 @@
 package com.pakistan.loan.pages.home;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +19,11 @@ public class Information extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.fraglment_home_information);
+        Button information = findViewById(R.id.GoLoan);
+        information.setOnClickListener(v -> {
+            Intent intent = new Intent(Information.this, NumberLoans.class);
+            startActivity(intent);
 
+        });
     }
 }
