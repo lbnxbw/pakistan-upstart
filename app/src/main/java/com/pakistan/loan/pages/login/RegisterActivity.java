@@ -2,6 +2,8 @@ package com.pakistan.loan.pages.login;
 
 import static androidx.core.content.ContentProviderCompat.requireContext;
 
+import static com.pakistan.loan.api.RetrofitClient.apiService;
+
 import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -20,10 +22,18 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.pakistan.loan.R;
+import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.databinding.ActivityRegisterBinding;
+import com.pakistan.loan.model.CaptchaData;
+import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -36,11 +46,12 @@ public class RegisterActivity extends AppCompatActivity {
         binding = ActivityRegisterBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        //获取数字验证码
+        getcaptcha();
         binding.ivAgreement.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
         });
-
         //发送验证码
         binding.btnSendCode.setOnClickListener(v -> {
             // 开始60秒倒计时
@@ -113,14 +124,10 @@ public class RegisterActivity extends AppCompatActivity {
         return (int) (dp * getResources().getDisplayMetrics().density);
     }
     private void startCountDown() {
-        // 保存原始背景和文字颜色（可选）
-        Drawable originalBackground = binding.btnSendCode.getBackground();
-        int originalTextColor = binding.btnSendCode.getCurrentTextColor();
-
         // 倒计时中：变灰
         binding.btnSendCode.setEnabled(false);
         binding.btnSendCode.setAlpha(0.3f); // 半透明效果，自然变灰
-
+        boolean show = true;
         countDownTimer = new CountDownTimer(60000, 1000) {
             @Override
             public void onTick(long millisUntilFinished) {
@@ -143,5 +150,23 @@ public class RegisterActivity extends AppCompatActivity {
         if (countDownTimer != null) {
             countDownTimer.cancel();
         }
+    }
+    // 获取验证码
+    protected void getcaptcha() {
+        apiService.captcha().enqueue(new Callback<ResultData<CaptchaData>>() {
+            @Override
+            public void onResponse(Call<ResultData<CaptchaData>> call, Response<ResultData<CaptchaData>> response) {
+                if (Common.isValidReq(response)) {
+                    System.out.println("Sssssss" + response.body().getData());
+                } else {
+                    System.out.println("请求失败: " + response.code() + ", message: " + response.message());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<CaptchaData>> call, Throwable t) {
+                System.out.println("请求失败22222: " + t.getMessage());
+            }
+        });
     }
 }

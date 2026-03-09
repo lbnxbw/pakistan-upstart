@@ -2,6 +2,7 @@ package com.pakistan.loan.api;
 
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.model.CaptchaData;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -21,6 +22,13 @@ public interface ApiService {
     @POST("user/login")
     Call<ResultData<LoginToken>> login(@Body LoginQo loginQo);
 
+    @POST("user/register")
+    Call<ResultData<LoginToken>> register(@Body LoginQo loginQo);
+
     @GET("info/getInfo")
     Call<ResultData<Object>> getInfo(@Query("id") Integer id);
+
+    @GET("info/captcha")
+    Call<ResultData<CaptchaData>> captcha();
 }
+
