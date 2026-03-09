@@ -29,12 +29,12 @@ public class ResetActivity extends AppCompatActivity {
         // 获取状态栏高度并设置 padding
         int statusBarHeight = Common.getStatusBarHeight(this); // 注意：这里直接用 this，不需要 requireContext()
 
-        binding.passInput.setPadding(
-                binding.passInput.getPaddingLeft(),
-                statusBarHeight,
-                binding.passInput.getPaddingRight(),
-                binding.passInput.getPaddingBottom()
-        );
+//        binding.passInput.setPadding(
+//                binding.passInput.getPaddingLeft(),
+//                statusBarHeight,
+//                binding.passInput.getPaddingRight(),
+//                binding.passInput.getPaddingBottom()
+//        );
 
         binding.btnFinish.setOnClickListener(view -> {
             finish();

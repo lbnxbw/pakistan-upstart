@@ -29,12 +29,12 @@ public class ForgotActivity extends AppCompatActivity {
         // 获取状态栏高度并设置 padding
         int statusBarHeight = Common.getStatusBarHeight(this); // 注意：这里直接用 this，不需要 requireContext()
 
-        binding.textInput.setPadding(
-                binding.textInput.getPaddingLeft(),
-                statusBarHeight,
-                binding.textInput.getPaddingRight(),
-                binding.textInput.getPaddingBottom()
-        );
+//        binding.textInput.setPadding(
+//                binding.textInput.getPaddingLeft(),
+//                statusBarHeight,
+//                binding.textInput.getPaddingRight(),
+//                binding.textInput.getPaddingBottom()
+//        );
 
 
         binding.btnNextstep.setOnClickListener(view -> {

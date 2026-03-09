@@ -91,6 +91,7 @@
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/ic_logininput"
                 android:hint="邮箱ID"
+                android:textColorHint="#888888"
                 android:inputType="text"
                 android:padding="15dp"
                 android:textColor="#ff888888"
@@ -117,6 +118,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
                     android:text="忘记密码？"
+                    android:textColorHint="#888888"
                     android:textColor="#ff016839"
                     android:textSize="14sp"
                     android:textStyle="bold" />
