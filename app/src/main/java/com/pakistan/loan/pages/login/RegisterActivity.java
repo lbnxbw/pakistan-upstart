@@ -2,7 +2,16 @@ package com.pakistan.loan.pages.login;
 
 import static androidx.core.content.ContentProviderCompat.requireContext;
 
+import android.app.Dialog;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.view.Gravity;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,11 +23,12 @@ import com.pakistan.loan.R;
 import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.databinding.ActivityRegisterBinding;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.Validator;
 
 public class RegisterActivity extends AppCompatActivity {
 
     private ActivityRegisterBinding binding; // 你的 binding 类名
-
+    private CountDownTimer countDownTimer;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -26,14 +36,112 @@ public class RegisterActivity extends AppCompatActivity {
         binding = ActivityRegisterBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // 获取状态栏高度并设置 padding
-        int statusBarHeight = Common.getStatusBarHeight(this); // 注意：这里直接用 this，不需要 requireContext()
+        binding.ivAgreement.setOnClickListener(v -> {
+            // 切换选中状态，图片会自动改变
+            binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
+        });
 
-//        binding.textInput.setPadding(
-//                binding.textInput.getPaddingLeft(),
-//                statusBarHeight,
-//                binding.textInput.getPaddingRight(),
-//                binding.textInput.getPaddingBottom()
-//        );
+        //发送验证码
+        binding.btnSendCode.setOnClickListener(v -> {
+            // 开始60秒倒计时
+            startCountDown();
+        });
+        // 绑定布局根节点
+        binding.register.setOnClickListener(view -> {
+            goRegister();
+        });
+    }
+    //弹窗
+    private void showUnfollowDialog() {
+        // 直接使用 Dialog，而不是 AlertDialog.Builder
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.activity_dialog_unfollow);
+
+        // 设置窗口属性
+        if (dialog.getWindow() != null) {
+            // 关键：设置背景透明
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+
+            // 设置宽度
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
+        // 设置按钮点击事件
+        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+        Button btnConfirm = dialog.findViewById(R.id.btn_confirm);
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        btnConfirm.setOnClickListener(v -> {
+            binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
+            goRegister();
+            dialog.dismiss();
+        });
+
+        dialog.show();
+    }
+    private void goRegister() {
+        String account = binding.textInput.getText().toString().trim();
+        String bankid = binding.bankInput.getText().toString().trim();
+        String password = binding.passInput.getText().toString().trim();
+        String truepassword = binding.passtrueInput.getText().toString().trim();
+        String code = binding.codeInput.getText().toString().trim();
+
+        if (binding.ivAgreement.isSelected()) {
+            showUnfollowDialog();
+            return;
+        }
+        if (Validator.isValidEmail(account)) {
+            Toast.makeText(this, "邮箱格式错误", Toast.LENGTH_SHORT).show();
+        } else if (Validator.isValidEmail(password)) {
+            Toast.makeText(this, "密码错误", Toast.LENGTH_SHORT).show();
+        } else if (!password.equals(truepassword)) {
+            Toast.makeText(this, "两次密码不一致", Toast.LENGTH_SHORT).show();
+        } else if (code.isEmpty()) {
+            Toast.makeText(this, "请输入验证码", Toast.LENGTH_SHORT).show();
+        } else if (bankid.isEmpty()) {
+            Toast.makeText(this, "请输入银行账户", Toast.LENGTH_SHORT).show();
+        } else {
+
+        }
+    }
+    // dp 转 px 工具方法
+    private int dpToPx(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
+    }
+    private void startCountDown() {
+        // 保存原始背景和文字颜色（可选）
+        Drawable originalBackground = binding.btnSendCode.getBackground();
+        int originalTextColor = binding.btnSendCode.getCurrentTextColor();
+
+        // 倒计时中：变灰
+        binding.btnSendCode.setEnabled(false);
+        binding.btnSendCode.setAlpha(0.3f); // 半透明效果，自然变灰
+
+        countDownTimer = new CountDownTimer(60000, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                int seconds = (int) (millisUntilFinished / 1000);
+                binding.btnSendCode.setText(String.format("%02d秒后重试", seconds));
+            }
+
+            @Override
+            public void onFinish() {
+                // 恢复原样
+                binding.btnSendCode.setEnabled(true);
+                binding.btnSendCode.setAlpha(1.0f);
+                binding.btnSendCode.setText("发送验证码");
+            }
+        }.start();
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
     }
 }
