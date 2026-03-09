@@ -5,6 +5,12 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -150,7 +156,7 @@
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:id="@+id/iv_login_icon"
+                    android:id="@+id/iv_agreement"
                     android:layout_width="19dp"
                     android:layout_height="19dp"
                     android:layout_gravity="center_horizontal"

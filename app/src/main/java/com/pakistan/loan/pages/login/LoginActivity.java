@@ -2,10 +2,20 @@ package com.pakistan.loan.pages.login;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
+import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
@@ -21,6 +31,7 @@ import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
@@ -34,60 +45,107 @@ import retrofit2.Response;
 public class LoginActivity extends AppCompatActivity {
 
     ActivityLoginBinding binding;
-
+    private LoadingDialog loadingDialog;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
+        //初始化loading
+        loadingDialog = new LoadingDialog(this, "正在登录...");
+        //去注册
         binding.btnRegister.setOnClickListener(view -> {
             Intent intent = new Intent(binding.btnRegister.getContext(), RegisterActivity.class);
             startActivity(intent);
         });
-
+        //忘记密码
         binding.btnForgot.setOnClickListener(view -> {
             Intent intent = new Intent(binding.btnForgot.getContext(), ForgotActivity.class);
             startActivity(intent);
         });
-        binding.ivLoginIcon.setOnClickListener(v -> {
+        // 用户协议
+        binding.ivAgreement.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
-            binding.ivLoginIcon.setSelected(!binding.ivLoginIcon.isSelected());
+            binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
         });
         // 绑定布局根节点
         binding.login.setOnClickListener(view -> {
-
-            String account = binding.textInput.getText().toString().trim();
-            String password = binding.passInput.getText().toString().trim();
-
-            if (!binding.ivLoginIcon.isSelected()) {
-                Toast.makeText(this, "请点击用户协议", Toast.LENGTH_SHORT).show();
-            }
-
-            if (Validator.isValidEmail(account)) {
-                Toast.makeText(this, "邮箱格式错误", Toast.LENGTH_SHORT).show();
-            } else if (Validator.isValidEmail(password)) {
-                Toast.makeText(this, "密码错误", Toast.LENGTH_SHORT).show();
-            } else {
-                LoginQo data = LoginQo.builder().email("nl17633195905@163.com").password("Aa123456").build();
-                apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
-                    @Override
-                    public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
-                        if(Common.isValidReq(response)){
-                            LoginToken loginToken = response.body().getData();
-                            PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
-                        } else {
-                            System.out.println("请求成功2" + response);
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                        System.out.println("请求失败");
-                    }
-                });
-            }
+            goLogin();
         });
     }
+    //弹窗
+    private void showUnfollowDialog() {
+        // 直接使用 Dialog，而不是 AlertDialog.Builder
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.activity_dialog_unfollow);
+
+        // 设置窗口属性
+        if (dialog.getWindow() != null) {
+            // 关键：设置背景透明
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+
+            // 设置宽度
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
+        // 设置按钮点击事件
+        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+        Button btnConfirm = dialog.findViewById(R.id.btn_confirm);
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        btnConfirm.setOnClickListener(v -> {
+            binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
+            goLogin();
+            dialog.dismiss();
+        });
+
+        dialog.show();
+    }
+    //登录
+    private void goLogin() {
+        String account = binding.textInput.getText().toString().trim();
+        String password = binding.passInput.getText().toString().trim();
+
+        if (binding.ivAgreement.isSelected()) {
+            showUnfollowDialog();
+            return;
+        }
+        if (Validator.isValidEmail(account)) {
+            Toast.makeText(this, "邮箱格式错误", Toast.LENGTH_SHORT).show();
+        } else if (Validator.isValidEmail(password)) {
+            Toast.makeText(this, "密码错误", Toast.LENGTH_SHORT).show();
+        } else {
+            loadingDialog.show();
+//            LoginQo data = LoginQo.builder().email(account).password(password).build();
+            LoginQo data = LoginQo.builder().email("nl17633195905@163.com").password("Aa123456").build();
+            apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
+                @Override
+                public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
+                    if(Common.isValidReq(response)){
+                        LoginToken loginToken = response.body().getData();
+                        PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
+                        loadingDialog.dismiss();
+                        Toast.makeText(LoginActivity.this, "登录成功", Toast.LENGTH_SHORT).show();
+                        finish();
+                    } else {
+                        System.out.println("请求成功2" + response);
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
+                    System.out.println("请求失败");
+                }
+            });
+        }
+    }
+    // dp 转 px 工具方法
+    private int dpToPx(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
+    }
+
 }
