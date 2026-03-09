@@ -13,17 +13,19 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.pakistan.loan.R;
 import com.pakistan.loan.pages.home.HomeFragment;
 import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.order.OrderFragment;
+import com.pakistan.loan.utils.MyToast;
 
 public class TabBar extends AppCompatActivity {
 
+    private long lastBackTime = 0;
     private LinearLayout tabHome, tabOrder, tabMy;
     private ImageView iconHome, iconOrder, iconMy;
     private TextView textHome, textOrder, textMy;
-
     private Fragment activeFragment;
     private Fragment homeFragment, orderFragment, myFragment;
 
@@ -116,6 +118,27 @@ public class TabBar extends AppCompatActivity {
         }
     }
 
+    @Override
+    public void onBackPressed() {
+        // 如果当前不是首页，直接切回首页
+        if (activeFragment != homeFragment) {
+            getSupportFragmentManager().beginTransaction()
+                    .hide(activeFragment)
+                    .show(homeFragment)
+                    .commitAllowingStateLoss();
+            return;
+        }
+
+        // 双击退出逻辑
+        long now = System.currentTimeMillis();
+        if (now - lastBackTime < 2000) {
+            finishAffinity(); // 退出应用
+        } else {
+            lastBackTime = now;
+            MyToast.showCustomBottom(this, "再按一次退出应用！");
+        }
+    }
+
     @SuppressLint("ResourceAsColor")
     private void resetAllTabs() {
         textHome.setTextColor(R.color.gray);
@@ -135,5 +158,7 @@ public class TabBar extends AppCompatActivity {
         iconOrder.animate().scaleX(1).scaleY(1).translationY(0).setDuration(150).start();
         iconMy.animate().scaleX(1).scaleY(1).translationY(0).setDuration(150).start();
     }
+
+
 
 }

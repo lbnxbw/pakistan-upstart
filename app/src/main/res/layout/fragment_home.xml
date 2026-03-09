@@ -351,7 +351,7 @@
                         android:layout_marginStart="5dp"
                         android:text="00.00.0000"
                         android:textColor="#ff016839"
-                        android:textSize="14sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 

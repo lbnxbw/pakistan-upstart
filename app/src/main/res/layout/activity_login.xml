@@ -130,6 +130,7 @@
                 android:layout_marginTop="100dp">
 
                 <Button
+                    android:id="@+id/login"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:background="@drawable/detailsbutton"
@@ -149,11 +150,12 @@
                 android:orientation="horizontal">
 
                 <ImageView
+                    android:id="@+id/iv_login_icon"
                     android:layout_width="19dp"
                     android:layout_height="19dp"
                     android:layout_gravity="center_horizontal"
                     android:scaleType="fitXY"
-                    android:src="@drawable/ic_loginyes" />
+                    android:src="@drawable/ic_login_selector" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -165,7 +167,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="《用户协议》"
-                    android:textColor="#016839"/>
+                    android:textColor="#016839" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -176,7 +178,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="《隐私协议》"
-                    android:textColor="#016839"/>
+                    android:textColor="#016839" />
             </LinearLayout>
         </LinearLayout>
     </RelativeLayout>
