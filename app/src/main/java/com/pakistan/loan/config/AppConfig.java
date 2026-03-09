@@ -8,6 +8,9 @@ public class AppConfig {
     /*测试*/
     public final static String DEV = "DEV";
 
+    /*APP_ID -> 巴基斯坦-UpStart*/
+    public final static String APP_ID = "1000001";
+
     /**
      * 获取接口URL
      * @param env PRO（正式） ｜ DEV (测试)

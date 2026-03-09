@@ -3,6 +3,7 @@ package com.pakistan.loan.api;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.CaptchaData;
+import com.pakistan.loan.model.VersionData;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -30,5 +31,8 @@ public interface ApiService {
 
     @GET("info/captcha")
     Call<ResultData<CaptchaData>> captcha();
+
+    @GET("version/checkUpdates")
+    Call<ResultData<VersionData>> checkUpdates(@Query("versionNum") Integer versionNum, @Query("appId") Integer appId);
 }
 
