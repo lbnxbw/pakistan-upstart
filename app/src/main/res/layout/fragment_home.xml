@@ -136,6 +136,7 @@
                     android:textStyle="bold"/>
 
                 <Button
+                    android:id="@+id/identity"
                     android:layout_width="248dp"
                     android:layout_height="49dp"
                     android:background="@drawable/detailsbutton"
