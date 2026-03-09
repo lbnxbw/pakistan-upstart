@@ -21,13 +21,18 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.bumptech.glide.Glide;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.databinding.ActivityRegisterBinding;
 import com.pakistan.loan.model.CaptchaData;
+import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
 
@@ -39,6 +44,9 @@ public class RegisterActivity extends AppCompatActivity {
 
     private ActivityRegisterBinding binding; // 你的 binding 类名
     private CountDownTimer countDownTimer;
+    private String captcha;
+    private  String uuid;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -48,14 +56,21 @@ public class RegisterActivity extends AppCompatActivity {
 
         //获取数字验证码
         getcaptcha();
+
         binding.ivAgreement.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
         });
         //发送验证码
         binding.btnSendCode.setOnClickListener(v -> {
+            captcha = binding.numcodeInput.getText().toString().trim();
             // 开始60秒倒计时
-            startCountDown();
+            if (captcha.isEmpty()) {
+                Toast.makeText(this, "邮箱格式错误", Toast.LENGTH_SHORT).show();
+            } else {
+                getSendEmail();
+            }
+
         });
         // 绑定布局根节点
         binding.register.setOnClickListener(view -> {
@@ -94,6 +109,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         dialog.show();
     }
+    //注册
     private void goRegister() {
         String account = binding.textInput.getText().toString().trim();
         String bankid = binding.bankInput.getText().toString().trim();
@@ -101,14 +117,19 @@ public class RegisterActivity extends AppCompatActivity {
         String truepassword = binding.passtrueInput.getText().toString().trim();
         String code = binding.codeInput.getText().toString().trim();
 
+        DeviceAppUtils utils = new DeviceAppUtils(this);
+        String phoneModel = utils.getPhoneModel();
+        Integer appId = AppConfig.APP_ID;
+
         if (binding.ivAgreement.isSelected()) {
             showUnfollowDialog();
             return;
         }
-        if (Validator.isValidEmail(account)) {
+        System.out.println("jdiwdjiwdj" + password);
+        if (!Validator.isValidEmail(account)) {
             Toast.makeText(this, "邮箱格式错误", Toast.LENGTH_SHORT).show();
-        } else if (Validator.isValidEmail(password)) {
-            Toast.makeText(this, "密码错误", Toast.LENGTH_SHORT).show();
+        } else if (!Validator.isValidPassword(password)) {
+            Toast.makeText(this, "密码不符合规范", Toast.LENGTH_SHORT).show();
         } else if (!password.equals(truepassword)) {
             Toast.makeText(this, "两次密码不一致", Toast.LENGTH_SHORT).show();
         } else if (code.isEmpty()) {
@@ -116,7 +137,31 @@ public class RegisterActivity extends AppCompatActivity {
         } else if (bankid.isEmpty()) {
             Toast.makeText(this, "请输入银行账户", Toast.LENGTH_SHORT).show();
         } else {
+            RegisterQo data = RegisterQo
+                    .builder()
+                    .email(account)
+                    .password(password)
+                    .newPassword(truepassword)
+                    .phoneModel(phoneModel)
+                    .appId(appId)
+                    .code(code)
+                    .build();
+            apiService.register(data).enqueue(new Callback<ResultData<Object>>() {
+                @Override
+                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                    if (Common.isValidReq(response)) {
+                        startCountDown();
+                        System.out.println("nihao566666" + response);
+                    } else {
+                        System.out.println("请求失败33333: " + response.code() + ", message: " + response.message());
+                    }
+                }
 
+                @Override
+                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                    System.out.println("请求失败22222: " + t.getMessage());
+                }
+            });
         }
     }
     // dp 转 px 工具方法
@@ -151,15 +196,18 @@ public class RegisterActivity extends AppCompatActivity {
             countDownTimer.cancel();
         }
     }
-    // 获取验证码
+    // 获取数字验证码
     protected void getcaptcha() {
-        System.out.println("请求失败0000");
         apiService.captcha().enqueue(new Callback<ResultData<CaptchaData>>() {
             @Override
             public void onResponse(Call<ResultData<CaptchaData>> call, Response<ResultData<CaptchaData>> response) {
-                System.out.println("请求失败11111" + response);
                 if (Common.isValidReq(response)) {
-                    System.out.println("请求失败11111" + response.body().getData());
+                    uuid = response.body().getData().getUuid();
+                    String img = response.body().getData().getImg();
+                    Glide.with(RegisterActivity.this)
+                            .load(img)  // Glide 直接支持 base64
+                            .into(binding.btnSendNumcode);
+
                 } else {
                     System.out.println("请求失败33333: " + response.code() + ", message: " + response.message());
                 }
@@ -167,6 +215,26 @@ public class RegisterActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<CaptchaData>> call, Throwable t) {
+                System.out.println("请求失败22222: " + t.getMessage());
+            }
+        });
+    }
+    // 获取邮箱验证码
+    protected void getSendEmail() {
+        String account = binding.textInput.getText().toString().trim();
+        apiService.sendEmail(uuid,captcha,account).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    startCountDown();
+                    System.out.println("nihao566666" + response);
+                } else {
+                    System.out.println("请求失败33333: " + response.code() + ", message: " + response.message());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 System.out.println("请求失败22222: " + t.getMessage());
             }
         });
