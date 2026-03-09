@@ -14,7 +14,7 @@ public class AppConfig {
      * @return 接口地址
      */
     public static String getBaseUrl(String env){
-        return env.equals(DEV) ? "https://9cc6-185-135-77-237.ngrok-free.app/api/" : "";
+        return env.equals(DEV) ? "https://a851-185-135-77-237.ngrok-free.app/api/" : "";
 //        return env.equals(DEV) ? "http://192.168.9.104:9090/api/" : "";
     }
 

@@ -38,33 +38,7 @@ public class MainActivity extends AppCompatActivity {
 
         RetrofitClient.createService(this);
 
-        startActivity(new Intent(this, RegisterActivity.class));
-
-
-
-
-//        // 绑定布局根节点
-//        binding = ActivityMainBinding.inflate(getLayoutInflater());
-//        setContentView(binding.getRoot());
-//
-//        binding.text.setOnClickListener(view -> {
-//            apiService.login(LoginQo.builder().email("").password("").build()).enqueue(new Callback<ResultData<LoginToken>>() {
-//                @Override
-//                public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
-//                    if(Common.isValidReq(response)){
-//                        LoginToken loginToken = response.body().getData();
-//                        System.out.println("请求成功: " + loginToken.getToken());
-//                    } else {
-//                        MyToast.showCustom(MainActivity.this, response.body().getMsg());
-//                    }
-//                }
-//
-//                @Override
-//                public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-//                    System.out.println("请求失败: " + t.getMessage());
-//                }
-//            });
-//        });
+        startActivity(new Intent(this, TabBar.class));
 
     }
 

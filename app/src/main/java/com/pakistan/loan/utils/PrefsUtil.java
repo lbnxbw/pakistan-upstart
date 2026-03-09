@@ -8,11 +8,10 @@ public class PrefsUtil {
     private static final String PREF_NAME = "app_prefs";
 
     // 保存 token 和 userId
-    public static void saveLoginInfo(Context context, String token, Long userId) {
+    public static void saveLoginInfo(Context context, String token) {
         SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         sp.edit()
                 .putString("token", token)
-                .putLong("userId", userId)
                 .apply();
     }
 
