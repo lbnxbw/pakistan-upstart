@@ -42,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
 
         RetrofitClient.createService(this);
 
-        startActivity(new Intent(this, ForgotActivity.class));
+        startActivity(new Intent(this, TabBar.class));
 
 
 
