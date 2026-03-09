@@ -1,23 +1,32 @@
 package com.pakistan.loan.pages.home;
 
+import static androidx.core.app.ActivityCompat.finishAffinity;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import android.text.Html;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.FragmentHomeBinding;
 import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
@@ -36,11 +45,15 @@ public class HomeFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
     }
+
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
 
+        /* 检查更新 */
+        System.out.println("11112312312312312312");
+        checkUpdates();
 
         binding.text.setOnClickListener(view -> {
 
@@ -69,6 +82,85 @@ public class HomeFragment extends Fragment {
 
         return binding.getRoot();
     }
+
+    void checkUpdates() {
+        int code = Common.getVersionCode(requireContext());
+        apiService.checkUpdates(code, AppConfig.APP_ID)
+                .enqueue(new Callback<ResultData<VersionData>>() {
+
+                    @Override
+                    public void onResponse(Call<ResultData<VersionData>> call,
+                                           Response<ResultData<VersionData>> response) {
+
+                        if (!isAdded()) return;
+
+                        if (Common.isValidReq(response)) {
+
+                            VersionData versionData = response.body().getData();
+
+                            if (versionData == null || !versionData.getNeedUpdate()) {
+                                return;
+                            }
+
+                            boolean forceUpdate = versionData.getForceUpdate();
+                            String url = versionData.getDownloadUrl();
+                            String note = versionData.getReleaseNote();
+
+                            AlertDialog.Builder builder =
+                                    new AlertDialog.Builder(requireContext());
+
+                            builder.setTitle("发现新版本 " + versionData.getLatestVersionName());
+
+                            if (note == null || note.isEmpty()) {
+                                note = "发现新版本，请及时更新";
+                            }
+
+                            note = note.replace("\\n", "\n");
+                            builder.setMessage(note);
+
+                            builder.setPositiveButton("立即更新", (dialog, which) -> {
+                                try {
+                                    Intent intent = new Intent(Intent.ACTION_VIEW);
+                                    intent.setData(Uri.parse(url));
+                                    startActivity(intent);
+                                } catch (Exception e) {
+                                    MyToast.showCustom(requireContext(),"无法打开下载链接");
+                                }
+                            });
+
+                            if (!forceUpdate) {
+                                builder.setNegativeButton("暂不更新",
+                                        (dialog, which) -> dialog.dismiss());
+                            }
+
+                            builder.setCancelable(!forceUpdate);
+
+                            AlertDialog dialog = builder.create();
+
+                            dialog.setOnKeyListener((d, keyCode, event) -> {
+
+                                if (forceUpdate && keyCode == KeyEvent.KEYCODE_BACK) {
+                                    return true;
+                                }
+
+                                return false;
+                            });
+
+                            dialog.show();
+
+                            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                                    .setTextColor(ContextCompat.getColor(
+                                            requireContext(), R.color.black));
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<ResultData<VersionData>> call, Throwable t) {
+
+                    }
+                });
+    }
+
     @Override
     public void onStart() {
         super.onStart();
