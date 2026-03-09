@@ -14,10 +14,12 @@ import android.widget.TextView;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.FragmentHomeBinding;
 import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
@@ -40,7 +42,6 @@ public class HomeFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
-
 
         binding.text.setOnClickListener(view -> {
 
@@ -69,6 +70,23 @@ public class HomeFragment extends Fragment {
 
         return binding.getRoot();
     }
+
+    void checkUpdates(){
+        apiService.checkUpdates(1, AppConfig.APP_ID).enqueue(new Callback<ResultData<VersionData>>() {
+            @Override
+            public void onResponse(Call<ResultData<VersionData>> call, Response<ResultData<VersionData>> response) {
+                if(Common.isValidReq(response)){
+
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<VersionData>> call, Throwable t) {
+
+            }
+        });
+    }
+
     @Override
     public void onStart() {
         super.onStart();

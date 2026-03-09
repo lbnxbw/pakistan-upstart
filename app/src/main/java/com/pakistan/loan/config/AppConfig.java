@@ -9,7 +9,7 @@ public class AppConfig {
     public final static String DEV = "DEV";
 
     /*APP_ID -> 巴基斯坦-UpStart*/
-    public final static String APP_ID = "1000001";
+    public final static Integer APP_ID = 1000001;
 
     /**
      * 获取接口URL
