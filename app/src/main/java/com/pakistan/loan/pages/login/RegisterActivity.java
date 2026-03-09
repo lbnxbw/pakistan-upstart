@@ -153,13 +153,15 @@ public class RegisterActivity extends AppCompatActivity {
     }
     // 获取验证码
     protected void getcaptcha() {
+        System.out.println("请求失败0000");
         apiService.captcha().enqueue(new Callback<ResultData<CaptchaData>>() {
             @Override
             public void onResponse(Call<ResultData<CaptchaData>> call, Response<ResultData<CaptchaData>> response) {
+                System.out.println("请求失败11111" + response);
                 if (Common.isValidReq(response)) {
-                    System.out.println("Sssssss" + response.body().getData());
+                    System.out.println("请求失败11111" + response.body().getData());
                 } else {
-                    System.out.println("请求失败: " + response.code() + ", message: " + response.message());
+                    System.out.println("请求失败33333: " + response.code() + ", message: " + response.message());
                 }
             }
 
