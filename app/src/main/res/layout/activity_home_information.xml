@@ -15,7 +15,7 @@
             android:scaleType="fitXY"
             android:layout_gravity="center_horizontal"
             android:layout_height="19dp"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="50dp"
             android:layout_marginLeft="27dp"
             android:src="@drawable/ic_return"/>
         <LinearLayout
@@ -107,7 +107,13 @@
                 android:inputType="text"
                 android:padding="15dp"
                 android:textSize="16sp" />
-
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="避免财产损失，请输入自己名下的钱包账户"
+                android:textColor="#ffb40134"
+                android:textSize="14sp"
+                android:layout_marginBottom="16dp"/>
             <EditText
                 android:id="@+id/pass_input"
                 android:layout_width="match_parent"
