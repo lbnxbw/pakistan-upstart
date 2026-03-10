@@ -17,11 +17,11 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.luck.picture.lib.BuildConfig;
-import com.luck.picture.lib.basic.PictureSelector;
-import com.luck.picture.lib.config.SelectMimeType;
-import com.luck.picture.lib.entity.LocalMedia;
-import com.luck.picture.lib.interfaces.OnResultCallbackListener;
+//import com.luck.picture.lib.BuildConfig;
+//import com.luck.picture.lib.basic.PictureSelector;
+//import com.luck.picture.lib.config.SelectMimeType;
+//import com.luck.picture.lib.entity.LocalMedia;
+//import com.luck.picture.lib.interfaces.OnResultCallbackListener;
 import com.pakistan.loan.api.ResultData;
 
 import java.io.File;
@@ -216,51 +216,5 @@ public class Common {
         void onFailure(String error); // 上传失败，返回错误信息
     }
 
-    public static void openMatisse(Activity activity, MatisseCallback matisseCallback) {
-        PictureSelector.create(activity)
-                .openGallery(SelectMimeType.ofImage())
-                .setImageEngine(GlideEngine.createGlideEngine()) // ✅ 必须设置图片加载引擎！
-                .setMaxSelectNum(1)
-                .isDisplayCamera(true)
-                .forResult(new OnResultCallbackListener<LocalMedia>() {
-                    @Override
-                    public void onResult(ArrayList<LocalMedia> result) {
-
-                        if (result.isEmpty()) return;
-
-                        LocalMedia media = result.get(0);
-
-                        // PictureSelector 新版推荐用这个
-                        String path = media.getRealPath();
-
-                        File file = new File(path);
-
-                        RequestBody requestBody =
-                                RequestBody.create(file, MediaType.parse("image/*"));
-
-                        MultipartBody.Part body =
-                                MultipartBody.Part.createFormData("file", file.getName(), requestBody);
-
-//                        apiService.uploadImage(body).enqueue(new Callback<ResultData<UploadImageVO>>() {
-//                            @Override
-//                            public void onResponse(Call<ResultData<UploadImageVO>> call, Response<ResultData<UploadImageVO>> response) {
-//                                if(response.body().getData() != null){
-//                                    matisseCallback.onSuccess(response.body().getData().getOriginUrl());
-//                                }
-//                            }
-//
-//                            @Override
-//                            public void onFailure(Call<ResultData<UploadImageVO>> call, Throwable t) {
-//                                matisseCallback.onFailure(t.getMessage());
-//                            }
-//                        });
-                    }
-
-                    @Override
-                    public void onCancel() {
-                        Log.d("选择结果", "取消选择");
-                    }
-                });
-    }
 
 }
