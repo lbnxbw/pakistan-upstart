@@ -70,7 +70,7 @@ public class RegisterActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         //注册loading
-        loadingDialog = new LoadingDialog(this, "正在登录...");
+        loadingDialog = new LoadingDialog(this, "");
 
         picasso = new Picasso.Builder(this)
                 .addRequestHandler(new Base64RequestHandler())
@@ -179,22 +179,25 @@ public class RegisterActivity extends AppCompatActivity {
                     .appId(appId)
                     .code(code)
                     .build();
+            loadingDialog.show();
             apiService.register(data).enqueue(new Callback<ResultData<LoginToken>>() {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
                     if (Common.isValidReq(response)) {
+                        loadingDialog.dismiss();
                         MyToast.showCustom(RegisterActivity.this,"注册成功");
-
                         Intent intent = new Intent(RegisterActivity.this, TabBar.class);
                         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                         startActivity(intent);
                     } else {
+                        loadingDialog.dismiss();
                         MyToast.showCustom(RegisterActivity.this, response.body().getMsg());
                     }
                 }
 
                 @Override
                 public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
+                    loadingDialog.dismiss();
                     MyToast.showCustom(RegisterActivity.this, "网路超时");
                 }
             });
@@ -238,7 +241,6 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<ResultData<CaptchaData>> call, Response<ResultData<CaptchaData>> response) {
                 if (Common.isValidReq(response)) {
-                    System.out.println("55555555555555555555555555555");
                     uuid = response.body().getData().getUuid();
                     String img = response.body().getData().getImg();
 //                    Glide.with(RegisterActivity.this)
@@ -265,18 +267,22 @@ public class RegisterActivity extends AppCompatActivity {
     // 获取邮箱验证码
     protected void getSendEmail() {
         String account = binding.textInput.getText().toString().trim();
+        loadingDialog.show();
         apiService.sendEmail(uuid,captcha,account).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {
+                    loadingDialog.dismiss();
                     startCountDown();
                 } else {
+                    loadingDialog.dismiss();
                     MyToast.showCustom(RegisterActivity.this, response.body().getMsg());
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                loadingDialog.dismiss();
                 MyToast.showCustom(RegisterActivity.this, "网路超市");
             }
         });
