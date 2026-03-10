@@ -8,12 +8,27 @@ android {
 
     defaultConfig {
         applicationId "com.pakistan.loan"
-        minSdk 31
+        minSdk 16
         targetSdk 34
         versionCode 1
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("app-upstart.jks")
+            storePassword "123456"
+            keyAlias "upstart"
+            keyPassword "123456"
+        }
+        debug {
+            storeFile file("app-upstart.jks")
+            storePassword "123456"
+            keyAlias "upstart"
+            keyPassword "123456"
+        }
     }
 
     buildTypes {
@@ -34,6 +49,9 @@ android {
 }
 
 dependencies {
+
+    // 设备锁
+    implementation 'com.skytech.devicelock:device-lock-wrapper:1.0.3'
 
     // 图片选择
     implementation 'io.github.lucksiege:pictureselector:v3.11.3'
