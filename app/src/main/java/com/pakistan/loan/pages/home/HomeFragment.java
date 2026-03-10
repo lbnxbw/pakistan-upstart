@@ -160,13 +160,13 @@ public class HomeFragment extends Fragment {
                     }
                 });
     }
-
-    @Override
-    public void onStart() {
-        super.onStart();
-        TextView tvMessage = binding.getRoot().findViewById(R.id.texttext);
-        String Token = PrefsUtil.getToken(requireActivity());
-        tvMessage.setText(Token);
-    }
+//  测试用
+//    @Override
+//    public void onStart() {
+//        super.onStart();
+//        TextView tvMessage = binding.getRoot().findViewById(R.id.texttext);
+//        String Token = PrefsUtil.getToken(requireActivity());
+//        tvMessage.setText(Token);
+//    }
 
 }

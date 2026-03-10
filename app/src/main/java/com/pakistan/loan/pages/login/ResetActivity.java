@@ -2,6 +2,8 @@ package com.pakistan.loan.pages.login;
 
 import static androidx.core.content.ContentProviderCompat.requireContext;
 
+import static com.pakistan.loan.api.RetrofitClient.apiService;
+
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -12,8 +14,19 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.pakistan.loan.R;
+import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityResetBinding;
+import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.model.RegisterQo;
+import com.pakistan.loan.model.retrievePasswordQo;
+import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.Validator;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class ResetActivity extends AppCompatActivity {
 
@@ -26,18 +39,57 @@ public class ResetActivity extends AppCompatActivity {
         binding = ActivityResetBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // 获取状态栏高度并设置 padding
-        int statusBarHeight = Common.getStatusBarHeight(this); // 注意：这里直接用 this，不需要 requireContext()
-
-//        binding.passInput.setPadding(
-//                binding.passInput.getPaddingLeft(),
-//                statusBarHeight,
-//                binding.passInput.getPaddingRight(),
-//                binding.passInput.getPaddingBottom()
-//        );
-
         binding.btnFinish.setOnClickListener(view -> {
             finish();
         });
+        binding.btnConfirmed.setOnClickListener(view -> {
+            goRegister();
+        });
+    }
+
+    private void goRegister() {
+        Intent intent = getIntent();
+        String email = intent.getStringExtra("email");
+        String code = intent.getStringExtra("code");
+        String password = binding.passInput.getText().toString().trim();
+        String truepassword = binding.passtrueInput.getText().toString().trim();
+
+        if (!Validator.isValidEmail(email)) {
+            MyToast.showCustom(this, "邮箱格式错误");
+        } else if (!Validator.isValidPassword(password)) {
+            MyToast.showCustom(this, "密码不符合规范");
+        } else if (!password.equals(truepassword)) {
+            MyToast.showCustom(this, "两次密码不一致");
+        }  else if (code.isEmpty()) {
+            MyToast.showCustom(this, "请输入验证码");
+        } else {
+            retrievePasswordQo data = retrievePasswordQo
+                    .builder()
+                    .email(email)
+                    .password(password)
+                    .passwordConfirm(truepassword)
+                    .code(code)
+                    .build();
+            apiService.retrievePassword(data).enqueue(new Callback<ResultData<LoginToken>>() {
+                @Override
+                public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
+                    if (Common.isValidReq(response)) {
+                        MyToast.showCustom(ResetActivity.this,"重置成功");
+
+                        Intent intent = new Intent(ResetActivity.this, LoginActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        MyToast.showCustom(ResetActivity.this, response.body().getMsg());
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
+                    MyToast.showCustom(ResetActivity.this, "网路超时");
+                }
+            });
+        }
     }
 }

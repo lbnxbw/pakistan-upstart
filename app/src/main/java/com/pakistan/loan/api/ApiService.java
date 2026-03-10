@@ -5,28 +5,23 @@ import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.VersionData;
+import com.pakistan.loan.model.retrievePasswordQo;
 
-import java.math.BigDecimal;
-import java.util.List;
-import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
-import retrofit2.http.DELETE;
 import retrofit2.http.GET;
-import retrofit2.http.Header;
-import retrofit2.http.Multipart;
 import retrofit2.http.POST;
-import retrofit2.http.PUT;
-import retrofit2.http.Part;
-import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 public interface ApiService {
     @POST("user/login")
     Call<ResultData<LoginToken>> login(@Body LoginQo loginQo);
 
-    @POST("user/register")
-    Call<ResultData<Object>> register(@Body RegisterQo loginQo);
+    @POST("user/registered")
+    Call<ResultData<LoginToken>> register(@Body RegisterQo RegisterQo);
+
+    @POST("user/retrievePassword")
+    Call<ResultData<LoginToken>> retrievePassword(@Body retrievePasswordQo retrievePasswordQo);
 
     @GET("info/getInfo")
     Call<ResultData<Object>> getInfo(@Query("id") Integer id);
@@ -39,5 +34,8 @@ public interface ApiService {
 
     @GET("user/sendEmail")
     Call<ResultData<Object>> sendEmail(@Query("uuid") String uuid, @Query("captcha") String captcha, @Query("email") String email);
+
+    @GET("home/getQuotaMoney")
+    Call<ResultData<Object>> getQuotaMoney(@Query("uuid") String uuid);
 }
 
