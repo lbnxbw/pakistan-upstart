@@ -3,9 +3,6 @@
         <!-- 窗口背景，16+ 安全 -->
         <item name="android:windowBackground">#FFFFFF</item>
 
-        <!-- 状态栏颜色（21+ 生效） -->
-        <item name="android:statusBarColor">#F5F5F5</item>
-
         <!-- 导航栏颜色（21+ 生效） -->
         <item name="android:navigationBarColor">@android:color/transparent</item>
 
