@@ -52,7 +52,7 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         //初始化loading
-        loadingDialog = new LoadingDialog(this, "");
+        loadingDialog = new LoadingDialog(this, "正在登录...");
         //去注册
         binding.btnRegister.setOnClickListener(view -> {
             Intent intent = new Intent(binding.btnRegister.getContext(), RegisterActivity.class);

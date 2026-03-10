@@ -163,7 +163,12 @@ public class ForgotActivity extends AppCompatActivity {
                             .into(binding.btnSendNumcode);
 
                     // 或者使用Glide（注释掉的代码）
-                    // loadCaptchaWithGlide(base64Image);
+                    //                    Glide.with(RegisterActivity.this)
+//                            .load(img)  // Glide 直接支持 base64
+//                            .skipMemoryCache(true)  // 跳过内存缓存（因为每次验证码都不同）
+//                            .diskCacheStrategy(DiskCacheStrategy.NONE)  // 不缓存到磁盘
+//                            .override(99, 33)  // 直接指定目标大小，减少解码时间
+//                            .into(binding.btnSendNumcode);
                 } else {
                     String errorMsg = response.body() != null ? response.body().getMsg() : "验证码获取失败";
                     MyToast.showCustom(ForgotActivity.this, errorMsg);
