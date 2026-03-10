@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LoanPakistanApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- 状态栏和导航栏颜色 -->
+        <item name="android:statusBarColor">#F5F5F5</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <!-- 系统窗口背景 -->
+        <item name="android:windowBackground">#FFFFFF</item>
+
+        <!-- 去掉半透明效果 -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+    </style>
+</resources>

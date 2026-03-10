@@ -14,11 +14,20 @@ pluginManagement {
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '0.10.0'
 }
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven {
+            url 'https://packages.aliyun.com/694b47f2d8b34f3292b49a5b/maven/wivlink'
+            credentials {
+                username '673e8c2c01de5b99e89ccb3f'
+                password 'wvzUeVM4mDbQ'
+            }
+        }
     }
 }
 

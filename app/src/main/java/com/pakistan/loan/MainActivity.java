@@ -44,9 +44,6 @@ public class MainActivity extends AppCompatActivity {
 
         startActivity(new Intent(this, TabBar.class));
 
-
-
-
 //        // 绑定布局根节点
 //        binding = ActivityMainBinding.inflate(getLayoutInflater());
 //        setContentView(binding.getRoot());

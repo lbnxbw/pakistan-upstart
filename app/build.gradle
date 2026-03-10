@@ -8,12 +8,27 @@ android {
 
     defaultConfig {
         applicationId "com.pakistan.loan"
-        minSdk 31
+        minSdk 16
         targetSdk 34
         versionCode 1
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("app-upstart.jks")
+            storePassword "123456"
+            keyAlias "upstart"
+            keyPassword "123456"
+        }
+        debug {
+            storeFile file("app-upstart.jks")
+            storePassword "123456"
+            keyAlias "upstart"
+            keyPassword "123456"
+        }
     }
 
     buildTypes {
@@ -24,8 +39,20 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        // Java 17可以，但部分低版本设备可能限制，可以改回Java 8确保兼容
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    configurations.all {
+        resolutionStrategy {
+            // 强制统一库版本，避免冲突
+            force 'com.google.android.material:material:1.8.0'
+            force 'androidx.appcompat:appcompat:1.6.1'
+            force 'androidx.appcompat:appcompat-resources:1.6.0'
+            force 'androidx.constraintlayout:constraintlayout:2.1.4'
+            force 'androidx.fragment:fragment:1.5.3'
+        }
     }
 
     buildFeatures {
@@ -35,32 +62,45 @@ android {
 
 dependencies {
 
-    // 图片选择
-    implementation 'io.github.lucksiege:pictureselector:v3.11.3'
+    // =====================
+    // 核心UI库
+    // =====================
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.8.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.activity:activity:1.8.0'
 
-    // Retrofit
+    // =====================
+    // 网络
+    // =====================
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
     implementation 'com.squareup.retrofit2:converter-scalars:2.9.0'
-
-    // OkHttp
     implementation 'com.squareup.okhttp3:okhttp:4.11.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'
 
-    //lombok
+    // =====================
+    // 图片加载
+    // =====================
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+    implementation 'com.squareup.picasso:picasso:2.8'
+
+    // =====================
+    // Lombok
+    // =====================
     compileOnly 'org.projectlombok:lombok:1.18.32'
     annotationProcessor 'org.projectlombok:lombok:1.18.32'
 
-    implementation 'com.github.bumptech.glide:glide:4.16.0'
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+    // =====================
+    // 第三方库
+    // =====================
+    implementation 'com.skytech.devicelock:device-lock-wrapper:1.0.3'
 
-    implementation 'com.squareup.picasso:picasso:2.8'
-
-    implementation libs.appcompat
-    implementation libs.material
-    implementation libs.activity
-    implementation libs.constraintlayout
-    testImplementation libs.junit
-    androidTestImplementation libs.ext.junit
-    androidTestImplementation libs.espresso.core
+    // =====================
+    // 测试
+    // =====================
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }
