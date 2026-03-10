@@ -7,6 +7,7 @@
 
     <!-- 消息内容 -->
     <TextView
+        android:id="@+id/text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="确定要取消关注吗？"
@@ -46,7 +47,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="同意并登录"
+            android:text="同意并继续"
             android:textColor="@color/purple_500"
             android:background="@android:color/transparent"/>
     </LinearLayout>

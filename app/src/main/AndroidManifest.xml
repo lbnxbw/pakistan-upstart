@@ -18,7 +18,10 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
-            android:name=".dialog_unfollow"
+            android:name=".pages.my.feedbackSuggestions"
+            android:exported="false" />
+        <activity
+            android:name=".dialogUnfollow"
             android:exported="false" />
         <activity
             android:name=".pages.login.Agreement"
@@ -37,6 +40,22 @@
             android:exported="false" />
         <activity
             android:name=".pages.tabbar.TabBar"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.HomeIdentity"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.Information"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.NumberLoans"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.PaymentInformation"
             android:exported="false"
             tools:ignore="MissingClass" />
         <activity

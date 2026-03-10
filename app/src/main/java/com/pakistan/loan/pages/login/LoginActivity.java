@@ -114,14 +114,14 @@ public class LoginActivity extends AppCompatActivity {
             showUnfollowDialog();
             return;
         }
-        if (Validator.isValidEmail(account)) {
-            Toast.makeText(this, "邮箱格式错误", Toast.LENGTH_SHORT).show();
-        } else if (Validator.isValidEmail(password)) {
-            Toast.makeText(this, "密码错误", Toast.LENGTH_SHORT).show();
+        if (!Validator.isValidEmail(account)) {
+            MyToast.showCustom(this, "邮箱格式错误");
+        } else if (!Validator.isValidPassword(password)) {
+            System.out.println("adqwqdqw" + password);
+            MyToast.showCustom(this, "密码输入错误");
         } else {
             loadingDialog.show();
-//            LoginQo data = LoginQo.builder().email(account).password(password).build();
-            LoginQo data = LoginQo.builder().email("nl17633195905@163.com").password("Aa123456").build();
+            LoginQo data = LoginQo.builder().email(account).password(password).build();
             apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
@@ -129,7 +129,7 @@ public class LoginActivity extends AppCompatActivity {
                         LoginToken loginToken = response.body().getData();
                         PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
                         loadingDialog.dismiss();
-                        Toast.makeText(LoginActivity.this, "登录成功", Toast.LENGTH_SHORT).show();
+                        MyToast.showCustom(LoginActivity.this, "登录成功");
                         finish();
                     } else {
                         System.out.println("请求成功2" + response);

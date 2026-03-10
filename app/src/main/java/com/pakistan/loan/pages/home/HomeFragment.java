@@ -50,9 +50,13 @@ public class HomeFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
-
+        binding.identity.setOnClickListener(v -> {
+            System.out.println("11112312312312312312");
+            Intent intent = new Intent(requireActivity(), HomeIdentity.class);
+            startActivity(intent);
+        });
         /* 检查更新 */
-        System.out.println("11112312312312312312");
+//        System.out.println("11112312312312312312");
         checkUpdates();
 
         binding.text.setOnClickListener(view -> {
@@ -160,13 +164,13 @@ public class HomeFragment extends Fragment {
                     }
                 });
     }
-
-    @Override
-    public void onStart() {
-        super.onStart();
-        TextView tvMessage = binding.getRoot().findViewById(R.id.texttext);
-        String Token = PrefsUtil.getToken(requireActivity());
-        tvMessage.setText(Token);
-    }
+//  测试用
+//    @Override
+//    public void onStart() {
+//        super.onStart();
+//        TextView tvMessage = binding.getRoot().findViewById(R.id.texttext);
+//        String Token = PrefsUtil.getToken(requireActivity());
+//        tvMessage.setText(Token);
+//    }
 
 }
