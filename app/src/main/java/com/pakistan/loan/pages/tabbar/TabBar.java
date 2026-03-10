@@ -60,6 +60,7 @@ public class TabBar extends AppCompatActivity {
         myFragment = new MyFragment();
 
         FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
+
         ft.add(R.id.container, homeFragment);
         ft.add(R.id.container, orderFragment).hide(orderFragment);
         ft.add(R.id.container, myFragment).hide(myFragment);

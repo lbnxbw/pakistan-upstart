@@ -11,6 +11,7 @@ import android.view.ViewGroup;
 import com.pakistan.loan.R;
 import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.databinding.FragmentOrderBinding;
+import com.pakistan.loan.utils.Common;
 
 
 public class OrderFragment extends Fragment {
@@ -28,9 +29,6 @@ public class OrderFragment extends Fragment {
                              Bundle savedInstanceState) {
 
         binding = FragmentOrderBinding.inflate(inflater, container, false);
-
-
-
 
         return binding.getRoot();
     }

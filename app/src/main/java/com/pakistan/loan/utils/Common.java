@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 //import com.luck.picture.lib.config.SelectMimeType;
 //import com.luck.picture.lib.entity.LocalMedia;
 //import com.luck.picture.lib.interfaces.OnResultCallbackListener;
+import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 
 import java.io.File;
@@ -41,6 +42,14 @@ public class Common {
 
     public static <T> boolean isValidReq(Response<ResultData<T>> response) {
         return response.isSuccessful() && response.body() != null && response.body().getCode().equals(200);
+    }
+
+    public static void setStatusColor(Activity activity,int id){
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) { // API21+
+            activity.getWindow().setStatusBarColor(
+                    ContextCompat.getColor(activity, id)
+            );
+        }
     }
 
     /**
