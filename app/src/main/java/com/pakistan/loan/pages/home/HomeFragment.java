@@ -5,7 +5,9 @@ import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.core.content.ContextCompat;
@@ -16,6 +18,7 @@ import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -46,10 +49,37 @@ public class HomeFragment extends Fragment {
         super.onCreate(savedInstanceState);
     }
 
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-
         binding = FragmentHomeBinding.inflate(inflater, container, false);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            binding.scrollView.setOnScrollChangeListener(new View.OnScrollChangeListener() {
+                @Override
+                public void onScrollChange(View view, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
+                    if (scrollY > 0) {
+                        binding.topContent.setBackgroundResource(R.color.white);
+                        binding.upStart.setTextColor(getResources().getColor(R.color.colorPrimary));
+                        binding.zh.setTextColor(getResources().getColor(R.color.colorPrimary));
+                    } else {
+                        binding.topContent.setBackgroundResource(R.color.colorPrimary);
+                        binding.upStart.setTextColor(getResources().getColor(R.color.white));
+                        binding.zh.setTextColor(getResources().getColor(R.color.white));
+                    }
+                }
+            });
+        }
+
+        int statusBarHeight = Common.getStatusBarHeight(requireContext());
+
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
+
         binding.identity.setOnClickListener(v -> {
             System.out.println("11112312312312312312");
             Intent intent = new Intent(requireActivity(), HomeIdentity.class);
