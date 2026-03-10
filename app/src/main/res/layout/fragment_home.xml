@@ -24,15 +24,6 @@
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
                 android:padding="30dp">
-
-                <TextView
-                    android:id="@+id/texttext"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="首页"
-                    android:textColor="#ffffffff"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

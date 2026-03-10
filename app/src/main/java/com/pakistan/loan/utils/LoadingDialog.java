@@ -30,8 +30,8 @@ public class LoadingDialog {
 
         // 加载自定义布局
         View view = LayoutInflater.from(context).inflate(R.layout.layout_custom_loading, null);
-        tvMessage = view.findViewById(R.id.tv_loading_message);
-        tvMessage.setText(message);
+//        tvMessage = view.findViewById(R.id.tv_loading_message);
+//        tvMessage.setText(message);
 
         dialog.setContentView(view);
         dialog.setCancelable(false);           // 不能通过返回键取消

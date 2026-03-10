@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 public class RegisterQo {
     private String email;
     private String password;
-    private String newPassword;
+    private String passwordConfirm;
     private String phoneModel;
     private Integer appId;
     private String code;

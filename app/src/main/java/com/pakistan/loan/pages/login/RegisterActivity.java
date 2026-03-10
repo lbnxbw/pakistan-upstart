@@ -5,14 +5,20 @@ import static androidx.core.content.ContentProviderCompat.requireContext;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.app.Dialog;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -22,6 +28,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
@@ -31,10 +38,16 @@ import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.RegisterQo;
+import com.pakistan.loan.pages.tabbar.TabBar;
+import com.pakistan.loan.utils.Base64RequestHandler;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.DeviceAppUtils;
+import com.pakistan.loan.utils.LoadingDialog;
+import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
+import com.squareup.picasso.Picasso;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -46,7 +59,9 @@ public class RegisterActivity extends AppCompatActivity {
     private CountDownTimer countDownTimer;
     private String captcha;
     private  String uuid;
+    private LoadingDialog loadingDialog;
 
+    Picasso picasso;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,8 +69,16 @@ public class RegisterActivity extends AppCompatActivity {
         binding = ActivityRegisterBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        //获取数字验证码
-        getcaptcha();
+        //注册loading
+        loadingDialog = new LoadingDialog(this, "正在登录...");
+
+        picasso = new Picasso.Builder(this)
+                .addRequestHandler(new Base64RequestHandler())
+                .build();        //获取数字验证码
+
+
+            //获取数字验证码
+            getcaptcha();
 
         binding.ivAgreement.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
@@ -66,15 +89,26 @@ public class RegisterActivity extends AppCompatActivity {
             captcha = binding.numcodeInput.getText().toString().trim();
             // 开始60秒倒计时
             if (captcha.isEmpty()) {
-                Toast.makeText(this, "邮箱格式错误", Toast.LENGTH_SHORT).show();
+                MyToast.showCustom(this, "请输入验证码");
             } else {
-                getSendEmail();
+                if (!ClickUtils.isFastClick(1000)) {
+                    getSendEmail();
+                }
             }
 
         });
-        // 绑定布局根节点
+
+        //发送验证码
+        binding.btnSendNumcode.setOnClickListener(view -> {
+            if (!ClickUtils.isFastClick(1000)) {
+                getcaptcha();
+            }
+        });
+        // 注册
         binding.register.setOnClickListener(view -> {
-            goRegister();
+            if (!ClickUtils.isFastClick(1000)) {
+                goRegister();
+            }
         });
     }
     //弹窗
@@ -94,6 +128,8 @@ public class RegisterActivity extends AppCompatActivity {
             params.height = WindowManager.LayoutParams.WRAP_CONTENT;
             params.gravity = Gravity.CENTER;
             dialog.getWindow().setAttributes(params);
+            Button text = dialog.findViewById(R.id.text);
+            text.setText("请先阅读并同意《用户协议》和《隐私政策》");
         }
 
         // 设置按钮点击事件
@@ -121,45 +157,45 @@ public class RegisterActivity extends AppCompatActivity {
         String phoneModel = utils.getPhoneModel();
         Integer appId = AppConfig.APP_ID;
 
-        if (binding.ivAgreement.isSelected()) {
-            showUnfollowDialog();
-            return;
-        }
-        System.out.println("jdiwdjiwdj" + password);
         if (!Validator.isValidEmail(account)) {
-            Toast.makeText(this, "邮箱格式错误", Toast.LENGTH_SHORT).show();
+            MyToast.showCustom(this, "邮箱格式错误");
         } else if (!Validator.isValidPassword(password)) {
-            Toast.makeText(this, "密码不符合规范", Toast.LENGTH_SHORT).show();
+            MyToast.showCustom(this, "密码不符合规范");
         } else if (!password.equals(truepassword)) {
-            Toast.makeText(this, "两次密码不一致", Toast.LENGTH_SHORT).show();
+            MyToast.showCustom(this, "两次密码不一致");
         } else if (code.isEmpty()) {
-            Toast.makeText(this, "请输入验证码", Toast.LENGTH_SHORT).show();
+            MyToast.showCustom(this, "请输入验证码");
         } else if (bankid.isEmpty()) {
-            Toast.makeText(this, "请输入银行账户", Toast.LENGTH_SHORT).show();
+            MyToast.showCustom(this, "请输入银行账户");
+        } else if (binding.ivAgreement.isSelected()) {
+            showUnfollowDialog();
         } else {
             RegisterQo data = RegisterQo
                     .builder()
                     .email(account)
                     .password(password)
-                    .newPassword(truepassword)
+                    .passwordConfirm(truepassword)
                     .phoneModel(phoneModel)
                     .appId(appId)
                     .code(code)
                     .build();
-            apiService.register(data).enqueue(new Callback<ResultData<Object>>() {
+            apiService.register(data).enqueue(new Callback<ResultData<LoginToken>>() {
                 @Override
-                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
                     if (Common.isValidReq(response)) {
-                        startCountDown();
-                        System.out.println("nihao566666" + response);
+                        MyToast.showCustom(RegisterActivity.this,"注册成功");
+
+                        Intent intent = new Intent(RegisterActivity.this, TabBar.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        startActivity(intent);
                     } else {
-                        System.out.println("请求失败33333: " + response.code() + ", message: " + response.message());
+                        MyToast.showCustom(RegisterActivity.this, response.body().getMsg());
                     }
                 }
 
                 @Override
-                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                    System.out.println("请求失败22222: " + t.getMessage());
+                public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
+                    MyToast.showCustom(RegisterActivity.this, "网路超时");
                 }
             });
         }
@@ -202,20 +238,27 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<ResultData<CaptchaData>> call, Response<ResultData<CaptchaData>> response) {
                 if (Common.isValidReq(response)) {
+                    System.out.println("55555555555555555555555555555");
                     uuid = response.body().getData().getUuid();
                     String img = response.body().getData().getImg();
-                    Glide.with(RegisterActivity.this)
-                            .load(img)  // Glide 直接支持 base64
+//                    Glide.with(RegisterActivity.this)
+//                            .load(img)  // Glide 直接支持 base64
+//                            .skipMemoryCache(true)  // 跳过内存缓存（因为每次验证码都不同）
+//                            .diskCacheStrategy(DiskCacheStrategy.NONE)  // 不缓存到磁盘
+//                            .override(99, 33)  // 直接指定目标大小，减少解码时间
+//                            .into(binding.btnSendNumcode);
+                    picasso.load(img)
+                            .resize(99, 33)
                             .into(binding.btnSendNumcode);
 
                 } else {
-                    System.out.println("请求失败33333: " + response.code() + ", message: " + response.message());
+                    MyToast.showCustom(RegisterActivity.this, response.body().getMsg());
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<CaptchaData>> call, Throwable t) {
-                System.out.println("请求失败22222: " + t.getMessage());
+                MyToast.showCustom(RegisterActivity.this, "网路超时");
             }
         });
     }
@@ -227,16 +270,16 @@ public class RegisterActivity extends AppCompatActivity {
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {
                     startCountDown();
-                    System.out.println("nihao566666" + response);
                 } else {
-                    System.out.println("请求失败33333: " + response.code() + ", message: " + response.message());
+                    MyToast.showCustom(RegisterActivity.this, response.body().getMsg());
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                System.out.println("请求失败22222: " + t.getMessage());
+                MyToast.showCustom(RegisterActivity.this, "网路超市");
             }
         });
     }
+
 }

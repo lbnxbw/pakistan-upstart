@@ -101,7 +101,8 @@
                 android:inputType="text"
                 android:padding="15dp"
                 android:textColor="#ff888888"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:text="LBN13020314079@163.COM" />
 
             <EditText
                 android:id="@+id/pass_input"
@@ -110,9 +111,11 @@
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/ic_logininput"
                 android:hint="密码"
-                android:inputType="text"
+                android:inputType="textPassword"
                 android:padding="15dp"
-                android:textSize="16sp" />
+                android:minEms="8"
+                android:textSize="16sp"
+                android:text="Aa123456" />
 
             <RelativeLayout
                 android:layout_width="wrap_content"
