@@ -24,6 +24,8 @@ public class HomeIdentity extends AppCompatActivity {
 
         setContentView(binding.getRoot());
 
+        Common.transparentStatusBar(this);
+
         int statusBarHeight = Common.getStatusBarHeight(this);
 
         binding.topContent.setPadding(
