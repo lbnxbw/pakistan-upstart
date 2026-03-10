@@ -38,6 +38,22 @@
             android:exported="false"
             tools:ignore="MissingClass" />
         <activity
+            android:name=".pages.home.HomeIdentity"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.Information"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.NumberLoans"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.PaymentInformation"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
