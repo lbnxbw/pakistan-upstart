@@ -39,7 +39,7 @@
             />
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="169dp"
             android:background="@drawable/ic_apply"
             android:gravity="center"
             android:orientation="vertical"
@@ -84,44 +84,60 @@
         </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="233dp"
-            android:background="@drawable/ic_shadow_box0"
+            android:layout_height="180dp"
+            android:background="@drawable/ic_apply"
             android:padding="30dp"
             android:orientation="vertical"
-            android:layout_marginTop="-10dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp"
             >
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="税费"
+                    android:text="贷款金额"
                     android:layout_centerVertical="true"
                     android:layout_alignParentStart="true"
                     android:textColor="#ff016839"
                     android:textSize="15sp"
                     />
-                <TextView
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Rs. 600"
                     android:layout_centerVertical="true"
                     android:layout_alignParentEnd="true"
-                    android:textColor="#ff016839"
-                    android:textSize="15sp"
+> <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="20000"
+
+                    android:textColor="#ffb40134"
+                    android:textSize="24sp"
                     />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PKR"
+
+                        android:textColor="#ffb40134"
+                        android:textSize="15sp"
+                        />
+
+                </LinearLayout>
             </RelativeLayout>
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="利息"
+                    android:text="贷款期限"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:textColor="#ff016839"
@@ -130,7 +146,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Rs. 1.75"
+                    android:text="7 Days"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:textColor="#ff016839"
@@ -139,49 +155,42 @@
             </RelativeLayout>
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                >
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="总还款额"
+                    android:text="收款账户"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:textColor="#ff016839"
                     android:textSize="15sp"
                     />
-                <TextView
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Rs. 2600"
                     android:layout_centerVertical="true"
                     android:layout_alignParentEnd="true"
-                    android:textColor="#ff016839"
-                    android:textSize="15sp"
-                    />
-            </RelativeLayout>
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="到期日"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentStart="true"
-                    android:textColor="#ff016839"
-                    android:textSize="15sp"
-                    />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="02-16-2026"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentEnd="true"
-                    android:textColor="#ff016839"
-                    android:textSize="15sp"
-                    />
+                    android:layout_centerHorizontal="true"
+                    >
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Easypaisa/(8732)"
+                        android:textColor="#ff016839"
+                        android:textSize="15sp"
+                        />
+
+                    <ImageView
+                        android:layout_width="9dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_invertedtriangle"
+                        android:layout_marginStart="9dp"/>
+
+                </LinearLayout>
+
             </RelativeLayout>
 
         </LinearLayout>
