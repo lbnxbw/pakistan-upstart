@@ -55,6 +55,16 @@ public class RegisterActivity extends AppCompatActivity {
         binding = ActivityRegisterBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        Common.transparentStatusBar(this);
+        int statusBarHeight = Common.getStatusBarHeight(this);
+
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
+
         initComponents();
         initListeners();
         fetchCaptchaImage();
@@ -109,7 +119,6 @@ public class RegisterActivity extends AppCompatActivity {
      */
     private void performRegistration() {
         String email = binding.textInput.getText().toString().trim();
-        String bankAccount = binding.bankInput.getText().toString().trim();
         String password = binding.passInput.getText().toString().trim();
         String confirmPassword = binding.passtrueInput.getText().toString().trim();
         String code = binding.codeInput.getText().toString().trim();
@@ -134,12 +143,6 @@ public class RegisterActivity extends AppCompatActivity {
             MyToast.showCustom(this, "请输入验证码");
             return;
         }
-
-        if (bankAccount.isEmpty()) {
-            MyToast.showCustom(this, "请输入银行账户");
-            return;
-        }
-
         // 检查用户协议是否勾选
         if (!binding.ivAgreement.isSelected()) {
             showAgreementDialog();
@@ -147,13 +150,13 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         // 执行注册API调用
-        callRegisterApi(email, bankAccount, password, confirmPassword, code);
+        callRegisterApi(email, password, confirmPassword, code);
     }
 
     /**
      * 调用注册接口
      */
-    private void callRegisterApi(String email, String bankAccount, String password,
+    private void callRegisterApi(String email, String password,
                                  String confirmPassword, String code) {
         DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
         String phoneModel = deviceUtils.getPhoneModel();

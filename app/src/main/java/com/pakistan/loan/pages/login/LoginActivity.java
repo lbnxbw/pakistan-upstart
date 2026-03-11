@@ -51,6 +51,16 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        Common.transparentStatusBar(this);
+        int statusBarHeight = Common.getStatusBarHeight(this);
+
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
         //初始化loading
         loadingDialog = new LoadingDialog(this, "正在登录...");
         //去注册

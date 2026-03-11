@@ -1,36 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+    android:background="#ffffff">
 
-        <ImageView
-            android:id="@+id/btn_finish"
-            android:layout_width="10dp"
-            android:scaleType="fitXY"
-            android:layout_gravity="center_horizontal"
-            android:layout_height="19dp"
-            android:layout_marginTop="40dp"
-            android:layout_marginLeft="27dp"
-            android:src="@drawable/ic_return"/>
+    <ImageView
+        android:id="@+id/topBg"
+        android:layout_gravity="end"
+        android:layout_width="275dp"
+        android:layout_height="144dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_logintop" />
+
+    <LinearLayout
+        android:id="@+id/top_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_return"
+            app:title=""
+            app:titleCentered="true"
+            app:titleTextColor="@color/white" />
+
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentRight="true"
-            android:layout_height="wrap_content">
-            <ImageView
-                android:layout_width="275dp"
-                android:scaleType="fitXY"
-                android:layout_gravity="center_horizontal"
-                android:layout_height="144dp"
-                android:src="@drawable/ic_logintop"/>
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical"
+            android:paddingStart="30dp"
+            android:paddingEnd="30dp">
+
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                app:tabIndicatorColor="#FFFFFF"
+                app:tabIndicatorFullWidth="false"
+                app:tabIndicatorHeight="0dp"
+                app:tabRippleColor="@android:color/transparent"
+                app:tabSelectedTextColor="#FFFFFF"
+                app:tabTextColor="#80FFFFFF" />
+
         </LinearLayout>
-    </RelativeLayout>
     <RelativeLayout
+        android:layout_marginTop="50dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <LinearLayout
@@ -62,7 +84,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="忘记密码?"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="15dp"
                 android:textColor="#ff016839"
                 android:textSize="31sp"
                 android:textStyle="bold"/>
@@ -73,22 +95,22 @@
                 android:text="请输入您注册的邮箱地址，我们将向您的邮箱发送验证码。"
                 android:textColor="#ff016839"
                 android:textSize="15sp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="40dp"/>
+                android:layout_marginTop="10dp"/>
 
             <EditText
                 android:text="LBN13020314079@163.COM"
                 android:id="@+id/text_input"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:paddingStart="10dp"
+                android:layout_marginTop="20dp"
+                android:paddingLeft="10dp"
                 android:hint="邮箱ID"
                 android:textColorHint="#888888"
+                android:textColor="#ff016839"
                 android:inputType="text"
                 android:background="@drawable/ic_logininput"
                 android:textSize="16sp"
-                android:layout_marginBottom="15dp"
-
+                android:layout_marginBottom="16dp"
                 />
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -102,7 +124,8 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/ic_logininput"
                     android:hint="输入动态验证码"
-                    android:maxLength="5"
+                    android:maxLength="4"
+                    android:textColor="#ff016839"
                     android:textColorHint="#888888"
                     android:inputType="text"
                     android:padding="15dp"
@@ -112,15 +135,16 @@
                     android:id="@+id/btn_send_numcode"
                     android:layout_width="99dp"
                     android:layout_height="33dp"
-                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentRight="true"
                     android:layout_centerVertical="true"
-                    android:layout_marginEnd="10dp"
-                    android:layout_gravity="center_horizontal"/>
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginRight="10dp" />
             </RelativeLayout>
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="49dp"
+                android:layout_marginBottom="30dp"
                 android:background="@drawable/ic_logininput">
 
                 <EditText
@@ -128,9 +152,10 @@
                     android:layout_width="220dp"
                     android:layout_height="match_parent"
                     android:background="@drawable/ic_logininput"
-                    android:maxLength="6"
+                    android:maxLength="4"
                     android:hint="输入邮箱验证码"
                     android:textColorHint="#888888"
+                    android:textColor="#ff016839"
                     android:inputType="text"
                     android:padding="15dp"
                     android:textSize="16sp" />
@@ -138,11 +163,11 @@
                 <Button
                     android:id="@+id/btn_send_code"
                     android:layout_width="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginRight="10dp"
                     android:minWidth="120dp"
                     android:layout_height="33dp"
-                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:layout_marginEnd="10dp"
                     android:background="@drawable/code_but"
                     android:fontFamily="monospace"
                     android:text="发送验证码"
@@ -166,7 +191,8 @@
                 android:textColor="#ffffff"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginTop="100dp"/>
+                android:layout_marginTop="25dp"/>
         </LinearLayout>
     </RelativeLayout>
-</LinearLayout>
+    </LinearLayout>
+</FrameLayout>
