@@ -28,7 +28,9 @@ public class Information extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-
+        binding.toolbar.setOnClickListener(v -> {
+            finish();
+        });
         binding.GoLoan.setOnClickListener(v -> {
             Intent intent = new Intent(Information.this, NumberLoans.class);
             startActivity(intent);

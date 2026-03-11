@@ -18,7 +18,8 @@ import com.pakistan.loan.databinding.ActivityMainBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.pages.tabbar.TabBar;
-import com.pakistan.loan.pages.login.RegisterActivity;
+import com.pakistan.loan.pages.my.Repayment;
+import com.pakistan.loan.pages.order.OrderFragment;
 import com.pakistan.loan.pages.login.RegisterActivity;
 import com.pakistan.loan.pages.login.ForgotActivity;
 import com.pakistan.loan.pages.login.LoginActivity;
@@ -33,7 +34,6 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity {
-
     // 视图绑定
     ActivityMainBinding binding;
 
