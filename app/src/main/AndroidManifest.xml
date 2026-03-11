@@ -18,6 +18,9 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".pages.order.BillDetails"
+            android:exported="false" />
+        <activity
             android:name=".pages.my.MyInfo"
             android:exported="false" />
         <activity
@@ -27,7 +30,7 @@
             android:name=".pages.my.FeedbackSuggestions"
             android:exported="false" />
         <activity
-            android:name=".dialogUnfollow"
+            android:name=".pages.componments.DialogUnfollow"
             android:exported="false" />
         <activity
             android:name=".pages.login.Agreement"

@@ -17,6 +17,7 @@ import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.databinding.ActivityMainBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.pages.order.BillDetails;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.pages.login.RegisterActivity;
 import com.pakistan.loan.pages.login.RegisterActivity;
@@ -43,8 +44,9 @@ public class MainActivity extends AppCompatActivity {
 
         RetrofitClient.createService(this);
 
+//        startActivity(new Intent(this, BillDetails.class));
         startActivity(new Intent(this, TabBar.class));
-
+//
 //        // 绑定布局根节点
 //        binding = ActivityMainBinding.inflate(getLayoutInflater());
 //        setContentView(binding.getRoot());

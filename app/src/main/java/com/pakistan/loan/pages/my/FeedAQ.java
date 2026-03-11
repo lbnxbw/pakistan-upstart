@@ -45,7 +45,7 @@ public class FeedAq extends AppCompatActivity {
         // 创建适配器
         adapter = new FeedAqadapter(dataList, (position, item) -> {
             // 点击时的回调
-            Toast.makeText(this, "点击了: " + item.getTitle(), Toast.LENGTH_SHORT).show();
+//            Toast.makeText(this, "点击了: " + item.getTitle(), Toast.LENGTH_SHORT).show();
         });
 
         binding.liveDurationList.setAdapter(adapter);
@@ -57,7 +57,7 @@ public class FeedAq extends AppCompatActivity {
     private void initData() {
         dataList.add(new FeedAqItem(
                 "如何注册账号？",
-                "1. 打开APP点击注册按钮\n2. 输入手机号\n3. 获取验证码\n4. 设置密码\n5. 完成注册"
+                "1. 打开APP点击注册按钮\n2. 输入手机号\n3. 获取验证码\n4. 设置密码\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册"
         ));
 
         dataList.add(new FeedAqItem(

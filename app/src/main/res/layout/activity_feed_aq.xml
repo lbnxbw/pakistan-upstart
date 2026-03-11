@@ -53,7 +53,7 @@
             android:id="@+id/live_duration_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_marginTop="30dp"
             android:layout_margin="15dp" />
-<!--         android:layout_marginTop="30dp"-->
     </LinearLayout>
 </FrameLayout>
