@@ -7,7 +7,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import com.pakistan.loan.databinding.FragmentMyBinding;
-import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.Common;
 
 public class MyFragment extends Fragment {
@@ -49,8 +48,12 @@ public class MyFragment extends Fragment {
             Intent intent = new Intent(requireActivity(), FeedAQ.class);
             startActivity(intent);
         });
-        binding.MyRepayment.setOnClickListener(view -> {
+        binding.myRepayment.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), MyRepayment.class);
+            startActivity(intent);
+        });
+        binding.changePassword.setOnClickListener(view -> {
+            Intent intent = new Intent(requireActivity(), ChangePassword.class);
             startActivity(intent);
         });
         return binding.getRoot();
