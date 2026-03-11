@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.pakistan.loan.adapter.FeedAqadapter;
-import com.pakistan.loan.databinding.ActivityFeedAqBinding;
+import com.pakistan.loan.databinding.ActivityFeedAQBinding;
 import com.pakistan.loan.model.FeedAqItem;
 import com.pakistan.loan.utils.Common;
 
@@ -16,13 +16,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FeedAQ extends AppCompatActivity {
-    private ActivityFeedAqBinding binding;
+    private ActivityFeedAQBinding binding;
     private List<FeedAqItem> dataList = new ArrayList<>();
     private FeedAqadapter adapter;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        binding = ActivityFeedAqBinding.inflate(getLayoutInflater());
+        binding = ActivityFeedAQBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         Common.transparentStatusBar(this);

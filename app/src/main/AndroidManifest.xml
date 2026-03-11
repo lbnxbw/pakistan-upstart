@@ -27,7 +27,7 @@
             android:name=".pages.my.MyInfo"
             android:exported="false" />
         <activity
-            android:name=".pages.my.FeedAq"
+            android:name=".pages.my.FeedAQ"
             android:exported="false" />
         <activity
             android:name=".pages.my.FeedbackSuggestions"
