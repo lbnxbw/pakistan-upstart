@@ -39,6 +39,16 @@ public class ResetActivity extends AppCompatActivity {
         binding = ActivityResetBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        Common.transparentStatusBar(this);
+        int statusBarHeight = Common.getStatusBarHeight(this);
+
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
+
         binding.btnFinish.setOnClickListener(view -> {
             finish();
         });

@@ -9,18 +9,30 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.pakistan.loan.R;
+import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
+import com.pakistan.loan.databinding.ActivityMyInfoBinding;
+import com.pakistan.loan.utils.Common;
 
-public class feedbackSuggestions extends AppCompatActivity {
+public class FeedbackSuggestions extends AppCompatActivity {
+    private ActivityFeedbackSuggestionsBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_feedback_suggestions);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        binding = ActivityFeedbackSuggestionsBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        Common.transparentStatusBar(this);
+        int statusBarHeight = Common.getStatusBarHeight(this);
+
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
+
+
     }
 }
