@@ -145,7 +145,6 @@ public class LoginActivity extends AppCompatActivity {
                         System.out.println("请求成功2" + response);
                     }
                 }
-
                 @Override
                 public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
                     System.out.println("请求失败");
