@@ -15,7 +15,7 @@ import com.pakistan.loan.utils.Common;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FeedAq extends AppCompatActivity {
+public class FeedAQ extends AppCompatActivity {
     private ActivityFeedAqBinding binding;
     private List<FeedAqItem> dataList = new ArrayList<>();
     private FeedAqadapter adapter;
