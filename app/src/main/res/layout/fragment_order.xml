@@ -18,8 +18,8 @@
             android:layout_alignParentRight="true">
 
             <ImageView
-                android:layout_width="275dp"
-                android:layout_height="144dp"
+                android:layout_width="300dp"
+                android:layout_height="124dp"
                 android:layout_gravity="center_horizontal"
                 android:scaleType="fitXY"
                 android:src="@drawable/ic_logintop" />
