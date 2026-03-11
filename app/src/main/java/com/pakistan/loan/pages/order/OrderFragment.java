@@ -1,34 +1,32 @@
 package com.pakistan.loan.pages.order;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.pakistan.loan.R;
-import com.pakistan.loan.databinding.FragmentMyBinding;
+import androidx.fragment.app.Fragment;
+
 import com.pakistan.loan.databinding.FragmentOrderBinding;
 import com.pakistan.loan.utils.Common;
 
-
 public class OrderFragment extends Fragment {
 
-    FragmentOrderBinding binding;
+    private FragmentOrderBinding binding;
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-    }
-
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         binding = FragmentOrderBinding.inflate(inflater, container, false);
+
+        int statusBarHeight = Common.getStatusBarHeight(requireContext());
+
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
 
         return binding.getRoot();
     }

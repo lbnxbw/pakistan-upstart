@@ -21,14 +21,14 @@ public class NumberLoans extends AppCompatActivity {
         binding.toolbar.setOnClickListener(v -> {
             finish();
         });
-//        int statusBarHeight = Common.getStatusBarHeight(this);
-//
-//        binding.topContent.setPadding(
-//                binding.topContent.getPaddingLeft(),
-//                statusBarHeight,
-//                binding.topContent.getPaddingRight(),
-//                binding.topContent.getPaddingBottom()
-//        );
+        int statusBarHeight = Common.getStatusBarHeight(this);
+
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
 //        binding.PaymentInformation.setOnClickListener(v -> {
 //            Intent intent = new Intent(NumberLoans.this, PaymentInformation.class);
 //            startActivity(intent);
