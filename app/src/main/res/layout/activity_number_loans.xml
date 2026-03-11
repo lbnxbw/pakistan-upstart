@@ -53,23 +53,23 @@
 
 
         <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="#016839"
-            android:fadeScrollbars="false"
-            android:overScrollMode="never"
-            android:scrollbars="vertical"
-            android:paddingBottom="50dp"
+            android:id="@+id/contentScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#016839"
+                android:fadeScrollbars="false"
+                android:overScrollMode="never"
+                android:scrollbars="vertical"
             >
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:paddingTop="50dp">
+                >
 
                 <ImageView
-                    android:layout_width="366dp"
+                    android:layout_width="match_parent"
                     android:layout_height="130dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_loan_image" />
@@ -302,6 +302,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
+                    android:paddingLeft="20dp"
                     android:paddingStart="20dp"
                     android:text="贷款期限"
                     android:textColor="#ffffffff"
@@ -312,6 +313,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:orientation="horizontal"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="5dp"
                     android:paddingStart="16dp"
                     android:paddingEnd="5dp"
                     android:weightSum="3">
@@ -320,6 +323,7 @@
                         android:layout_width="0dp"
                         android:layout_height="70dp"
                         android:layout_marginEnd="10dp"
+                        android:layout_marginRight="10dp"
                         android:layout_weight="1"
                         android:background="@drawable/loanterm"
                         android:gravity="center"
@@ -348,6 +352,7 @@
                         android:layout_width="0dp"
                         android:layout_height="70dp"
                         android:layout_marginEnd="10dp"
+                        android:layout_marginRight="10dp"
                         android:layout_weight="1"
                         android:background="@drawable/notunlocked">
 
@@ -355,6 +360,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
                             android:layout_margin="6dp"
                             android:src="@drawable/ic_lock" />
 
@@ -390,6 +396,7 @@
                         android:layout_width="0dp"
                         android:layout_height="70dp"
                         android:layout_marginEnd="10dp"
+                        android:layout_marginRight="10dp"
                         android:layout_weight="1"
                         android:background="@drawable/notunlocked">
 
@@ -397,6 +404,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
                             android:layout_margin="6dp"
                             android:src="@drawable/ic_lock" />
 
@@ -440,7 +448,7 @@
                     android:layout_marginBottom="20dp"
                     android:background="@drawable/ic_apply"
                     android:orientation="vertical"
-                    android:padding="30dp">
+                    android:padding="20dp">
 
                     <RelativeLayout
                         android:layout_width="match_parent"
@@ -451,6 +459,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
                             android:layout_alignParentStart="true"
                             android:layout_centerVertical="true"
                             android:text="税费"
@@ -462,6 +471,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
                             android:layout_centerVertical="true"
                             android:text="Rs. 600"
                             android:textColor="#ff016839"
@@ -477,6 +487,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
                             android:layout_alignParentStart="true"
                             android:layout_centerVertical="true"
                             android:text="利息"
@@ -488,6 +499,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
                             android:layout_centerVertical="true"
                             android:text="Rs. 1.75"
                             android:textColor="#ff016839"
@@ -503,6 +515,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
                             android:layout_alignParentStart="true"
                             android:layout_centerVertical="true"
                             android:text="总还款额"
@@ -514,6 +527,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
                             android:layout_centerVertical="true"
                             android:text="Rs. 2600"
                             android:textColor="#ff016839"
@@ -529,6 +543,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
                             android:layout_alignParentStart="true"
                             android:layout_centerVertical="true"
                             android:text="到期日"
@@ -540,6 +555,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
                             android:layout_centerVertical="true"
                             android:text="02-16-2026"
                             android:textColor="#ff016839"
@@ -561,7 +577,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="20dp"
+                        android:layout_marginLeft="20dp"
                         android:layout_marginStart="20dp"
                         android:text="收款账户"
                         android:textColor="#1C6B5A"
@@ -613,83 +629,63 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="50dp"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
                     android:text="按时还款是强制性的，否则我们将向巴基斯坦国家银行报告这将严重影响您的信用。您需要支付额外的罚息"
                     android:textColor="#ffffffff"
                     android:textSize="14sp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center">
 
-                    <Button
-                        android:id="@+id/PaymentInformation"
-                        android:layout_width="365dp"
-                        android:layout_height="50dp"
-                        android:background="@drawable/ic_logininput"
-                        android:text="申请贷款"
-                        android:textColor="#ff016839"
-                        android:textSize="19sp"
-                        app:backgroundTint="@null" />
-
-                </LinearLayout>
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:text="到期日"
-                        android:textColor="#ff016839"
-                        android:textSize="15sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="02-16-2026"
-                        android:textColor="#ff016839"
-                        android:textSize="15sp" />
-                </RelativeLayout>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="horizontal"
-                    android:paddingStart="20dp"
-                    android:paddingEnd="16dp">
-
-                    <ImageView
-                        android:id="@+id/iv_agreement"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_gravity="center_horizontal"
-                        android:scaleType="fitXY"
-                        android:src="@drawable/ic_loan_reading" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:text="继续操作即表示您同意《贷款协议》"
-                        android:textColor="#ffffffff"
-                        android:textSize="13sp" />
-                </LinearLayout>
 
 
             </LinearLayout>
         </ScrollView>
 
+        <LinearLayout
+            android:id="@+id/bottomLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginTop="30dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <!-- 申请贷款按钮 -->
+            <Button
+                android:id="@+id/PaymentInformation"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/ic_logininput"
+                android:text="申请贷款"
+                android:textColor="#ff016839"
+                android:textSize="19sp"
+                app:backgroundTint="@null" />
+
+
+            <!-- 协议 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
+
+                <ImageView
+                    android:id="@+id/iv_agreement"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_loan_reading"/>
+
+                <TextView
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginStart="5dp"
+                    android:text="继续操作即表示您同意《贷款协议》"
+                    android:textColor="#ffffff"
+                    android:textSize="13sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+        </LinearLayout>
 
 
     </LinearLayout>
