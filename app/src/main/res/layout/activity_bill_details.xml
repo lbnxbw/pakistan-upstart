@@ -354,7 +354,6 @@
                     android:textSize="15sp" />
             </LinearLayout>
         </LinearLayout>
-
         <Button
             android:id="@+id/btn_nextstep"
             android:layout_width="match_parent"
