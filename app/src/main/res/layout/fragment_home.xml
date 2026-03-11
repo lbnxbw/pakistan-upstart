@@ -143,8 +143,9 @@
                         android:textSize="15sp" />
 
                     <TextView
+                        android:id="@+id/tvQuotaMoney"
                         android:layout_width="wrap_content"
-                        android:layout_height="81sp"
+                        android:layout_height="wrap_content"
                         android:text="200000"
                         android:textColor="#ff016839"
                         android:textSize="66sp"
