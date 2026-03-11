@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#F8F8F8">
+    android:background="#FFFFFF">
 
     <ImageView
         android:id="@+id/topBg"
@@ -195,7 +195,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="上传身份证自拍照"
+                            android:text="上传手持身份证的自拍照"
                             android:textColor="#ff016839"
                             android:textSize="16sp"
                             android:textStyle="bold"

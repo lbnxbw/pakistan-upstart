@@ -19,6 +19,7 @@ import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.pages.login.RegisterActivity;
+import com.pakistan.loan.pages.login.RegisterActivity;
 import com.pakistan.loan.pages.login.ForgotActivity;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.Common;

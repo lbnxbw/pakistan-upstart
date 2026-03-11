@@ -33,16 +33,15 @@ public class HomeIdentity extends AppCompatActivity {
                 binding.topContent.getPaddingBottom()
         );
 
-//        ImageView btnFinish = findViewById(R.id.btn_finish);
-//        btnFinish.setOnClickListener(v -> {
-//            finish(); // 关闭当前页面，返回上一个页面
-//        });
-//        Button information = findViewById(R.id.information);
-//        information.setOnClickListener(v -> {
-//            Intent intent = new Intent(HomeIdentity.this, Information.class);
-//            startActivity(intent);
-//
-//        });
+        binding.toolbar.setOnClickListener(v -> {
+            finish();
+        });
+
+        // 跳转页面
+        binding.information.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeIdentity.this, Information.class);
+            startActivity(intent);
+        });
 
     }
 }
