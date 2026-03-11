@@ -82,7 +82,31 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="姓名"
+                    android:text="邮箱"
+                    android:textStyle="bold"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginRight="16dp"
+                    android:textColor="#ff016839"
+                    android:textSize="16sp" />
+                <EditText
+                    android:layout_marginTop="6dp"
+                    android:text="LBN1302031479@163.com"
+                    android:id="@+id/email_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/ic_my_box"
+                    android:textColor="#888888"
+                    android:inputType="text"
+                    android:enabled="false"
+                    android:padding="15dp"
+                    android:textSize="16sp"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginRight="16dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="名称"
                     android:textStyle="bold"
                     android:layout_marginLeft="16dp"
                     android:layout_marginRight="16dp"
@@ -102,31 +126,7 @@
                     android:textSize="16sp"
                     android:layout_marginLeft="16dp"
                     android:layout_marginRight="16dp" />
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="邮箱"
-                    android:textStyle="bold"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginRight="16dp"
-                    android:textColor="#ff016839"
-                    android:textSize="16sp" />
 
-                <EditText
-                    android:layout_marginTop="6dp"
-                    android:text="LBN1302031479@163.com"
-                    android:id="@+id/email_input"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/ic_my_box"
-                    android:textColor="#ff016839"
-                    android:inputType="text"
-                    android:enabled="false"
-                    android:padding="15dp"
-                    android:textSize="16sp"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginRight="16dp" />
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

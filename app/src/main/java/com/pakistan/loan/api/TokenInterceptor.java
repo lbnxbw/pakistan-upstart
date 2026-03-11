@@ -26,7 +26,8 @@ public class TokenInterceptor implements Interceptor {
         Request.Builder builder = original.newBuilder();
 
         if (token != null && !token.isEmpty()) {
-            builder.header("accessToken", token);
+            builder.header("Authorization", token);
+            builder.header("X-Client-Type", "APP");
         }
 
         Request request = builder.build();
@@ -34,8 +35,8 @@ public class TokenInterceptor implements Interceptor {
         Response response = chain.proceed(request);
 
         // 打印日志
-        System.out.println("loan-> 请求接口：" + response);
-
+//        System.out.println("loan-> 请求接口：" + response);
+        System.out.println("loan-> 请求接口：" + token);
         ResponseBody body = response.body();
 
         if (body != null) {
