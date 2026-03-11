@@ -18,6 +18,9 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".pages.my.ChangePassword"
+            android:exported="false" />
+        <activity
             android:name=".pages.my.MyRepayment"
             android:exported="false" />
         <activity
