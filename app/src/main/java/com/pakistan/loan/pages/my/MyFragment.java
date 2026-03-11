@@ -49,6 +49,10 @@ public class MyFragment extends Fragment {
             Intent intent = new Intent(requireActivity(), FeedAq.class);
             startActivity(intent);
         });
+        binding.MyRepayment.setOnClickListener(view -> {
+            Intent intent = new Intent(requireActivity(), MyRepayment.class);
+            startActivity(intent);
+        });
         return binding.getRoot();
     }
 }

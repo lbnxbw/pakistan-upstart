@@ -125,6 +125,7 @@
                     android:layout_marginRight="22dp"
                     android:background="#f0f0f0"/>
                 <RelativeLayout
+                    android:id="@+id/My_repayment"
                     android:layout_width="match_parent"
                     android:layout_height="51dp">
                     <LinearLayout
