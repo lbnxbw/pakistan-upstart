@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.pakistan.loan.R;
 import com.pakistan.loan.model.FeedAqItem;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder> {
@@ -28,9 +29,11 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
     private ValueAnimator currentAnimator;
 
     public FeedAqadapter(List<FeedAqItem> dataList, OnItemClickListener listener) {
-        this.dataList = dataList;
+        // 确保dataList不为null
+        this.dataList = dataList != null ? dataList : new ArrayList<>();
         this.listener = listener;
-        this.itemHeights = new int[dataList.size()];
+        // 根据dataList大小初始化itemHeights数组
+        this.itemHeights = new int[this.dataList.size()];
     }
 
     @NonNull
@@ -43,13 +46,21 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        // 安全检查：确保position有效
+        if (dataList == null || dataList.isEmpty() || position >= dataList.size()) {
+            return;
+        }
+
         FeedAqItem item = dataList.get(position);
 
         holder.tvTitle.setText(item.getTitle());
         holder.tvContent.setText(item.getContent());
 
-        // 测量并缓存高度
-        if (itemHeights[position] == 0) {
+        // 确保itemHeights数组已初始化且长度足够
+        ensureItemHeightsCapacity();
+
+        // 测量并缓存高度 - 添加位置检查
+        if (position < itemHeights.length && itemHeights[position] == 0) {
             measureContentHeight(holder, position);
         }
 
@@ -60,6 +71,7 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
         holder.titleContainer.setOnClickListener(null);
 
         // 设置新的点击监听
+        final int currentPosition = position;
         holder.titleContainer.setOnClickListener(v -> {
             if (holder.isLocked) return;
             holder.isLocked = true;
@@ -74,15 +86,31 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
             item.setExpanded(newState);
 
             if (newState) {
-                expandItem(holder, position);
+                expandItem(holder, currentPosition);
             } else {
                 collapseItem(holder);
             }
 
             if (listener != null) {
-                listener.onItemClick(position, item);
+                listener.onItemClick(currentPosition, item);
             }
         });
+    }
+
+    /**
+     * 确保itemHeights数组容量足够
+     */
+    private void ensureItemHeightsCapacity() {
+        int dataSize = dataList != null ? dataList.size() : 0;
+        if (itemHeights == null || itemHeights.length != dataSize) {
+            // 重新初始化数组
+            int[] newHeights = new int[dataSize];
+            if (itemHeights != null) {
+                // 复制旧数据
+                System.arraycopy(itemHeights, 0, newHeights, 0, Math.min(itemHeights.length, newHeights.length));
+            }
+            itemHeights = newHeights;
+        }
     }
 
     /**
@@ -90,13 +118,21 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
      */
     private void measureContentHeight(ViewHolder holder, int position) {
         holder.contentLayout.post(() -> {
-            if (holder.getAdapterPosition() == position) {
+            int adapterPosition = holder.getAdapterPosition();
+            if (adapterPosition == position && adapterPosition != RecyclerView.NO_POSITION) {
+                // 确保itemHeights数组已更新
+                ensureItemHeightsCapacity();
+
                 holder.contentLayout.measure(
                         View.MeasureSpec.makeMeasureSpec(holder.itemView.getWidth(), View.MeasureSpec.EXACTLY),
                         View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
                 );
                 int height = holder.contentLayout.getMeasuredHeight();
-                itemHeights[position] = height > 0 ? height : dpToPx(200);
+
+                // 再次检查位置有效性
+                if (adapterPosition < itemHeights.length) {
+                    itemHeights[adapterPosition] = height > 0 ? height : dpToPx(200);
+                }
             }
         });
     }
@@ -120,15 +156,22 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
     }
 
     /**
-     * 展开项 - 修复lambda变量问题
+     * 展开项
      */
     private void expandItem(ViewHolder holder, int position) {
-        int targetHeight = itemHeights[position];
+        // 确保itemHeights数组有足够容量
+        ensureItemHeightsCapacity();
+
+        int targetHeight = 0;
+        if (position < itemHeights.length) {
+            targetHeight = itemHeights[position];
+        }
+
         if (targetHeight <= 0) {
             targetHeight = dpToPx(200);
         }
 
-        // 保存targetHeight的副本，因为要在lambda中使用
+        // 保存targetHeight的副本
         final int finalTargetHeight = targetHeight;
 
         // 确保内容可见并设置初始状态
@@ -175,7 +218,7 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
     }
 
     /**
-     * 收起项 - 修复lambda变量问题
+     * 收起项
      */
     private void collapseItem(ViewHolder holder) {
         int startHeight = holder.contentLayout.getHeight();
@@ -238,7 +281,27 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
 
     @Override
     public int getItemCount() {
-        return dataList.size();
+        return dataList != null ? dataList.size() : 0;
+    }
+
+    /**
+     * 更新数据的方法
+     * @param newDataList 新的数据列表
+     */
+    public void updateData(List<FeedAqItem> newDataList) {
+        this.dataList = newDataList != null ? newDataList : new ArrayList<>();
+        // 重新初始化itemHeights数组
+        this.itemHeights = new int[this.dataList.size()];
+        notifyDataSetChanged();
+    }
+
+    /**
+     * 清空数据
+     */
+    public void clearData() {
+        this.dataList = new ArrayList<>();
+        this.itemHeights = new int[0];
+        notifyDataSetChanged();
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {

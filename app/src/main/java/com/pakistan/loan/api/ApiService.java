@@ -5,7 +5,9 @@ import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.VersionData;
+import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.model.retrievePasswordQo;
+import com.pakistan.loan.model.updatePasswordQo;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -23,9 +25,16 @@ public interface ApiService {
     @POST("user/retrievePassword")
     Call<ResultData<LoginToken>> retrievePassword(@Body retrievePasswordQo retrievePasswordQo);
 
-    @GET("info/getInfo")
-    Call<ResultData<Object>> getInfo(@Query("id") Integer id);
+    @POST("info/updatePassword")
+    Call<ResultData<LoginToken>> updatePassword(@Body updatePasswordQo updatePasswordQo);
 
+    @POST("feedback/submit")
+    Call<ResultData<Object>> feedbackSubmit(@Body feedbackSubmitQo feedbackSubmitQo);
+
+    @GET("info/getInfo")
+    Call<ResultData<Object>> getInfo();
+    @GET("info/getQAList")
+    Call<ResultData<Object>> getQAList(@Query("lang") String lang);
     @GET("user/captcha")
     Call<ResultData<CaptchaData>> captcha();
 // @Header("token") String token
