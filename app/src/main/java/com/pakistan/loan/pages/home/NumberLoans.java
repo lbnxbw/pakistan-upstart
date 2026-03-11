@@ -18,7 +18,9 @@ public class NumberLoans extends AppCompatActivity {
 
         binding = ActivityNumberLoansBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
+        binding.toolbar.setOnClickListener(v -> {
+            finish();
+        });
 //        int statusBarHeight = Common.getStatusBarHeight(this);
 //
 //        binding.topContent.setPadding(

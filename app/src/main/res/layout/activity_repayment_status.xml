@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#016839"
+    android:orientation="vertical"
+    tools:context=".pages.my.RepaymentStatus">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="15dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/ic_apply">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/amountLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="贷款金额"
+                    android:textColor="#1C7A4D"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                   >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="50000"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        android:textColor="#1C7A4D"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" PKR"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginLeft="6dp"
+                        android:textColor="#1C7A4D"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="77dp"
+                android:layout_height="27dp"
+                android:text="已结清"
+                android:gravity="center"
+                android:textColor="#1C7A4D"
+                android:background="@drawable/daysremaining"
+                android:layout_alignParentRight="true"
+                android:textStyle="bold"
+                android:layout_centerVertical="true"/>
+            <TextView
+                android:layout_width="77dp"
+                android:layout_height="27dp"
+                android:layout_marginEnd="80dp"
+                android:layout_marginRight="80dp"
+                android:text="已结清"
+                android:gravity="center"
+                android:textColor="#B40134"
+                android:background="@drawable/red"
+                android:layout_alignParentRight="true"
+                android:textStyle="bold"
+                android:layout_centerVertical="true"/>
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:id="@+id/tv_interest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="利息"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#1C7A4D"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rs. 500.00"
+                android:textSize="16sp"
+                android:textColor="#1C7A4D"
+                android:textStyle="bold"
+                android:layout_alignParentRight="true"/>
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="税费"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#1C7A4D"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rs. 300.00"
+                android:textSize="16sp"
+                android:textColor="#1C7A4D"
+                android:textStyle="bold"
+                android:layout_alignParentRight="true"/>
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="还款金额"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#1C7A4D"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rs. 1000.00"
+                android:textSize="16sp"
+                android:textColor="#1C7A4D"
+                android:textStyle="bold"
+                android:layout_alignParentRight="true"/>
+
+        </RelativeLayout>
+
+
+<!--        &lt;!&ndash; 放款日期 &ndash;&gt;-->
+<!--        <RelativeLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="12dp">-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="放款日期"-->
+<!--                android:textSize="16sp"-->
+<!--                android:textColor="#1C7A4D"/>-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="05–03–2026"-->
+<!--                android:textSize="16sp"-->
+<!--                android:textColor="#1C7A4D"-->
+<!--                android:layout_alignParentRight="true"/>-->
+
+<!--        </RelativeLayout>-->
+
+
+<!--        &lt;!&ndash; 还款日期 &ndash;&gt;-->
+<!--        <RelativeLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="12dp">-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="还款日期"-->
+<!--                android:textSize="16sp"-->
+<!--                android:textColor="#1C7A4D"/>-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="12–03–2026"-->
+<!--                android:textSize="16sp"-->
+<!--                android:textColor="#1C7A4D"-->
+<!--                android:layout_alignParentRight="true"/>-->
+
+<!--        </RelativeLayout>-->
+
+    </LinearLayout>
+
+
+</LinearLayout>
