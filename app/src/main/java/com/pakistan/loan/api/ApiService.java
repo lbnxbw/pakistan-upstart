@@ -3,6 +3,7 @@ package com.pakistan.loan.api;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.LoginQo;
+import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.CaptchaData;
@@ -53,6 +54,6 @@ public interface ApiService {
     Call<ResultData<Object>> sendEmail(@Query("uuid") String uuid, @Query("captcha") String captcha, @Query("email") String email);
 
     @GET("home/getQuotaMoney")
-    Call<ResultData<Object>> getQuotaMoney(@Query("uuid") String uuid);
+    Call<ResultData<QuotaMoneyQo>> getQuotaMoney();
 }
 
