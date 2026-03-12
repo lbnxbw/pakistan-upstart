@@ -10,6 +10,7 @@ import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.model.retrievePasswordQo;
+import com.pakistan.loan.model.saveIDCardInfoQo;
 import com.pakistan.loan.model.updatePasswordQo;
 
 import okhttp3.MultipartBody;
@@ -39,6 +40,9 @@ public interface ApiService {
     @Multipart
     @POST("home/upload")
     Call<ResultData<HomeUploadData>> homeUpload(@Part MultipartBody.Part file);
+
+    @POST("info/saveIDCardInfo")
+    Call<ResultData<Object>> saveIDCardInfo(@Body saveIDCardInfoQo saveIDCardInfoQo);
 
     @GET("info/getInfo")
     Call<ResultData<GetUserInfoData>> getInfo();

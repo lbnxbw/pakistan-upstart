@@ -123,6 +123,7 @@
                 >
 
                 <LinearLayout
+                    android:id="@+id/id_card_front"
                     android:layout_width="275dp"
                     android:layout_height="160dp"
                     android:background="@drawable/ic_identity_inne_border"
@@ -133,12 +134,14 @@
                         android:layout_height="148dp">
 
                         <ImageView
+                            android:id="@+id/card_front_img"
                             android:layout_width="235dp"
                             android:layout_height="148dp"
                             android:src="@drawable/ic_positive_identity"
                             android:scaleType="fitXY"/>
 
                         <ImageView
+                            android:id="@+id/card_front_icon"
                             android:layout_width="60dp"
                             android:layout_height="60dp"
                             android:src="@drawable/ic_camera"
@@ -166,6 +169,7 @@
                             >
 
                             <LinearLayout
+                                android:id="@+id/id_card_reverse"
                                 android:layout_width="275dp"
                                 android:layout_height="160dp"
                                 android:background="@drawable/ic_identity_inne_border"
@@ -176,12 +180,14 @@
                                     android:layout_height="148dp">
 
                                     <ImageView
+                                        android:id="@+id/card_reverse_img"
                                         android:layout_width="235dp"
                                         android:layout_height="148dp"
                                         android:src="@drawable/ic_reverse_side"
                                         android:scaleType="fitXY"/>
 
                                     <ImageView
+                                        android:id="@+id/card_reverse_icon"
                                         android:layout_width="60dp"
                                         android:layout_height="60dp"
                                         android:src="@drawable/ic_camera"
@@ -211,6 +217,7 @@
                             >
 
                             <LinearLayout
+                                android:id="@+id/id_card_handheld"
                                 android:layout_width="275dp"
                                 android:layout_height="160dp"
                                 android:background="@drawable/ic_identity_inne_border"
@@ -221,12 +228,14 @@
                                     android:layout_height="148dp">
 
                                     <ImageView
+                                        android:id="@+id/card_handheld_img"
                                         android:layout_width="235dp"
                                         android:layout_height="148dp"
                                         android:src="@drawable/ic_handheld"
                                         android:scaleType="fitXY"/>
 
                                     <ImageView
+                                        android:id="@+id/card_handheld_icon"
                                         android:layout_width="60dp"
                                         android:layout_height="60dp"
                                         android:src="@drawable/ic_camera"

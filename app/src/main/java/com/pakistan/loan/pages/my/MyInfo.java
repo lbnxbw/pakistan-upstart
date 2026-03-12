@@ -91,6 +91,7 @@ public class MyInfo extends AppCompatActivity {
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
+                    System.out.println("dwdwdwdwwdw" + myInfo);
                     picasso.load(myInfo.getAvatar())
                             .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
                             .into(binding.memberImg);
