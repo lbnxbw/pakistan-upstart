@@ -1,5 +1,6 @@
 package com.pakistan.loan.pages.order;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +9,7 @@ import android.view.ViewGroup;
 import androidx.fragment.app.Fragment;
 
 import com.pakistan.loan.databinding.FragmentOrderBinding;
+import com.pakistan.loan.pages.my.FeedbackSuggestions;
 import com.pakistan.loan.utils.Common;
 
 public class OrderFragment extends Fragment {
@@ -27,7 +29,10 @@ public class OrderFragment extends Fragment {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-
+        binding.repaymentDetails.setOnClickListener(view -> {
+            Intent intent = new Intent(requireActivity(), BillDetails.class);
+            startActivity(intent);
+        });
         return binding.getRoot();
     }
 }

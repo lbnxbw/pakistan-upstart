@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import android.text.Html;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -31,10 +32,12 @@ import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.pages.login.LoginActivity;
+import com.pakistan.loan.pages.login.ResetActivity;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
+import com.pakistan.loan.model.QuotaMoneyQo;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -115,10 +118,57 @@ public class HomeFragment extends Fragment {
 //            });
 
         });
-
+        getQuotaMoney();
         return binding.getRoot();
     }
+    private void getQuotaMoney() {
 
+        apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
+
+            @Override
+            public void onResponse(Call<ResultData<QuotaMoneyQo>> call,
+                                   Response<ResultData<QuotaMoneyQo>> response) {
+
+                Log.d("QuotaAPI", "response=" + response.body());
+
+                if (!isAdded()) return;
+
+                if (Common.isValidReq(response)) {
+
+                    QuotaMoneyQo data = response.body().getData();
+
+                    Log.d("QuotaAPI", "data=" + data);
+
+                    if (data != null) {
+
+                        int money = data.getQuotaMoney();
+
+                        Log.d("QuotaAPI", "quotaMoney=" + money);
+
+                        binding.tvQuotaMoney.setText(String.valueOf(money));
+
+                    }
+
+                } else {
+
+                    Log.d("QuotaAPI", "msg=" + response.body().getMsg());
+
+                    MyToast.showCustom(requireContext(), response.body().getMsg());
+
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<QuotaMoneyQo>> call, Throwable t) {
+
+                Log.e("QuotaAPI", "error=" + t.getMessage());  // ⭐打印错误
+
+                MyToast.showCustom(requireContext(), "网络超时");
+
+            }
+        });
+
+    }
     void checkUpdates() {
         int code = Common.getVersionCode(requireContext());
         apiService.checkUpdates(code, AppConfig.APP_ID)
