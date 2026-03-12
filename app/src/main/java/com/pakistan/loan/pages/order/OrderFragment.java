@@ -11,15 +11,17 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import com.pakistan.loan.databinding.FragmentOrderBinding;
+import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.pages.my.FeedbackSuggestions;
 import com.pakistan.loan.utils.Common;
 
 public class OrderFragment extends Fragment {
 
     private FragmentOrderBinding binding;
-
+    List<QuotaMoneyQo>list;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
@@ -34,18 +36,35 @@ public class OrderFragment extends Fragment {
                 binding.topContent.getPaddingBottom()
         );
 
-        RecyclerView recyclerView = binding.recyclerOrder;
+        List<QuotaMoneyQo> list = Collections.emptyList();
 
-        List<String> list = new ArrayList<>();
-        list.add("1");
-        list.add("2");
-        list.add("3");
+        if (list == null || list.isEmpty()) {
 
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+            // 没有数据
+            binding.NoOrders.setVisibility(View.VISIBLE);
+            binding.thereOrder.setVisibility(View.GONE);
 
-        OrderAdapter adapter = new OrderAdapter(getContext(), list);
+        } else {
 
-        recyclerView.setAdapter(adapter);
+            // 有数据
+            binding.NoOrders.setVisibility(View.GONE);
+            binding.thereOrder.setVisibility(View.VISIBLE);
+        }
+
+
+
+//        RecyclerView recyclerView = binding.recyclerOrder;
+//
+//        List<String> list = new ArrayList<>();
+//        list.add("1");
+//        list.add("2");
+//        list.add("3");
+//
+//        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+//
+//        OrderAdapter adapter = new OrderAdapter(getContext(), list);
+//
+//        recyclerView.setAdapter(adapter);
 //        binding.repaymentDetails.setOnClickListener(view -> {
 //            Intent intent = new Intent(requireActivity(), BillDetails.class);
 //            startActivity(intent);

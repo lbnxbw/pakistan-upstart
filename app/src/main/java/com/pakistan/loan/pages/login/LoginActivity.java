@@ -174,7 +174,8 @@ public class LoginActivity extends AppCompatActivity {
                         MyToast.showCustom(LoginActivity.this, "登录成功");
                         finish();
                     } else {
-                        System.out.println("请求成功2" + response);
+                        System.out.println("上号了" + response.body().getMsg());
+
                     }
                 }
                 @Override

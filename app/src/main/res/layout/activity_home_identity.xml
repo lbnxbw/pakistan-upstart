@@ -8,9 +8,9 @@
 
     <ImageView
         android:id="@+id/topBg"
-        android:layout_gravity="end"
         android:layout_width="300dp"
         android:layout_height="124dp"
+        android:layout_gravity="end"
         android:scaleType="centerCrop"
         android:src="@drawable/ic_logintop" />
 
@@ -30,13 +30,13 @@
             app:titleTextColor="@color/white" />
 
         <LinearLayout
-            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:orientation="vertical"
             android:paddingStart="30dp"
-            android:paddingEnd="30dp">
+            android:paddingEnd="30dp"
+            android:visibility="gone">
 
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/tabLayout"
@@ -56,29 +56,31 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fillViewport="true">
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                >
+                android:orientation="vertical">
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingLeft="30dp"
-                        android:paddingRight="30dp"
                         android:orientation="vertical"
-                        >
+                        android:paddingLeft="30dp"
+                        android:paddingRight="30dp">
+
                         <LinearLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            >
+                            android:layout_height="wrap_content">
+
                             <ImageView
                                 android:layout_width="36dp"
                                 android:layout_height="31dp"
-                                android:src="@drawable/ic_quickreview"/>
+                                android:src="@drawable/ic_quickreview" />
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -86,7 +88,7 @@
                                 android:text="upstart"
                                 android:textColor="#ff016839"
                                 android:textSize="24sp"
-                                android:textStyle="bold"/>
+                                android:textStyle="bold" />
                         </LinearLayout>
 
                         <TextView
@@ -95,151 +97,170 @@
                             android:text="上传身份信息"
                             android:textColor="#ff016839"
                             android:textSize="31sp"
-                            android:textStyle="bold"/>
+                            android:textStyle="bold" />
+
                         <TextView
                             android:id="@+id/btn_register"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="上传身份信息确保真实有效"
                             android:layout_marginTop="10dp"
+                            android:text="上传身份信息确保真实有效"
                             android:textColor="#ff016839"
-                            android:textSize="15sp"/>
+                            android:textSize="15sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="19dp"
+                            android:layout_marginBottom="15dp"
                             android:text="上传身份证正面"
                             android:textColor="#ff016839"
                             android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:layout_marginTop="19dp"
-                            android:layout_marginBottom="15dp"
-                            />
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="200dp"
-                android:background="@drawable/ic_identity_border"
-                android:gravity="center"
-                >
+                            android:textStyle="bold" />
 
-                <LinearLayout
-                    android:id="@+id/id_card_front"
-                    android:layout_width="275dp"
-                    android:layout_height="160dp"
-                    android:background="@drawable/ic_identity_inne_border"
-                    android:gravity="center"
-                    >
-                    <FrameLayout
-                        android:layout_width="235dp"
-                        android:layout_height="148dp">
-
-                        <ImageView
-                            android:id="@+id/card_front_img"
-                            android:layout_width="235dp"
-                            android:layout_height="148dp"
-                            android:src="@drawable/ic_positive_identity"
-                            android:scaleType="fitXY"/>
-
-                        <ImageView
-                            android:id="@+id/card_front_icon"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:src="@drawable/ic_camera"
-                            android:layout_gravity="center"/>
-
-                    </FrameLayout>
-                </LinearLayout>
-            </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="上传身份证反面"
-                            android:textColor="#ff016839"
-                            android:textSize="16sp"
-                            android:layout_marginTop="15dp"
-                            android:layout_marginBottom="15dp"
-                            android:textStyle="bold"
-                            />
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="200dp"
                             android:background="@drawable/ic_identity_border"
-                            android:gravity="center"
-                            >
+                            android:gravity="center">
+
+                            <LinearLayout
+                                android:id="@+id/id_card_front"
+                                android:layout_width="275dp"
+                                android:layout_height="160dp"
+                                android:background="@drawable/ic_identity_inne_border"
+                                android:gravity="center">
+
+                                <FrameLayout
+                                    android:layout_width="235dp"
+                                    android:layout_height="148dp">
+
+                                    <androidx.cardview.widget.CardView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        app:cardCornerRadius="15dp"
+                                        app:cardElevation="0dp">
+
+                                        <ImageView
+                                            android:id="@+id/card_front_img"
+                                            android:layout_width="235dp"
+                                            android:layout_height="148dp"
+                                            android:scaleType="fitXY"
+                                            android:src="@drawable/ic_positive_identity" />
+                                    </androidx.cardview.widget.CardView>
+
+                                    <ImageView
+                                        android:id="@+id/card_front_icon"
+                                        android:layout_width="60dp"
+                                        android:layout_height="60dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_camera" />
+
+                                </FrameLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginBottom="15dp"
+                            android:text="上传身份证反面"
+                            android:textColor="#ff016839"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="200dp"
+                            android:background="@drawable/ic_identity_border"
+                            android:gravity="center">
 
                             <LinearLayout
                                 android:id="@+id/id_card_reverse"
                                 android:layout_width="275dp"
                                 android:layout_height="160dp"
                                 android:background="@drawable/ic_identity_inne_border"
-                                android:gravity="center"
-                                >
+                                android:gravity="center">
+
                                 <FrameLayout
                                     android:layout_width="235dp"
                                     android:layout_height="148dp">
 
-                                    <ImageView
-                                        android:id="@+id/card_reverse_img"
-                                        android:layout_width="235dp"
-                                        android:layout_height="148dp"
-                                        android:src="@drawable/ic_reverse_side"
-                                        android:scaleType="fitXY"/>
+                                    <androidx.cardview.widget.CardView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        app:cardCornerRadius="15dp"
+                                        app:cardElevation="0dp">
+
+                                        <ImageView
+                                            android:id="@+id/card_reverse_img"
+                                            android:layout_width="235dp"
+                                            android:layout_height="148dp"
+                                            android:scaleType="fitXY"
+                                            android:src="@drawable/ic_reverse_side" />
+
+                                    </androidx.cardview.widget.CardView>
 
                                     <ImageView
                                         android:id="@+id/card_reverse_icon"
                                         android:layout_width="60dp"
                                         android:layout_height="60dp"
-                                        android:src="@drawable/ic_camera"
-                                        android:layout_gravity="center"/>
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_camera" />
 
                                 </FrameLayout>
                             </LinearLayout>
                         </LinearLayout>
 
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginBottom="15dp"
                             android:text="上传手持身份证的自拍照"
                             android:textColor="#ff016839"
                             android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:layout_marginBottom="15dp"
-                            android:layout_marginTop="15dp"
-                            />
+                            android:textStyle="bold" />
+
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="200dp"
-                            android:background="@drawable/ic_identity_border"
-                            android:gravity="center"
                             android:layout_marginBottom="35dp"
-                            >
+                            android:background="@drawable/ic_identity_border"
+                            android:gravity="center">
 
                             <LinearLayout
                                 android:id="@+id/id_card_handheld"
                                 android:layout_width="275dp"
                                 android:layout_height="160dp"
                                 android:background="@drawable/ic_identity_inne_border"
-                                android:gravity="center"
-                                >
+                                android:gravity="center">
+
                                 <FrameLayout
                                     android:layout_width="235dp"
                                     android:layout_height="148dp">
-
+                                    <androidx.cardview.widget.CardView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        app:cardCornerRadius="15dp"
+                                        app:cardElevation="0dp">
                                     <ImageView
                                         android:id="@+id/card_handheld_img"
                                         android:layout_width="235dp"
                                         android:layout_height="148dp"
-                                        android:src="@drawable/ic_handheld"
-                                        android:scaleType="fitXY"/>
+                                        android:scaleType="fitXY"
+                                        android:src="@drawable/ic_handheld" />
+                                    </androidx.cardview.widget.CardView>
+
 
                                     <ImageView
                                         android:id="@+id/card_handheld_icon"
                                         android:layout_width="60dp"
                                         android:layout_height="60dp"
-                                        android:src="@drawable/ic_camera"
-                                        android:layout_gravity="center"/>
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_camera" />
 
                                 </FrameLayout>
                             </LinearLayout>
@@ -256,8 +277,7 @@
                             android:textColor="#ffffff"
                             android:textSize="16sp"
                             android:textStyle="bold"
-                            app:backgroundTint="@null"
-                            />
+                            app:backgroundTint="@null" />
 
 
                     </LinearLayout>
