@@ -106,6 +106,7 @@
                     android:typeface="normal" />
             </LinearLayout>
             <ImageView
+                android:id="@+id/btn_select_image"
                 android:layout_width="100dp"
                 android:layout_height="100dp"
                 android:layout_marginLeft="14dp"
@@ -113,6 +114,13 @@
                 android:layout_marginBottom="14dp"
                 android:src="@drawable/ic_feedback_upimg"/>
         </RelativeLayout>
+        <Button
+            android:id="@+id/btn_upload"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="上传图片"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"/>
         <Button
             android:id="@+id/btn_submit"
             android:layout_width="match_parent"
@@ -130,17 +138,6 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:padding="16dp">
-
-            <Button
-                android:id="@+id/btn_select_image"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="选择图片"
-                android:layout_gravity="center_horizontal"
-                android:paddingLeft="24dp"
-                android:paddingRight="24dp"
-                android:layout_marginBottom="16dp"/>
-
             <!-- 显示选中的图片 -->
             <ImageView
                 android:id="@+id/iv_preview"
@@ -150,16 +147,7 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_time_icon"
                 android:visibility="gone"/>
-
             <!-- 上传按钮（选择图片后才显示） -->
-            <Button
-                android:id="@+id/btn_upload"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="上传图片"
-                android:layout_gravity="center_horizontal"
-                android:visibility="gone"
-                android:layout_marginTop="16dp"/>
         </LinearLayout>
     </LinearLayout>
     </LinearLayout>

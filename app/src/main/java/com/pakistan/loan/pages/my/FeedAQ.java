@@ -15,6 +15,7 @@ import com.pakistan.loan.databinding.ActivityFeedAQBinding;
 import com.pakistan.loan.model.FeedAqItem;
 import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.MyToast;
 
 import org.json.JSONObject;
 
@@ -110,7 +111,7 @@ public class FeedAQ extends AppCompatActivity {
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 runOnUiThread(() -> {
-                    Toast.makeText(FeedAQ.this, "网络请求失败", Toast.LENGTH_SHORT).show();
+                    MyToast.showCustom(FeedAQ.this, "网络请求失败");
                 });
             }
         });

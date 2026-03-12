@@ -118,57 +118,57 @@ public class HomeFragment extends Fragment {
 //            });
 
         });
-        getQuotaMoney();
+//        getQuotaMoney();
         return binding.getRoot();
     }
-    private void getQuotaMoney() {
-
-        apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
-
-            @Override
-            public void onResponse(Call<ResultData<QuotaMoneyQo>> call,
-                                   Response<ResultData<QuotaMoneyQo>> response) {
-
-                Log.d("QuotaAPI", "response=" + response.body());
-
-                if (!isAdded()) return;
-
-                if (Common.isValidReq(response)) {
-
-                    QuotaMoneyQo data = response.body().getData();
-
-                    Log.d("QuotaAPI", "data=" + data);
-
-                    if (data != null) {
-
-                        int money = data.getQuotaMoney();
-
-                        Log.d("QuotaAPI", "quotaMoney=" + money);
-
-                        binding.tvQuotaMoney.setText(String.valueOf(money));
-
-                    }
-
-                } else {
-
-                    Log.d("QuotaAPI", "msg=" + response.body().getMsg());
-
-                    MyToast.showCustom(requireContext(), response.body().getMsg());
-
-                }
-            }
-
-            @Override
-            public void onFailure(Call<ResultData<QuotaMoneyQo>> call, Throwable t) {
-
-                Log.e("QuotaAPI", "error=" + t.getMessage());  // ⭐打印错误
-
-                MyToast.showCustom(requireContext(), "网络超时");
-
-            }
-        });
-
-    }
+//    private void getQuotaMoney() {
+//
+//        apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
+//
+//            @Override
+//            public void onResponse(Call<ResultData<QuotaMoneyQo>> call,
+//                                   Response<ResultData<QuotaMoneyQo>> response) {
+//
+//                Log.d("QuotaAPI", "response=" + response.body());
+//
+//                if (!isAdded()) return;
+//
+//                if (Common.isValidReq(response)) {
+//
+//                    QuotaMoneyQo data = response.body().getData();
+//
+//                    Log.d("QuotaAPI", "data=" + data);
+//
+//                    if (data != null) {
+//
+//                        int money = data.getQuotaMoney();
+//
+//                        Log.d("QuotaAPI", "quotaMoney=" + money);
+//
+//                        binding.tvQuotaMoney.setText(String.valueOf(money));
+//
+//                    }
+//
+//                } else {
+//
+//                    Log.d("QuotaAPI", "msg=" + response.body().getMsg());
+//
+//                    MyToast.showCustom(requireContext(), response.body().getMsg());
+//
+//                }
+//            }
+//
+//            @Override
+//            public void onFailure(Call<ResultData<QuotaMoneyQo>> call, Throwable t) {
+//
+//                Log.e("QuotaAPI", "error=" + t.getMessage());  // ⭐打印错误
+//
+//                MyToast.showCustom(requireContext(), "网络超时");
+//
+//            }
+//        });
+//
+//    }
     void checkUpdates() {
         int code = Common.getVersionCode(requireContext());
         apiService.checkUpdates(code, AppConfig.APP_ID)

@@ -1,6 +1,7 @@
 package com.pakistan.loan.api;
 
 import com.pakistan.loan.model.GetUserInfoData;
+import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
@@ -14,7 +15,9 @@ import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
+import retrofit2.http.Multipart;
 import retrofit2.http.POST;
+import retrofit2.http.Part;
 import retrofit2.http.Query;
 
 public interface ApiService {
@@ -32,9 +35,9 @@ public interface ApiService {
 
     @POST("feedback/submit")
     Call<ResultData<Object>> feedbackSubmit(@Body feedbackSubmitQo feedbackSubmitQo);
-
+    @Multipart
     @POST("home/upload")
-    Call<ResultData<Object>> homeUpload(@Query("file") MultipartBody.Part file);
+    Call<ResultData<HomeUploadData>> homeUpload(@Part MultipartBody.Part file);
 
     @GET("info/getInfo")
     Call<ResultData<GetUserInfoData>> getInfo();
