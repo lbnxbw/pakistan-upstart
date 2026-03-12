@@ -29,10 +29,10 @@ public class OrderFragment extends Fragment {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-        binding.repaymentDetails.setOnClickListener(view -> {
-            Intent intent = new Intent(requireActivity(), BillDetails.class);
-            startActivity(intent);
-        });
+//        binding.repaymentDetails.setOnClickListener(view -> {
+//            Intent intent = new Intent(requireActivity(), BillDetails.class);
+//            startActivity(intent);
+//        });
         return binding.getRoot();
     }
 }
