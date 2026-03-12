@@ -1,5 +1,6 @@
 package com.pakistan.loan.api;
 
+import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
@@ -9,6 +10,7 @@ import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.model.retrievePasswordQo;
 import com.pakistan.loan.model.updatePasswordQo;
 
+import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
@@ -31,8 +33,11 @@ public interface ApiService {
     @POST("feedback/submit")
     Call<ResultData<Object>> feedbackSubmit(@Body feedbackSubmitQo feedbackSubmitQo);
 
+    @POST("home/upload")
+    Call<ResultData<Object>> homeUpload(@Query("file") MultipartBody.Part file);
+
     @GET("info/getInfo")
-    Call<ResultData<Object>> getInfo();
+    Call<ResultData<GetUserInfoData>> getInfo();
     @GET("info/getQAList")
     Call<ResultData<Object>> getQAList(@Query("lang") String lang);
     @GET("user/captcha")

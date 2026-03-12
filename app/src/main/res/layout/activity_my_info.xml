@@ -61,10 +61,13 @@
                 android:layout_marginTop="20dp"
                 android:layout_height="match_parent"
                 >
+
                 <ImageView
+                    android:id="@+id/member_img"
                     android:layout_width="109dp"
                     android:layout_height="109dp"
                     android:src="@drawable/ic_default_photo" />
+
                 <Button
                     android:id="@+id/login"
                     android:layout_width="140dp"
@@ -90,8 +93,8 @@
                     android:textSize="16sp" />
                 <EditText
                     android:layout_marginTop="6dp"
-                    android:text="LBN1302031479@163.com"
-                    android:id="@+id/email_input"
+                    android:text="暂无"
+                    android:id="@+id/member_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/ic_my_box"
@@ -115,8 +118,8 @@
 
                 <EditText
                     android:layout_marginTop="6dp"
-                    android:text="大厦成随时开始"
-                    android:id="@+id/name_input"
+                    android:text="暂无"
+                    android:id="@+id/member_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/ic_my_box"
@@ -140,8 +143,8 @@
 
                 <EditText
                     android:layout_marginTop="6dp"
-                    android:text="031561030500"
-                    android:id="@+id/bank_input"
+                    android:text="暂无"
+                    android:id="@+id/member_bank"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/ic_my_box"
@@ -164,8 +167,8 @@
 
                 <EditText
                     android:layout_marginTop="6dp"
-                    android:text="15602050050205"
-                    android:id="@+id/id_input"
+                    android:text="暂无"
+                    android:id="@+id/member_cnic"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/ic_my_box"

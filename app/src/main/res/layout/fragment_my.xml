@@ -56,11 +56,13 @@
             android:layout_height="match_parent"
             >
             <ImageView
+                android:id="@+id/member_img"
                 android:layout_width="114dp"
                 android:layout_height="114dp"
                 android:src="@drawable/ic_default_photo" />
 
             <TextView
+                android:id="@+id/member_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
@@ -70,6 +72,7 @@
                 android:textSize="22sp"/>
 
             <TextView
+                android:id="@+id/member_email"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
@@ -85,7 +88,9 @@
                 android:layout_marginTop="27dp"
                 android:layout_marginLeft="16dp"
                 android:layout_marginRight="16dp"
-                android:layout_height="166dp">
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:layout_height="wrap_content">
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="51dp">
@@ -99,7 +104,6 @@
                             android:layout_height="match_parent"
                             android:layout_marginLeft="22dp"
                             android:src="@drawable/ic_my_icon1" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
@@ -116,14 +120,15 @@
                         android:layout_alignParentRight="true"
                         android:layout_marginRight="20dp"
                         android:src="@drawable/ic_my_go" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginLeft="22dp"
+                        android:layout_marginRight="22dp"
+                        android:background="#f0f0f0"/>
                 </RelativeLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="22dp"
-                    android:layout_marginRight="22dp"
-                    android:background="#f0f0f0"/>
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="51dp">
@@ -155,16 +160,16 @@
                         android:layout_marginRight="20dp"
                         android:src="@drawable/ic_my_go" />
                 </RelativeLayout>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="22dp"
-                    android:layout_marginRight="22dp"
-                    android:background="#f0f0f0"/>
                 <RelativeLayout
                     android:id="@+id/my_repayment"
                     android:layout_width="match_parent"
                     android:layout_height="51dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginLeft="22dp"
+                        android:layout_marginRight="22dp"
+                        android:background="#f0f0f0"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="51dp">

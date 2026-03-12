@@ -66,7 +66,6 @@ public class FeedbackSuggestions extends AppCompatActivity {
         return super.dispatchTouchEvent(ev);
     }
     private void feedbackSubmit() {
-        System.out.println("549595959");
         String textarea = binding.etTextarea.getText().toString().trim();
         feedbackSubmitQo data = feedbackSubmitQo.builder().message(textarea).image("").appId(AppConfig.APP_ID).build();
         apiService.feedbackSubmit(data).enqueue(new Callback<ResultData<Object>>() {
@@ -74,6 +73,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {
                     MyToast.showCustom(FeedbackSuggestions.this, "提交成功");
+                    finish();
                 } else {
                     MyToast.showCustom(FeedbackSuggestions.this, response.body().getMsg());
                 }

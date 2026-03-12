@@ -9,8 +9,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.bumptech.glide.Glide;
+import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.FragmentMyBinding;
+import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
@@ -76,20 +79,28 @@ public class MyFragment extends Fragment {
     }
 
     private void getInfo() {
-        System.out.println("549595959");
-        apiService.getInfo().enqueue(new Callback<ResultData<Object>>() {
+        apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
-            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+            public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
-                    System.out.println("sqsqssqqs" + response.body());
+                    GetUserInfoData myInfo = response.body().getData();
+                    Glide.with(MyFragment.this)
+                            .load(myInfo.getAvatar())
+                            .placeholder(R.drawable.ic_default_photo)
+                            .into(binding.memberImg);
+                    if (myInfo != null && myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
+                        binding.memberName.setText(myInfo.getRealName().trim());
+                    } else {
+                        binding.memberName.setText("Upstart");
+                    }
+                    binding.memberEmail.setText(myInfo.getEmail());
                 } else {
-                    System.out.println("1111111111" + response.body());
-//                        MyToast.showCustom(ChangePassword.this, response.body().getMsg());
+                  MyToast.showCustom(getContext(), response.body().getMsg());
                 }
             }
             @Override
-            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                System.out.println("22222222222");
+            public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
+//                MyToast.showCustom(getContext(), "网路超时");
             }
         });
     }

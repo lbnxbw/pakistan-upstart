@@ -53,7 +53,6 @@ public class TokenInterceptor implements Interceptor {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-
             return response.newBuilder()
                     .body(ResponseBody.create(json, response.body().contentType()))
                     .build();
