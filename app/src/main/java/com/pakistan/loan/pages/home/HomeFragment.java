@@ -20,6 +20,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -39,6 +40,9 @@ import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.model.QuotaMoneyQo;
 
+import java.util.Collections;
+import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -46,6 +50,7 @@ import retrofit2.Response;
 public class HomeFragment extends Fragment {
 
     FragmentHomeBinding binding;
+    List<QuotaMoneyQo> list;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -56,7 +61,14 @@ public class HomeFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
-
+        List<QuotaMoneyQo> list = Collections.emptyList();
+        if (list == null || list.isEmpty()) {
+            binding.layoutEmpty.setVisibility(View.VISIBLE);
+            binding.layoutData.setVisibility(View.GONE);
+        } else {
+            binding.layoutEmpty.setVisibility(View.GONE);
+            binding.layoutData.setVisibility(View.VISIBLE);
+        }
         Common.transparentStatusBar(requireActivity());
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -121,6 +133,7 @@ public class HomeFragment extends Fragment {
 //        getQuotaMoney();
         return binding.getRoot();
     }
+
 //    private void getQuotaMoney() {
 //
 //        apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
