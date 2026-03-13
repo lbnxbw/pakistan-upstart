@@ -43,9 +43,9 @@ public class MyFragment extends Fragment {
         if(token == null || token.isEmpty()){
             binding.loginOut.setText("登录");
         } else {
+            getInfo();
             binding.loginOut.setText("退出登录");
         }
-        getInfo();
     }
 
     @Override
@@ -135,19 +135,13 @@ public class MyFragment extends Fragment {
                             .load(myInfo.getAvatar())
                             .placeholder(R.drawable.ic_default_photo)
                             .into(binding.memberImg);
-                    if (myInfo != null && myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
-                        binding.memberName.setText(myInfo.getRealName().trim());
-                    } else {
-                        binding.memberName.setText("UpStart");
-                    }
+                    binding.memberName.setText(myInfo.getRealName());
                     binding.memberEmail.setText(myInfo.getEmail());
-                } else {
-//                  MyToast.showCustom(getContext(), response.body().getMsg());
                 }
             }
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
-//                MyToast.showCustom(getContext(), "网路超时");
+                MyToast.showCustom(getContext(), "网路超时");
             }
         });
     }
