@@ -29,6 +29,7 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.FragmentHomeBinding;
 import com.pakistan.loan.databinding.FragmentMyBinding;
+import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.VersionData;
@@ -103,32 +104,11 @@ public class HomeFragment extends Fragment {
             getQuotaMoney();
         });
         /* 检查更新 */
-//        System.out.println("11112312312312312312");
         checkUpdates();
 
         binding.text.setOnClickListener(view -> {
-
             Intent intent = new Intent(requireActivity(), LoginActivity.class);
             startActivity(intent);
-//            if(ClickUtils.isFastClick(1000)) return;
-//
-//            LoginQo loginQo = LoginQo.builder().email("123123123").password("12313123").build();
-//            apiService.login(loginQo).enqueue(new Callback<ResultData<LoginToken>>() {
-//                @Override
-//                public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
-//
-//                    if(Common.isValidReq(response)){
-//                        LoginToken loginToken = response.body().getData();
-//                    }else{
-//                        MyToast.showCustom(requireContext(),response.body().getMsg());
-//                    }
-//                }
-//
-//                @Override
-//                public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-//                }
-//            });
-
         });
         getUserMoney();
         return binding.getRoot();
@@ -139,9 +119,6 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<userMoneyData>> call, Response<ResultData<userMoneyData>> response) {
                 if(Common.isValidReq(response)){
-                    System.out.println("sqsqsqsqqq" + response.body());
-                    MyToast.showCustom(requireContext(), "登录成功");
-
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
                 } else {
                     System.out.println("请求成功2" + response);
@@ -155,26 +132,26 @@ public class HomeFragment extends Fragment {
 
     }
     private void getQuotaMoney() {
-        apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
+        apiService.getIsEditUserInfo().enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
             @Override
-            public void onResponse(Call<ResultData<QuotaMoneyQo>> call, Response<ResultData<QuotaMoneyQo>> response) {
+            public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
                 if(Common.isValidReq(response)){
-                    System.out.println("sqsqsqsqqq11" + response.body());
-                    Intent intent = new Intent(requireActivity(), NumberLoans.class);
-                    startActivity(intent);
-                } else {
-                    if (response.body().getCode() == 301) {
+                    System.out.println("sqsqsqsqqq11" + response.body().getData());
+                    if (response.body().getData().getStatus() == 1) {
+                      Intent intent = new Intent(requireActivity(), NumberLoans.class);
+                      startActivity(intent);
+                    } else {
                         Intent intent = new Intent(requireActivity(), HomeIdentity.class);
                         startActivity(intent);
-                    } else {
-                        MyToast.showCustom(requireContext(), response.body().getMsg());
                     }
-                    System.out.println("sqsqsqsqqq22" + response.body());
+                } else {
+
+                    MyToast.showCustom(requireContext(), response.body().getMsg());
                 }
             }
             @Override
-            public void onFailure(Call<ResultData<QuotaMoneyQo>> call, Throwable t) {
-                System.out.println("sqsqsqsqqq33");
+            public void onFailure(Call<ResultData<GetIsEditUserInfoData>> call, Throwable t) {
+                MyToast.showCustom(requireContext(), "网络超时");
             }
         });
 
@@ -183,21 +160,15 @@ public class HomeFragment extends Fragment {
         int code = Common.getVersionCode(requireContext());
         apiService.checkUpdates(code, AppConfig.APP_ID)
                 .enqueue(new Callback<ResultData<VersionData>>() {
-
                     @Override
                     public void onResponse(Call<ResultData<VersionData>> call,
                                            Response<ResultData<VersionData>> response) {
-
                         if (!isAdded()) return;
-
                         if (Common.isValidReq(response)) {
-
                             VersionData versionData = response.body().getData();
-
                             if (versionData == null || !versionData.getNeedUpdate()) {
                                 return;
                             }
-
                             boolean forceUpdate = versionData.getForceUpdate();
                             String url = versionData.getDownloadUrl();
                             String note = versionData.getReleaseNote();
@@ -241,9 +212,7 @@ public class HomeFragment extends Fragment {
 
                                 return false;
                             });
-
                             dialog.show();
-
                             dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                                     .setTextColor(ContextCompat.getColor(
                                             requireContext(), R.color.black));

@@ -349,7 +349,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
                 openImagePicker();
             } else {
                 MyToast.showCustom(this, "需要存储权限才能选择图片");
-                openAppPermissionSettings();
+//                openAppPermissionSettings();
             }
         }
     }

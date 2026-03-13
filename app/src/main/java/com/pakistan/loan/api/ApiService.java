@@ -1,5 +1,6 @@
 package com.pakistan.loan.api;
 
+import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.LoginQo;
@@ -75,5 +76,8 @@ public interface ApiService {
 
     @GET("home/payChannel")
     Call<ResultData<List<payChannelData>>> payChannel();
+
+    @GET("home/getIsEditUserInfo")
+    Call<ResultData<GetIsEditUserInfoData>> getIsEditUserInfo();
 }
 
