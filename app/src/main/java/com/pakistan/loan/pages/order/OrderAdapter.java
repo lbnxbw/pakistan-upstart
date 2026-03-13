@@ -10,16 +10,17 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.pakistan.loan.R;
+import com.pakistan.loan.model.OrderListQo;
 
 import java.util.List;
 
 
 public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.ViewHolder> {
 
-    private List<String> list;
+    private List<OrderListQo> list;
     private Context context;
 
-    public OrderAdapter(Context context, List<String> list) {
+    public OrderAdapter(Context context, List<OrderListQo> list) {
         this.context = context;
         this.list = list;
     }
@@ -29,7 +30,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.ViewHolder> 
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
         View view = LayoutInflater.from(context)
-                .inflate(R.layout.item_repayment, parent, false);
+                .inflate(R.layout.activity_item_repayment, parent, false);
 
         return new ViewHolder(view);
     }

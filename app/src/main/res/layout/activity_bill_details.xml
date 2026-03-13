@@ -120,6 +120,7 @@
                     android:textColor="#016839"
                     android:textSize="15sp" />
                 <TextView
+                    android:id="@+id/createTime"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:textAlignment="textEnd"
@@ -148,6 +149,7 @@
                     android:textColor="#016839"
                     android:textSize="15sp" />
                 <TextView
+                    android:id="@+id/tvAmount"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:textAlignment="textEnd"
@@ -176,6 +178,7 @@
                     android:textColor="#016839"
                     android:textSize="15sp" />
                 <TextView
+                    android:id="@+id/paymentOrderNo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:textAlignment="textEnd"
@@ -204,6 +207,7 @@
                     android:textColor="#016839"
                     android:textSize="15sp" />
                 <TextView
+                    android:id="@+id/tvInterest"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:textAlignment="textEnd"
@@ -232,6 +236,7 @@
                     android:textColor="#016839"
                     android:textSize="15sp" />
                 <TextView
+                    android:id="@+id/disbursement"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:textAlignment="textEnd"
@@ -260,6 +265,7 @@
                     android:textColor="#016839"
                     android:textSize="15sp" />
                 <TextView
+                    android:id="@+id/repayment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:textAlignment="textEnd"
@@ -288,6 +294,7 @@
                     android:textColor="#016839"
                     android:textSize="15sp" />
                 <TextView
+                    android:id="@+id/loanAccount"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:textAlignment="textEnd"

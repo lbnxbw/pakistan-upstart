@@ -175,7 +175,6 @@ public class LoginActivity extends AppCompatActivity {
                         finish();
                     } else {
                         System.out.println("上号了" + response.body().getMsg());
-
                     }
                 }
                 @Override

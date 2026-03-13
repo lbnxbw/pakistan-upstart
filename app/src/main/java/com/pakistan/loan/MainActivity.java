@@ -24,6 +24,7 @@ import com.pakistan.loan.pages.order.OrderFragment;
 import com.pakistan.loan.pages.login.RegisterActivity;
 import com.pakistan.loan.pages.login.ForgotActivity;
 import com.pakistan.loan.pages.login.LoginActivity;
+import com.pakistan.loan.pages.order.BillDetails;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 
