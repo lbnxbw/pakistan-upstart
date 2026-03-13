@@ -274,7 +274,8 @@ public class MyInfo extends AppCompatActivity {
     private void uploadAllImages() {
         // 检查是否至少选择了一张图片
         if (positiveImageUri == null && backImageUri == null && handheldImageUri == null) {
-            MyToast.showCustom(this, "请至少选择一张图片");
+//            MyToast.showCustom(this, "请至少选择一张图片");
+            updateInfo();
             return;
         }
 
