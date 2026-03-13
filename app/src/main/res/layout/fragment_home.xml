@@ -322,7 +322,7 @@
                             android:textStyle="bold" />
                     </LinearLayout>
                     <LinearLayout
-                        android:id="@+id/layout_empty"
+                        android:id="@+id/layoutEmpty"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
@@ -343,8 +343,9 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:id="@+id/layout_data"
+                        android:id="@+id/layoutData"
                         android:orientation="vertical"
+                        android:visibility="gone"
                         >
                         <LinearLayout
                             android:layout_width="match_parent"
