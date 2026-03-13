@@ -15,8 +15,10 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -25,6 +27,8 @@ import retrofit2.Response;
 public class MyFragment extends Fragment {
 
     FragmentMyBinding binding;
+
+    String token = null;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -35,6 +39,12 @@ public class MyFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        token = PrefsUtil.getToken(requireContext());
+        if(token == null || token.isEmpty()){
+            binding.loginOut.setText("登录");
+        } else {
+            binding.loginOut.setText("退出登录");
+        }
         getInfo();
     }
 
@@ -43,7 +53,6 @@ public class MyFragment extends Fragment {
                              Bundle savedInstanceState) {
 
         binding = FragmentMyBinding.inflate(inflater, container, false);
-
 
         Common.transparentStatusBar(requireActivity());
 
@@ -55,27 +64,65 @@ public class MyFragment extends Fragment {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
+
         binding.myInfo.setOnClickListener(view -> {
+            if(token == null || token.isEmpty()){
+                goLogin();
+                return;
+            }
             Intent intent = new Intent(requireActivity(), MyInfo.class);
             startActivity(intent);
         });
+
         binding.feedbackSuggestions.setOnClickListener(view -> {
+            if(token == null || token.isEmpty()){
+                goLogin();
+                return;
+            }
             Intent intent = new Intent(requireActivity(), FeedbackSuggestions.class);
             startActivity(intent);
         });
+
         binding.feedAq.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), FeedAQ.class);
             startActivity(intent);
         });
+
         binding.myRepayment.setOnClickListener(view -> {
+            if(token == null || token.isEmpty()){
+                goLogin();
+                return;
+            }
             Intent intent = new Intent(requireActivity(), MyRepayment.class);
             startActivity(intent);
         });
+
         binding.changePassword.setOnClickListener(view -> {
+            if(token == null || token.isEmpty()){
+                goLogin();
+                return;
+            }
             Intent intent = new Intent(requireActivity(), ChangePassword.class);
             startActivity(intent);
         });
+
+        binding.loginOut.setOnClickListener(view -> {
+            if(token != null && !token.isEmpty()){
+                PrefsUtil.clearLoginInfo(requireContext());
+                binding.memberImg.setImageResource(R.drawable.ic_default_photo);
+                binding.memberName.setText("UpStart");
+                binding.memberEmail.setText("");
+                MyToast.showCustom(requireContext(),"退出成功");
+            }
+            goLogin();
+        });
+
         return binding.getRoot();
+    }
+
+    void goLogin(){
+        Intent intent = new Intent(requireActivity(), LoginActivity.class);
+        startActivity(intent);
     }
 
     private void getInfo() {
@@ -91,7 +138,7 @@ public class MyFragment extends Fragment {
                     if (myInfo != null && myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
                         binding.memberName.setText(myInfo.getRealName().trim());
                     } else {
-                        binding.memberName.setText("Upstart");
+                        binding.memberName.setText("UpStart");
                     }
                     binding.memberEmail.setText(myInfo.getEmail());
                 } else {
