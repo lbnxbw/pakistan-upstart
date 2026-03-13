@@ -38,6 +38,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -312,146 +314,92 @@ public class HomeIdentity extends AppCompatActivity {
     }
 
     /**
-     * 上传所有三张图片
+     * 上传所有三张图片 - 一次上传
      */
     private void uploadAllImages() {
+        // 检查三张图片是否都已选择
+        if (!checkAllImagesSelected()) {
+            MyToast.showCustom(this, "请先选择三张图片");
+            return;
+        }
+
         loadingDialog.show();
-        uploadFrontImage();
-    }
-
-    /**
-     * 上传正面身份证
-     */
-    private void uploadFrontImage() {
-        if (frontImageUri == null) {
-            uploadBackImage();
-            return;
-        }
 
         try {
-            File imageFile = compressImage(frontImageUri);
-            String fileName = getFileName(frontImageUri);
-            RequestBody requestFile = RequestBody.create(MediaType.parse("image/*"), imageFile);
-            MultipartBody.Part body = MultipartBody.Part.createFormData("file", fileName, requestFile);
+            // 创建 MultipartBody.Part 列表
+            List<MultipartBody.Part> imageParts = new ArrayList<>();
 
-            apiService.homeUpload(body).enqueue(new Callback<ResultData<HomeUploadData>>() {
+            // 添加三张图片到列表
+            addImagePart(imageParts, frontImageUri);
+            addImagePart(imageParts, backImageUri);
+            addImagePart(imageParts, handheldImageUri);
+            System.out.println("222222222222222ss" + frontImageUrl);
+
+            // 调用上传接口（一次上传所有图片）
+            apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
                 @Override
                 public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
+                    loadingDialog.dismiss();
+
                     if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
-                        frontImageUrl = response.body().getData().getUrl();
-                        Log.d("HomeIdentity", "正面图片上传成功: " + frontImageUrl);
+                        HomeUploadData uploadedImages = response.body().getData();
+
+                        System.out.println("uploadedImagesuploadedImages" + uploadedImages);
+                        // 根据返回的图片列表顺序赋值
+                        if (uploadedImages.getUrls().size() >= 3) {
+                            frontImageUrl = uploadedImages.getUrls().get(0);
+                            backImageUrl = uploadedImages.getUrls().get(1);
+                            handheldImageUrl = uploadedImages.getUrls().get(2);
+
+                            Log.d("HomeIdentity", "所有图片上传成功");
+                            Log.d("HomeIdentity", "正面: " + frontImageUrl);
+                            Log.d("HomeIdentity", "反面: " + backImageUrl);
+                            Log.d("HomeIdentity", "手持: " + handheldImageUrl);
+
+                            MyToast.showCustom(HomeIdentity.this, "所有图片上传成功");
+
+                            // 跳转到下一个页面
+                            Intent intent = new Intent(HomeIdentity.this, Information.class);
+                            System.out.println("ssqqqsqssssvvv" + frontImageUrl);
+                            System.out.println("ssqqqsqssssvvv" + backImageUrl);
+                            System.out.println("ssqqqsqssssvvv" + handheldImageUrl);
+                            intent.putExtra("front_image_url", frontImageUrl);
+                            intent.putExtra("back_image_url", backImageUrl);
+                            intent.putExtra("handheld_image_url", handheldImageUrl);
+                            startActivity(intent);
+                        }
+                    } else {
+                        System.out.println("ssqqqsqssssvvv" +  response.body().getMsg());
+                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+                        MyToast.showCustom(HomeIdentity.this, errorMsg);
                     }
-                    uploadBackImage();
                 }
 
                 @Override
                 public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
-                    Log.e("HomeIdentity", "正面图片上传失败: " + t.getMessage());
-                    uploadBackImage();
+                    loadingDialog.dismiss();
+                    System.out.println("ssqqqsqssssvvv" + 1111111);
+                    MyToast.showCustom(HomeIdentity.this, "网络连接失败");
                 }
             });
+
         } catch (Exception e) {
             e.printStackTrace();
-            uploadBackImage();
+            loadingDialog.dismiss();
+            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
         }
     }
 
     /**
-     * 上传反面身份证
+     * 辅助方法：添加图片到列表
      */
-    private void uploadBackImage() {
-        if (backImageUri == null) {
-            uploadHandheldImage();
-            return;
-        }
-
-        try {
-            File imageFile = compressImage(backImageUri);
-            String fileName = getFileName(backImageUri);
-            RequestBody requestFile = RequestBody.create(MediaType.parse("image/*"), imageFile);
-            MultipartBody.Part body = MultipartBody.Part.createFormData("file", fileName, requestFile);
-
-            apiService.homeUpload(body).enqueue(new Callback<ResultData<HomeUploadData>>() {
-                @Override
-                public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
-                    if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
-                        backImageUrl = response.body().getData().getUrl();
-                        Log.d("HomeIdentity", "反面图片上传成功: " + backImageUrl);
-                    }
-                    uploadHandheldImage();
-                }
-
-                @Override
-                public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
-                    Log.e("HomeIdentity", "反面图片上传失败: " + t.getMessage());
-                    uploadHandheldImage();
-                }
-            });
-        } catch (Exception e) {
-            e.printStackTrace();
-            uploadHandheldImage();
-        }
-    }
-
-    /**
-     * 上传手持身份证
-     */
-    private void uploadHandheldImage() {
-        if (handheldImageUri == null) {
-            allUploadsComplete();
-            return;
-        }
-
-        try {
-            File imageFile = compressImage(handheldImageUri);
-            String fileName = getFileName(handheldImageUri);
-            RequestBody requestFile = RequestBody.create(MediaType.parse("image/*"), imageFile);
-            MultipartBody.Part body = MultipartBody.Part.createFormData("file", fileName, requestFile);
-
-            apiService.homeUpload(body).enqueue(new Callback<ResultData<HomeUploadData>>() {
-                @Override
-                public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
-                    if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
-                        handheldImageUrl = response.body().getData().getUrl();
-                        Log.d("HomeIdentity", "手持图片上传成功: " + handheldImageUrl);
-                    }
-                    allUploadsComplete();
-                }
-
-                @Override
-                public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
-                    Log.e("HomeIdentity", "手持图片上传失败: " + t.getMessage());
-                    allUploadsComplete();
-                }
-            });
-        } catch (Exception e) {
-            e.printStackTrace();
-            allUploadsComplete();
-        }
-    }
-
-    /**
-     * 所有图片上传完成
-     */
-    private void allUploadsComplete() {
-        loadingDialog.dismiss();
-
-        System.out.println("xxxxxwww" + frontImageUrl);
-        System.out.println("xxxxxwww" + backImageUrl);
-        System.out.println("xxxxxwww" + backImageUrl);
-        if (frontImageUrl != null && backImageUrl != null && handheldImageUrl != null) {
-            MyToast.showCustom(this, "所有图片上传成功");
-//            private String frontImageUrl;
-//            private String backImageUrl;
-//            private String handheldImageUrl;
-            // 跳转到下一个页面
-            Intent intent = new Intent(HomeIdentity.this, Information.class);
-            intent.putExtra("front_image_url", frontImageUrl);      // 正面图片URL
-            intent.putExtra("back_image_url", backImageUrl);        // 反面图片URL
-            intent.putExtra("handheld_image_url", handheldImageUrl); // 手持图片URL
-            startActivity(intent);
-        } else {
-            MyToast.showCustom(this, "部分图片上传失败，请重试");
+    private void addImagePart(List<MultipartBody.Part> parts, Uri imageUri) throws IOException {
+        if (imageUri != null) {
+            File imageFile = compressImage(imageUri);
+            String fileName = getFileName(imageUri);
+            RequestBody requestBody = RequestBody.create(MediaType.parse("image/*"), imageFile);
+            MultipartBody.Part part = MultipartBody.Part.createFormData("files", fileName, requestBody);
+            parts.add(part);
         }
     }
 

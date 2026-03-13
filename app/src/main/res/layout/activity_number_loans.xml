@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#F8F8F8">
+    android:background="#016839">
 
     <LinearLayout
         android:id="@+id/top_content"
@@ -45,15 +45,6 @@
                 app:tabTextColor="#80FFFFFF" />
 
         </LinearLayout>
-
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fillViewport="true">
-
-        </androidx.core.widget.NestedScrollView>
-
-
         <ScrollView
             android:id="@+id/contentScroll"
             android:layout_width="match_parent"
@@ -94,6 +85,7 @@
                         android:layout_height="wrap_content">
 
                         <TextView
+                            android:id="@+id/loan_amount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="20000"
@@ -105,6 +97,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="PKR"
+                            android:layout_marginLeft="10dp"
                             android:textColor="#ff016839"
                             android:textSize="20sp" />
                     </LinearLayout>
@@ -146,12 +139,6 @@
                                 android:layout_gravity="center_vertical"
                                 android:background="@drawable/strip" />
 
-                            <View
-                                android:layout_width="160dp"
-                                android:layout_height="6dp"
-                                android:layout_gravity="center_vertical"
-                                android:background="@drawable/greenbar" />
-
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
@@ -163,8 +150,14 @@
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
                                     android:foregroundGravity="center">
-
+                                    <View
+                                        android:id="@+id/green_bar0"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="6dp"
+                                        android:layout_gravity="center_vertical"
+                                        android:background="@drawable/greenbar" />
                                     <ImageView
+                                        android:id="@+id/green_icon0"
                                         android:layout_width="28dp"
                                         android:layout_height="28dp"
                                         android:layout_gravity="center"
@@ -175,8 +168,14 @@
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1">
-
+                                    <View
+                                        android:id="@+id/green_bar1"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="6dp"
+                                        android:layout_gravity="center_vertical"
+                                        android:background="@drawable/greenbar" />
                                     <ImageView
+                                        android:id="@+id/green_icon1"
                                         android:layout_width="28dp"
                                         android:layout_height="28dp"
                                         android:layout_gravity="center"
@@ -187,21 +186,32 @@
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1">
-
+                                    <View
+                                        android:id="@+id/green_bar2"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="6dp"
+                                        android:layout_gravity="center_vertical"
+                                        android:background="@drawable/greenbar" />
                                     <ImageView
+                                        android:id="@+id/green_icon2"
                                         android:layout_width="28dp"
                                         android:layout_height="28dp"
                                         android:layout_gravity="center"
                                         android:src="@drawable/ic_barlock" />
-
                                 </FrameLayout>
 
                                 <FrameLayout
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1">
-
+                                    <View
+                                        android:id="@+id/green_bar3"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="6dp"
+                                        android:layout_gravity="center_vertical"
+                                        android:background="@drawable/greenbar" />
                                     <ImageView
+                                        android:id="@+id/green_icon3"
                                         android:layout_width="28dp"
                                         android:layout_height="28dp"
                                         android:layout_gravity="center"
@@ -237,6 +247,7 @@
                                     android:foregroundGravity="center">
 
                                     <TextView
+                                        android:id="@+id/progress0"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_gravity="center"
@@ -251,6 +262,7 @@
                                     android:layout_weight="1">
 
                                     <TextView
+                                        android:id="@+id/progress1"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_gravity="center"
@@ -266,6 +278,7 @@
                                     android:layout_weight="1">
 
                                     <TextView
+                                        android:id="@+id/progress2"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_gravity="center"
@@ -281,6 +294,7 @@
                                     android:layout_weight="1">
 
                                     <TextView
+                                        android:id="@+id/progress3"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_gravity="center"
@@ -466,6 +480,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/tax_text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
@@ -494,6 +509,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/interest_text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
@@ -522,6 +538,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/total_repay_text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
@@ -550,6 +567,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/create_time_text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
@@ -583,6 +601,7 @@
                         />
 
                     <RadioGroup
+                        android:id="@+id/radio_group"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
@@ -666,7 +685,7 @@
                     android:id="@+id/iv_agreement"
                     android:layout_width="16dp"
                     android:layout_height="16dp"
-                    android:src="@drawable/ic_loan_reading" />
+                    android:src="@drawable/ic_loan_selector" />
 
                 <TextView
                     android:layout_width="wrap_content"

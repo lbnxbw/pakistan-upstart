@@ -34,6 +34,7 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -120,6 +121,8 @@ public class LoginActivity extends AppCompatActivity {
         // 直接使用 Dialog，而不是 AlertDialog.Builder
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.activity_dialog_unfollow);
+        TextView textView = dialog.findViewById(R.id.text);
+        textView.setText("是否同意《用户协议》和《隐私协议》");
 
         // 设置窗口属性
         if (dialog.getWindow() != null) {
@@ -174,12 +177,13 @@ public class LoginActivity extends AppCompatActivity {
                         MyToast.showCustom(LoginActivity.this, "登录成功");
                         finish();
                     } else {
-                        System.out.println("请求成功2" + response);
+                        loadingDialog.dismiss();
+                        MyToast.showCustom(getBaseContext(), response.body().getMsg());
                     }
                 }
                 @Override
                 public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                    System.out.println("请求失败");
+                    MyToast.showCustom(getBaseContext(), "网络超时");
                 }
             });
         }

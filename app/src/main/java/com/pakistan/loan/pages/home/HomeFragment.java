@@ -32,8 +32,10 @@ import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.VersionData;
+import com.pakistan.loan.model.userMoneyData;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.login.ResetActivity;
+import com.pakistan.loan.pages.my.RepaymentStatus;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
@@ -98,9 +100,7 @@ public class HomeFragment extends Fragment {
         );
 
         binding.identity.setOnClickListener(v -> {
-            System.out.println("11112312312312312312");
-            Intent intent = new Intent(requireActivity(), HomeIdentity.class);
-            startActivity(intent);
+            getQuotaMoney();
         });
         /* 检查更新 */
 //        System.out.println("11112312312312312312");
@@ -130,58 +130,55 @@ public class HomeFragment extends Fragment {
 //            });
 
         });
-//        getQuotaMoney();
+        getUserMoney();
         return binding.getRoot();
     }
 
-//    private void getQuotaMoney() {
-//
-//        apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
-//
-//            @Override
-//            public void onResponse(Call<ResultData<QuotaMoneyQo>> call,
-//                                   Response<ResultData<QuotaMoneyQo>> response) {
-//
-//                Log.d("QuotaAPI", "response=" + response.body());
-//
-//                if (!isAdded()) return;
-//
-//                if (Common.isValidReq(response)) {
-//
-//                    QuotaMoneyQo data = response.body().getData();
-//
-//                    Log.d("QuotaAPI", "data=" + data);
-//
-//                    if (data != null) {
-//
-//                        int money = data.getQuotaMoney();
-//
-//                        Log.d("QuotaAPI", "quotaMoney=" + money);
-//
-//                        binding.tvQuotaMoney.setText(String.valueOf(money));
-//
-//                    }
-//
-//                } else {
-//
-//                    Log.d("QuotaAPI", "msg=" + response.body().getMsg());
-//
-//                    MyToast.showCustom(requireContext(), response.body().getMsg());
-//
-//                }
-//            }
-//
-//            @Override
-//            public void onFailure(Call<ResultData<QuotaMoneyQo>> call, Throwable t) {
-//
-//                Log.e("QuotaAPI", "error=" + t.getMessage());  // ⭐打印错误
-//
-//                MyToast.showCustom(requireContext(), "网络超时");
-//
-//            }
-//        });
-//
-//    }
+    private void getUserMoney() {
+        apiService.userMoney().enqueue(new Callback<ResultData<userMoneyData>>() {
+            @Override
+            public void onResponse(Call<ResultData<userMoneyData>> call, Response<ResultData<userMoneyData>> response) {
+                if(Common.isValidReq(response)){
+                    System.out.println("sqsqsqsqqq" + response.body());
+                    MyToast.showCustom(requireContext(), "登录成功");
+
+                    binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
+                } else {
+                    System.out.println("请求成功2" + response);
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<userMoneyData>> call, Throwable t) {
+                System.out.println("请求失败");
+            }
+        });
+
+    }
+    private void getQuotaMoney() {
+        apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
+            @Override
+            public void onResponse(Call<ResultData<QuotaMoneyQo>> call, Response<ResultData<QuotaMoneyQo>> response) {
+                if(Common.isValidReq(response)){
+                    System.out.println("sqsqsqsqqq11" + response.body());
+                    Intent intent = new Intent(requireActivity(), NumberLoans.class);
+                    startActivity(intent);
+                } else {
+                    if (response.body().getCode() == 301) {
+                        Intent intent = new Intent(requireActivity(), HomeIdentity.class);
+                        startActivity(intent);
+                    } else {
+                        MyToast.showCustom(requireContext(), response.body().getMsg());
+                    }
+                    System.out.println("sqsqsqsqqq22" + response.body());
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<QuotaMoneyQo>> call, Throwable t) {
+                System.out.println("sqsqsqsqqq33");
+            }
+        });
+
+    }
     void checkUpdates() {
         int code = Common.getVersionCode(requireContext());
         apiService.checkUpdates(code, AppConfig.APP_ID)
@@ -259,13 +256,4 @@ public class HomeFragment extends Fragment {
                     }
                 });
     }
-//  测试用
-//    @Override
-//    public void onStart() {
-//        super.onStart();
-//        TextView tvMessage = binding.getRoot().findViewById(R.id.texttext);
-//        String Token = PrefsUtil.getToken(requireActivity());
-//        tvMessage.setText(Token);
-//    }
-
 }

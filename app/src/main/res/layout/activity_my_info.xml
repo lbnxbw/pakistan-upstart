@@ -197,6 +197,7 @@
                     android:layout_marginRight="16dp">
 
                     <ImageView
+                        android:id="@+id/positive_identity"
                         android:layout_width="match_parent"
                         android:layout_height="220dp"
                         android:src="@drawable/ic_positive_identity"
@@ -226,6 +227,7 @@
                     android:layout_marginRight="16dp">
 
                     <ImageView
+                        android:id="@+id/reverse_side"
                         android:layout_width="match_parent"
                         android:layout_height="220dp"
                         android:src="@drawable/ic_reverse_side"
@@ -255,6 +257,7 @@
                     android:layout_marginRight="16dp">
 
                     <ImageView
+                        android:id="@+id/handheld"
                         android:layout_width="match_parent"
                         android:layout_height="220dp"
                         android:src="@drawable/ic_handheld"
@@ -295,6 +298,7 @@
                     android:layout_marginBottom="30dp">
 
                     <Button
+                        android:id="@+id/btnSave"
                         android:layout_width="match_parent"
                         android:layout_height="49dp"
                         android:background="@drawable/detailsbutton"

@@ -2,32 +2,54 @@ package com.pakistan.loan.pages.my;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
+import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
+import android.provider.OpenableColumns;
+import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 
-import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
-import com.pakistan.loan.databinding.ActivityForgotBinding;
-import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.databinding.ActivityMyInfoBinding;
 import com.pakistan.loan.model.GetUserInfoData;
+import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.squareup.picasso.Picasso;
 
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -39,12 +61,34 @@ public class MyInfo extends AppCompatActivity {
     private static final int CAPTCHA_IMAGE_WIDTH = 109;
     private static final int CAPTCHA_IMAGE_HEIGHT = 109;
     private GetUserInfoData myInfo;
+
+    // 三个独立的请求码
+    private static final int PICK_POSITIVE_IMAGE_REQUEST = 1;  // 正面
+    private static final int PICK_BACK_IMAGE_REQUEST = 2;      // 反面
+    private static final int PICK_HANDHELD_IMAGE_REQUEST = 3;  // 手持
+    private static final int PERMISSION_REQUEST_CODE = 100;
+
+    // 三张图片的URI
+    private Uri positiveImageUri;   // 正面
+    private Uri backImageUri;       // 反面
+    private Uri handheldImageUri;   // 手持
+
+    // 三张图片的上传结果URL
+    private String positiveImageUrl;
+    private String backImageUrl;
+    private String handheldImageUrl;
+
+    private LoadingDialog loadingDialog;
+    private int currentUploadType = 0; // 0:正面, 1:反面, 2:手持
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
         binding = ActivityMyInfoBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        // 初始化加载对话框
+        loadingDialog = new LoadingDialog(this, "上传中...");
 
         Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
@@ -55,9 +99,12 @@ public class MyInfo extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
+
         initComponents();
         getInfo();
+        setupButtonClickListeners();
     }
+
     /**
      * 初始化组件
      */
@@ -66,6 +113,307 @@ public class MyInfo extends AppCompatActivity {
                 .addRequestHandler(new Base64RequestHandler())
                 .build();
     }
+
+    /**
+     * 设置三个按钮的点击事件
+     */
+    private void setupButtonClickListeners() {
+        // 上传正面按钮 - 点击后替换 positive_identity
+        binding.uploadPositive.setOnClickListener(v -> {
+            currentUploadType = 0;
+            checkPermissionAndSelectImage(PICK_POSITIVE_IMAGE_REQUEST);
+        });
+
+        // 上传反面按钮 - 点击后替换 reverse_side
+        binding.uploadBack.setOnClickListener(v -> {
+            currentUploadType = 1;
+            checkPermissionAndSelectImage(PICK_BACK_IMAGE_REQUEST);
+        });
+
+        // 上传手持按钮 - 点击后替换 handheld
+        binding.uploadHandheld.setOnClickListener(v -> {
+            currentUploadType = 2;
+            checkPermissionAndSelectImage(PICK_HANDHELD_IMAGE_REQUEST);
+        });
+
+        // 保存按钮
+        binding.btnSave.setOnClickListener(v -> {
+            // 这里可以调用上传所有图片的接口，或者单独处理
+            uploadAllImages();
+        });
+    }
+
+    /**
+     * 更新ImageView显示选中的图片
+     */
+    private void updateCardImage(int cardType, Uri imageUri) {
+        switch (cardType) {
+            case 0: // 正面 - 替换 positive_identity
+                if (binding.positiveIdentity != null) {
+                    binding.positiveIdentity.setImageURI(imageUri);
+                    binding.positiveIdentity.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                }
+                break;
+            case 1: // 反面 - 替换 reverse_side
+                if (binding.reverseSide != null) {
+                    binding.reverseSide.setImageURI(imageUri);
+                    binding.reverseSide.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                }
+                break;
+            case 2: // 手持 - 替换 handheld
+                if (binding.handheld != null) {
+                    binding.handheld.setImageURI(imageUri);
+                    binding.handheld.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                }
+                break;
+        }
+    }
+    /**
+     * 检查并请求权限
+     */
+    private void checkPermissionAndSelectImage(int requestCode) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.READ_MEDIA_IMAGES},
+                        PERMISSION_REQUEST_CODE);
+            } else {
+                openImagePicker(requestCode);
+            }
+        } else {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
+                        PERMISSION_REQUEST_CODE);
+            } else {
+                openImagePicker(requestCode);
+            }
+        }
+    }
+
+    /**
+     * 打开图片选择器
+     */
+    private void openImagePicker(int requestCode) {
+        Intent intent = new Intent(Intent.ACTION_PICK);
+        intent.setType("image/*");
+        startActivityForResult(intent, requestCode);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == PERMISSION_REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                switch (currentUploadType) {
+                    case 0:
+                        openImagePicker(PICK_POSITIVE_IMAGE_REQUEST);
+                        break;
+                    case 1:
+                        openImagePicker(PICK_BACK_IMAGE_REQUEST);
+                        break;
+                    case 2:
+                        openImagePicker(PICK_HANDHELD_IMAGE_REQUEST);
+                        break;
+                }
+            } else {
+                MyToast.showCustom(this, "需要存储权限才能选择图片");
+                openAppPermissionSettings();
+            }
+        }
+    }
+
+    private void openAppPermissionSettings() {
+        Intent intent = new Intent();
+        intent.setAction(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+        Uri uri = Uri.fromParts("package", getPackageName(), null);
+        intent.setData(uri);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            e.printStackTrace();
+            Intent settingsIntent = new Intent(android.provider.Settings.ACTION_SETTINGS);
+            startActivity(settingsIntent);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode == RESULT_OK && data != null) {
+            Uri selectedImageUri = data.getData();
+            if (selectedImageUri != null) {
+                switch (requestCode) {
+                    case PICK_POSITIVE_IMAGE_REQUEST:
+                        positiveImageUri = selectedImageUri;
+                        updateCardImage(0, selectedImageUri);
+                        break;
+                    case PICK_BACK_IMAGE_REQUEST:
+                        backImageUri = selectedImageUri;
+                        updateCardImage(1, selectedImageUri);
+                        break;
+                    case PICK_HANDHELD_IMAGE_REQUEST:
+                        handheldImageUri = selectedImageUri;
+                        updateCardImage(2, selectedImageUri);
+                        break;
+                }
+            }
+        }
+    }
+
+    /**
+     * 上传所有三张图片
+     */
+    /**
+     * 上传所有已选择的图片（支持1-3张）
+     */
+    private void uploadAllImages() {
+        // 检查是否至少选择了一张图片
+        if (positiveImageUri == null && backImageUri == null && handheldImageUri == null) {
+            MyToast.showCustom(this, "请至少选择一张图片");
+            return;
+        }
+
+        loadingDialog.show();
+
+        try {
+            List<MultipartBody.Part> imageParts = new ArrayList<>();
+
+            // 记录每个图片在列表中的位置
+            final int positiveIndex = positiveImageUri != null ? imageParts.size() : -1;
+            if (positiveImageUri != null) {
+                addImagePart(imageParts, positiveImageUri);
+            }
+
+            final int backIndex = backImageUri != null ? imageParts.size() : -1;
+            if (backImageUri != null) {
+                addImagePart(imageParts, backImageUri);
+            }
+
+            final int handheldIndex = handheldImageUri != null ? imageParts.size() : -1;
+            if (handheldImageUri != null) {
+                addImagePart(imageParts, handheldImageUri);
+            }
+
+            apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
+                @Override
+                public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
+                    loadingDialog.dismiss();
+
+                    if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
+                        HomeUploadData uploadedImages = response.body().getData();
+
+                        if (uploadedImages.getUrls() != null) {
+                            List<String> urls = uploadedImages.getUrls();
+
+                            // 根据之前记录的位置，把URL赋值给对应的变量
+                            StringBuilder uploadedInfo = new StringBuilder("上传成功：");
+
+                            // 正面图片
+                            if (positiveIndex >= 0 && positiveIndex < urls.size()) {
+                                positiveImageUrl = urls.get(positiveIndex);
+                                uploadedInfo.append("正面、");
+                            }
+
+                            // 反面图片
+                            if (backIndex >= 0 && backIndex < urls.size()) {
+                                backImageUrl = urls.get(backIndex);
+                                uploadedInfo.append("反面、");
+                            }
+
+                            // 手持图片
+                            if (handheldIndex >= 0 && handheldIndex < urls.size()) {
+                                handheldImageUrl = urls.get(handheldIndex);
+                                uploadedInfo.append("手持、");
+                            }
+
+                            // 去掉最后的顿号
+                            String result = uploadedInfo.toString().replaceAll("、$", "");
+                            MyToast.showCustom(MyInfo.this, result);
+
+                            // 打印详细信息
+                            System.out.println("正面URL: " + positiveImageUrl);
+                            System.out.println("反面URL: " + backImageUrl);
+                            System.out.println("手持URL: " + handheldImageUrl);
+                            System.out.println("图片xxx成功" + positiveImageUrl + "@" + backImageUrl + "@" + handheldImageUrl);
+                            // 这里可以调用更新用户信息的接口，把图片URL传回服务器
+                            // updateUserInfoWithImages();
+                        }
+                    } else {
+                        System.out.println("sssxxxxxxxxx" + response.body().getMsg());
+                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+                        MyToast.showCustom(MyInfo.this, errorMsg);
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
+                    System.out.println("sssxxxxxxxxx" + "66666666666");
+                    loadingDialog.dismiss();
+                    MyToast.showCustom(MyInfo.this, "网络连接失败");
+                }
+            });
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            loadingDialog.dismiss();
+            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 辅助方法：添加图片到列表
+     */
+    private void addImagePart(List<MultipartBody.Part> parts, Uri imageUri) throws IOException {
+        if (imageUri != null) {
+            File imageFile = compressImage(imageUri);
+            String fileName = getFileName(imageUri);
+            RequestBody requestBody = RequestBody.create(MediaType.parse("image/*"), imageFile);
+            MultipartBody.Part part = MultipartBody.Part.createFormData("files", fileName, requestBody);
+            parts.add(part);
+        }
+    }
+
+    /**
+     * 获取文件名
+     */
+    private String getFileName(Uri uri) {
+        try (Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                return cursor.getString(nameIndex);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return "image_" + System.currentTimeMillis() + ".jpg";
+    }
+
+    /**
+     * 压缩图片
+     */
+    private File compressImage(Uri imageUri) throws IOException {
+        try (InputStream inputStream = getContentResolver().openInputStream(imageUri)) {
+            Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, baos);
+
+            File tempFile = new File(getCacheDir(), "upload_temp_" + System.currentTimeMillis() + ".jpg");
+            try (FileOutputStream fos = new FileOutputStream(tempFile)) {
+                fos.write(baos.toByteArray());
+                fos.flush();
+            }
+
+            bitmap.recycle();
+            return tempFile;
+        }
+    }
+
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         if (ev.getAction() == MotionEvent.ACTION_DOWN) {
@@ -74,7 +422,6 @@ public class MyInfo extends AppCompatActivity {
                 int[] location = new int[2];
                 v.getLocationOnScreen(location);
                 int x = location[0], y = location[1];
-                // 判断点击位置是否在 EditText 外部
                 if (!(ev.getRawX() > x && ev.getRawX() < x + v.getWidth()
                         && ev.getRawY() > y && ev.getRawY() < y + v.getHeight())) {
                     InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -85,36 +432,83 @@ public class MyInfo extends AppCompatActivity {
         }
         return super.dispatchTouchEvent(ev);
     }
+
     private void getInfo() {
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
-                    System.out.println("dwdwdwdwwdw" + myInfo);
-                    picasso.load(myInfo.getAvatar())
-                            .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
-                            .into(binding.memberImg);
-                    if (myInfo != null && myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
-                        binding.memberName.setText(myInfo.getRealName().trim());
-                    }
-                    binding.memberEmail.setText(myInfo.getEmail());
 
-                    if (myInfo != null && myInfo.getWalletAccount() != null && !myInfo.getWalletAccount().trim().isEmpty()) {
-                        binding.memberBank.setText(myInfo.getWalletAccount());
-                    }
-                    if (myInfo != null && myInfo.getCnic() != null && !myInfo.getCnic().trim().isEmpty()) {
-                        binding.memberCnic.setText(myInfo.getCnic());
-                    }
+                    if (myInfo != null) {
+                        // 加载头像
+                        if (myInfo.getAvatar() != null && !myInfo.getAvatar().isEmpty()) {
+                            picasso.load(myInfo.getAvatar())
+                                    .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
+                                    .into(binding.memberImg);
+                        }
+                        // 设置姓名
+                        if (myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
+                            binding.memberName.setText(myInfo.getRealName().trim());
+                        }
 
+                        // 设置邮箱
+                        if (myInfo.getEmail() != null) {
+                            binding.memberEmail.setText(myInfo.getEmail());
+                        }
+
+                        // 设置银行账户
+                        if (myInfo.getWalletAccount() != null && !myInfo.getWalletAccount().trim().isEmpty()) {
+                            binding.memberBank.setText(myInfo.getWalletAccount());
+                        }
+
+                        // 设置身份证号
+                        if (myInfo.getCnic() != null && !myInfo.getCnic().trim().isEmpty()) {
+                            binding.memberCnic.setText(myInfo.getCnic());
+                        }
+
+                        // 加载身份证图片（如果有）
+                        if (myInfo.getIdCardFront()!= null && !myInfo.getIdCardFront().isEmpty()) {
+                            picasso.load(myInfo.getIdCardFront())
+                                    .resize(200, 150)
+                                    .into(binding.positiveIdentity);
+                        }
+
+                        if (myInfo.getIdCardReverse() != null && !myInfo.getIdCardReverse().isEmpty()) {
+                            picasso.load(myInfo.getIdCardReverse())
+                                    .resize(200, 150)
+                                    .into(binding.reverseSide);
+                        }
+
+                        if (myInfo.getIdCardHandheld() != null && !myInfo.getIdCardHandheld().isEmpty()) {
+                            picasso.load(myInfo.getIdCardHandheld())
+                                    .resize(200, 150)
+                                    .into(binding.handheld);
+                        }
+                        System.out.println("图片xxx成功" + myInfo.getIdCardFront() + "@" + myInfo.getIdCardReverse() + "@" + myInfo.getIdCardHandheld());
+
+                    }
                 } else {
-                    MyToast.showCustom(MyInfo.this, response.body().getMsg());
+                    MyToast.showCustom(MyInfo.this, response.body() != null ? response.body().getMsg() : "获取信息失败");
                 }
             }
+
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
-//                MyToast.showCustom(getContext(), "网路超时");
+                MyToast.showCustom(MyInfo.this, "网络连接失败");
             }
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (loadingDialog != null && loadingDialog.isShowing()) {
+            loadingDialog.dismiss();
+        }
+    }
+
+    private void updateInfo() {
+
     }
 }

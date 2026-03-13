@@ -95,7 +95,7 @@ public class MyFragment extends Fragment {
                     }
                     binding.memberEmail.setText(myInfo.getEmail());
                 } else {
-                  MyToast.showCustom(getContext(), response.body().getMsg());
+//                  MyToast.showCustom(getContext(), response.body().getMsg());
                 }
             }
             @Override
