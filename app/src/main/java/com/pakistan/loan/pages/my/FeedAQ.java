@@ -13,12 +13,8 @@ import com.pakistan.loan.adapter.FeedAqadapter;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityFeedAQBinding;
 import com.pakistan.loan.model.FeedAqItem;
-import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
-
-import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
