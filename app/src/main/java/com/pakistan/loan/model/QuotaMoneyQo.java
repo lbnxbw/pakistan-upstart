@@ -1,14 +1,22 @@
 package com.pakistan.loan.model;
 
+import java.security.Key;
+import java.util.List;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class QuotaMoneyQo {
-
-    private int quotaMoney;
-
-    public int getQuotaMoney() {
-        return quotaMoney;
-    }
-
-    public void setQuotaMoney(int quotaMoney) {
-        this.quotaMoney = quotaMoney;
-    }
+    private String id;
+    private int limitAmount;
+    private String keepPromises;
+    private List<ProductTermsQo> productTerms;
+    private List<ProductListQo> productList;
+    private String createTime;
 }

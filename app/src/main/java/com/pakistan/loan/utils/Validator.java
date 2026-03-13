@@ -10,6 +10,8 @@ public class Validator {
     // 密码正则：至少1个大写，1个小写，1个数字，最少8位
     private static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$";
 
+    // 巴基斯坦手机号正则
+    private static final String PHONE_BJST = "^03\\d{9}$";
     /**
      * 校验邮箱
      */
@@ -25,5 +27,11 @@ public class Validator {
         if (password == null) return false;
         return Pattern.matches(PASSWORD_REGEX, password);
     }
-
+    /**
+     * 校验巴基斯坦手机号
+     */
+    public static boolean isValidPhone(String phone) {
+        if (phone == null) return false;
+        return Pattern.matches(PHONE_BJST, phone);
+    }
 }

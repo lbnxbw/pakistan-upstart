@@ -57,9 +57,9 @@ public class Information extends AppCompatActivity {
         Intent intent = getIntent();
 
         // 接收基本类型
-        frontUrl = intent.getStringExtra("front_url");
-        backUrl = intent.getStringExtra("back_url");
-        handheldUrl = intent.getStringExtra("handheld_url");
+        frontUrl = intent.getStringExtra("front_image_url");
+        backUrl = intent.getStringExtra("back_image_url");
+        handheldUrl = intent.getStringExtra("handheld_image_url");
 
         binding.GoLoan.setOnClickListener(v -> {
             callRegisterApi();
@@ -79,11 +79,21 @@ public class Information extends AppCompatActivity {
             MyToast.showCustom(this, "请输入CNIC");
             return;
         }
+        if (cnicInput.length() != 13) {
+            MyToast.showCustom(this, "CNIC格式错误");
+            return;
+        }
         if (passInput.isEmpty()) {
             MyToast.showCustom(this, "请输入钱包账户");
             return;
         }
-
+        if (passInput.charAt(0) != '0') {
+            passInput = "0" + passInput;
+        }
+        if (!Validator.isValidPassword(passInput)) {
+            MyToast.showCustom(this, "钱包账户格式错误");
+            return;
+        }
         if (!passInput.equals(passtrueInput)) {
             MyToast.showCustom(this, "两次钱包账户不一致");
             return;

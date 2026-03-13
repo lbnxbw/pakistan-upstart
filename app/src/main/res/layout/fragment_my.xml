@@ -49,24 +49,29 @@
                 app:tabTextColor="#80FFFFFF" />
 
         </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:orientation="vertical"
             android:gravity="center_horizontal"
             android:layout_height="match_parent"
             >
-            <ImageView
+
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/member_img"
-                android:layout_width="114dp"
-                android:layout_height="114dp"
-                android:src="@drawable/ic_default_photo" />
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_default_photo"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/CircleImageView"/>
 
             <TextView
                 android:id="@+id/member_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                android:text="用户账号"
+                android:text="UpStart"
                 android:textStyle="bold"
                 android:textColor="#ff016839"
                 android:textSize="22sp"/>
@@ -76,7 +81,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="5125052085@gmail.com"
+                android:text=""
                 android:textColor="#ff016839"
                 android:textSize="16sp" />
             <LinearLayout
@@ -281,5 +286,25 @@
                 </RelativeLayout>
             </LinearLayout>
         </LinearLayout>
+
+        <View
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_width="0dp"/>
+
+        <Button
+            android:id="@+id/login_out"
+            android:layout_gravity="center"
+            android:layout_width="200dp"
+            android:layout_height="40dp"
+            android:layout_marginBottom="50dp"
+            android:background="@drawable/detailsbutton"
+            android:backgroundTint="@null"
+            android:text="退出登录"
+            android:textColor="#ffffff"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
     </LinearLayout>
 </FrameLayout>

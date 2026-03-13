@@ -9,19 +9,24 @@ import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.Toast;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -29,8 +34,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-import com.bumptech.glide.Glide;
-import com.google.android.material.snackbar.Snackbar;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
@@ -38,7 +41,7 @@ import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.LoadingDialog; // 添加加载对话框
+import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 
 import java.io.ByteArrayOutputStream;
@@ -46,6 +49,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -59,18 +64,24 @@ public class FeedbackSuggestions extends AppCompatActivity {
     private ActivityFeedbackSuggestionsBinding binding;
     private static final int PICK_IMAGE_REQUEST = 1;
     private static final int PERMISSION_REQUEST_CODE = 100;
+    private static final int MAX_IMAGE_COUNT = 3;
     private static final String TAG = "FeedbackSuggestions";
 
-    // 注意：这里对应布局文件中的 ID
-    private ImageView ivSelectImage;  // 对应 btn_select_image
-    private Button btnUpload;
+    // 存储多张图片的URI和预览视图
+    private List<Uri> selectedImageUris = new ArrayList<>();
+    private List<String> uploadedImageUrls = new ArrayList<>();
 
-    private Uri selectedImageUri;
-    private String selectedImagePath;
-    private String uploadedImageUrl; // 保存上传后的图片URL
+    private ImageView ivSelectImage;
+    private Button btnSubmit;
+    private LinearLayout previewContainer;
+
+    // 预定义的图片槽位
+    private FrameLayout[] imageSlots = new FrameLayout[3];
+    private ImageView[] imageViews = new ImageView[3];
+    private ImageView[] deleteButtons = new ImageView[3];
 
     private Boolean submitBoolean = true;
-    private LoadingDialog loadingDialog; // 加载对话框
+    private LoadingDialog loadingDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,30 +89,45 @@ public class FeedbackSuggestions extends AppCompatActivity {
         binding = ActivityFeedbackSuggestionsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // 初始化加载对话框
         loadingDialog = new LoadingDialog(this, "上传中...");
 
-        // 初始化视图
         initViews();
-
-        // 设置状态栏
         setupStatusBar();
-
-        // 设置点击事件
         setupClickListeners();
+
+        // 初始化图片槽位
+        initImageSlots();
     }
 
-    /**
-     * 初始化视图
-     */
     private void initViews() {
         ivSelectImage = findViewById(R.id.btn_select_image);
-        btnUpload = findViewById(R.id.btn_submit);
+        btnSubmit = findViewById(R.id.btn_submit);
+        previewContainer = findViewById(R.id.preview_container);
     }
 
-    /**
-     * 设置状态栏
-     */
+    private void initImageSlots() {
+        // 获取三个图片槽位
+        imageSlots[0] = findViewById(R.id.image_slot_1);
+        imageSlots[1] = findViewById(R.id.image_slot_2);
+        imageSlots[2] = findViewById(R.id.image_slot_3);
+
+        // 获取图片视图
+        imageViews[0] = findViewById(R.id.image_1);
+        imageViews[1] = findViewById(R.id.image_2);
+        imageViews[2] = findViewById(R.id.image_3);
+
+        // 获取删除按钮
+        deleteButtons[0] = findViewById(R.id.delete_1);
+        deleteButtons[1] = findViewById(R.id.delete_2);
+        deleteButtons[2] = findViewById(R.id.delete_3);
+
+        // 设置删除按钮点击事件
+        for (int i = 0; i < deleteButtons.length; i++) {
+            final int position = i;
+            deleteButtons[i].setOnClickListener(v -> removeImage(position));
+        }
+    }
+
     private void setupStatusBar() {
         Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
@@ -114,22 +140,20 @@ public class FeedbackSuggestions extends AppCompatActivity {
         );
     }
 
-    /**
-     * 设置点击事件
-     */
     private void setupClickListeners() {
-        // 选择图片按钮 - 点击选择图片
-        if (ivSelectImage != null) {
-            ivSelectImage.setOnClickListener(view -> checkPermissionAndSelectImage());
-        }
+        ivSelectImage.setOnClickListener(view -> {
+            if (selectedImageUris.size() < MAX_IMAGE_COUNT) {
+                checkPermissionAndSelectImage();
+            } else {
+                MyToast.showCustom(this, "最多只能上传" + MAX_IMAGE_COUNT + "张图片");
+            }
+        });
 
-        // 提交按钮
-        btnUpload.setOnClickListener(view -> {
+        btnSubmit.setOnClickListener(view -> {
             if (submitBoolean) {
                 submitBoolean = false;
                 if (!binding.etTextarea.getText().toString().trim().isEmpty()) {
-                    // 直接提交反馈，使用已经上传的图片URL
-                    feedbackSubmit(uploadedImageUrl != null ? uploadedImageUrl : "");
+                    uploadAllImages();
                 } else {
                     submitBoolean = true;
                     MyToast.showCustom(this, "请输入反馈内容");
@@ -138,23 +162,151 @@ public class FeedbackSuggestions extends AppCompatActivity {
         });
     }
 
-    @Override
-    public boolean dispatchTouchEvent(MotionEvent ev) {
-        if (ev.getAction() == MotionEvent.ACTION_DOWN) {
-            View v = getCurrentFocus();
-            if (v != null && (v instanceof EditText)) {
-                int[] location = new int[2];
-                v.getLocationOnScreen(location);
-                int x = location[0], y = location[1];
-                if (!(ev.getRawX() > x && ev.getRawX() < x + v.getWidth()
-                        && ev.getRawY() > y && ev.getRawY() < y + v.getHeight())) {
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
-                    v.clearFocus();
-                }
+    /**
+     * 更新图片预览（使用预定义的槽位）
+     */
+    private void updateImagePreviews() {
+        // 先隐藏所有槽位和删除按钮
+        for (int i = 0; i < imageSlots.length; i++) {
+            imageSlots[i].setVisibility(View.GONE);
+            deleteButtons[i].setVisibility(View.GONE);
+        }
+
+        // 显示已选择的图片
+        for (int i = 0; i < selectedImageUris.size(); i++) {
+            if (i < imageSlots.length) {
+                imageSlots[i].setVisibility(View.VISIBLE);
+                imageViews[i].setImageURI(selectedImageUris.get(i));
+                deleteButtons[i].setVisibility(View.VISIBLE);
             }
         }
-        return super.dispatchTouchEvent(ev);
+
+        // 更新上传按钮显示状态
+        if (selectedImageUris.size() >= MAX_IMAGE_COUNT) {
+            ivSelectImage.setVisibility(View.GONE);
+        } else {
+            ivSelectImage.setVisibility(View.VISIBLE);
+        }
+    }
+
+    /**
+     * 移除图片
+     */
+    private void removeImage(int position) {
+        if (position >= 0 && position < selectedImageUris.size()) {
+            selectedImageUris.remove(position);
+            updateImagePreviews();
+        }
+    }
+
+    /**
+     * 上传所有图片
+     */
+    private void uploadAllImages() {
+        if (selectedImageUris.isEmpty()) {
+            // 没有图片，直接提交反馈
+            feedbackSubmit("");
+            return;
+        }
+
+        loadingDialog.show();
+
+        try {
+            List<MultipartBody.Part> imageParts = new ArrayList<>();
+
+            // 记录每个图片的索引
+            for (Uri uri : selectedImageUris) {
+                File imageFile = compressImage(uri);
+                String fileName = getFileName(uri);
+                RequestBody requestBody = RequestBody.create(MediaType.parse("image/*"), imageFile);
+                MultipartBody.Part part = MultipartBody.Part.createFormData("files", fileName, requestBody);
+                imageParts.add(part);
+            }
+
+            apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
+                @Override
+                public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
+                    loadingDialog.dismiss();
+
+                    if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
+                        HomeUploadData uploadedData = response.body().getData();
+
+                        if (uploadedData.getUrls() != null) {
+                            uploadedImageUrls = uploadedData.getUrls();
+                            String urlsString = String.join(",", uploadedImageUrls);
+
+                            MyToast.showCustom(FeedbackSuggestions.this,
+                                    "上传成功" + uploadedImageUrls.size() + "张图片");
+
+                            // 提交反馈
+                            feedbackSubmit(urlsString);
+                        }
+                    } else {
+                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+                        MyToast.showCustom(FeedbackSuggestions.this, errorMsg);
+                        submitBoolean = true;
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
+                    loadingDialog.dismiss();
+                    MyToast.showCustom(FeedbackSuggestions.this, "网络连接失败");
+                    submitBoolean = true;
+                }
+            });
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            loadingDialog.dismiss();
+            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
+            submitBoolean = true;
+        }
+    }
+
+    /**
+     * 提交反馈
+     */
+    private void feedbackSubmit(String imageUrls) {
+        String textarea = binding.etTextarea.getText().toString().trim();
+
+        if (textarea.isEmpty()) {
+            MyToast.showCustom(this, "请输入反馈内容");
+            submitBoolean = true;
+            return;
+        }
+
+        loadingDialog.show();
+
+        System.out.println("wlllllllxw" + imageUrls);
+        feedbackSubmitQo data = feedbackSubmitQo.builder()
+                .message(textarea)
+                .image(imageUrls)
+                .appId(AppConfig.APP_ID)
+                .build();
+
+        apiService.feedbackSubmit(data).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                loadingDialog.dismiss();
+
+                if (Common.isValidReq(response)) {
+                    MyToast.showCustom(FeedbackSuggestions.this, "提交成功");
+                    finish();
+                } else {
+                    String errorMsg = response.body() != null ? response.body().getMsg() : "提交失败";
+                    MyToast.showCustom(FeedbackSuggestions.this, errorMsg);
+                }
+                submitBoolean = true;
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                loadingDialog.dismiss();
+                MyToast.showCustom(FeedbackSuggestions.this, "网络超时");
+                submitBoolean = true;
+            }
+        });
     }
 
     /**
@@ -182,9 +334,6 @@ public class FeedbackSuggestions extends AppCompatActivity {
         }
     }
 
-    /**
-     * 打开图片选择器
-     */
     private void openImagePicker() {
         Intent intent = new Intent(Intent.ACTION_PICK);
         intent.setType("image/*");
@@ -224,38 +373,31 @@ public class FeedbackSuggestions extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK && data != null) {
-            selectedImageUri = data.getData();
-            if (selectedImageUri != null) {
-
-                // 显示选中的图片
-                if (ivSelectImage != null) {
-                    ivSelectImage.setImageURI(selectedImageUri);
-                    ivSelectImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                }
-
-                // 获取图片路径
-                selectedImagePath = getRealPathFromURI(selectedImageUri);
-
-                // ★★★ 关键修改：选中图片后立即上传 ★★★
-                uploadImage();
+            Uri selectedImageUri = data.getData();
+            if (selectedImageUri != null && selectedImageUris.size() < MAX_IMAGE_COUNT) {
+                selectedImageUris.add(selectedImageUri);
+                updateImagePreviews();
             }
         }
     }
 
-    /**
-     * 从URI获取真实文件路径
-     */
-    private String getRealPathFromURI(Uri contentUri) {
-        String[] projection = {MediaStore.Images.Media.DATA};
-        try (Cursor cursor = getContentResolver().query(contentUri, projection, null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                int columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-                return cursor.getString(columnIndex);
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (ev.getAction() == MotionEvent.ACTION_DOWN) {
+            View v = getCurrentFocus();
+            if (v != null && (v instanceof EditText)) {
+                int[] location = new int[2];
+                v.getLocationOnScreen(location);
+                int x = location[0], y = location[1];
+                if (!(ev.getRawX() > x && ev.getRawX() < x + v.getWidth()
+                        && ev.getRawY() > y && ev.getRawY() < y + v.getHeight())) {
+                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                    imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    v.clearFocus();
+                }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
-        return contentUri.getPath();
+        return super.dispatchTouchEvent(ev);
     }
 
     /**
@@ -294,134 +436,8 @@ public class FeedbackSuggestions extends AppCompatActivity {
         }
     }
 
-    /**
-     * 上传图片到服务器
-     */
-    private void uploadImage() {
-        if (selectedImageUri == null) {
-            MyToast.showCustom(this, "请先选择图片");
-            return;
-        }
-
-        // 显示加载对话框
-        if (loadingDialog != null) {
-            loadingDialog.show();
-        }
-
-        try {
-            File imageFile = compressImage(selectedImageUri);
-            String fileName = getFileName(selectedImageUri);
-
-            // 使用 Retrofit 上传
-            uploadImageWithRetrofit(imageFile, fileName);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            if (loadingDialog != null) {
-                loadingDialog.dismiss();
-            }
-            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
-        }
-    }
-
-    /**
-     * 使用 Retrofit 上传图片
-     */
-    private void uploadImageWithRetrofit(File imageFile, String fileName) {
-        // 创建 RequestBody
-        RequestBody requestFile = RequestBody.create(MediaType.parse("image/*"), imageFile);
-        MultipartBody.Part body = MultipartBody.Part.createFormData("file", fileName, requestFile);
-        System.out.println("wwwxxx" + body);
-
-        // 调用上传接口
-        apiService.homeUpload(body).enqueue(new Callback<ResultData<HomeUploadData>>() {
-            @Override
-            public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
-                // 隐藏加载对话框
-                if (loadingDialog != null) {
-                    loadingDialog.dismiss();
-                }
-                if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
-                    // 保存上传成功的图片URL
-                    uploadedImageUrl = response.body().getData().getUrl();
-                    // 提示上传成功
-                    runOnUiThread(() -> {
-                        MyToast.showCustom(FeedbackSuggestions.this, "图片上传成功");
-                        // 可选：改变上传按钮状态
-                        btnUpload.setEnabled(true);
-                    });
-
-                    Log.d(TAG, "图片上传成功，URL: " + uploadedImageUrl);
-                } else {
-                    runOnUiThread(() -> {
-                        MyToast.showCustom(FeedbackSuggestions.this, "图片上传失败");
-                    });
-                }
-                submitBoolean = true;
-            }
-
-            @Override
-            public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
-                if (loadingDialog != null) {
-                    loadingDialog.dismiss();
-                }
-                runOnUiThread(() -> {
-                    MyToast.showCustom(FeedbackSuggestions.this, "图片上传失败: " + t.getMessage());
-                });
-                submitBoolean = true;
-            }
-        });
-    }
-
-    /**
-     * 提交反馈
-     */
-    private void feedbackSubmit(String img) {
-        String textarea = binding.etTextarea.getText().toString().trim();
-
-        if (textarea.isEmpty()) {
-            MyToast.showCustom(this, "请输入反馈内容");
-            submitBoolean = true;
-            return;
-        }
-
-        // 显示加载对话框（可选）
-        if (loadingDialog != null) {
-            loadingDialog.show();
-        }
-
-        feedbackSubmitQo data = feedbackSubmitQo.builder()
-                .message(textarea)
-                .image(img)
-                .appId(AppConfig.APP_ID)
-                .build();
-
-        apiService.feedbackSubmit(data).enqueue(new Callback<ResultData<Object>>() {
-            @Override
-            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                if (loadingDialog != null) {
-                    loadingDialog.dismiss();
-                }
-
-                if (Common.isValidReq(response)) {
-                    MyToast.showCustom(FeedbackSuggestions.this, "提交成功");
-                    finish();
-                } else {
-                    String errorMsg = response.body() != null ? response.body().getMsg() : "提交失败";
-                    MyToast.showCustom(FeedbackSuggestions.this, errorMsg);
-                }
-                submitBoolean = true;
-            }
-
-            @Override
-            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                if (loadingDialog != null) {
-                    loadingDialog.dismiss();
-                }
-                MyToast.showCustom(FeedbackSuggestions.this, "网络超时");
-                submitBoolean = true;
-            }
-        });
+    private int dpToPx(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
     }
 
     @Override

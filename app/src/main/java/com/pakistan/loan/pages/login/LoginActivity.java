@@ -34,6 +34,7 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -49,7 +50,7 @@ import retrofit2.Response;
 public class LoginActivity extends AppCompatActivity {
 
     ActivityLoginBinding binding;
-    private LoadingDialog loadingDialog;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -65,23 +66,25 @@ public class LoginActivity extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-        //初始化loading
-        loadingDialog = new LoadingDialog(this, "正在登录...");
+
         //去注册
         binding.btnRegister.setOnClickListener(view -> {
             Intent intent = new Intent(binding.btnRegister.getContext(), RegisterActivity.class);
             startActivity(intent);
         });
+
         //忘记密码
         binding.btnForgot.setOnClickListener(view -> {
             Intent intent = new Intent(binding.btnForgot.getContext(), ForgotActivity.class);
             startActivity(intent);
         });
+
         // 用户协议
         binding.ivAgreement.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
         });
+
         binding.loadEyes.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
             binding.loadEyes.setSelected(!binding.loadEyes.isSelected());
@@ -91,35 +94,20 @@ public class LoginActivity extends AppCompatActivity {
                 binding.passInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
             }
         });
+
         // 绑定布局根节点
         binding.login.setOnClickListener(view -> {
             goLogin();
         });
     }
-    @Override
-    public boolean dispatchTouchEvent(MotionEvent ev) {
-        if (ev.getAction() == MotionEvent.ACTION_DOWN) {
-            View v = getCurrentFocus();
-            if (v != null && (v instanceof EditText)) {
-                int[] location = new int[2];
-                v.getLocationOnScreen(location);
-                int x = location[0], y = location[1];
-                // 判断点击位置是否在 EditText 外部
-                if (!(ev.getRawX() > x && ev.getRawX() < x + v.getWidth()
-                        && ev.getRawY() > y && ev.getRawY() < y + v.getHeight())) {
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
-                    v.clearFocus();
-                }
-            }
-        }
-        return super.dispatchTouchEvent(ev);
-    }
+
     //弹窗
     private void showUnfollowDialog() {
         // 直接使用 Dialog，而不是 AlertDialog.Builder
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.activity_dialog_unfollow);
+        TextView textView = dialog.findViewById(R.id.text);
+        textView.setText("是否同意《用户协议》和《隐私协议》");
 
         // 设置窗口属性
         if (dialog.getWindow() != null) {
@@ -128,7 +116,7 @@ public class LoginActivity extends AppCompatActivity {
 
             // 设置宽度
             WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
-            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.width = Common.dp2px(this,260);  // 固定宽度 300dp
             params.height = WindowManager.LayoutParams.WRAP_CONTENT;
             params.gravity = Gravity.CENTER;
             dialog.getWindow().setAttributes(params);
@@ -159,10 +147,8 @@ public class LoginActivity extends AppCompatActivity {
         if (!Validator.isValidEmail(account)) {
             MyToast.showCustom(this, "邮箱格式错误");
         } else if (!Validator.isValidPassword(password)) {
-            System.out.println("adqwqdqw" + password);
             MyToast.showCustom(this, "密码输入错误");
         } else {
-            loadingDialog.show();
             LoginQo data = LoginQo.builder().email(account).password(password).build();
             apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
                 @Override
@@ -170,23 +156,38 @@ public class LoginActivity extends AppCompatActivity {
                     if(Common.isValidReq(response)){
                         LoginToken loginToken = response.body().getData();
                         PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
-                        loadingDialog.dismiss();
                         MyToast.showCustom(LoginActivity.this, "登录成功");
                         finish();
                     } else {
-                        System.out.println("上号了" + response.body().getMsg());
+                        MyToast.showCustom(getBaseContext(), response.body().getMsg());
                     }
                 }
                 @Override
                 public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                    System.out.println("请求失败");
+                    MyToast.showCustom(getBaseContext(), "网络超时");
                 }
             });
         }
     }
-    // dp 转 px 工具方法
-    private int dpToPx(int dp) {
-        return (int) (dp * getResources().getDisplayMetrics().density);
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (ev.getAction() == MotionEvent.ACTION_DOWN) {
+            View v = getCurrentFocus();
+            if (v != null && (v instanceof EditText)) {
+                int[] location = new int[2];
+                v.getLocationOnScreen(location);
+                int x = location[0], y = location[1];
+                // 判断点击位置是否在 EditText 外部
+                if (!(ev.getRawX() > x && ev.getRawX() < x + v.getWidth()
+                        && ev.getRawY() > y && ev.getRawY() < y + v.getHeight())) {
+                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                    imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    v.clearFocus();
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev);
     }
 
 }
