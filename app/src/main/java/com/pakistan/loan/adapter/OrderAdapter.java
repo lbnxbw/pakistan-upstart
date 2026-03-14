@@ -147,9 +147,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                 tvLoanDate.setText("--");
             }
 
-            if (order.getPaymentTime() != null && !order.getPaymentTime().isEmpty()) {
-                tvRepaymentDate.setText(order.getPaymentTime());
-            } else if (order.getOverdueTime() != null && !order.getOverdueTime().isEmpty()) {
+            if (order.getRepayTime() != null && !order.getRepayTime().isEmpty()) {
                 tvRepaymentDate.setText(order.getRepayTime());
             } else {
                 tvRepaymentDate.setText("--");
