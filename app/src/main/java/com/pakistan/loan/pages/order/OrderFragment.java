@@ -32,14 +32,15 @@ import retrofit2.Response;
 
 public class OrderFragment extends Fragment {
     private FragmentOrderBinding binding;
-    private OrderAdapter adapter;
-    private List<OrderListQo> orderList = new ArrayList<>();
+    OrderAdapter indexRoomAdapter;
     String token = null;
     private void initRecycler() {
         binding.list.setLayoutManager(new LinearLayoutManager(getContext()));
-        adapter = new OrderAdapter(requireContext(), orderList);
-        binding.list.setAdapter(adapter);
+        indexRoomAdapter = new OrderAdapter(getContext());
+        indexRoomAdapter.clearData();
+        binding.list.setAdapter(indexRoomAdapter);
     }
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentOrderBinding.inflate(inflater, container, false);
@@ -56,11 +57,16 @@ public class OrderFragment extends Fragment {
     }
 
     public void getOrderList() {
+
+        indexRoomAdapter.clearData();
+
         token = PrefsUtil.getToken(requireContext());
+
         if(token == null || token.isEmpty()){
             binding.NoOrders.setVisibility(View.VISIBLE);
             return;
         }
+
         apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
             @Override
             public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
@@ -71,13 +77,11 @@ public class OrderFragment extends Fragment {
                     } else {
                         binding.NoOrders.setVisibility(View.GONE);
                         List<OrderListQo> orderList = response.body().getData();
-                        System.out.println("orderListorderList" + orderList);
-                        OrderAdapter indexRoomAdapter = new OrderAdapter(requireContext(), orderList);
-//                        indexRoomAdapter.clearData();
+                        indexRoomAdapter.clearData();
+                        indexRoomAdapter.addData(orderList);
                         binding.list.setLayoutManager(
                                 new GridLayoutManager(getContext(), 1)
                         );
-                        binding.list.setAdapter(indexRoomAdapter);
                         indexRoomAdapter.setOnItemClickListener(new OrderAdapter.OnItemClickListener() {
                             @Override
                             public void onItemClick(OrderListQo order) {

@@ -37,9 +37,17 @@ public class MyFragment extends Fragment {
     GetUserInfoData myInfo = null;
 
     @Override
+    public void onResume() {
+        super.onResume();
+        token = PrefsUtil.getToken(requireContext());
+        if(token != null && !token.isEmpty()){
+            getInfo();
+        }
+    }
+
+    @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
     }
 
     public void onload() {
@@ -68,7 +76,6 @@ public class MyFragment extends Fragment {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-
 
         binding.myInfo.setOnClickListener(view -> {
             getIsEditUserInfo();
