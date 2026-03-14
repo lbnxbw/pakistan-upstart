@@ -114,7 +114,7 @@
                 </LinearLayout>
 
                 <EditText
-                    android:text="LBN13020314079@163.com"
+                    android:text="nl17633195905@163.com"
                     android:id="@+id/text_input"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

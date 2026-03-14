@@ -40,7 +40,7 @@ import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.VersionData;
-import com.pakistan.loan.model.userMoneyData;
+import com.pakistan.loan.model.UserMoneyData;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.login.ResetActivity;
 import com.pakistan.loan.pages.my.RepaymentStatus;
@@ -323,7 +323,9 @@ public class HomeFragment extends Fragment {
         Locale locale = new Locale(languageCode);
         Locale.setDefault(locale);
         Configuration config = new Configuration();
-        config.setLocale(locale);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+            config.setLocale(locale);
+        }
         requireActivity().getResources().updateConfiguration(config,
                 requireActivity().getResources().getDisplayMetrics());
 
@@ -332,9 +334,9 @@ public class HomeFragment extends Fragment {
     }
 
     private void getUserMoney() {
-        apiService.userMoney().enqueue(new Callback<ResultData<userMoneyData>>() {
+        apiService.userMoney().enqueue(new Callback<ResultData<UserMoneyData>>() {
             @Override
-            public void onResponse(Call<ResultData<userMoneyData>> call, Response<ResultData<userMoneyData>> response) {
+            public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
                 if(Common.isValidReq(response)){
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
                 } else {
@@ -342,7 +344,7 @@ public class HomeFragment extends Fragment {
                 }
             }
             @Override
-            public void onFailure(Call<ResultData<userMoneyData>> call, Throwable t) {
+            public void onFailure(Call<ResultData<UserMoneyData>> call, Throwable t) {
                 System.out.println("请求失败");
             }
         });

@@ -95,7 +95,7 @@ dependencies {
     // =====================
     // 第三方库
     // =====================
-    implementation 'com.skytech.devicelock:device-lock-wrapper:1.0.3'
+    implementation 'com.skytech.devicelock:device-lock-wrapper:1.0.5'
 
     // =====================
     // 测试
