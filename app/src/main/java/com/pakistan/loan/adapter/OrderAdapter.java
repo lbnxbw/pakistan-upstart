@@ -142,15 +142,15 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
 
             // 5. 设置日期
             if (order.getCreateTime() != null && !order.getCreateTime().isEmpty()) {
-                tvLoanDate.setText(formatDate(order.getCreateTime()));
+                tvLoanDate.setText(order.getCreateTime());
             } else {
                 tvLoanDate.setText("--");
             }
 
             if (order.getPaymentTime() != null && !order.getPaymentTime().isEmpty()) {
-                tvRepaymentDate.setText(formatDate(order.getPaymentTime()));
+                tvRepaymentDate.setText(order.getPaymentTime());
             } else if (order.getOverdueTime() != null && !order.getOverdueTime().isEmpty()) {
-                tvRepaymentDate.setText(formatDate(order.getOverdueTime()));
+                tvRepaymentDate.setText(order.getOverdueTime());
             } else {
                 tvRepaymentDate.setText("--");
             }
