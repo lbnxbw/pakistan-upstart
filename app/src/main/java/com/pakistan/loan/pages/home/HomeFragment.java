@@ -101,12 +101,12 @@ public class HomeFragment extends Fragment {
                 public void onScrollChange(View view, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
                     if (scrollY > 0) {
                         binding.topContent.setBackgroundResource(R.color.white);
-                        binding.upStart.setTextColor(getResources().getColor(R.color.colorPrimary));
                         binding.zh.setTextColor(getResources().getColor(R.color.colorPrimary));
+                        binding.upStart.setImageResource(R.drawable.ic_logos_green);
                     } else {
                         binding.topContent.setBackgroundResource(R.color.colorPrimary);
-                        binding.upStart.setTextColor(getResources().getColor(R.color.white));
                         binding.zh.setTextColor(getResources().getColor(R.color.white));
+                        binding.upStart.setImageResource(R.drawable.ic_logos_white);
                     }
                 }
             });
@@ -131,12 +131,6 @@ public class HomeFragment extends Fragment {
         // 修改这里：设置语言切换点击事件
         binding.zh.setOnClickListener(view -> {
             showLanguagePopup(view);
-        });
-
-        // 原来的客服点击事件
-        binding.text.setOnClickListener(view -> {
-            Intent intent = new Intent(requireActivity(), LoginActivity.class);
-            startActivity(intent);
         });
 
         // 加载保存的语言设置

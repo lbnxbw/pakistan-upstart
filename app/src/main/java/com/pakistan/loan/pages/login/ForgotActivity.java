@@ -245,12 +245,12 @@ public class ForgotActivity extends AppCompatActivity {
             return;
         }
 
-        loadingDialog.show();
+//        loadingDialog.show();
 
         apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                loadingDialog.dismiss();
+//                loadingDialog.dismiss();
 
                 if (Common.isValidReq(response)) {
                     startCountDown();
@@ -268,7 +268,7 @@ public class ForgotActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                loadingDialog.dismiss();
+//                loadingDialog.dismiss();
                 MyToast.showCustom(ForgotActivity.this, "网络超时，请稍后重试");
             }
         });

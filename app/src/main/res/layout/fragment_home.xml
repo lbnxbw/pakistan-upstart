@@ -10,7 +10,8 @@
 
     <LinearLayout
         android:id="@+id/topContent"
-        android:paddingBottom="10dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
         android:background="#FF016839"
         android:orientation="horizontal"
         android:gravity="center_vertical"
@@ -18,13 +19,18 @@
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:layout_height="wrap_content">
-        <TextView
+<!--        <TextView-->
+<!--            android:id="@+id/up_start"-->
+<!--            android:textColor="#FFFFFF"-->
+<!--            android:text="UpStart"-->
+<!--            android:textSize="30dp"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"/>-->
+        <ImageView
             android:id="@+id/up_start"
-            android:textColor="#FFFFFF"
-            android:text="UpStart"
-            android:textSize="30dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_width="110dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_logos_white" />
         <View
             android:layout_width="0dp"
             android:layout_weight="1"
@@ -58,7 +64,7 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="314dp"
+                    android:layout_height="280dp"
                     android:layout_marginTop="-1dp"
                     android:background="@drawable/ic_home_back"
                     android:gravity="center_horizontal"
@@ -102,12 +108,12 @@
             </RelativeLayout>
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_marginTop="-144dp"
+                android:layout_marginTop="-130dp"
                 android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="350dp"
+                    android:layout_height="335dp"
                     android:background="@drawable/ic_shadow_box0"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
@@ -116,18 +122,15 @@
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
-
                         <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="28dp"
-                            android:layout_marginRight="5dp"
+                            android:layout_width="160dp"
+                            android:layout_height="40dp"
                             android:src="@drawable/ic_logos_green" />
 
                     </LinearLayout>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
                         android:layout_marginBottom="4dp"
                         android:paddingLeft="5dp"
                         android:text="灵活额度，快速审批！"
@@ -190,9 +193,7 @@
                         android:adjustViewBounds="true"
                         android:scaleType="fitXY"
                         android:src="@drawable/ic_customer_icon" />
-
                     <TextView
-                        android:id="@+id/text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="#ff016839"
@@ -298,20 +299,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center">
-
                         <ImageView
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:src="@drawable/ic_stable" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="5dp"
-                            android:text="Upstart"
-                            android:textColor="#ff016839"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
+                            android:layout_width="160dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_logos_green" />
                     </LinearLayout>
                     <LinearLayout
                         android:id="@+id/layoutEmpty"
@@ -319,14 +310,15 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:layout_marginTop="5dp"
+                        android:layout_marginTop="10dp"
                         >
                         <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="75dp"
+                            android:layout_width="104dp"
+                            android:layout_height="wrap_content"
                             android:src="@drawable/ic_nodata"
                             android:layout_gravity="center"/>
                         <TextView
+                            android:layout_marginTop="-18dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="暂无还款账单"
