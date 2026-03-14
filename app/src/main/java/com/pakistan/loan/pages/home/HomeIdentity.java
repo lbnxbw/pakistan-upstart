@@ -328,13 +328,10 @@ public class HomeIdentity extends AppCompatActivity {
         try {
             // 创建 MultipartBody.Part 列表
             List<MultipartBody.Part> imageParts = new ArrayList<>();
-
             // 添加三张图片到列表
             addImagePart(imageParts, frontImageUri);
             addImagePart(imageParts, backImageUri);
             addImagePart(imageParts, handheldImageUri);
-            System.out.println("222222222222222ss" + frontImageUrl);
-
             // 调用上传接口（一次上传所有图片）
             apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
                 @Override
@@ -343,33 +340,20 @@ public class HomeIdentity extends AppCompatActivity {
 
                     if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
                         HomeUploadData uploadedImages = response.body().getData();
-
-                        System.out.println("uploadedImagesuploadedImages" + uploadedImages);
                         // 根据返回的图片列表顺序赋值
                         if (uploadedImages.getUrls().size() >= 3) {
                             frontImageUrl = uploadedImages.getUrls().get(0);
                             backImageUrl = uploadedImages.getUrls().get(1);
                             handheldImageUrl = uploadedImages.getUrls().get(2);
-
-                            Log.d("HomeIdentity", "所有图片上传成功");
-                            Log.d("HomeIdentity", "正面: " + frontImageUrl);
-                            Log.d("HomeIdentity", "反面: " + backImageUrl);
-                            Log.d("HomeIdentity", "手持: " + handheldImageUrl);
-
                             MyToast.showCustom(HomeIdentity.this, "所有图片上传成功");
-
                             // 跳转到下一个页面
                             Intent intent = new Intent(HomeIdentity.this, Information.class);
-                            System.out.println("ssqqqsqssssvvv" + frontImageUrl);
-                            System.out.println("ssqqqsqssssvvv" + backImageUrl);
-                            System.out.println("ssqqqsqssssvvv" + handheldImageUrl);
                             intent.putExtra("front_image_url", frontImageUrl);
                             intent.putExtra("back_image_url", backImageUrl);
                             intent.putExtra("handheld_image_url", handheldImageUrl);
                             startActivity(intent);
                         }
                     } else {
-                        System.out.println("ssqqqsqssssvvv" +  response.body().getMsg());
                         String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
                         MyToast.showCustom(HomeIdentity.this, errorMsg);
                     }
@@ -378,7 +362,6 @@ public class HomeIdentity extends AppCompatActivity {
                 @Override
                 public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
                     loadingDialog.dismiss();
-                    System.out.println("ssqqqsqssssvvv" + 1111111);
                     MyToast.showCustom(HomeIdentity.this, "网络连接失败");
                 }
             });

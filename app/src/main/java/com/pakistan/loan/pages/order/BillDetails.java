@@ -53,6 +53,9 @@ public class BillDetails extends AppCompatActivity {
         binding.btnNextstep.setOnClickListener(view -> {
             showUnfollowDialog();
         });
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
         loadOrder();
     }
 

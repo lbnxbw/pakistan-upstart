@@ -10,7 +10,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.databinding.ActivityItemRepaymentBinding;
-import com.pakistan.loan.databinding.ActivityMyRepaymentBinding;
 
 public class ItemRepayment extends AppCompatActivity {
 

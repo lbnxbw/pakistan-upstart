@@ -16,6 +16,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -69,6 +70,10 @@ public class RegisterActivity extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
+
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
 
         initComponents();
         initListeners();
@@ -167,7 +172,7 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
         // 检查用户协议是否勾选
-        if (!binding.ivAgreement.isSelected()) {
+        if (binding.ivAgreement.isSelected()) {
             showAgreementDialog();
             return;
         }
@@ -245,7 +250,7 @@ public class RegisterActivity extends AppCompatActivity {
             params.gravity = Gravity.CENTER;
             dialog.getWindow().setAttributes(params);
 
-            Button text = dialog.findViewById(R.id.text);
+            TextView text = dialog.findViewById(R.id.text);
             text.setText("请先阅读并同意《用户协议》和《隐私政策》");
         }
 

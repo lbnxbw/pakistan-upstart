@@ -92,6 +92,10 @@ public class NumberLoans extends AppCompatActivity {
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
         });
 
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
+
         // 初始化
         getpayChannel();
         getQuotaMoney();

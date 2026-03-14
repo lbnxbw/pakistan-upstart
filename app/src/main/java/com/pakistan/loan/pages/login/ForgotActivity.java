@@ -58,7 +58,9 @@ public class ForgotActivity extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
         initLoadingDialog();
         initPicasso();
         // 获取图形验证码

@@ -60,6 +60,9 @@ public class ResetActivity extends AppCompatActivity {
         binding.btnConfirmed.setOnClickListener(view -> {
             goRegister();
         });
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
     }
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {

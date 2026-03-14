@@ -23,7 +23,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:navigationIcon="@drawable/ic_return2"
+            app:navigationIcon="@drawable/ic_return2_custom"
             app:title="个人资料"
             app:titleTextColor="@color/white" />
 
@@ -197,14 +197,19 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
                     android:layout_marginRight="16dp">
-
-                    <ImageView
-                        android:id="@+id/positive_identity"
+                    <androidx.cardview.widget.CardView
                         android:layout_width="match_parent"
-                        android:layout_height="220dp"
-                        android:src="@drawable/ic_positive_identity"
-                        android:scaleType="fitXY"/>
-
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp">
+                        <ImageView
+                            android:id="@+id/positive_identity"
+                            android:layout_width="match_parent"
+                            android:background="#f5f5f5"
+                            android:layout_height="220dp"
+                            android:src="@drawable/ic_positive_identity"
+                            android:scaleType="fitXY"/>
+                    </androidx.cardview.widget.CardView>
                     <Button
                         android:id="@+id/upload_positive"
                         android:layout_width="140dp"
@@ -228,13 +233,18 @@
                     android:layout_marginLeft="16dp"
                     android:layout_marginRight="16dp">
 
-                    <ImageView
-                        android:id="@+id/reverse_side"
+                    <androidx.cardview.widget.CardView
                         android:layout_width="match_parent"
-                        android:layout_height="220dp"
-                        android:src="@drawable/ic_reverse_side"
-                        android:scaleType="fitXY"/>
-
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp">
+                        <ImageView
+                            android:id="@+id/reverse_side"
+                            android:layout_width="match_parent"
+                            android:layout_height="220dp"
+                            android:src="@drawable/ic_reverse_side"
+                            android:scaleType="fitXY"/>
+                    </androidx.cardview.widget.CardView>
                     <Button
                         android:id="@+id/upload_back"
                         android:layout_width="140dp"
@@ -258,13 +268,18 @@
                     android:layout_marginLeft="16dp"
                     android:layout_marginRight="16dp">
 
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp">
                     <ImageView
                         android:id="@+id/handheld"
                         android:layout_width="match_parent"
                         android:layout_height="220dp"
                         android:src="@drawable/ic_handheld"
                         android:scaleType="fitXY"/>
-
+                    </androidx.cardview.widget.CardView>
                     <Button
                         android:id="@+id/upload_handheld"
                         android:layout_width="140dp"

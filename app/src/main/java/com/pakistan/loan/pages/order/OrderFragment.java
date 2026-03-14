@@ -19,9 +19,11 @@ import com.pakistan.loan.adapter.OrderAdapter;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.FragmentOrderBinding;
 import com.pakistan.loan.model.OrderListQo;
+import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.login.RegisterActivity;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 
 
 import retrofit2.Call;
@@ -32,7 +34,7 @@ public class OrderFragment extends Fragment {
     private FragmentOrderBinding binding;
     private OrderAdapter adapter;
     private List<OrderListQo> orderList = new ArrayList<>();
-
+    String token = null;
     private void initRecycler() {
         binding.list.setLayoutManager(new LinearLayoutManager(getContext()));
         adapter = new OrderAdapter(requireContext(), orderList);
@@ -56,12 +58,19 @@ public class OrderFragment extends Fragment {
     }
 
     private void getOrderList() {
+        token = PrefsUtil.getToken(requireContext());
+        if(token == null || token.isEmpty()){
+            binding.NoOrders.setVisibility(View.VISIBLE);
+            return;
+        }
+        System.out.println("wwwwwwwwwww");
         apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
             @Override
             public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
+                System.out.println("wwwwwwwwwww1");
                 if (response.body() != null) {
                     List<OrderListQo> list = response.body().getData();
-                    System.out.println("qqqqq2wwww" + list);
+                    System.out.println("qqqqq2wwww2" + list);
                     if (list == null || list.isEmpty()) {
                         binding.NoOrders.setVisibility(View.VISIBLE);
                     } else {
@@ -76,7 +85,6 @@ public class OrderFragment extends Fragment {
                             @Override
                             public void onItemClick(OrderListQo order) {
                                 // 处理整个item点击（如果还有的话）
-                                System.out.println("JSXJXJXJX" + order);
                                 Intent intent = new Intent(getContext(), BillDetails.class);
                                 intent.putExtra("order_no", String.valueOf(order.getId()));
                                 startActivity(intent);
@@ -88,11 +96,15 @@ public class OrderFragment extends Fragment {
                             }
                         });
                     }
+                } else {
+                    System.out.println("wwwwwwwwwww3");
+                    binding.NoOrders.setVisibility(View.VISIBLE);
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<List<OrderListQo>>> call, Throwable t) {
+                System.out.println("wwwwwwwwwww4");
                 MyToast.showCustom(getContext(), "网络超时，请检查网络连接");
             }
         });

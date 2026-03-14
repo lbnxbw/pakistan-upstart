@@ -67,7 +67,7 @@ public class MyInfo extends AppCompatActivity {
     private ActivityMyInfoBinding binding;
     private static final int CAPTCHA_IMAGE_WIDTH = 109;
     private static final int CAPTCHA_IMAGE_HEIGHT = 109;
-    private GetUserInfoData myInfo;
+    private GetUserInfoData myInfo = null;
     private GetUserInfoData originalInfo; // 保存原始数据用于比较
 
     // 三个独立的请求码
@@ -116,6 +116,10 @@ public class MyInfo extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
+
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
 
         initComponents();
         getInfo();
@@ -468,7 +472,68 @@ public class MyInfo extends AppCompatActivity {
     }
 
     private void getInfo() {
-        apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
+        myInfo = PrefsUtil.getUserInfo(MyInfo.this);
+        originalInfo = myInfo;
+        if (myInfo != null) {
+            // 加载头像 - 保存原始头像URL
+            if (myInfo.getAvatar() != null && !myInfo.getAvatar().isEmpty()) {
+                originalAvatarUrl = myInfo.getAvatar();
+                picasso.load(myInfo.getAvatar())
+                        .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
+                        .into(binding.memberImg);
+            }
+
+            // 设置姓名
+            if (myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
+                binding.memberName.setText(myInfo.getRealName().trim());
+            }
+
+            // 设置邮箱
+            if (myInfo.getEmail() != null) {
+                binding.memberEmail.setText(myInfo.getEmail());
+            }
+
+            // 设置银行账户
+            if (myInfo.getWalletAccount() != null && !myInfo.getWalletAccount().trim().isEmpty()) {
+                binding.memberBank.setText(myInfo.getWalletAccount());
+            }
+
+            // 设置身份证号
+            if (myInfo.getCnic() != null && !myInfo.getCnic().trim().isEmpty()) {
+                binding.memberCnic.setText(myInfo.getCnic());
+            }
+
+            // 保存原始图片URL
+            if (myInfo.getIdCardFront() != null) {
+                originalPositiveImageUrl = myInfo.getIdCardFront();
+            }
+            if (myInfo.getIdCardReverse() != null) {
+                originalBackImageUrl = myInfo.getIdCardReverse();
+            }
+            if (myInfo.getIdCardHandheld() != null) {
+                originalHandheldImageUrl = myInfo.getIdCardHandheld();
+            }
+
+            // 加载身份证图片（如果有）
+            if (myInfo.getIdCardFront()!= null && !myInfo.getIdCardFront().isEmpty()) {
+                picasso.load(myInfo.getIdCardFront())
+                        .resize(200, 150)
+                        .into(binding.positiveIdentity);
+            }
+
+            if (myInfo.getIdCardReverse() != null && !myInfo.getIdCardReverse().isEmpty()) {
+                picasso.load(myInfo.getIdCardReverse())
+                        .resize(200, 150)
+                        .into(binding.reverseSide);
+            }
+
+            if (myInfo.getIdCardHandheld() != null && !myInfo.getIdCardHandheld().isEmpty()) {
+                picasso.load(myInfo.getIdCardHandheld())
+                        .resize(200, 150)
+                        .into(binding.handheld);
+            }
+        } else {
+            apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
@@ -534,7 +599,6 @@ public class MyInfo extends AppCompatActivity {
                                     .resize(200, 150)
                                     .into(binding.handheld);
                         }
-                        System.out.println("图片xxx成功" + myInfo.getIdCardFront() + "@" + myInfo.getIdCardReverse() + "@" + myInfo.getIdCardHandheld());
                     }
                 } else {
                     MyToast.showCustom(MyInfo.this, response.body() != null ? response.body().getMsg() : "获取信息失败");
@@ -546,6 +610,7 @@ public class MyInfo extends AppCompatActivity {
                 MyToast.showCustom(MyInfo.this, "网络连接失败");
             }
         });
+        }
     }
 
     @Override
@@ -614,6 +679,17 @@ public class MyInfo extends AppCompatActivity {
                 loadingDialog.dismiss();
                 if (response.isSuccessful() && response.body() != null) {
                     MyToast.showCustom(MyInfo.this, response.body().getMsg());
+                    if (myInfo != null) {
+                        // 修改字段值
+                        myInfo.setRealName(memberName);
+                        myInfo.setIdCardFront(finalFrontImageUrl);
+                        myInfo.setIdCardReverse(finalBackImageUrl);
+                        myInfo.setIdCardHandheld(finalHandheldImageUrl);
+                        myInfo.setCnic(memberCnic);
+                        myInfo.setWalletAccount(memberBank);
+                        // 修改完成后，重新保存回 SharedPreferences
+                        PrefsUtil.saveUserInfo(MyInfo.this, myInfo);
+                    }
                 } else {
                     MyToast.showCustom(MyInfo.this, "更新失败");
                 }
@@ -643,8 +719,6 @@ public class MyInfo extends AppCompatActivity {
         try {
             List<MultipartBody.Part> imageParts = new ArrayList<>();
             addImagePart(imageParts, avatarImageUri);
-
-            System.out.println("wwwwwzzzzzzzzzzz11111");
             apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
                 @Override
                 public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
@@ -655,8 +729,6 @@ public class MyInfo extends AppCompatActivity {
 
                         if (uploadedImages.getUrls() != null && !uploadedImages.getUrls().isEmpty()) {
                             avatarImageUrl = uploadedImages.getUrls().get(0);
-                            System.out.println("wwwwwzzzzzzzzzzz2222");
-
                             // 可选：上传成功后直接更新信息
                             updateAvatar();
                         }
@@ -688,6 +760,12 @@ public class MyInfo extends AppCompatActivity {
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if(Common.isValidReq(response)){
                     MyToast.showCustom(MyInfo.this, "头像上传成功");
+                    if (myInfo != null) {
+                        // 修改字段值
+                        myInfo.setAvatar(finalAvatarUrl);
+                        // 修改完成后，重新保存回 SharedPreferences
+                        PrefsUtil.saveUserInfo(MyInfo.this, myInfo);
+                    }
                 } else {
                     MyToast.showCustom(getBaseContext(), response.body().getMsg());
                 }

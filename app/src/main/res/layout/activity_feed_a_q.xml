@@ -23,7 +23,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:navigationIcon="@drawable/ic_return2"
+            app:navigationIcon="@drawable/ic_return2_custom"
             app:title="问题与建议"
             app:titleTextColor="@color/white" />
 

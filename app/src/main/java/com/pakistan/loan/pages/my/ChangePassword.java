@@ -52,6 +52,9 @@ public class ChangePassword extends AppCompatActivity {
         binding.btnConfirmed.setOnClickListener(view -> {
             goChangePassword();
         });
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
         binding.loadEyes.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
             binding.loadEyes.setSelected(!binding.loadEyes.isSelected());
