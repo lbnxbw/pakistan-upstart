@@ -39,7 +39,12 @@ public class OrderFragment extends Fragment {
         binding.list.setLayoutManager(new LinearLayoutManager(getContext()));
         adapter = new OrderAdapter(requireContext(), orderList);
         binding.list.setAdapter(adapter);
+    }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        getOrderList();
     }
 
     @Override
@@ -63,14 +68,11 @@ public class OrderFragment extends Fragment {
             binding.NoOrders.setVisibility(View.VISIBLE);
             return;
         }
-        System.out.println("wwwwwwwwwww");
         apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
             @Override
             public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
-                System.out.println("wwwwwwwwwww1");
                 if (response.body() != null) {
                     List<OrderListQo> list = response.body().getData();
-                    System.out.println("qqqqq2wwww2" + list);
                     if (list == null || list.isEmpty()) {
                         binding.NoOrders.setVisibility(View.VISIBLE);
                     } else {
@@ -97,14 +99,12 @@ public class OrderFragment extends Fragment {
                         });
                     }
                 } else {
-                    System.out.println("wwwwwwwwwww3");
                     binding.NoOrders.setVisibility(View.VISIBLE);
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<List<OrderListQo>>> call, Throwable t) {
-                System.out.println("wwwwwwwwwww4");
                 MyToast.showCustom(getContext(), "网络超时，请检查网络连接");
             }
         });
