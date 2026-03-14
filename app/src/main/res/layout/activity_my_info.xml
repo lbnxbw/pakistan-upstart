@@ -61,26 +61,28 @@
                 android:layout_marginTop="20dp"
                 android:layout_height="match_parent"
                 >
-
-                <ImageView
+                <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/member_img"
-                    android:layout_width="109dp"
-                    android:layout_height="109dp"
-                    android:src="@drawable/ic_default_photo" />
-
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_default_photo"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/CircleImageView"/>
                 <Button
-                    android:id="@+id/login"
+                    android:id="@+id/upheader_img"
                     android:layout_width="140dp"
                     android:layout_height="36dp"
+                    android:layout_marginTop="12dp"
                     android:background="@drawable/detailsbutton"
                     android:backgroundTint="@null"
-                    android:text="重新上传"
                     android:paddingTop="0dp"
                     android:paddingBottom="0dp"
-                    android:layout_marginTop="12dp"
+                    android:text="重新上传"
                     android:textColor="#ffffff"
                     android:textSize="14sp"
                     app:backgroundTint="@null" />
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

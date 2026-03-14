@@ -21,6 +21,7 @@ import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.databinding.ActivityBillDetailsBinding;
 import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
+import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.utils.Common;
 
 import retrofit2.Call;
@@ -88,37 +89,32 @@ public class BillDetails extends AppCompatActivity {
     }
 
     private void loadOrder() {
-//        String orderNo = getIntent().getStringExtra("orderNo");
-//        apiService.orderDetail("2032021687314169857").enqueue(new Callback<ResultData<OrderDetailsQo>>() {
-//
-//            @Override
-//            public void onResponse(Call<ResultData<OrderDetailsQo>> call, Response<ResultData<OrderDetailsQo>> response) {
-//
-//                if (Common.isValidReq(response)) {
-//                    OrderDetailsQo detail = response.body().getData();
-//
-//                    binding.tvAmount.setText(String.valueOf("Rs." + detail.getLoanAmount()));
-//
-//                    binding.tvInterest.setText(String.valueOf("Rs." + detail.getInterest()));
-//                    binding.disbursement.setText(String.valueOf("Rs." + detail.getTax()));
-//                    binding.paymentOrderNo.setText(String.valueOf("Rs." + detail.getPaymentAmount()));
-//                    binding.repayment.setText(String.valueOf("Rs." + detail.getSettlementAmount()));
-//                    binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
-//                    binding.createTime.setText(detail.getCreateTime());
-////
-////                    binding.tvCreateTime.setText(detail.getCreateTime());
-//
-//
-//                    Log.d("11111", "data: " + detail.toString());
-//                }
-//
-//            }
-//
-//            @Override
-//            public void onFailure(Call<ResultData<OrderDetailsQo>> call, Throwable t) {
-//
-//            }
-//        });
+        String orderNo = getIntent().getStringExtra("order_no");
+        System.out.println("order_no" + orderNo);
+        apiService.getOrderDetails(orderNo).enqueue(new Callback<ResultData<OrderListQo>>() {
+            @Override
+            public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
+                if (Common.isValidReq(response)) {
+                    OrderListQo detail = response.body().getData();
+                    System.out.println("zzzzzzzbbb" + detail);
+                    binding.overdueTime.setText(detail.getOverdueTime());
+                    binding.tvAmount.setText("Rs." + detail.getLoanAmount());
+                    binding.paymentOrderNo.setText("Rs." + detail.getPaymentAmount());
+
+                    binding.tvInterest.setText(detail.getInterest() + "%");
+                    binding.disbursement.setText(detail.getTax() + "%");
+
+                    binding.repayment.setText("Rs." + detail.getSettlementAmount());
+                    binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
+
+                    binding.createTime.setText(String.valueOf( detail.getCreateTime()));
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<OrderListQo>> call, Throwable t) {
+
+            }
+        });
 
     }
 

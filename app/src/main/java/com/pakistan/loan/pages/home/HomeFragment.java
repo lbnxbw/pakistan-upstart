@@ -1,9 +1,15 @@
 package com.pakistan.loan.pages.home;
 
+import static androidx.core.app.ActivityCompat.finishAffinity;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -11,25 +17,42 @@ import android.os.Bundle;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import android.text.Html;
+import android.util.Log;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.LinearLayout;
+import android.widget.PopupWindow;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.FragmentHomeBinding;
+import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
+import com.pakistan.loan.model.LoginQo;
+import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.VersionData;
-import com.pakistan.loan.model.UserMoneyData;
+import com.pakistan.loan.model.userMoneyData;
 import com.pakistan.loan.pages.login.LoginActivity;
+import com.pakistan.loan.pages.login.ResetActivity;
+import com.pakistan.loan.pages.my.RepaymentStatus;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.model.QuotaMoneyQo;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -37,8 +60,15 @@ import retrofit2.Response;
 
 public class HomeFragment extends Fragment {
 
+    String token = null;
     FragmentHomeBinding binding;
     List<QuotaMoneyQo> list;
+
+    // 添加语言选择相关的变量
+    private PopupWindow languagePopup;
+    private String currentLanguage = "中文"; // 默认语言
+    private static final String PREFS_NAME = "settings";
+    private static final String KEY_LANGUAGE = "language";
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -49,10 +79,7 @@ public class HomeFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
 
-        getUserMoney();
-
         List<QuotaMoneyQo> list = Collections.emptyList();
-
         if (list == null || list.isEmpty()) {
             binding.layoutEmpty.setVisibility(View.VISIBLE);
             binding.layoutData.setVisibility(View.GONE);
@@ -96,46 +123,250 @@ public class HomeFragment extends Fragment {
         /* 检查更新 */
         checkUpdates();
 
+        // 修改这里：设置语言切换点击事件
+        binding.zh.setOnClickListener(view -> {
+            showLanguagePopup(view);
+        });
+
+        // 原来的客服点击事件
         binding.text.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), LoginActivity.class);
             startActivity(intent);
         });
 
+        // 加载保存的语言设置
+        loadLanguageSetting();
+
+        getUserMoney();
 
         return binding.getRoot();
     }
 
+    /**
+     * 加载保存的语言设置
+     */
+    private void loadLanguageSetting() {
+        SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        currentLanguage = prefs.getString(KEY_LANGUAGE, "中文");
+        binding.zh.setText(currentLanguage);
+    }
+
+    /**
+     * 保存语言设置
+     */
+    private void saveLanguageSetting(String language) {
+        SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString(KEY_LANGUAGE, language);
+        editor.apply();
+    }
+
+    /**
+     * 显示语言选择弹窗
+     */
+    /**
+     * 显示语言选择弹窗
+     */
+    private void showLanguagePopup(View anchorView) {
+        // 如果已经显示，则关闭
+        if (languagePopup != null && languagePopup.isShowing()) {
+            languagePopup.dismiss();
+            return;
+        }
+
+        // 加载弹窗布局
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        View popupView = inflater.inflate(R.layout.layout_popup_language, null);
+
+        // 设置弹窗宽度
+        int popupWidth = 120; // dp
+        float density = getResources().getDisplayMetrics().density;
+        int widthInPx = (int) (popupWidth * density);
+
+        // 创建 PopupWindow
+        languagePopup = new PopupWindow(
+                popupView,
+                widthInPx,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                true
+        );
+
+        // 设置背景变暗
+        setBackgroundAlpha(0.5f);
+
+        // 设置点击外部关闭
+        languagePopup.setOutsideTouchable(true);
+        languagePopup.setFocusable(true);
+        languagePopup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+
+        // 设置关闭监听
+        languagePopup.setOnDismissListener(() -> {
+            setBackgroundAlpha(1.0f);
+        });
+
+        // 初始化弹窗内的视图和点击事件
+        initPopupViews(popupView);
+
+        // 获取 anchorView 的位置
+        int[] location = new int[2];
+        anchorView.getLocationOnScreen(location);
+
+        // 计算位置：在 anchorView 下方，右边距20dp
+        int rightMargin = (int) (1 * density); // 20dp 右边距
+        int x = location[0] - widthInPx + anchorView.getWidth() - rightMargin;
+        int y = location[1] + anchorView.getHeight() + 10;
+
+        // 确保不超出屏幕左边
+        if (x < 5) {
+            x = 5; // 左边至少留10dp
+        }
+
+        // 显示在指定位置
+        languagePopup.showAtLocation(anchorView, Gravity.NO_GRAVITY, x, y);
+    }
+
+    /**
+     * 初始化弹窗内的视图
+     */
+    private void initPopupViews(View popupView) {
+        TextView layoutChinese = popupView.findViewById(R.id.layout_chinese);
+        TextView layoutEnglish = popupView.findViewById(R.id.layout_english);
+        TextView layoutUrdu = popupView.findViewById(R.id.layout_urdu);
+
+        // 根据当前语言设置选中状态
+        updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
+
+        // 中文选项点击
+        layoutChinese.setOnClickListener(v -> {
+            currentLanguage = "中文";
+            binding.zh.setText("中文");
+            updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
+            languagePopup.dismiss();
+
+            // 保存语言设置
+            saveLanguageSetting("中文");
+
+            // 切换语言
+            changeLanguage("zh");
+        });
+
+        // 英文选项点击
+        layoutEnglish.setOnClickListener(v -> {
+            currentLanguage = "English";
+            binding.zh.setText("English");
+            updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
+            languagePopup.dismiss();
+
+            // 保存语言设置
+            saveLanguageSetting("English");
+
+            // 切换语言
+            changeLanguage("en");
+        });
+
+        // 乌尔都语选项点击
+        layoutUrdu.setOnClickListener(v -> {
+            currentLanguage = "اردو";
+            binding.zh.setText("اردو");
+            updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
+            languagePopup.dismiss();
+
+            // 保存语言设置
+            saveLanguageSetting("اردو");
+
+            // 切换语言
+            changeLanguage("ur");
+        });
+    }
+
+    /**
+     * 更新语言选中状态（使用红色文字表示选中）
+     */
+    private void updateLanguageSelection(TextView chinese, TextView english, TextView urdu) {
+        // 先全部设为未选中
+        chinese.setSelected(false);
+        english.setSelected(false);
+        urdu.setSelected(false);
+
+        // 根据当前语言设置选中
+        if (currentLanguage.equals("中文")) {
+            chinese.setSelected(true);
+        } else if (currentLanguage.equals("English")) {
+            english.setSelected(true);
+        } else if (currentLanguage.equals("اردو")) {
+            urdu.setSelected(true);
+        }
+    }
+
+    /**
+     * 设置背景透明度
+     */
+    private void setBackgroundAlpha(float alpha) {
+        Window window = requireActivity().getWindow();
+        WindowManager.LayoutParams lp = window.getAttributes();
+        lp.alpha = alpha;
+        window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+        window.setAttributes(lp);
+    }
+
+    /**
+     * 切换应用语言
+     */
+    private void changeLanguage(String languageCode) {
+        // 保存语言设置到 SharedPreferences
+        SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putString(KEY_LANGUAGE,
+                languageCode.equals("zh") ? "中文" :
+                        languageCode.equals("en") ? "English" : "اردو").apply();
+
+        // 设置语言
+        Locale locale = new Locale(languageCode);
+        Locale.setDefault(locale);
+        Configuration config = new Configuration();
+        config.setLocale(locale);
+        requireActivity().getResources().updateConfiguration(config,
+                requireActivity().getResources().getDisplayMetrics());
+
+        // 重启当前 Activity 以应用语言变化
+        requireActivity().recreate();
+    }
+
     private void getUserMoney() {
-        apiService.userMoney().enqueue(new Callback<ResultData<UserMoneyData>>() {
+        apiService.userMoney().enqueue(new Callback<ResultData<userMoneyData>>() {
             @Override
-            public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
-                System.out.println("请求失败----" + response.body());
+            public void onResponse(Call<ResultData<userMoneyData>> call, Response<ResultData<userMoneyData>> response) {
                 if(Common.isValidReq(response)){
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
+                } else {
+                    System.out.println("请求成功2" + response);
                 }
             }
             @Override
-            public void onFailure(Call<ResultData<UserMoneyData>> call, Throwable t) {
-
+            public void onFailure(Call<ResultData<userMoneyData>> call, Throwable t) {
+                System.out.println("请求失败");
             }
         });
-
     }
+
     private void getQuotaMoney() {
+        token = PrefsUtil.getToken(requireContext());
+        if(token == null || token.isEmpty()){
+            Intent intent = new Intent(requireActivity(), LoginActivity.class);
+            startActivity(intent);
+            return;
+        }
         apiService.getIsEditUserInfo().enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
                 if(Common.isValidReq(response)){
-                    System.out.println("sqsqsqsqqq11" + response.body().getData());
                     if (response.body().getData().getStatus() == 1) {
-                      Intent intent = new Intent(requireActivity(), NumberLoans.class);
-                      startActivity(intent);
+                        Intent intent = new Intent(requireActivity(), NumberLoans.class);
+                        startActivity(intent);
                     } else {
                         Intent intent = new Intent(requireActivity(), HomeIdentity.class);
                         startActivity(intent);
                     }
                 } else {
-
                     MyToast.showCustom(requireContext(), response.body().getMsg());
                 }
             }
@@ -144,8 +375,8 @@ public class HomeFragment extends Fragment {
                 MyToast.showCustom(requireContext(), "网络超时");
             }
         });
-
     }
+
     void checkUpdates() {
         int code = Common.getVersionCode(requireContext());
         apiService.checkUpdates(code, AppConfig.APP_ID)

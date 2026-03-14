@@ -33,10 +33,16 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityMyInfoBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
+import com.pakistan.loan.model.LoginQo;
+import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.model.UpdateAvatarQo;
+import com.pakistan.loan.model.saveIDCardInfoQo;
+import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 import com.squareup.picasso.Picasso;
 
 import java.io.ByteArrayOutputStream;
@@ -46,6 +52,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -61,25 +68,35 @@ public class MyInfo extends AppCompatActivity {
     private static final int CAPTCHA_IMAGE_WIDTH = 109;
     private static final int CAPTCHA_IMAGE_HEIGHT = 109;
     private GetUserInfoData myInfo;
+    private GetUserInfoData originalInfo; // 保存原始数据用于比较
 
     // 三个独立的请求码
     private static final int PICK_POSITIVE_IMAGE_REQUEST = 1;  // 正面
     private static final int PICK_BACK_IMAGE_REQUEST = 2;      // 反面
     private static final int PICK_HANDHELD_IMAGE_REQUEST = 3;  // 手持
+    private static final int PICK_AVATAR_IMAGE_REQUEST = 4;    // 头像
     private static final int PERMISSION_REQUEST_CODE = 100;
 
     // 三张图片的URI
     private Uri positiveImageUri;   // 正面
     private Uri backImageUri;       // 反面
     private Uri handheldImageUri;   // 手持
+    private Uri avatarImageUri;     // 头像
 
     // 三张图片的上传结果URL
     private String positiveImageUrl;
     private String backImageUrl;
     private String handheldImageUrl;
+    private String avatarImageUrl;  // 头像URL
+
+    // 原始图片URL，用于判断是否变化
+    private String originalPositiveImageUrl;
+    private String originalBackImageUrl;
+    private String originalHandheldImageUrl;
+    private String originalAvatarUrl;  // 原始头像URL
 
     private LoadingDialog loadingDialog;
-    private int currentUploadType = 0; // 0:正面, 1:反面, 2:手持
+    private int currentUploadType = 0; // 0:正面, 1:反面, 2:手持, 3:头像
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -136,9 +153,15 @@ public class MyInfo extends AppCompatActivity {
             checkPermissionAndSelectImage(PICK_HANDHELD_IMAGE_REQUEST);
         });
 
+        // 上传头像按钮
+        binding.upheaderImg.setOnClickListener(v -> {
+            currentUploadType = 3;
+            checkPermissionAndSelectImage(PICK_AVATAR_IMAGE_REQUEST);
+        });
+
         // 保存按钮
         binding.btnSave.setOnClickListener(v -> {
-            // 这里可以调用上传所有图片的接口，或者单独处理
+            // 先上传图片，再更新信息
             uploadAllImages();
         });
     }
@@ -166,8 +189,15 @@ public class MyInfo extends AppCompatActivity {
                     binding.handheld.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 }
                 break;
+            case 3: // 头像
+                if (binding.memberImg != null) {
+                    binding.memberImg.setImageURI(imageUri);
+                    binding.memberImg.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                }
+                break;
         }
     }
+
     /**
      * 检查并请求权限
      */
@@ -218,6 +248,9 @@ public class MyInfo extends AppCompatActivity {
                     case 2:
                         openImagePicker(PICK_HANDHELD_IMAGE_REQUEST);
                         break;
+                    case 3:
+                        openImagePicker(PICK_AVATAR_IMAGE_REQUEST);
+                        break;
                 }
             } else {
                 MyToast.showCustom(this, "需要存储权限才能选择图片");
@@ -260,24 +293,27 @@ public class MyInfo extends AppCompatActivity {
                         handheldImageUri = selectedImageUri;
                         updateCardImage(2, selectedImageUri);
                         break;
+                    case PICK_AVATAR_IMAGE_REQUEST:
+                        avatarImageUri = selectedImageUri;
+                        updateCardImage(3, selectedImageUri);
+                        // 选择后立即上传头像
+                        goUpheaderImg();
+                        break;
                 }
             }
         }
     }
 
     /**
-     * 上传所有三张图片
-     */
-    /**
      * 上传所有已选择的图片（支持1-3张）
      */
     private void uploadAllImages() {
         // 检查是否至少选择了一张图片
         if (positiveImageUri == null && backImageUri == null && handheldImageUri == null) {
-            MyToast.showCustom(this, "请至少选择一张图片");
+            // 没有新图片，直接更新信息
+            updateInfo();
             return;
         }
-
         loadingDialog.show();
 
         try {
@@ -339,12 +375,11 @@ public class MyInfo extends AppCompatActivity {
                             System.out.println("正面URL: " + positiveImageUrl);
                             System.out.println("反面URL: " + backImageUrl);
                             System.out.println("手持URL: " + handheldImageUrl);
-                            System.out.println("图片xxx成功" + positiveImageUrl + "@" + backImageUrl + "@" + handheldImageUrl);
-                            // 这里可以调用更新用户信息的接口，把图片URL传回服务器
-                            // updateUserInfoWithImages();
+
+                            // 图片上传成功后更新信息
+                            updateInfo();
                         }
                     } else {
-                        System.out.println("sssxxxxxxxxx" + response.body().getMsg());
                         String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
                         MyToast.showCustom(MyInfo.this, errorMsg);
                     }
@@ -352,7 +387,6 @@ public class MyInfo extends AppCompatActivity {
 
                 @Override
                 public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
-                    System.out.println("sssxxxxxxxxx" + "66666666666");
                     loadingDialog.dismiss();
                     MyToast.showCustom(MyInfo.this, "网络连接失败");
                 }
@@ -439,14 +473,18 @@ public class MyInfo extends AppCompatActivity {
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
+                    // 保存原始数据用于比较
+                    originalInfo = myInfo;
 
                     if (myInfo != null) {
-                        // 加载头像
+                        // 加载头像 - 保存原始头像URL
                         if (myInfo.getAvatar() != null && !myInfo.getAvatar().isEmpty()) {
+                            originalAvatarUrl = myInfo.getAvatar();
                             picasso.load(myInfo.getAvatar())
                                     .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
                                     .into(binding.memberImg);
                         }
+
                         // 设置姓名
                         if (myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
                             binding.memberName.setText(myInfo.getRealName().trim());
@@ -465,6 +503,17 @@ public class MyInfo extends AppCompatActivity {
                         // 设置身份证号
                         if (myInfo.getCnic() != null && !myInfo.getCnic().trim().isEmpty()) {
                             binding.memberCnic.setText(myInfo.getCnic());
+                        }
+
+                        // 保存原始图片URL
+                        if (myInfo.getIdCardFront() != null) {
+                            originalPositiveImageUrl = myInfo.getIdCardFront();
+                        }
+                        if (myInfo.getIdCardReverse() != null) {
+                            originalBackImageUrl = myInfo.getIdCardReverse();
+                        }
+                        if (myInfo.getIdCardHandheld() != null) {
+                            originalHandheldImageUrl = myInfo.getIdCardHandheld();
                         }
 
                         // 加载身份证图片（如果有）
@@ -486,7 +535,6 @@ public class MyInfo extends AppCompatActivity {
                                     .into(binding.handheld);
                         }
                         System.out.println("图片xxx成功" + myInfo.getIdCardFront() + "@" + myInfo.getIdCardReverse() + "@" + myInfo.getIdCardHandheld());
-
                     }
                 } else {
                     MyToast.showCustom(MyInfo.this, response.body() != null ? response.body().getMsg() : "获取信息失败");
@@ -508,7 +556,146 @@ public class MyInfo extends AppCompatActivity {
         }
     }
 
-    private void updateInfo() {
+    /**
+     * 判断数据是否有变化（包含头像）
+     */
+    private boolean hasDataChanged() {
+        String currentName = binding.memberName.getText().toString().trim();
+        String currentBank = binding.memberBank.getText().toString().trim();
+        String currentCnic = binding.memberCnic.getText().toString().trim();
 
+        boolean nameChanged = originalInfo != null && !Objects.equals(currentName, originalInfo.getRealName());
+        boolean bankChanged = originalInfo != null && !Objects.equals(currentBank, originalInfo.getWalletAccount());
+        boolean cnicChanged = originalInfo != null && !Objects.equals(currentCnic, originalInfo.getCnic());
+
+        // 图片URL是否有变化（新上传的图片）
+        boolean frontImageChanged = positiveImageUrl != null && !positiveImageUrl.isEmpty() && !positiveImageUrl.equals(originalPositiveImageUrl);
+        boolean backImageChanged = backImageUrl != null && !backImageUrl.isEmpty() && !backImageUrl.equals(originalBackImageUrl);
+        boolean handheldImageChanged = handheldImageUrl != null && !handheldImageUrl.isEmpty() && !handheldImageUrl.equals(originalHandheldImageUrl);
+
+        // 头像是否有变化
+        boolean avatarChanged = avatarImageUrl != null && !avatarImageUrl.isEmpty() && !avatarImageUrl.equals(originalAvatarUrl);
+
+        return nameChanged || bankChanged || cnicChanged ||
+                frontImageChanged || backImageChanged || handheldImageChanged ||
+                avatarChanged;
+    }
+
+    private void updateInfo() {
+        String memberName = binding.memberName.getText().toString().trim();
+        String memberBank = binding.memberBank.getText().toString().trim();
+        String memberCnic = binding.memberCnic.getText().toString().trim();
+
+        // 如果没有新上传的图片，使用原有的图片URL
+        String finalFrontImageUrl = positiveImageUrl != null ? positiveImageUrl : originalPositiveImageUrl;
+        String finalBackImageUrl = backImageUrl != null ? backImageUrl : originalBackImageUrl;
+        String finalHandheldImageUrl = handheldImageUrl != null ? handheldImageUrl : originalHandheldImageUrl;
+
+        // 判断数据是否有变化
+        if (!hasDataChanged()) {
+            MyToast.showCustom(this, "数据未发生变化");
+            return;
+        }
+
+        loadingDialog.show();
+
+        saveIDCardInfoQo data = saveIDCardInfoQo.builder()
+                .realName(memberName)
+                .idCardFront(finalFrontImageUrl)
+                .idCardReverse(finalBackImageUrl)
+                .idCardHandheld(finalHandheldImageUrl)
+                .cnic(memberCnic)
+                .walletAccount(memberBank)
+                .build();
+
+        apiService.updateInfo(data).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                loadingDialog.dismiss();
+                if (response.isSuccessful() && response.body() != null) {
+                    MyToast.showCustom(MyInfo.this, response.body().getMsg());
+                } else {
+                    MyToast.showCustom(MyInfo.this, "更新失败");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                loadingDialog.dismiss();
+                runOnUiThread(() -> {
+                    MyToast.showCustom(MyInfo.this, "网络请求失败");
+                });
+            }
+        });
+    }
+
+    /**
+     * 上传头像图片
+     */
+    private void goUpheaderImg() {
+        if (avatarImageUri == null) {
+            MyToast.showCustom(this, "请先选择头像图片");
+            return;
+        }
+
+        loadingDialog.show();
+
+        try {
+            List<MultipartBody.Part> imageParts = new ArrayList<>();
+            addImagePart(imageParts, avatarImageUri);
+
+            System.out.println("wwwwwzzzzzzzzzzz11111");
+            apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
+                @Override
+                public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
+                    loadingDialog.dismiss();
+
+                    if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
+                        HomeUploadData uploadedImages = response.body().getData();
+
+                        if (uploadedImages.getUrls() != null && !uploadedImages.getUrls().isEmpty()) {
+                            avatarImageUrl = uploadedImages.getUrls().get(0);
+                            System.out.println("wwwwwzzzzzzzzzzz2222");
+
+                            // 可选：上传成功后直接更新信息
+                            updateAvatar();
+                        }
+                    } else {
+                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+                        MyToast.showCustom(MyInfo.this, errorMsg);
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
+                    loadingDialog.dismiss();
+                    MyToast.showCustom(MyInfo.this, "网络连接失败");
+                }
+            });
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            loadingDialog.dismiss();
+            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
+        }
+    }
+
+    private void updateAvatar() {
+        String finalAvatarUrl = avatarImageUrl != null ? avatarImageUrl : originalAvatarUrl;
+        UpdateAvatarQo data = UpdateAvatarQo.builder().avatar(finalAvatarUrl).build();
+        apiService.updateAvatar(data).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if(Common.isValidReq(response)){
+                    MyToast.showCustom(MyInfo.this, "头像上传成功");
+                } else {
+                    MyToast.showCustom(getBaseContext(), response.body().getMsg());
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                MyToast.showCustom(getBaseContext(), "网络超时");
+            }
+        });
     }
 }
