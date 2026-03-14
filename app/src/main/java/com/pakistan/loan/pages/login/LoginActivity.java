@@ -13,6 +13,7 @@ import android.text.InputType;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import com.pakistan.loan.pages.home.HomeFragment;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
@@ -27,6 +28,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 
 import com.pakistan.loan.MainActivity;
 import com.pakistan.loan.R;
@@ -50,7 +52,7 @@ import retrofit2.Response;
 public class LoginActivity extends AppCompatActivity {
 
     ActivityLoginBinding binding;
-
+    private Fragment homeFragment;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -160,6 +162,7 @@ public class LoginActivity extends AppCompatActivity {
                     if(Common.isValidReq(response)){
                         LoginToken loginToken = response.body().getData();
                         PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
+
                         MyToast.showCustom(LoginActivity.this, "登录成功");
                         finish();
                     } else {

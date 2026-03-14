@@ -73,6 +73,7 @@ public class OrderFragment extends Fragment {
                         List<OrderListQo> orderList = response.body().getData();
                         System.out.println("orderListorderList" + orderList);
                         OrderAdapter indexRoomAdapter = new OrderAdapter(requireContext(), orderList);
+//                        indexRoomAdapter.clearData();
                         binding.list.setLayoutManager(
                                 new GridLayoutManager(getContext(), 1)
                         );

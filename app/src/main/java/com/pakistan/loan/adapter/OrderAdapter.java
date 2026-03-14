@@ -42,6 +42,10 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         this.listener = listener;
     }
 
+    public void clearData() {
+        this.orderList.clear();
+        notifyDataSetChanged();
+    }
     @NonNull
     @Override
     public OrderViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -88,9 +92,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             tvOverdueDays = itemView.findViewById(R.id.tv_overdue_days);
             repayButton = itemView.findViewById(R.id.repay_button);
         }
-
         void bind(final OrderListQo order, final OnItemClickListener listener) {
-            System.out.println("zzzzzzzzzllll" + order);
             // 1. 设置贷款金额
             String loanAmountStr = String.format(Locale.getDefault(), "%.0f", order.getLoanAmount());
             tvLoanAmount.setText(loanAmountStr);

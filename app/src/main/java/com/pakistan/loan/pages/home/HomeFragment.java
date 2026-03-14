@@ -143,7 +143,10 @@ public class HomeFragment extends Fragment {
         loadLanguageSetting();
 
         getUserMoney();
-        getUserInfo();
+
+        if( PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
+          getUserInfo();
+        }
         return binding.getRoot();
     }
     /**
