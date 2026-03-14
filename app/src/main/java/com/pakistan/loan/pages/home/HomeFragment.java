@@ -229,10 +229,6 @@ public class HomeFragment extends Fragment {
         languagePopup.showAtLocation(anchorView, Gravity.NO_GRAVITY, x, y);
     }
     public void getUserInfo() {
-        token = PrefsUtil.getToken(requireActivity());
-        if(token == null || token.isEmpty()){
-            return;
-        }
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
