@@ -115,7 +115,7 @@ public class TabBar extends AppCompatActivity {
             iconHome.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
             ((HomeFragment) homeFragment).getUserMoney();
 
-            if( PrefsUtil.getToken(this) != null &&  !PrefsUtil.getToken(this).isEmpty()){
+            if(PrefsUtil.getToken(this) != null &&  !PrefsUtil.getToken(this).isEmpty()){
                 ((HomeFragment) homeFragment).getUserInfo();
             }
 

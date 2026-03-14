@@ -23,7 +23,7 @@ import java.util.Locale;
 public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHolder> {
 
     private Context context;
-    private List<OrderListQo> orderList;
+    private List<OrderListQo> orderList = new ArrayList<>();
     private OnItemClickListener listener;  // 添加监听器变量
     // 定义点击事件接口
     public interface OnItemClickListener {
@@ -32,20 +32,28 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
     }
 
     // 构造函数
-    public OrderAdapter(Context context, List<OrderListQo> orderList) {
+    public OrderAdapter(Context context) {
         this.context = context;
-        this.orderList = orderList != null ? orderList : new ArrayList<>();
     }
+
+
 
     // 添加 setOnItemClickListener 方法
     public void setOnItemClickListener(OnItemClickListener listener) {
         this.listener = listener;
     }
 
+    public void addData(List<OrderListQo> list) {
+        this.orderList.addAll(list);
+        notifyDataSetChanged();
+    }
+
     public void clearData() {
         this.orderList.clear();
         notifyDataSetChanged();
     }
+
+
     @NonNull
     @Override
     public OrderViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
