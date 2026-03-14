@@ -4,4 +4,10 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
+    <style name="logoText">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">#FF016839</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

@@ -3,6 +3,9 @@ package com.pakistan.loan.pages.home;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.Manifest;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Intent;
@@ -15,31 +18,41 @@ import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
+import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
+import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.OrderResult;
 import com.pakistan.loan.model.PlaceAnOrderQo;
 import com.pakistan.loan.model.ProductListQo;
 import com.pakistan.loan.model.ProductTermsQo;
 import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.model.payChannelData;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.my.MyFragment;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.skytech.devicelock.wrapper.DeviceActivateParams;
 import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 
 import java.math.RoundingMode;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Arrays;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -57,8 +70,15 @@ public class NumberLoans extends AppCompatActivity {
     private List<ProductTermsQo> ProductTermsData;
     private List<ProductListQo> ProductListData;
     private List<payChannelData> payChannelList;
+    private QuotaMoneyQo data;
+    private int dataIndex = 0;
     private static final int REQUEST_PHONE = 1001;
-
+    GetUserInfoData myInfo = new GetUserInfoData();
+    Dialog dialogProgress;
+    ProgressBar progressBar;
+    DialogOrbitLoading loadingDialog;
+    String id = "2030228130148392962";
+    String text = "Easypaisa";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,7 +112,11 @@ public class NumberLoans extends AppCompatActivity {
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
         });
 
+        loadingDialog = new DialogOrbitLoading(this);
+
         // 初始化
+        initLoading();
+        getInfo();
         getpayChannel();
         getQuotaMoney();
     }
@@ -103,7 +127,7 @@ public class NumberLoans extends AppCompatActivity {
             @Override
             public void onResponse(Call<ResultData<QuotaMoneyQo>> call, Response<ResultData<QuotaMoneyQo>> response) {
                 if (Common.isValidReq(response)) {
-                    QuotaMoneyQo data = response.body().getData();
+                    data = response.body().getData();
                     //贷款金额
                     loanAmount = data.getLimitAmount();
                     binding.loanAmount.setText(String.valueOf(loanAmount));
@@ -168,6 +192,7 @@ public class NumberLoans extends AppCompatActivity {
         dialog.setContentView(R.layout.activity_dialog_unfollow);
         TextView textView = dialog.findViewById(R.id.text);
         textView.setText("是否同意《贷款协议》");
+
         // 设置窗口属性
         if (dialog.getWindow() != null) {
             // 关键：设置背景透明
@@ -187,18 +212,18 @@ public class NumberLoans extends AppCompatActivity {
         btnCancel.setOnClickListener(v -> dialog.dismiss());
         btnConfirm.setOnClickListener(v -> {
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
-            goApply();
             dialog.dismiss();
+            loadingDialog.show();
+            goApply();
         });
 
         dialog.show();
     }
 
     private void LoanProgressDialog() {
-        // 创建 Dialog
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.activity_dialog_audit); // 替换为你的布局文件名
-
+        Button goReturn = dialog.findViewById(R.id.go_return);
         // 设置窗口属性（圆角背景需要）
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -208,14 +233,11 @@ public class NumberLoans extends AppCompatActivity {
             params.gravity = Gravity.CENTER;
             dialog.getWindow().setAttributes(params);
         }
-
         // 设置点击外部是否可取消
         dialog.setCancelable(false); // 点击外部可以取消
         dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
-
         // 显示弹窗
         dialog.show();
-        Button goReturn = dialog.findViewById(R.id.go_return);
         goReturn.setOnClickListener(v -> {
             dialog.dismiss();
             finish();
@@ -223,76 +245,124 @@ public class NumberLoans extends AppCompatActivity {
     }
 
     private void goApply() {
-        int selectedId = binding.radioGroup.getCheckedRadioButtonId();
-        String id;
-        String text;
 
-        if (selectedId == R.id.rb_easy) {
+        if (ClickUtils.isFastClick(1000)) return;
+
+        int selectedId = binding.radioGroup.getCheckedRadioButtonId();
+
+        if(selectedId == R.id.rb_easy){
             id = payChannelList.get(0).getId();
             text = payChannelList.get(0).getName();
-        } else if (selectedId == R.id.rb_jazz) {
+        }
+
+        if(selectedId == R.id.rb_jazz){
             id = payChannelList.get(1).getId();
             text = payChannelList.get(1).getName();
-        } else {
-            id = "2030228130148392962";
-            text = "Easypaisa";
         }
+
+        loadingDialog.show();
 
         if (!binding.ivAgreement.isSelected()) {
             showUnfollowDialog();
+            loadingDialog.dismiss();
             return;
         }
+
+        System.out.println("on---------自主调用");
 
         SkyTechDeviceLockManager.initAndGetDeviceTag(
                 this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
                     @Override
                     public void onInitSuccess(String s) {
+                        System.out.println("on---------成功");
                         SkyTechDeviceLockManager.initAndGetDeviceTag(
                                 NumberLoans.this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
                                     @Override
-                                    public void onInitSuccess(String s) {
+                                    public void onInitSuccess(String device) {
+                                        System.out.println("on---------" + device);
 
-//                                        double amount = Double.parseDouble(orderResult.getLoanAmount()
-//                                                .setScale(2, RoundingMode.HALF_UP)
-//                                                .toString());
-//
-//                                        double rePay = Double.parseDouble(orderResult.getSettlementAmount()
-//                                                .setScale(2, RoundingMode.HALF_UP)
-//                                                .toString());
-//
-//                                        DeviceActivateParams deviceActivateParams = new DeviceActivateParams(
-//                                                AppConfig.MERCHANT_SN,
-//                                                AppConfig.MERCHANT_SECRET,
-//                                                orderResult.getId(),
-//                                                new Date().getTime(),
-//                                                AppConfig.SING,
-//                                                AppConfig.COUNTRY,
-//                                                orderResult.getName(),
-//                                                orderResult.getLoanAccount(),
-//                                                orderResult.getIdCardNumber(),
-//                                                amount,
-//                                                new Date().getTime(),
-//                                                rePay,
-//                                                orderResult.getOverdueTime().getTime()
-//                                        );
-//
-//                                        System.out.println("on----------------" + new Gson().toJson(deviceActivateParams));
-//
+                                        // 本金
+                                        double amount = data.getLimitAmount();
+
+                                        // 总还款
+                                        double rePay = (data.getLimitAmount() + data.getProductTerms().get(dataIndex).getTotalRepay());
+
+                                        String orderNo = device + generateOrderNo();
+
+                                        DeviceActivateParams deviceActivateParams = new DeviceActivateParams(
+                                                AppConfig.MERCHANT_SN,
+                                                AppConfig.MERCHANT_SECRET,
+                                                orderNo,
+                                                new Date().getTime(),
+                                                AppConfig.SING,
+                                                AppConfig.COUNTRY,
+                                                myInfo.getEmail(),
+                                                myInfo.getWalletAccount(),
+                                                myInfo.getCnic(),
+                                                amount,
+                                                new Date().getTime(),
+                                                rePay,
+                                                addDays(new Date(), data.getProductTerms().get(dataIndex).getDay() + 1).getTime()
+                                        );
+
+                                        System.out.println("on----------------" + new Gson().toJson(deviceActivateParams));
+
+                                        PlaceAnOrderQo data = PlaceAnOrderQo.builder()
+                                                .productId(ProductTermsData.get(progressId).getId())
+                                                .channelId(id)
+                                                .channelText(text)
+                                                .deviceNo(orderNo)
+                                                .device(device)
+                                                .build();
+
+                                        apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
+                                            @Override
+                                            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                                                loadingDialog.dismiss();
+                                                LoanProgressDialog();
+                                            }
+
+                                            @Override
+                                            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+
+                                            }
+                                        });
+
 //                                        SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
 //                                            @Override
 //                                            public void onEnableSuccess(String s) {
-//                                                System.out.println("on---------onEnableSuccess" + s);
+//                                                PlaceAnOrderQo data = PlaceAnOrderQo.builder()
+//                                                        .productId(ProductTermsData.get(progressId).getId())
+//                                                        .channelId(id)
+//                                                        .channelText(text)
+//                                                        .deviceNo(orderNo)
+//                                                        .device(device)
+//                                                        .build();
+//
+//                                                apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
+//                                                    @Override
+//                                                    public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+//                                                        loadingDialog.dismiss();
+//                                                        LoanProgressDialog();
+//                                                    }
+//
+//                                                    @Override
+//                                                    public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+//
+//                                                    }
+//                                                });
 //                                            }
 //
 //                                            @Override
 //                                            public void onEnableFail(int i, String s) {
-//                                                System.out.println("on---------onEnableFail" + s);
-//                                                System.out.println("on---------onEnableFail" + i);
+//                                                loadingDialog.dismiss();
+//                                                handleErrors(i,s);
 //                                            }
 //
 //                                            @Override
 //                                            public void onEnableNeedPermission(String[] strings) {
-//                                                System.out.println("on---------onEnableNeedPermission" + Arrays.toString(strings));
+//                                                loadingDialog.dismiss();
+//                                                ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
 //                                            }
 //
 //                                            @Override
@@ -300,16 +370,17 @@ public class NumberLoans extends AppCompatActivity {
 //                                                System.out.println("on---------onEnableProgress" + s);
 //                                            }
 //                                        });
-
                                     }
 
                                     @Override
                                     public void onInitFail(int i, String s) {
-
+                                        loadingDialog.dismiss();
+                                        handleErrors(i,s);
                                     }
 
                                     @Override
                                     public void onInitNeedPermission(String[] strings) {
+                                        loadingDialog.dismiss();
                                         ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
                                     }
 
@@ -323,33 +394,334 @@ public class NumberLoans extends AppCompatActivity {
 
                     @Override
                     public void onInitFail(int i, String s) {
-
-                        if(i == 1003){
-                            // 重启手机
-
-                        }
-
-                        if(i == 103){
-                            // 手机不支持
-
-                        }
-
-                        System.out.println("on---------onInitFail" + s);
-                        System.out.println("on---------onInitFail" + i);
+                        System.out.println("on---------initAndGetDeviceTag" + i);
+                        System.out.println("on---------initAndGetDeviceTag" + s);
+                        loadingDialog.dismiss();
+                        handleErrors(i,s);
                     }
 
                     @Override
                     public void onInitNeedPermission(String[] strings) {
+                        System.out.println("on---------" + Arrays.toString(strings));
+                        loadingDialog.dismiss();
                         ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
                     }
 
                     @Override
                     public void onInitProgress(String s) {
-                        System.out.println("on---------onInitProgress" + s);
-                    }
 
+                        if (dialogProgress != null && !dialogProgress.isShowing() && Integer.parseInt(s) == 0) {
+                            setLoading();
+                            dialogProgress.show();
+                            loadingDialog.dismiss();
+                        }
+
+                        progressBar.setProgress(Integer.parseInt(s));
+
+                        if(Integer.parseInt(s) == 100 && dialogProgress.isShowing()){
+                            dialogProgress.dismiss();
+                            goApply();
+                        }
+
+                    }
                 }
         );
+    }
+
+    void initLoading(){
+        dialogProgress = new Dialog(NumberLoans.this);
+        dialogProgress.setContentView(R.layout.activity_dialog_loading);
+        progressBar = dialogProgress.findViewById(R.id.progressBar);
+        // 设置窗口属性（圆角背景需要）
+        if (dialogProgress.getWindow() != null) {
+            dialogProgress.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = dialogProgress.getWindow().getAttributes();
+            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialogProgress.getWindow().setAttributes(params);
+        }
+        // 设置点击外部是否可取消
+        dialogProgress.setCancelable(false); // 点击外部可以取消
+        dialogProgress.setCanceledOnTouchOutside(false); // 点击外部可以取消
+    }
+
+    void setLoading(){
+        TextView[] letters = {
+                dialogProgress.findViewById(R.id.t1),
+                dialogProgress.findViewById(R.id.t2),
+                dialogProgress.findViewById(R.id.t3),
+                dialogProgress.findViewById(R.id.t4),
+                dialogProgress.findViewById(R.id.t5),
+                dialogProgress.findViewById(R.id.t6),
+                dialogProgress.findViewById(R.id.t7)
+        };
+        for (int i = 0; i < letters.length; i++) {
+            ObjectAnimator jump =
+                    ObjectAnimator.ofFloat(letters[i], "translationY", 0f, -40f, 0f);
+            ObjectAnimator scaleX =
+                    ObjectAnimator.ofFloat(letters[i], "scaleX", 1f, 1.2f, 1f);
+            ObjectAnimator scaleY =
+                    ObjectAnimator.ofFloat(letters[i], "scaleY", 1f, 1.2f, 1f);
+            AnimatorSet set = new AnimatorSet();
+            set.playTogether(jump, scaleX, scaleY);
+            set.setDuration(700);
+            set.setStartDelay(i * 120);
+            set.setInterpolator(new AccelerateDecelerateInterpolator());
+            set.start();
+        }
+    }
+
+    void handleErrors(int code,String msg){
+        System.out.println("on---------" + code);
+        System.out.println("on---------" + msg);
+        Dialog dialog = new Dialog(this);
+        Button goReturn;
+        TextView title;
+        switch (code){
+            case -3:
+                dialog.setContentView(R.layout.activity_dialog_no_network);
+                goReturn = dialog.findViewById(R.id.go_return);
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+            case 60004:
+                dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
+                goReturn = dialog.findViewById(R.id.go_return);
+                title = dialog.findViewById(R.id.title);
+                title.setText("网络波动，请重新尝试！");
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+            case -100:
+            case 1001:
+                dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
+                goReturn = dialog.findViewById(R.id.go_return);
+                title = dialog.findViewById(R.id.title);
+                title.setText("您的设备已被激活！");
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+            case -101:
+                dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
+                goReturn = dialog.findViewById(R.id.go_return);
+                title = dialog.findViewById(R.id.title);
+                title.setText("系统错误，请稍后重试！");
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+            case -104:
+            case -105:
+            case -106:
+            case -107:
+            case -108:
+            case 1002:
+            case 999:
+            case 60000:
+            case 60001:
+            case 60002:
+            case 60003:
+            case 60005:
+            case 30021:
+            case 10044:
+            case 10006:
+            case 10007:
+            case 10039:
+                dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
+                goReturn = dialog.findViewById(R.id.go_return);
+                title = dialog.findViewById(R.id.title);
+                title.setText("未知错误，请联系客服！");
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+            case -26:
+            case -27:
+                dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
+                goReturn = dialog.findViewById(R.id.go_return);
+                title = dialog.findViewById(R.id.title);
+                title.setText("版本过低，请重新安装APP！");
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+            case -7:
+                dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
+                goReturn = dialog.findViewById(R.id.go_return);
+                title = dialog.findViewById(R.id.title);
+                title.setText("暂无权限，请前往设置中打开！");
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+            case -16:
+                MyToast.showCustom(this,"未签署隐私协议!");
+                break;
+            case 1212:
+                MyToast.showCustom(this,"网络异常，请重试!");
+                break;
+            case -1:
+            case -2:
+            case -4:
+            case -8:
+            case -9:
+            case -102:
+            case 1003:
+                // 重启手机
+                dialog.setContentView(R.layout.activity_dialog_restart); // 替换为你的布局文件名
+                goReturn = dialog.findViewById(R.id.go_return);
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+            case -103:
+                // 手机不支持
+                dialog.setContentView(R.layout.activity_dialog_not_conform_to);
+                goReturn = dialog.findViewById(R.id.go_return);
+                // 设置窗口属性（圆角背景需要）
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                    params.width = dpToPx(260);  // 固定宽度 300dp
+                    params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    params.gravity = Gravity.CENTER;
+                    dialog.getWindow().setAttributes(params);
+                }
+                // 设置点击外部是否可取消
+                dialog.setCancelable(false); // 点击外部可以取消
+                dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                // 显示弹窗
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    finish();
+                });
+                break;
+        }
     }
 
     @Override
@@ -414,6 +786,21 @@ public class NumberLoans extends AppCompatActivity {
         startActivity(intent);
     }
 
+    private void getInfo() {
+        apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
+            @Override
+            public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
+                if (Common.isValidReq(response)) {
+                    myInfo = response.body().getData();
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
+
+            }
+        });
+    }
+
     private void getpayChannel() {
         apiService.payChannel().enqueue(new Callback<ResultData<List<payChannelData>>>() {
             @SuppressLint("SetTextI18n")
@@ -439,4 +826,16 @@ public class NumberLoans extends AppCompatActivity {
     private int dpToPx(int dp) {
         return (int) (dp * getResources().getDisplayMetrics().density);
     }
+
+    public static Date addDays(Date date, int days) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.add(Calendar.DAY_OF_MONTH, days);
+        return calendar.getTime();
+    }
+
+    public static String generateOrderNo() {
+        return "" + System.currentTimeMillis() + (int)(Math.random() * 9000 + 1000);
+    }
+
 }

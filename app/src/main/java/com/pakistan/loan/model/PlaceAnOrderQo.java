@@ -14,4 +14,5 @@ public class PlaceAnOrderQo {
     private String channelId;
     private String channelText;
     private String device;
+    private String deviceNo;
 }

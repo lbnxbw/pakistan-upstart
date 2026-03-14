@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="22dp"
+    android:paddingBottom="22dp"
+    android:gravity="center_horizontal"
+    android:background="@drawable/dialog_background">
+
+    <!-- 字母动画 -->
+    <LinearLayout
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/t1" style="@style/logoText" android:text="U"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/t2" style="@style/logoText" android:text="P"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/t3" style="@style/logoText" android:text="S"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/t4" style="@style/logoText" android:text="T"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/t5" style="@style/logoText" android:text="A"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/t6" style="@style/logoText" android:text="R"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/t7" style="@style/logoText" android:text="T"/>
+
+    </LinearLayout>
+
+    <!-- 进度条 -->
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:progressDrawable="@drawable/progress_gradient"
+        android:layout_width="220dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="20dp"
+        android:max="100"
+        android:progress="0"/>
+
+</LinearLayout>
