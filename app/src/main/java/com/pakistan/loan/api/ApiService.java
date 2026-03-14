@@ -17,7 +17,7 @@ import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.model.retrievePasswordQo;
 import com.pakistan.loan.model.saveIDCardInfoQo;
 import com.pakistan.loan.model.updatePasswordQo;
-import com.pakistan.loan.model.userMoneyData;
+import com.pakistan.loan.model.UserMoneyData;
 
 import java.util.List;
 
@@ -77,7 +77,7 @@ public interface ApiService {
     Call<ResultData<QuotaMoneyQo>> getQuotaMoney();
 
     @GET("home/money")
-    Call<ResultData<userMoneyData>> userMoney();
+    Call<ResultData<UserMoneyData>> userMoney();
 
     @GET("home/payChannel")
     Call<ResultData<List<payChannelData>>> payChannel();
