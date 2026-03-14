@@ -4,8 +4,10 @@ import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -25,6 +27,9 @@ import com.pakistan.loan.R;
 import com.pakistan.loan.databinding.ActivityBillDetailsBinding;
 import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
 import com.pakistan.loan.model.OrderListQo;
+import com.pakistan.loan.model.PayResult;
+import com.pakistan.loan.model.PlaceAnOrderQo;
+import com.pakistan.loan.model.RepayData;
 import com.pakistan.loan.utils.Common;
 
 import retrofit2.Call;
@@ -41,6 +46,8 @@ import java.time.temporal.ChronoUnit;
 public class BillDetails extends AppCompatActivity {
     private ActivityBillDetailsBinding binding;
 
+    OrderListQo detail = new OrderListQo();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -49,6 +56,7 @@ public class BillDetails extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         Common.transparentStatusBar(this);
+
         int statusBarHeight = Common.getStatusBarHeight(this);
 
         binding.topContent.setPadding(
@@ -63,6 +71,27 @@ public class BillDetails extends AppCompatActivity {
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
+
+        binding.btnNextstep.setOnClickListener(view -> {
+            PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
+            placeAnOrderQo.setOrderNo(detail.getId());
+            apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
+                @Override
+                public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
+                    RepayData data = response.body().getData().getData();
+                    System.out.println("1--------" + data.getOrder_data());
+                    Intent intent = new Intent(Intent.ACTION_VIEW);
+                    intent.setData(Uri.parse(data.getOrder_data()));
+                    startActivity(intent);
+                }
+
+                @Override
+                public void onFailure(Call<ResultData<PayResult<RepayData>>> call, Throwable t) {
+
+                }
+            });
+        });
+
         loadOrder();
     }
 
@@ -106,7 +135,7 @@ public class BillDetails extends AppCompatActivity {
             @Override
             public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
                 if (Common.isValidReq(response)) {
-                    OrderListQo detail = response.body().getData();
+                    detail = response.body().getData();
 
                     if (detail.getStatus() == 0 || detail.getStatus() == 1 || detail.getStatus() == 8) {
                         binding.loanPrompt.setText("请耐性等待");
