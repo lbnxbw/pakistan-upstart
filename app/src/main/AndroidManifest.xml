@@ -44,7 +44,7 @@
             android:name=".pages.my.ChangePassword"
             android:exported="false" />
         <activity
-            android:name=".pages.my.MyRepayment"
+            android:name=".pages.my.Repayment"
             android:exported="false" />
         <activity
             android:name=".pages.order.BillDetails"

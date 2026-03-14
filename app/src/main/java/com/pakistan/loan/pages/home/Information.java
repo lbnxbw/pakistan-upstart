@@ -14,15 +14,17 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
-import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
 import com.pakistan.loan.databinding.ActivityHomeInformationBinding;
+import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.saveIDCardInfoQo;
 import com.pakistan.loan.pages.login.RegisterActivity;
+import com.pakistan.loan.pages.my.MyInfo;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
 
 import retrofit2.Call;
@@ -35,7 +37,7 @@ public class Information extends AppCompatActivity {
     private String frontUrl;
     private String backUrl;
     private String handheldUrl;
-
+    private GetUserInfoData myInfo = null;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -114,7 +116,17 @@ public class Information extends AppCompatActivity {
                 if (Common.isValidReq(response) && response.body() != null) {
                     Intent intents = new Intent(Information.this, NumberLoans.class);
                     MyToast.showCustom(Information.this, "提交成功");
+                        // 修改字段值
+                    myInfo.setRealName(nameInput);
+                    myInfo.setIdCardFront(frontUrl);
+                    myInfo.setIdCardReverse(backUrl);
+                    myInfo.setIdCardHandheld(handheldUrl);
+                    myInfo.setCnic(cnicInput);
+                    myInfo.setWalletAccount(passtrueInput);
+                    // 修改完成后，重新保存回 SharedPreferences
+                    PrefsUtil.saveUserInfo(Information.this, myInfo);
                     startActivity(intents);
+
                 } else {
                     String errorMsg = response.body() != null ? response.body().getMsg() : "注册失败";
                     MyToast.showCustom(Information.this, errorMsg);

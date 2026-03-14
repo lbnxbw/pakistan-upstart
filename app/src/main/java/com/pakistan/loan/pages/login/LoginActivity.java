@@ -95,6 +95,10 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
+
         // 绑定布局根节点
         binding.login.setOnClickListener(view -> {
             goLogin();

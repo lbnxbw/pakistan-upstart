@@ -11,7 +11,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.pakistan.loan.R;
-import com.pakistan.loan.databinding.ActivityMyRepaymentBinding;
+import com.pakistan.loan.databinding.ActivityRepaymentBinding;
 import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.utils.Common;
 import java.util.Collections;
@@ -19,13 +19,13 @@ import java.util.List;
 
 public class Repayment extends AppCompatActivity {
 
-    private ActivityMyRepaymentBinding binding;
+    private ActivityRepaymentBinding binding;
     List<QuotaMoneyQo>list;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        binding = ActivityMyRepaymentBinding.inflate(getLayoutInflater());
+        binding = ActivityRepaymentBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         List<QuotaMoneyQo> list = Collections.emptyList();
 
@@ -33,14 +33,14 @@ public class Repayment extends AppCompatActivity {
 
             // 没有数据
             binding.layoutEmpty.setVisibility(View.VISIBLE);
-            binding.layoutRepayment.setVisibility(View.GONE);
 
         } else {
 
             // 有数据
             binding.layoutEmpty.setVisibility(View.GONE);
-            binding.layoutRepayment.setVisibility(View.VISIBLE);
         }
+
+        Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
 
         binding.topContent.setPadding(
@@ -49,6 +49,10 @@ public class Repayment extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
+
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
     }
 
 

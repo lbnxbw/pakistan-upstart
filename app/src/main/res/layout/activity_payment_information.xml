@@ -20,14 +20,14 @@
             <ImageView
                 android:layout_width="10dp"
                 android:layout_height="match_parent"
+                android:layout_marginLeft="20dp"
                 android:src="@drawable/ic_back_arrow"
-                android:layout_marginStart="20dp"
                 />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
                 android:text="申请贷款"
                 android:textColor="#ffffffff"
                 android:textSize="20sp" />
@@ -101,17 +101,17 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
                     android:text="贷款金额"
                     android:layout_centerVertical="true"
-                    android:layout_alignParentStart="true"
                     android:textColor="#ff016839"
                     android:textSize="15sp"
                     />
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
                     android:layout_centerVertical="true"
-                    android:layout_alignParentEnd="true"
 > <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -139,8 +139,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
                     android:text="贷款期限"
-                    android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:textColor="#ff016839"
                     android:textSize="15sp"
@@ -148,8 +148,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
                     android:text="7 Days"
-                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:textColor="#ff016839"
                     android:textSize="15sp"
@@ -164,7 +164,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="收款账户"
-                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
                     android:layout_centerVertical="true"
                     android:textColor="#ff016839"
                     android:textSize="15sp"
@@ -173,7 +173,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
-                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentRight="true"
                     android:layout_centerHorizontal="true"
                     >
                     <TextView
@@ -188,8 +188,8 @@
                         android:layout_width="9dp"
                         android:layout_height="5dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_invertedtriangle"
-                        android:layout_marginStart="9dp"/>
+                        android:layout_marginLeft="9dp"
+                        android:src="@drawable/ic_invertedtriangle"/>
 
                 </LinearLayout>
 
@@ -198,7 +198,7 @@
         </LinearLayout>
 
         <TextView
-            android:paddingStart="16dp"
+            android:paddingLeft="16dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="温馨提示"
@@ -256,7 +256,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
+                android:layout_marginLeft="5dp"
                 android:text="继续操作即表示您同意《贷款协议》"
                 android:textColor="#ffffffff"
                 android:textSize="13sp"/>

@@ -4,6 +4,7 @@ import static androidx.core.app.ActivityCompat.finishAffinity;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -26,23 +27,27 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.bumptech.glide.Glide;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.FragmentHomeBinding;
 import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
+import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.model.UserMoneyData;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.login.ResetActivity;
+import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.my.RepaymentStatus;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
@@ -117,7 +122,7 @@ public class HomeFragment extends Fragment {
         );
 
         binding.identity.setOnClickListener(v -> {
-            getQuotaMoney();
+            getIsEditUserInfo();
         });
 
         /* 检查更新 */
@@ -138,7 +143,7 @@ public class HomeFragment extends Fragment {
         loadLanguageSetting();
 
         getUserMoney();
-
+        getUserInfo();
         return binding.getRoot();
     }
 
@@ -224,7 +229,23 @@ public class HomeFragment extends Fragment {
         // 显示在指定位置
         languagePopup.showAtLocation(anchorView, Gravity.NO_GRAVITY, x, y);
     }
-
+    private void getUserInfo() {
+        System.out.println("wwwwxxx");
+        apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
+            @Override
+            public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
+                if (Common.isValidReq(response)) {
+                    GetUserInfoData myInfo = response.body().getData();
+                    PrefsUtil.saveUserInfo(getContext(),myInfo);
+                    System.out.println("wwwwxxx" + response.body().getData());
+                }
+                System.out.println("wwwwxxx111" + response.body());
+            }
+            @Override
+            public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
+            }
+        });
+    }
     /**
      * 初始化弹窗内的视图
      */
@@ -334,13 +355,15 @@ public class HomeFragment extends Fragment {
     }
 
     private void getUserMoney() {
+        if(token == null || token.isEmpty()){
+            binding.tvQuotaMoney.setText("2000.00");
+            return;
+        }
         apiService.userMoney().enqueue(new Callback<ResultData<UserMoneyData>>() {
             @Override
             public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
                 if(Common.isValidReq(response)){
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
-                } else {
-                    System.out.println("请求成功2" + response);
                 }
             }
             @Override
@@ -350,7 +373,7 @@ public class HomeFragment extends Fragment {
         });
     }
 
-    private void getQuotaMoney() {
+    private void getIsEditUserInfo() {
         token = PrefsUtil.getToken(requireContext());
         if(token == null || token.isEmpty()){
             Intent intent = new Intent(requireActivity(), LoginActivity.class);
@@ -379,6 +402,75 @@ public class HomeFragment extends Fragment {
         });
     }
 
+//    void checkUpdates() {
+//        int code = Common.getVersionCode(requireContext());
+//        apiService.checkUpdates(code, AppConfig.APP_ID)
+//                .enqueue(new Callback<ResultData<VersionData>>() {
+//                    @Override
+//                    public void onResponse(Call<ResultData<VersionData>> call,
+//                                           Response<ResultData<VersionData>> response) {
+//                        if (!isAdded()) return;
+//                        if (Common.isValidReq(response)) {
+//                            VersionData versionData = response.body().getData();
+//                            if (versionData == null || !versionData.getNeedUpdate()) {
+//                                return;
+//                            }
+//                            boolean forceUpdate = versionData.getForceUpdate();
+//                            String url = versionData.getDownloadUrl();
+//                            String note = versionData.getReleaseNote();
+//
+//                            AlertDialog.Builder builder =
+//                                    new AlertDialog.Builder(requireContext());
+//
+//                            builder.setTitle("发现新版本 " + versionData.getLatestVersionName());
+//
+//                            if (note == null || note.isEmpty()) {
+//                                note = "发现新版本，请及时更新";
+//                            }
+//
+//                            note = note.replace("\\n", "\n");
+//                            builder.setMessage(note);
+//
+//                            builder.setPositiveButton("立即更新", (dialog, which) -> {
+//                                try {
+//                                    Intent intent = new Intent(Intent.ACTION_VIEW);
+//                                    intent.setData(Uri.parse(url));
+//                                    startActivity(intent);
+//                                } catch (Exception e) {
+//                                    MyToast.showCustom(requireContext(),"无法打开下载链接");
+//                                }
+//                            });
+//
+//                            if (!forceUpdate) {
+//                                builder.setNegativeButton("暂不更新",
+//                                        (dialog, which) -> dialog.dismiss());
+//                            }
+//
+//                            builder.setCancelable(!forceUpdate);
+//
+//                            AlertDialog dialog = builder.create();
+//
+//                            dialog.setOnKeyListener((d, keyCode, event) -> {
+//
+//                                if (forceUpdate && keyCode == KeyEvent.KEYCODE_BACK) {
+//                                    return true;
+//                                }
+//
+//                                return false;
+//                            });
+//                            dialog.show();
+//                            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+//                                    .setTextColor(ContextCompat.getColor(
+//                                            requireContext(), R.color.black));
+//                        }
+//                    }
+//
+//                    @Override
+//                    public void onFailure(Call<ResultData<VersionData>> call, Throwable t) {
+//
+//                    }
+//                });
+//    }
     void checkUpdates() {
         int code = Common.getVersionCode(requireContext());
         apiService.checkUpdates(code, AppConfig.APP_ID)
@@ -387,65 +479,98 @@ public class HomeFragment extends Fragment {
                     public void onResponse(Call<ResultData<VersionData>> call,
                                            Response<ResultData<VersionData>> response) {
                         if (!isAdded()) return;
+
                         if (Common.isValidReq(response)) {
                             VersionData versionData = response.body().getData();
                             if (versionData == null || !versionData.getNeedUpdate()) {
                                 return;
                             }
+
                             boolean forceUpdate = versionData.getForceUpdate();
                             String url = versionData.getDownloadUrl();
                             String note = versionData.getReleaseNote();
 
-                            AlertDialog.Builder builder =
-                                    new AlertDialog.Builder(requireContext());
+                            // 创建自定义 Dialog
+                            Dialog dialog = new Dialog(requireContext());
+                            dialog.setContentView(R.layout.activity_updated_version);
 
-                            builder.setTitle("发现新版本 " + versionData.getLatestVersionName());
+                            // 获取控件
+                            TextView textView = dialog.findViewById(R.id.text);
+                            Button btnUpdate = dialog.findViewById(R.id.go_return);
 
+                            // 设置更新内容
                             if (note == null || note.isEmpty()) {
                                 note = "发现新版本，请及时更新";
                             }
-
                             note = note.replace("\\n", "\n");
-                            builder.setMessage(note);
+                            textView.setText(note);
 
-                            builder.setPositiveButton("立即更新", (dialog, which) -> {
+                            // 设置 Dialog 标题（可选，如果布局中有标题控件）
+                             TextView titleView = dialog.findViewById(R.id.title);
+                             if (titleView != null) {
+                                 titleView.setText(versionData.getLatestVersionName());
+                             }
+
+                            // 设置窗口属性
+                            if (dialog.getWindow() != null) {
+                                dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                                WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                                params.width = dpToPx(300);
+                                params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                                params.gravity = Gravity.CENTER;
+                                dialog.getWindow().setAttributes(params);
+                            }
+
+                            // 设置更新按钮点击事件
+                            btnUpdate.setOnClickListener(v -> {
                                 try {
                                     Intent intent = new Intent(Intent.ACTION_VIEW);
                                     intent.setData(Uri.parse(url));
                                     startActivity(intent);
+                                    dialog.dismiss();
                                 } catch (Exception e) {
-                                    MyToast.showCustom(requireContext(),"无法打开下载链接");
+                                    MyToast.showCustom(requireContext(), "无法打开下载链接");
                                 }
                             });
 
-                            if (!forceUpdate) {
-                                builder.setNegativeButton("暂不更新",
-                                        (dialog, which) -> dialog.dismiss());
-                            }
+                            // 设置取消按钮（如果布局中有）
+                            // Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+                            // if (btnCancel != null) {
+                            //     btnCancel.setOnClickListener(v -> {
+                            //         if (!forceUpdate) {
+                            //             dialog.dismiss();
+                            //         }
+                            //     });
+                            // }
 
-                            builder.setCancelable(!forceUpdate);
+                            // 设置对话框属性
+                            dialog.setCancelable(!forceUpdate);
 
-                            AlertDialog dialog = builder.create();
-
+                            // 设置返回键监听
                             dialog.setOnKeyListener((d, keyCode, event) -> {
-
                                 if (forceUpdate && keyCode == KeyEvent.KEYCODE_BACK) {
                                     return true;
                                 }
-
                                 return false;
                             });
+
+                            // 显示对话框
                             dialog.show();
-                            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                                    .setTextColor(ContextCompat.getColor(
-                                            requireContext(), R.color.black));
                         }
                     }
 
                     @Override
                     public void onFailure(Call<ResultData<VersionData>> call, Throwable t) {
-
+                        // 失败处理
                     }
                 });
+    }
+
+    /**
+     * dp 转 px
+     */
+    private int dpToPx(int dp) {
+        float density = getResources().getDisplayMetrics().density;
+        return (int) (dp * density);
     }
 }

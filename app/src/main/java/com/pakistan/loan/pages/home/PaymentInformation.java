@@ -11,7 +11,11 @@ import androidx.core.view.WindowInsetsCompat;
 import com.pakistan.loan.R;
 
 public class PaymentInformation extends AppCompatActivity {
-
+    // ==================================================
+// ==================================================
+// 代码过时
+// ==================================================
+// ==================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -50,6 +50,9 @@ public class FeedAQ extends AppCompatActivity {
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         binding.liveDurationList.setLayoutManager(layoutManager);
 
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
         // 创建适配器
         adapter = new FeedAqadapter(dataList, (position, item) -> {
             // 点击时的回调

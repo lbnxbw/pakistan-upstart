@@ -95,6 +95,9 @@ public class FeedbackSuggestions extends AppCompatActivity {
         setupStatusBar();
         setupClickListeners();
 
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
         // 初始化图片槽位
         initImageSlots();
     }

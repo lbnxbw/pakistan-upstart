@@ -10,11 +10,15 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.bumptech.glide.Glide;
+import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.FragmentMyBinding;
+import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.pages.home.HomeIdentity;
+import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
@@ -29,6 +33,8 @@ public class MyFragment extends Fragment {
     FragmentMyBinding binding;
 
     String token = null;
+
+    GetUserInfoData myInfo = null;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -65,13 +71,9 @@ public class MyFragment extends Fragment {
                 binding.topContent.getPaddingBottom()
         );
 
+
         binding.myInfo.setOnClickListener(view -> {
-            if(token == null || token.isEmpty()){
-                goLogin();
-                return;
-            }
-            Intent intent = new Intent(requireActivity(), MyInfo.class);
-            startActivity(intent);
+            getIsEditUserInfo();
         });
 
         binding.feedbackSuggestions.setOnClickListener(view -> {
@@ -93,7 +95,7 @@ public class MyFragment extends Fragment {
                 goLogin();
                 return;
             }
-            Intent intent = new Intent(requireActivity(), MyRepayment.class);
+            Intent intent = new Intent(requireActivity(), Repayment.class);
             startActivity(intent);
         });
 
@@ -126,22 +128,66 @@ public class MyFragment extends Fragment {
     }
 
     private void getInfo() {
-        apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
+        myInfo = PrefsUtil.getUserInfo(requireContext());
+        if (myInfo != null) {
+            Glide.with(MyFragment.this)
+                    .load(myInfo.getAvatar())
+                    .placeholder(R.drawable.ic_default_photo)
+                    .into(binding.memberImg);
+            binding.memberName.setText(myInfo.getRealName());
+            if (myInfo.getRealName().isEmpty()) {
+                binding.memberName.setText("UpStart");
+            } else {
+                binding.memberEmail.setText(myInfo.getEmail());
+            }
+
+        } else {
+            apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
+                @Override
+                public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
+                    if (Common.isValidReq(response)) {
+                        GetUserInfoData myInfos = response.body().getData();
+                        Glide.with(MyFragment.this)
+                                .load(myInfos.getAvatar())
+                                .placeholder(R.drawable.ic_default_photo)
+                                .into(binding.memberImg);
+                        binding.memberName.setText(myInfos.getRealName());
+                        binding.memberEmail.setText(myInfos.getEmail());
+                    }
+                }
+                @Override
+                public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
+                    MyToast.showCustom(getContext(), "网路超时");
+                }
+            });
+        }
+
+    }
+    private void getIsEditUserInfo() {
+        token = PrefsUtil.getToken(requireContext());
+        if(token == null || token.isEmpty()){
+            Intent intent = new Intent(requireActivity(), LoginActivity.class);
+            startActivity(intent);
+            return;
+        }
+        apiService.getIsEditUserInfo().enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
             @Override
-            public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
-                if (Common.isValidReq(response)) {
-                    GetUserInfoData myInfo = response.body().getData();
-                    Glide.with(MyFragment.this)
-                            .load(myInfo.getAvatar())
-                            .placeholder(R.drawable.ic_default_photo)
-                            .into(binding.memberImg);
-                    binding.memberName.setText(myInfo.getRealName());
-                    binding.memberEmail.setText(myInfo.getEmail());
+            public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
+                if(Common.isValidReq(response)){
+                    if (response.body().getData().getStatus() == 1) {
+                        Intent intent = new Intent(requireActivity(), MyInfo.class);
+                        startActivity(intent);
+                    } else {
+                        Intent intent = new Intent(requireActivity(), HomeIdentity.class);
+                        startActivity(intent);
+                    }
+                } else {
+                    MyToast.showCustom(requireContext(), response.body().getMsg());
                 }
             }
             @Override
-            public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
-                MyToast.showCustom(getContext(), "网路超时");
+            public void onFailure(Call<ResultData<GetIsEditUserInfoData>> call, Throwable t) {
+                MyToast.showCustom(requireContext(), "网络超时");
             }
         });
     }
