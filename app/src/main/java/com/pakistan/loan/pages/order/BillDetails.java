@@ -108,8 +108,14 @@ public class BillDetails extends AppCompatActivity {
                     binding.repayment.setText("Rs." + detail.getSettlementAmount());
                     binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
 
-                    binding.createTime.setText(String.valueOf( detail.getCreateTime()));
                     binding.overdueTime.setText(detail.getRepayTime());
+
+                    if (detail.getPaymentTime() != null && !detail.getPaymentTime().isEmpty()) {
+                        binding.createTime.setText(detail.getPaymentTime());
+                    } else {
+                        binding.createTime.setText("--");
+                    }
+
                 }
             }
             @Override
