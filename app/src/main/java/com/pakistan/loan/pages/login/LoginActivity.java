@@ -87,7 +87,7 @@ public class LoginActivity extends AppCompatActivity {
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
         });
 
-        binding.loadEyes.setOnClickListener(v -> {
+        binding.loadEyesBox.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
             binding.loadEyes.setSelected(!binding.loadEyes.isSelected());
             if (binding.loadEyes.isSelected()) {

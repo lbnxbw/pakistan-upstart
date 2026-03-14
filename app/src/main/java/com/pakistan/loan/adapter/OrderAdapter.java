@@ -165,6 +165,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             String statusText = "";
             int statusColor = 0xFF1C7A4D; // 默认绿色
             int statusBaCK = R.drawable.repayment_btn0;
+            tvStatus.setVisibility(View.GONE);
             switch (order.getStatus()) {
                 case 2:
                     long daysRemaining = calculateDaysRemaining(order.getRepayTime());
@@ -175,11 +176,13 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                         statusText = "剩余" + daysRemaining + "天";
                         statusBaCK = R.drawable.repayment_btn0;
                     }
+                    tvStatus.setVisibility(View.VISIBLE);
                     break;
                 case 7:
                     statusColor = 0xFFB40134;
                     statusBaCK = R.drawable.repayment_btn2;
                     statusText = "逾期";
+                    tvStatus.setVisibility(View.VISIBLE);
                     break;
             }
             tvStatus.setText(statusText);
@@ -196,6 +199,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                 case 8:
                     ((TextView) repayButton).setText("放款中");
                     ((TextView) repayButton).setBackgroundResource(R.drawable.repayment_btn2);
+                    ((TextView) repayButton).setTextColor(0XFFB40134);
                     break;
                case 2:
                    long daysRemaining = calculateDaysRemaining(order.getRepayTime());
@@ -213,6 +217,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                case 6:
                    ((TextView) repayButton).setText("已结清");
                    ((TextView) repayButton).setBackgroundResource(R.drawable.repayment_btn0);
+                   ((TextView) repayButton).setTextColor(0XFF016839);
                    break;
                case 7:
                    ((TextView) repayButton).setText("还款");

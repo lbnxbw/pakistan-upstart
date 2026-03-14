@@ -66,25 +66,16 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
-
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="31dp"
-                    android:src="@drawable/ic_quickreview" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="upstart"
-                    android:textColor="#ff016839"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:layout_width="140dp"
+                    android:layout_height="43dp"
+                    android:src="@drawable/ic_logos_green" />
             </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="5dp"
                 android:text="立即注册"
                 android:textColor="#ff016839"
                 android:textSize="31sp"

@@ -199,12 +199,12 @@ public class RegisterActivity extends AppCompatActivity {
                 .code(code)
                 .build();
 
-        loadingDialog.show();
+//        loadingDialog.show();
 
         apiService.register(registerData).enqueue(new Callback<ResultData<LoginToken>>() {
             @Override
             public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
-                loadingDialog.dismiss();
+//                loadingDialog.dismiss();
 
                 if (Common.isValidReq(response) && response.body() != null) {
                     handleRegisterSuccess();
@@ -217,7 +217,7 @@ public class RegisterActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                loadingDialog.dismiss();
+//                loadingDialog.dismiss();
                 MyToast.showCustom(RegisterActivity.this, "网络超时，请检查网络连接");
             }
         });
@@ -342,12 +342,12 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        loadingDialog.show();
+//        loadingDialog.show();
 
         apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                loadingDialog.dismiss();
+//                loadingDialog.dismiss();
 
                 if (Common.isValidReq(response)) {
                     startCountDown();
@@ -366,7 +366,7 @@ public class RegisterActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                loadingDialog.dismiss();
+//                loadingDialog.dismiss();
                 MyToast.showCustom(RegisterActivity.this, "网络超时，请稍后重试");
             }
         });
