@@ -114,6 +114,10 @@ public class NumberLoans extends AppCompatActivity {
 
         loadingDialog = new DialogOrbitLoading(this);
 
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
+
         // 初始化
         initLoading();
         getInfo();
