@@ -2,12 +2,15 @@ package com.pakistan.loan.pages.order;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
+import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 
@@ -30,6 +33,10 @@ import retrofit2.Response;
 
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.model.OrderDetailsQo;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 
 public class BillDetails extends AppCompatActivity {
     private ActivityBillDetailsBinding binding;
@@ -95,10 +102,62 @@ public class BillDetails extends AppCompatActivity {
         String orderNo = getIntent().getStringExtra("order_no");
         System.out.println("order_no" + orderNo);
         apiService.getOrderDetails(orderNo).enqueue(new Callback<ResultData<OrderListQo>>() {
+            @SuppressLint("ResourceAsColor")
             @Override
             public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
                 if (Common.isValidReq(response)) {
                     OrderListQo detail = response.body().getData();
+
+                    if (detail.getStatus() == 0 || detail.getStatus() == 1 || detail.getStatus() == 8) {
+                        binding.loanPrompt.setText("请耐性等待");
+                        binding.loanTitle.setText("贷款...");
+                        binding.loanType.setText("放款中");
+                        binding.loanType.setTextColor(getResources().getColor(R.color.white));
+                        binding.loanType.setBackgroundResource(R.drawable.bill_btn0);
+                        binding.btnNextstep.setVisibility(View.GONE);
+                    } else if (detail.getStatus() == 2) {
+                        binding.loanPrompt.setText("贷款金额");
+                        binding.loanTitle.setText("Rs." + detail.getLoanAmount());
+                        long daysRemaining = calculateDaysRemaining(detail.getRepayTime());
+                        if (daysRemaining == 0) {
+                            binding.loanType.setText("今日到期");
+                            binding.loanType.setTextColor(getResources().getColor(R.color.red));
+                            binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
+                            binding.btnNextstep.setVisibility(View.VISIBLE);
+                            binding.loanWarning.setVisibility(View.VISIBLE);
+                            binding.loanWarning.setText("贷款已于今日到期，24小时之内还款不会产生逾期利息，如未按时还款自行承担后果");
+                        } else {
+                            binding.loanType.setText("剩余" + daysRemaining + "天");
+                            binding.loanType.setTextColor(getResources().getColor(R.color.white));
+                            binding.loanType.setBackgroundResource(R.drawable.bill_btn0);
+                            binding.btnNextstep.setVisibility(View.VISIBLE);
+                        }
+                    } else if (detail.getStatus() == 3 || detail.getStatus() == 4 || detail.getStatus() == 5 || detail.getStatus() == 6) {
+                        binding.loanPrompt.setText("贷款金额");
+                        binding.loanTitle.setText("Rs." + detail.getLoanAmount());
+                        binding.loanType.setText("已结清");
+                        binding.loanType.setTextColor(getResources().getColor(R.color.white));
+                        binding.loanType.setBackgroundResource(R.drawable.bill_btn0);
+                        binding.btnNextstep.setVisibility(View.GONE);
+                    } else if (detail.getStatus() == 7) {
+                        binding.loanPrompt.setText("贷款金额");
+                        binding.loanTitle.setText("Rs." + detail.getLoanAmount());
+                        binding.loanType.setText("逾期");
+                        binding.loanType.setTextColor(getResources().getColor(R.color.red));
+                        binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
+                        binding.btnNextstep.setVisibility(View.VISIBLE);
+                        binding.loanWarning.setVisibility(View.VISIBLE);
+                        binding.loanWarning.setText("贷款已逾期，请立即还款并支付逾期利息，逾期利息利率以每日4.28%进行计算");
+
+                    }
+
+                    if (detail.getSettlementAccount() == null) {
+                        binding.settlementAccount.setText("--");
+                    } else {
+                        binding.settlementAccount.setText(detail.getSettlementAccount());
+                    }
+
+                    binding.overdueTime.setText(detail.getRepayTime());
                     binding.tvAmount.setText("Rs." + detail.getLoanAmount());
                     binding.paymentOrderNo.setText("Rs." + detail.getPaymentAmount());
 
@@ -109,7 +168,6 @@ public class BillDetails extends AppCompatActivity {
                     binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
 
                     binding.createTime.setText(String.valueOf( detail.getCreateTime()));
-                    binding.overdueTime.setText(detail.getRepayTime());
                 }
             }
             @Override
@@ -119,6 +177,24 @@ public class BillDetails extends AppCompatActivity {
         });
 
     }
-
-
+    public static long calculateDaysRemaining(String targetTimeStr) {
+        // 定义时间格式
+        DateTimeFormatter formatter = null;
+        // 解析目标时间
+        LocalDateTime targetTime = null;
+        // 获取当前时间
+        LocalDateTime now = null;
+        // 计算天数差
+        long daysRemaining = 0;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            targetTime = LocalDateTime.parse(targetTimeStr, formatter);
+            now = LocalDateTime.now();
+            daysRemaining = ChronoUnit.DAYS.between(now, targetTime);
+        }
+        return daysRemaining;
+    }
+    // status 0 1 8 放款中  联系客服
+    // 2 待还款
+    // 3
 }

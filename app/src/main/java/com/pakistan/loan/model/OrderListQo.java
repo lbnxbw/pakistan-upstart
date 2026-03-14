@@ -36,4 +36,5 @@ import lombok.NoArgsConstructor;
         private int overdueDay;
         private String settlementTime;
         private String repayTime;
+        private String settlementAccount;
     }

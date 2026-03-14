@@ -55,6 +55,7 @@
         android:layout_height="match_parent"
         >
         <TextView
+            android:id="@+id/loan_prompt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
@@ -64,6 +65,7 @@
             android:textSize="16sp" />
 
         <TextView
+            android:id="@+id/loan_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
@@ -75,7 +77,7 @@
             android:textColor="#ffffff"
             android:textSize="44sp" />
         <Button
-            android:id="@+id/login"
+            android:id="@+id/loan_type"
             android:layout_width="140dp"
             android:layout_height="36dp"
             android:background="@drawable/bill_btn0"
@@ -83,283 +85,320 @@
             android:paddingTop="0dp"
             android:paddingBottom="0dp"
             android:layout_marginTop="2dp"
-            android:textColor="#ffffff"
             android:elevation="0dp"
             android:textSize="14sp"
             android:stateListAnimator="@null"
             app:backgroundTint="@null" />
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
+            android:layout_height="490dp"
             android:layout_marginLeft="22dp"
-            android:layout_marginRight="22dp"
             android:layout_marginTop="35dp"
+            android:layout_marginRight="22dp"
             android:layout_marginBottom="38dp"
-            android:layout_height="470dp"
-            android:paddingTop="23dp"
-            android:padding="16dp"
             android:background="@drawable/ic_bill_details"
-            >
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:paddingTop="23dp">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="28dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="还款日期"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/overdue_time"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="01-06-2026"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="28dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="贷款金额"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/tvAmount"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="Rs.1000.00"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="40dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="放款金额"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/paymentOrderNo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="Rs.700.00"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="25dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="利息"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/tvInterest"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="Rs.0.00"
-                    android:textStyle="bold"
                     android:textColor="#B40134"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="25dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="税费"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/disbursement"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="Rs.300.00"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="25dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="还款金额"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/repayment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="Rs.1000.00"
-                    android:textStyle="bold"
                     android:textColor="#B40134"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="25dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="贷款账户"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/loanAccount"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="03128512085000"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="25dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="放款日期"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/create_time"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="---"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_horizontal"
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
-                >
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:text="还款账号"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView
-                    android:id=""
+                    android:id="@+id/settlement_account"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
                     android:layout_weight="3"
+                    android:gravity="end"
                     android:text="---"
-                    android:textStyle="bold"
                     android:textColor="#016839"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:layout_marginRight="15dp"
+                android:layout_marginTop="5dp"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+            <TextView
+                android:id="@+id/loan_warning"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="如提前还款，利率将根据实际天数计算，且年化最高利率不超过27%"
+                android:textColor="#B40134"
+                android:textSize="14sp" />
             </LinearLayout>
         </LinearLayout>
+
         <Button
+            android:visibility="gone"
             android:id="@+id/btn_nextstep"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@drawable/bill_btn1"
             android:backgroundTint="@null"
-            android:text="提交"
+            android:text="立即支付"
             android:layout_marginRight="22dp"
             android:layout_marginLeft="22dp"
             android:textColor="#016839"
