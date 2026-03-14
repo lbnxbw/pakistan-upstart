@@ -129,11 +129,11 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             tvLoanAmount.setText(loanAmountStr);
 
             // 2. 设置利息
-            String interestStr = String.format(Locale.getDefault(), "%.2f%%", order.getInterest());
+            String interestStr = String.format(Locale.getDefault(), "Rs.%.2f%", order.getInterest());
             tvInterest.setText(interestStr);
 
             // 3. 设置税费
-            String taxStr = String.format(Locale.getDefault(), "%.2f%%", order.getTax());
+            String taxStr = String.format(Locale.getDefault(), "Rs.%.2f%", order.getTax());
             tvTax.setText(taxStr);
 
             // 4. 设置还款金额

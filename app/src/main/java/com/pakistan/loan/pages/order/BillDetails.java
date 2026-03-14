@@ -103,8 +103,8 @@ public class BillDetails extends AppCompatActivity {
                     binding.tvAmount.setText("Rs." + detail.getLoanAmount());
                     binding.paymentOrderNo.setText("Rs." + detail.getPaymentAmount());
 
-                    binding.tvInterest.setText(detail.getInterest() + "%");
-                    binding.disbursement.setText(detail.getTax() + "%");
+                    binding.tvInterest.setText("Rs." + detail.getInterest());
+                    binding.disbursement.setText("Rs." + detail.getTax());
 
                     binding.repayment.setText("Rs." + detail.getSettlementAmount());
                     binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
