@@ -54,10 +54,12 @@ public class TabBar extends AppCompatActivity {
         textMy = findViewById(R.id.text_my);
     }
 
-    private void initFragments() {
+    public void initFragments() {
         homeFragment = new HomeFragment();
         orderFragment = new OrderFragment();
         myFragment = new MyFragment();
+
+
 
         FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
 
@@ -76,7 +78,7 @@ public class TabBar extends AppCompatActivity {
     }
 
     @SuppressLint("ResourceAsColor")
-    private void selectTab(int tabId) {
+    public void selectTab(int tabId) {
         Fragment target = null;
 
         if (tabId == R.id.tab_home) {
@@ -106,16 +108,20 @@ public class TabBar extends AppCompatActivity {
             textHome.setTextColor(Color.parseColor("#FF016839"));
             textHome.setTypeface(Typeface.DEFAULT_BOLD);
             iconHome.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
+            ((HomeFragment) homeFragment).getUserMoney();
+            ((HomeFragment) homeFragment).getUserInfo();
         } else if (tabId == R.id.tab_order) {
             iconOrder.setImageResource(R.drawable.ic_dd1);
             textOrder.setTextColor(Color.parseColor("#FF016839"));
             textOrder.setTypeface(Typeface.DEFAULT_BOLD);
             iconOrder.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
+            ((OrderFragment) orderFragment).getOrderList();
         } else if (tabId == R.id.tab_my) {
             iconMy.setImageResource(R.drawable.ic_wd1);
             textMy.setTextColor(Color.parseColor("#FF016839"));
             textMy.setTypeface(Typeface.DEFAULT_BOLD);
             iconMy.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
+            ((MyFragment) myFragment).onload();
         }
     }
 

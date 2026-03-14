@@ -146,7 +146,6 @@ public class HomeFragment extends Fragment {
         getUserInfo();
         return binding.getRoot();
     }
-
     /**
      * 加载保存的语言设置
      */
@@ -229,17 +228,14 @@ public class HomeFragment extends Fragment {
         // 显示在指定位置
         languagePopup.showAtLocation(anchorView, Gravity.NO_GRAVITY, x, y);
     }
-    private void getUserInfo() {
-        System.out.println("wwwwxxx");
+    public void getUserInfo() {
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     GetUserInfoData myInfo = response.body().getData();
                     PrefsUtil.saveUserInfo(getContext(),myInfo);
-                    System.out.println("wwwwxxx" + response.body().getData());
                 }
-                System.out.println("wwwwxxx111" + response.body());
             }
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
@@ -354,11 +350,7 @@ public class HomeFragment extends Fragment {
         requireActivity().recreate();
     }
 
-    private void getUserMoney() {
-        if(token == null || token.isEmpty()){
-            binding.tvQuotaMoney.setText("2000.00");
-            return;
-        }
+    public void getUserMoney() {
         apiService.userMoney().enqueue(new Callback<ResultData<UserMoneyData>>() {
             @Override
             public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {

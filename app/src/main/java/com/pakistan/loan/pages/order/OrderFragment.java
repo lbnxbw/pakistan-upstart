@@ -40,13 +40,6 @@ public class OrderFragment extends Fragment {
         adapter = new OrderAdapter(requireContext(), orderList);
         binding.list.setAdapter(adapter);
     }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        getOrderList();
-    }
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentOrderBinding.inflate(inflater, container, false);
@@ -62,7 +55,7 @@ public class OrderFragment extends Fragment {
         return binding.getRoot();
     }
 
-    private void getOrderList() {
+    public void getOrderList() {
         token = PrefsUtil.getToken(requireContext());
         if(token == null || token.isEmpty()){
             binding.NoOrders.setVisibility(View.VISIBLE);
@@ -78,6 +71,7 @@ public class OrderFragment extends Fragment {
                     } else {
                         binding.NoOrders.setVisibility(View.GONE);
                         List<OrderListQo> orderList = response.body().getData();
+                        System.out.println("orderListorderList" + orderList);
                         OrderAdapter indexRoomAdapter = new OrderAdapter(requireContext(), orderList);
                         binding.list.setLayoutManager(
                                 new GridLayoutManager(getContext(), 1)
