@@ -101,7 +101,7 @@ public class TabBar extends AppCompatActivity {
 
         float x = 2.5f;
         float y = 2.5f;
-        float top = -60f;
+        float top = -40f;
 
         if (tabId == R.id.tab_home) {
             iconHome.setImageResource(R.drawable.ic_sy1);

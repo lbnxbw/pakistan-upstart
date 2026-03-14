@@ -116,6 +116,9 @@ public class BillDetails extends AppCompatActivity {
                         binding.createTime.setText("--");
                     }
 
+                    // 0 1 8 放款中联系客服
+                    // 2 提前还款
+                    //
                 }
             }
             @Override
