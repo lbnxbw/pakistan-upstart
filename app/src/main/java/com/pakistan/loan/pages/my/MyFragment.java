@@ -42,9 +42,7 @@ public class MyFragment extends Fragment {
 
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
+    public void onload() {
         token = PrefsUtil.getToken(requireContext());
         if(token == null || token.isEmpty()){
             binding.loginOut.setText("登录");
@@ -53,7 +51,6 @@ public class MyFragment extends Fragment {
             binding.loginOut.setText("退出登录");
         }
     }
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -134,12 +131,12 @@ public class MyFragment extends Fragment {
                     .load(myInfo.getAvatar())
                     .placeholder(R.drawable.ic_default_photo)
                     .into(binding.memberImg);
-            binding.memberName.setText(myInfo.getRealName());
-            if (myInfo.getRealName().isEmpty()) {
-                binding.memberName.setText("UpStart");
+            if (myInfo.getRealName() != null) {
+                binding.memberName.setText(myInfo.getRealName());
             } else {
-                binding.memberEmail.setText(myInfo.getEmail());
+                binding.memberName.setText("UpStart");
             }
+            binding.memberEmail.setText(myInfo.getEmail());
 
         } else {
             apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {

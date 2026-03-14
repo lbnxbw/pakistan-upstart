@@ -150,11 +150,10 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             if (order.getPaymentTime() != null && !order.getPaymentTime().isEmpty()) {
                 tvRepaymentDate.setText(order.getPaymentTime());
             } else if (order.getOverdueTime() != null && !order.getOverdueTime().isEmpty()) {
-                tvRepaymentDate.setText(order.getOverdueTime());
+                tvRepaymentDate.setText(order.getRepayTime());
             } else {
                 tvRepaymentDate.setText("--");
             }
-
             // 6. 设置状态
             setupStatusDisplay(order);
 
@@ -233,7 +232,6 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
 
         private void setupRepayButton(OrderListQo order) {
             if (repayButton == null) return;
-
             // 只有特定状态显示还款按钮
             if (order.getStatus() == STATUS_APPROVED ||
                     order.getStatus() == STATUS_REPAYING ||
@@ -251,33 +249,5 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             }
         }
 
-        private String formatDate(String dateTimeStr) {
-            try {
-                // 尝试多种日期格式
-                String[] patterns = {
-                        "yyyy-MM-dd HH:mm:ss",
-                        "yyyy-MM-dd",
-                        "dd-MM-yyyy",
-                        "yyyy/MM/dd"
-                };
-
-                for (String pattern : patterns) {
-                    try {
-                        SimpleDateFormat originalFormat = new SimpleDateFormat(pattern, Locale.getDefault());
-                        Date date = originalFormat.parse(dateTimeStr);
-                        SimpleDateFormat targetFormat = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
-                        return targetFormat.format(date);
-                    } catch (Exception e) {
-                        // 继续尝试下一个格式
-                    }
-                }
-
-                // 如果都失败，返回原字符串的前10个字符
-                return dateTimeStr.length() > 10 ? dateTimeStr.substring(0, 10) : dateTimeStr;
-            } catch (Exception e) {
-                e.printStackTrace();
-                return dateTimeStr;
-            }
-        }
     }
 }
