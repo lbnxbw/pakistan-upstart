@@ -51,6 +51,7 @@ public class MyFragment extends Fragment {
             binding.loginOut.setText("退出登录");
         }
     }
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {

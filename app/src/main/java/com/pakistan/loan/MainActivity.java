@@ -1,23 +1,45 @@
 package com.pakistan.loan;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
 import android.os.Bundle;
 
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.databinding.ActivityMainBinding;
+import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
+import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 
 public class MainActivity extends AppCompatActivity {
     // 视图绑定
     ActivityMainBinding binding;
 
+    @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         RetrofitClient.createService(this);
         startActivity(new Intent(this, TabBar.class));
+        IntentFilter filter = new IntentFilter("com.pakistan.loan");
+        registerReceiver(logoutReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
     }
+
+    private final BroadcastReceiver logoutReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            PrefsUtil.clearLoginInfo(context);
+            MyToast.showCustom(context, "身份验证失败，请重新登录！");
+            Intent loginIntent = new Intent(context, LoginActivity.class);
+            loginIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(loginIntent);
+        }
+    };
 
 }

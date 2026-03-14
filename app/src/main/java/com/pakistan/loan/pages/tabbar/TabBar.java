@@ -1,6 +1,9 @@
 package com.pakistan.loan.pages.tabbar;
 
+import static androidx.core.content.ContentProviderCompat.requireContext;
+
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -16,9 +19,11 @@ import androidx.fragment.app.FragmentTransaction;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.pakistan.loan.R;
 import com.pakistan.loan.pages.home.HomeFragment;
+import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.order.OrderFragment;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 
 public class TabBar extends AppCompatActivity {
 
@@ -101,7 +106,7 @@ public class TabBar extends AppCompatActivity {
 
         float x = 2.5f;
         float y = 2.5f;
-        float top = -60f;
+        float top = -40f;
 
         if (tabId == R.id.tab_home) {
             iconHome.setImageResource(R.drawable.ic_sy1);
@@ -109,7 +114,11 @@ public class TabBar extends AppCompatActivity {
             textHome.setTypeface(Typeface.DEFAULT_BOLD);
             iconHome.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
             ((HomeFragment) homeFragment).getUserMoney();
-            ((HomeFragment) homeFragment).getUserInfo();
+
+            if( PrefsUtil.getToken(this) != null &&  !PrefsUtil.getToken(this).isEmpty()){
+                ((HomeFragment) homeFragment).getUserInfo();
+            }
+
         } else if (tabId == R.id.tab_order) {
             iconOrder.setImageResource(R.drawable.ic_dd1);
             textOrder.setTextColor(Color.parseColor("#FF016839"));
