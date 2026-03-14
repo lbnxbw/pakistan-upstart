@@ -14,6 +14,8 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
@@ -214,11 +216,12 @@ public class NumberLoans extends AppCompatActivity {
         Button btnConfirm = dialog.findViewById(R.id.btn_confirm);
 
         btnCancel.setOnClickListener(v -> dialog.dismiss());
+
         btnConfirm.setOnClickListener(v -> {
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
             dialog.dismiss();
             loadingDialog.show();
-            goApply();
+            new Handler(Looper.getMainLooper()).postDelayed(this::goApply, 500);
         });
 
         dialog.show();
@@ -250,8 +253,6 @@ public class NumberLoans extends AppCompatActivity {
 
     private void goApply() {
 
-        if (ClickUtils.isFastClick(1000)) return;
-
         int selectedId = binding.radioGroup.getCheckedRadioButtonId();
 
         if(selectedId == R.id.rb_easy){
@@ -271,8 +272,6 @@ public class NumberLoans extends AppCompatActivity {
             loadingDialog.dismiss();
             return;
         }
-
-        System.out.println("on---------自主调用");
 
         SkyTechDeviceLockManager.initAndGetDeviceTag(
                 this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
