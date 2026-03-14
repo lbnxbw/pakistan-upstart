@@ -99,7 +99,6 @@ public class BillDetails extends AppCompatActivity {
             public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
                 if (Common.isValidReq(response)) {
                     OrderListQo detail = response.body().getData();
-                    binding.overdueTime.setText(detail.getRepayTime());
                     binding.tvAmount.setText("Rs." + detail.getLoanAmount());
                     binding.paymentOrderNo.setText("Rs." + detail.getPaymentAmount());
 
@@ -110,6 +109,7 @@ public class BillDetails extends AppCompatActivity {
                     binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
 
                     binding.createTime.setText(String.valueOf( detail.getCreateTime()));
+                    binding.overdueTime.setText(detail.getRepayTime());
                 }
             }
             @Override

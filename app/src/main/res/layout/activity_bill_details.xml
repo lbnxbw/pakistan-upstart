@@ -320,7 +320,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="end"
                     android:layout_weight="3"
-                    android:text="---22"
+                    android:text="---"
                     android:textStyle="bold"
                     android:textColor="#016839"
                     android:textSize="15sp" />
@@ -342,6 +342,7 @@
                     android:textColor="#016839"
                     android:textSize="15sp" />
                 <TextView
+                    android:id=""
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:gravity="end"
