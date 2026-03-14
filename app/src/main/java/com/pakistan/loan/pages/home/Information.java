@@ -98,6 +98,7 @@ public class Information extends AppCompatActivity {
             MyToast.showCustom(this, "两次钱包账户不一致");
             return;
         }
+
         saveIDCardInfoQo CardInfo = saveIDCardInfoQo.builder()
                 .realName(nameInput)
                 .idCardFront(frontUrl)
@@ -106,20 +107,16 @@ public class Information extends AppCompatActivity {
                 .cnic(cnicInput)
                 .walletAccount(passInput)
                 .build();
-        System.out.println("qweqdq" + CardInfo);
-        System.out.println("qweqdq" + frontUrl);
-        System.out.println("qweqdq" + CardInfo);
+
         apiService.saveIDCardInfo(CardInfo).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response) && response.body() != null) {
                     Intent intents = new Intent(Information.this, NumberLoans.class);
                     MyToast.showCustom(Information.this, "提交成功");
-                    System.out.println("888888888z" + response.body());
                     startActivity(intents);
                 } else {
                     String errorMsg = response.body() != null ? response.body().getMsg() : "注册失败";
-                    System.out.println("888888888z" + errorMsg);
                     MyToast.showCustom(Information.this, errorMsg);
                 }
             }

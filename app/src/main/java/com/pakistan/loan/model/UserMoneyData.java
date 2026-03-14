@@ -9,9 +9,9 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class userMoneyData {
+public class UserMoneyData {
     private int id;
-    private double limitAmount;
+    private Integer limitAmount;
     private double keepPromises;
     private String productTerms;
     private String createTime;

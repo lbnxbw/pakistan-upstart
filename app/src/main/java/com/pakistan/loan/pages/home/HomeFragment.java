@@ -1,11 +1,9 @@
 package com.pakistan.loan.pages.home;
 
-import static androidx.core.app.ActivityCompat.finishAffinity;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.app.AlertDialog;
 import android.content.Intent;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -13,34 +11,21 @@ import android.os.Bundle;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
-import android.text.Html;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.FragmentHomeBinding;
-import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
-import com.pakistan.loan.model.LoginQo;
-import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.VersionData;
-import com.pakistan.loan.model.userMoneyData;
+import com.pakistan.loan.model.UserMoneyData;
 import com.pakistan.loan.pages.login.LoginActivity;
-import com.pakistan.loan.pages.login.ResetActivity;
-import com.pakistan.loan.pages.my.RepaymentStatus;
-import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
-import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.model.QuotaMoneyQo;
 
 import java.util.Collections;
@@ -60,11 +45,14 @@ public class HomeFragment extends Fragment {
         super.onCreate(savedInstanceState);
     }
 
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
+
+        getUserMoney();
+
         List<QuotaMoneyQo> list = Collections.emptyList();
+
         if (list == null || list.isEmpty()) {
             binding.layoutEmpty.setVisibility(View.VISIBLE);
             binding.layoutData.setVisibility(View.GONE);
@@ -72,6 +60,7 @@ public class HomeFragment extends Fragment {
             binding.layoutEmpty.setVisibility(View.GONE);
             binding.layoutData.setVisibility(View.VISIBLE);
         }
+
         Common.transparentStatusBar(requireActivity());
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -103,6 +92,7 @@ public class HomeFragment extends Fragment {
         binding.identity.setOnClickListener(v -> {
             getQuotaMoney();
         });
+
         /* 检查更新 */
         checkUpdates();
 
@@ -110,23 +100,23 @@ public class HomeFragment extends Fragment {
             Intent intent = new Intent(requireActivity(), LoginActivity.class);
             startActivity(intent);
         });
-        getUserMoney();
+
+
         return binding.getRoot();
     }
 
     private void getUserMoney() {
-        apiService.userMoney().enqueue(new Callback<ResultData<userMoneyData>>() {
+        apiService.userMoney().enqueue(new Callback<ResultData<UserMoneyData>>() {
             @Override
-            public void onResponse(Call<ResultData<userMoneyData>> call, Response<ResultData<userMoneyData>> response) {
+            public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
+                System.out.println("请求失败----" + response.body());
                 if(Common.isValidReq(response)){
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
-                } else {
-                    System.out.println("请求成功2" + response);
                 }
             }
             @Override
-            public void onFailure(Call<ResultData<userMoneyData>> call, Throwable t) {
-                System.out.println("请求失败");
+            public void onFailure(Call<ResultData<UserMoneyData>> call, Throwable t) {
+
             }
         });
 

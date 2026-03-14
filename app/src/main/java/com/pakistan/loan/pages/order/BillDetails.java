@@ -89,36 +89,36 @@ public class BillDetails extends AppCompatActivity {
 
     private void loadOrder() {
 //        String orderNo = getIntent().getStringExtra("orderNo");
-        apiService.orderDetail("2032021687314169857").enqueue(new Callback<ResultData<OrderDetailsQo>>() {
-
-            @Override
-            public void onResponse(Call<ResultData<OrderDetailsQo>> call, Response<ResultData<OrderDetailsQo>> response) {
-
-                if (Common.isValidReq(response)) {
-                    OrderDetailsQo detail = response.body().getData();
-
-                    binding.tvAmount.setText(String.valueOf("Rs." + detail.getLoanAmount()));
-
-                    binding.tvInterest.setText(String.valueOf("Rs." + detail.getInterest()));
-                    binding.disbursement.setText(String.valueOf("Rs." + detail.getTax()));
-                    binding.paymentOrderNo.setText(String.valueOf("Rs." + detail.getPaymentAmount()));
-                    binding.repayment.setText(String.valueOf("Rs." + detail.getSettlementAmount()));
-                    binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
-                    binding.createTime.setText(detail.getCreateTime());
+//        apiService.orderDetail("2032021687314169857").enqueue(new Callback<ResultData<OrderDetailsQo>>() {
 //
-//                    binding.tvCreateTime.setText(detail.getCreateTime());
-
-
-                    Log.d("11111", "data: " + detail.toString());
-                }
-
-            }
-
-            @Override
-            public void onFailure(Call<ResultData<OrderDetailsQo>> call, Throwable t) {
-
-            }
-        });
+//            @Override
+//            public void onResponse(Call<ResultData<OrderDetailsQo>> call, Response<ResultData<OrderDetailsQo>> response) {
+//
+//                if (Common.isValidReq(response)) {
+//                    OrderDetailsQo detail = response.body().getData();
+//
+//                    binding.tvAmount.setText(String.valueOf("Rs." + detail.getLoanAmount()));
+//
+//                    binding.tvInterest.setText(String.valueOf("Rs." + detail.getInterest()));
+//                    binding.disbursement.setText(String.valueOf("Rs." + detail.getTax()));
+//                    binding.paymentOrderNo.setText(String.valueOf("Rs." + detail.getPaymentAmount()));
+//                    binding.repayment.setText(String.valueOf("Rs." + detail.getSettlementAmount()));
+//                    binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
+//                    binding.createTime.setText(detail.getCreateTime());
+////
+////                    binding.tvCreateTime.setText(detail.getCreateTime());
+//
+//
+//                    Log.d("11111", "data: " + detail.toString());
+//                }
+//
+//            }
+//
+//            @Override
+//            public void onFailure(Call<ResultData<OrderDetailsQo>> call, Throwable t) {
+//
+//            }
+//        });
 
     }
 

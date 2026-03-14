@@ -69,35 +69,6 @@ public class OrderFragment extends Fragment {
 
     private void getOrderList() {
 
-        apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
-            @Override
-            public void onResponse(Call<ResultData<List<OrderListQo>>> call,
-                                   Response<ResultData<List<OrderListQo>>> response) {
-
-                if (response.body() != null) {
-
-                    List<OrderListQo> list = response.body().getData();
-                    System.out.println("qqqqq2wwww" + list);
-                    if (list == null || list.isEmpty()) {
-                        binding.NoOrders.setVisibility(View.VISIBLE);
-                        binding.list.setVisibility(View.GONE);
-                    } else {
-                        binding.NoOrders.setVisibility(View.GONE);
-                        binding.list.setVisibility(View.VISIBLE);
-//                        orderList.clear();
-//                        orderList.addAll(list);
-//                        adapter.notifyDataSetChanged();
-                    }
-                }
-            }
-
-            @Override
-            public void onFailure(Call<ResultData<List<OrderListQo>>> call, Throwable t) {
-
-                Log.e("OrderAPI", "error=" + t.getMessage());
-
-            }
-        });
     }
 
 

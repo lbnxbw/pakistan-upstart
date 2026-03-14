@@ -4,6 +4,7 @@ import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.LoginQo;
+import com.pakistan.loan.model.OrderResult;
 import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
@@ -15,7 +16,7 @@ import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.model.retrievePasswordQo;
 import com.pakistan.loan.model.saveIDCardInfoQo;
 import com.pakistan.loan.model.updatePasswordQo;
-import com.pakistan.loan.model.userMoneyData;
+import com.pakistan.loan.model.UserMoneyData;
 
 import java.util.List;
 
@@ -50,7 +51,7 @@ public interface ApiService {
     @POST("info/saveIDCardInfo")
     Call<ResultData<Object>> saveIDCardInfo(@Body saveIDCardInfoQo saveIDCardInfoQo);
     @POST("order/placeAnOrder")
-    Call<ResultData<Object>> placeAnOrder(@Body PlaceAnOrderQo placeAnOrder);
+    Call<ResultData<OrderResult>> placeAnOrder(@Body PlaceAnOrderQo placeAnOrder);
 
     @POST("info/updateInfo")
     Call<ResultData<Object>> updateInfo(@Body saveIDCardInfoQo saveIDCardInfoQo);
@@ -72,7 +73,7 @@ public interface ApiService {
     Call<ResultData<QuotaMoneyQo>> getQuotaMoney();
 
     @GET("home/money")
-    Call<ResultData<userMoneyData>> userMoney();
+    Call<ResultData<UserMoneyData>> userMoney();
 
     @GET("home/payChannel")
     Call<ResultData<List<payChannelData>>> payChannel();
