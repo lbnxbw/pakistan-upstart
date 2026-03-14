@@ -129,11 +129,11 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             tvLoanAmount.setText(loanAmountStr);
 
             // 2. 设置利息
-            String interestStr = String.format(Locale.getDefault(), "Rs.%.2f%", order.getInterest());
+            String interestStr = String.format(Locale.getDefault(), "Rs.%.2f", order.getInterest());
             tvInterest.setText(interestStr);
 
             // 3. 设置税费
-            String taxStr = String.format(Locale.getDefault(), "Rs.%.2f%", order.getTax());
+            String taxStr = String.format(Locale.getDefault(), "Rs.%.2f", order.getTax());
             tvTax.setText(taxStr);
 
             // 4. 设置还款金额
@@ -142,15 +142,15 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
 
             // 5. 设置日期
             if (order.getCreateTime() != null && !order.getCreateTime().isEmpty()) {
-                tvLoanDate.setText(formatDate(order.getCreateTime()));
+                tvLoanDate.setText(order.getCreateTime());
             } else {
                 tvLoanDate.setText("--");
             }
 
             if (order.getPaymentTime() != null && !order.getPaymentTime().isEmpty()) {
-                tvRepaymentDate.setText(formatDate(order.getPaymentTime()));
+                tvRepaymentDate.setText(order.getPaymentTime());
             } else if (order.getOverdueTime() != null && !order.getOverdueTime().isEmpty()) {
-                tvRepaymentDate.setText(formatDate(order.getOverdueTime()));
+                tvRepaymentDate.setText(order.getOverdueTime());
             } else {
                 tvRepaymentDate.setText("--");
             }
