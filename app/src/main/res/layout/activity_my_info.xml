@@ -24,9 +24,11 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/ic_return2_custom"
+            app:titleMarginStart="0dp"
+            app:contentInsetStartWithNavigation="0dp"
+            app:titleTextAppearance="@style/ToolbarTitleStyle"
             app:title="个人资料"
             app:titleTextColor="@color/white" />
-
         <LinearLayout
             android:visibility="gone"
             android:layout_width="match_parent"
@@ -74,7 +76,7 @@
                     android:layout_width="140dp"
                     android:layout_height="36dp"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/detailsbutton"
+                    android:background="@drawable/ic_small_back"
                     android:backgroundTint="@null"
                     android:paddingTop="0dp"
                     android:paddingBottom="0dp"
@@ -214,7 +216,7 @@
                         android:id="@+id/upload_positive"
                         android:layout_width="140dp"
                         android:layout_height="36dp"
-                        android:background="@drawable/detailsbutton"
+                        android:background="@drawable/ic_small_back"
                         android:backgroundTint="@null"
                         android:text="重新上传"
                         android:paddingTop="0dp"
@@ -249,7 +251,7 @@
                         android:id="@+id/upload_back"
                         android:layout_width="140dp"
                         android:layout_height="36dp"
-                        android:background="@drawable/detailsbutton"
+                        android:background="@drawable/ic_small_back"
                         android:backgroundTint="@null"
                         android:text="重新上传"
                         android:paddingTop="0dp"
@@ -284,7 +286,7 @@
                         android:id="@+id/upload_handheld"
                         android:layout_width="140dp"
                         android:layout_height="36dp"
-                        android:background="@drawable/detailsbutton"
+                        android:background="@drawable/ic_small_back"
                         android:backgroundTint="@null"
                         android:text="重新上传"
                         android:paddingTop="0dp"
@@ -302,11 +304,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="请确保您填写的钱包账户是Easypaisa或Jazzcash账户，否则将导致支付失败"
-                    android:textStyle="bold"
                     android:layout_marginLeft="16dp"
                     android:layout_marginRight="16dp"
                     android:textColor="#ff016839"
-                    android:textSize="16sp" />
+                    android:textSize="15sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

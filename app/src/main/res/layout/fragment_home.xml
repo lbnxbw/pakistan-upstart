@@ -19,13 +19,6 @@
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:layout_height="wrap_content">
-<!--        <TextView-->
-<!--            android:id="@+id/up_start"-->
-<!--            android:textColor="#FFFFFF"-->
-<!--            android:text="UpStart"-->
-<!--            android:textSize="30dp"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"/>-->
         <ImageView
             android:id="@+id/up_start"
             android:layout_width="110dp"
@@ -35,14 +28,27 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="0dp"/>
-        <TextView
-            android:id="@+id/zh"
+        <LinearLayout
+            android:id="@+id/zh_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="中文"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="15sp"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/zh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="中文"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="15sp"/>
+            <ImageView
+                android:id="@+id/zh_icon"
+                android:layout_marginLeft="5dp"
+                android:layout_width="10dp"
+                android:layout_height="6dp"
+                android:src="@drawable/ic_invertedtriangle_white"/>
+        </LinearLayout>
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -64,7 +70,7 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="280dp"
+                    android:layout_height="250dp"
                     android:layout_marginTop="-1dp"
                     android:background="@drawable/ic_home_back"
                     android:gravity="center_horizontal"
@@ -73,7 +79,6 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
                         android:text="100%在线贷款"
                         android:textColor="#ffffffff"
                         android:textSize="23sp"
@@ -108,7 +113,7 @@
             </RelativeLayout>
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_marginTop="-130dp"
+                android:layout_marginTop="-115dp"
                 android:layout_height="wrap_content">
 
                 <LinearLayout
@@ -131,7 +136,6 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="4dp"
                         android:paddingLeft="5dp"
                         android:text="灵活额度，快速审批！"
                         android:textColor="#ff016839"
@@ -149,11 +153,10 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="13.5dp"
+                        android:layout_marginBottom="8dp"
                         android:text="您可借款的最大金额"
                         android:textColor="#ff016839"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:textSize="16sp" />
 
                     <Button
                         android:id="@+id/identity"
@@ -174,8 +177,7 @@
                         android:layout_marginTop="4dp"
                         android:text="可自由选择贷款额度"
                         android:textColor="#ff016839"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:textSize="15sp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -405,11 +407,15 @@
                         <Button
                             android:layout_width="232dp"
                             android:layout_height="41dp"
-                            android:background="@drawable/detailsbutton"
+                            android:background="@drawable/ic_small_back"
                             android:text="查看详细账单"
                             android:textColor="#ffffff"
                             android:textSize="16sp"
                             android:textStyle="bold"
+                            android:paddingBottom="0dp"
+                            android:paddingTop="0dp"
+                            android:includeFontPadding="false"
+                            android:gravity="center"
                             app:backgroundTint="@null" />
                     </LinearLayout>
                 </LinearLayout>

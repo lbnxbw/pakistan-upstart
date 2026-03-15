@@ -59,20 +59,18 @@ public class OrderFragment extends Fragment {
     public void getOrderList() {
 
         indexRoomAdapter.clearData();
-
         token = PrefsUtil.getToken(requireContext());
-
         if(token == null || token.isEmpty()){
             binding.NoOrders.setVisibility(View.VISIBLE);
             return;
         }
-
         apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
             @Override
             public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
                 if (response.body() != null) {
                     List<OrderListQo> list = response.body().getData();
                     if (list == null || list.isEmpty()) {
+                        System.out.println("qqqqqqqqqqqq1");
                         binding.NoOrders.setVisibility(View.VISIBLE);
                     } else {
                         binding.NoOrders.setVisibility(View.GONE);

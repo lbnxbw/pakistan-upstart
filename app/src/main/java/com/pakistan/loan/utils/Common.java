@@ -133,6 +133,7 @@ public class Common {
         if (resourceId > 0) {
             result = context.getResources().getDimensionPixelSize(resourceId);
         }
+        System.out.println("resultresultresult" + result);
         return result;
     }
 

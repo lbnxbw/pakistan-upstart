@@ -142,6 +142,7 @@ public class TabBar extends AppCompatActivity {
                     .hide(activeFragment)
                     .show(homeFragment)
                     .commitAllowingStateLoss();
+            selectTab(R.id.tab_home);
             return;
         }
 
