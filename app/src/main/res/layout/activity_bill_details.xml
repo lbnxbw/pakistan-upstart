@@ -407,6 +407,7 @@
             android:layout_marginBottom="24dp"
             android:textStyle="bold"
             app:backgroundTint="@null" />
+
     </LinearLayout>
     </androidx.core.widget.NestedScrollView>
     </LinearLayout>

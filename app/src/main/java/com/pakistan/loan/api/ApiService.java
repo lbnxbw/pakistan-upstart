@@ -5,10 +5,12 @@ import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.OrderListQo;
+import com.pakistan.loan.model.PayResult;
 import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.CaptchaData;
+import com.pakistan.loan.model.RepayData;
 import com.pakistan.loan.model.UpdateAvatarQo;
 import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.model.feedbackSubmitQo;
@@ -90,5 +92,8 @@ public interface ApiService {
 
     @GET("order/getOrderDetails")
     Call<ResultData<OrderListQo>> getOrderDetails(@Query("orderNo") String orderNo);
+    @POST("order/repayment")
+    Call<ResultData<PayResult<RepayData>>> repayment(@Body PlaceAnOrderQo placeAnOrder);
+
 }
 
