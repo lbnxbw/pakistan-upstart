@@ -5,6 +5,9 @@ import static com.pakistan.loan.api.RetrofitClient.apiService;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
+
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -43,6 +46,7 @@ public class MyFragment extends Fragment {
         if(token != null && !token.isEmpty()){
             getInfo();
         }
+        onload();
     }
 
     @Override
@@ -116,9 +120,13 @@ public class MyFragment extends Fragment {
         binding.loginOut.setOnClickListener(view -> {
             if(token != null && !token.isEmpty()){
                 PrefsUtil.clearLoginInfo(requireContext());
-                binding.memberImg.setImageResource(R.drawable.ic_default_photo);
-                binding.memberName.setText("UpStart");
-                binding.memberEmail.setText("");
+                Handler handler = new Handler(Looper.getMainLooper());
+                handler.postDelayed(() -> {
+                    // 延时执行的代码
+                    binding.memberImg.setImageResource(R.drawable.ic_default_photo);
+                    binding.memberName.setText("UpStart");
+                    binding.memberEmail.setText("");
+                }, 1000);
                 MyToast.showCustom(requireContext(),"退出成功");
             }
             goLogin();

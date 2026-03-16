@@ -24,9 +24,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 app:navigationIcon="@drawable/ic_return2_custom"
+                app:titleMarginStart="0dp"
+                app:contentInsetStartWithNavigation="0dp"
+                app:titleTextAppearance="@style/ToolbarTitleStyle"
                 app:title="还款"
-                app:titleTextColor="@color/white"/>
-
+                app:titleTextColor="@color/white" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

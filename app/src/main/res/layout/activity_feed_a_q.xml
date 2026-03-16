@@ -24,9 +24,11 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/ic_return2_custom"
-            app:title="问题与建议"
+            app:titleMarginStart="0dp"
+            app:contentInsetStartWithNavigation="0dp"
+            app:titleTextAppearance="@style/ToolbarTitleStyle"
+            app:title="常见问题解答"
             app:titleTextColor="@color/white" />
-
         <LinearLayout
             android:visibility="gone"
             android:layout_width="match_parent"

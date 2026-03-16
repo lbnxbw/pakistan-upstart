@@ -103,10 +103,12 @@ public class HomeFragment extends Fragment {
                         binding.topContent.setBackgroundResource(R.color.white);
                         binding.zh.setTextColor(getResources().getColor(R.color.colorPrimary));
                         binding.upStart.setImageResource(R.drawable.ic_logos_green);
+                        binding.zhIcon.setImageResource(R.drawable.ic_invertedtriangle);
                     } else {
                         binding.topContent.setBackgroundResource(R.color.colorPrimary);
                         binding.zh.setTextColor(getResources().getColor(R.color.white));
                         binding.upStart.setImageResource(R.drawable.ic_logos_white);
+                        binding.zhIcon.setImageResource(R.drawable.ic_invertedtriangle_white);
                     }
                 }
             });
@@ -129,13 +131,12 @@ public class HomeFragment extends Fragment {
         checkUpdates();
 
         // 修改这里：设置语言切换点击事件
-        binding.zh.setOnClickListener(view -> {
+        binding.zhBtn.setOnClickListener(view -> {
             showLanguagePopup(view);
         });
 
         // 加载保存的语言设置
         loadLanguageSetting();
-
         getUserMoney();
 
         if( PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
@@ -352,7 +353,11 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
                 if(Common.isValidReq(response)){
+                    System.out.println("ressss" + response.body().getData().getLimitAmount());
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
+                    binding.identity.setText("贷款进行中");
+                    binding.identity.setTextColor(0XFF016839);
+                    binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
                 }
             }
             @Override
@@ -360,6 +365,9 @@ public class HomeFragment extends Fragment {
                 System.out.println("请求失败");
             }
         });
+        if (binding != null  && binding.tvQuotaMoney.getText().toString().trim().isEmpty()) {
+            binding.tvQuotaMoney.setText("500");
+        }
     }
 
     private void getIsEditUserInfo() {

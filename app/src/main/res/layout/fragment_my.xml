@@ -298,7 +298,7 @@
             android:layout_width="200dp"
             android:layout_height="40dp"
             android:layout_marginBottom="50dp"
-            android:background="@drawable/detailsbutton"
+            android:background="@drawable/ic_small_back"
             android:backgroundTint="@null"
             android:text="退出登录"
             android:textColor="#ffffff"

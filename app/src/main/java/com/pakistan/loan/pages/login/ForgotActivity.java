@@ -90,7 +90,7 @@ public class ForgotActivity extends AppCompatActivity {
      * 初始化加载对话框
      */
     private void initLoadingDialog() {
-        loadingDialog = new LoadingDialog(this, "");
+//        loadingDialog = new LoadingDialog(this, "");
     }
 
     /**

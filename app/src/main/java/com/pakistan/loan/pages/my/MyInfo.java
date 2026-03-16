@@ -105,7 +105,7 @@ public class MyInfo extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         // 初始化加载对话框
-        loadingDialog = new LoadingDialog(this, "上传中...");
+//        loadingDialog = new LoadingDialog(this, "上传中...");
 
         Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);

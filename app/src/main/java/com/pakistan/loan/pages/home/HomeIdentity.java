@@ -89,7 +89,7 @@ public class HomeIdentity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         // 初始化加载对话框
-        loadingDialog = new LoadingDialog(this, "上传中...");
+//        loadingDialog = new LoadingDialog(this, "上传中...");
 
         // 设置状态栏
         setupStatusBar();

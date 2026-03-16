@@ -16,8 +16,10 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#016839"
-            app:navigationIcon="@drawable/ic_smallreturn"
+            app:navigationIcon="@drawable/ic_return2_custom"
+            app:titleMarginStart="0dp"
+            app:contentInsetStartWithNavigation="0dp"
+            app:titleTextAppearance="@style/ToolbarTitleStyle"
             app:title="申请贷款"
             app:titleTextColor="@color/white" />
 
@@ -582,16 +584,6 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
-                        <RadioButton
-                            android:id="@+id/rb_easy"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:buttonTint="#1C6B5A"
-                            android:checked="true"
-                            android:text=" Easypaisa"
-                            android:textColor="#1C6B5A"
-                            android:textSize="18sp" />
 
                         <RadioButton
                             android:id="@+id/rb_jazz"
@@ -599,7 +591,18 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:buttonTint="#1C6B5A"
-                            android:text=" Jazzcash"
+                            android:text="Jazzcash"
+                            android:checked="true"
+                            android:textColor="#1C6B5A"
+                            android:textSize="18sp" />
+
+                        <RadioButton
+                            android:id="@+id/rb_easy"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1C6B5A"
+                            android:text=" Easypaisa"
                             android:textColor="#1C6B5A"
                             android:textSize="18sp" />
                     </RadioGroup>

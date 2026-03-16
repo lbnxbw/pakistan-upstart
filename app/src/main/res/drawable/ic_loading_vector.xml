@@ -5,13 +5,11 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- 背景圆圈（灰色） -->
-<!--    <path-->
-<!--        android:fillColor="#FFFFFF"-->
-<!--        android:pathData="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2z M12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8z" />-->
-
-    <!-- 旋转的圆弧（用渐变实现动画效果） -->
+    <!-- 3/4 圆弧 (270度) - 从12点钟方向顺时针画270度到9点钟方向 -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M12,4C7.58,4 4,7.58 4,12h2c0,-3.31 2.69,-6 6,-6V4z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M12,2 A10,10 0 1,1 2,12" />
 </vector>

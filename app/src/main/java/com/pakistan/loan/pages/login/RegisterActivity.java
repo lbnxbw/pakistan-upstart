@@ -106,6 +106,7 @@ public class RegisterActivity extends AppCompatActivity {
         picasso = new Picasso.Builder(this)
                 .addRequestHandler(new Base64RequestHandler())
                 .build();
+//        loadingDialog.show();
     }
 
     /**
@@ -116,7 +117,6 @@ public class RegisterActivity extends AppCompatActivity {
         binding.ivAgreement.setOnClickListener(v ->
                 binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected())
         );
-
         // 发送邮箱验证码
         binding.btnSendCode.setOnClickListener(v -> {
             captchaCode = binding.numcodeInput.getText().toString().trim();

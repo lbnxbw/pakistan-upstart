@@ -89,7 +89,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
         binding = ActivityFeedbackSuggestionsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        loadingDialog = new LoadingDialog(this, "上传中...");
+//        loadingDialog = new LoadingDialog(this, "上传中...");
 
         initViews();
         setupStatusBar();
