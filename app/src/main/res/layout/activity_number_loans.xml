@@ -583,8 +583,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
-
-
                         <RadioButton
                             android:id="@+id/rb_jazz"
                             android:layout_width="0dp"
@@ -625,7 +623,7 @@
                     android:layout_height="wrap_content"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    android:text="按时还款是强制性的，否则我们将向巴基斯坦国家银行报告这将严重影响您的信用。您需要支付额外的罚息"
+                    android:text="青您项目阅读您的贷款产品，按时还款是必须的责任和义务否则将严重影响您的信用，并且导致您手机被锁定，您需要支付额外的罚息."
                     android:textColor="#ffffffff"
                     android:textSize="14sp" />
 

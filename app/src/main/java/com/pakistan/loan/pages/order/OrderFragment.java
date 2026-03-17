@@ -57,20 +57,20 @@ public class OrderFragment extends Fragment {
     }
 
     public void getOrderList() {
-
         indexRoomAdapter.clearData();
         token = PrefsUtil.getToken(requireContext());
         if(token == null || token.isEmpty()){
             binding.NoOrders.setVisibility(View.VISIBLE);
             return;
         }
+        boolean[] show = {true};
         apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
             @Override
             public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
+                show[0] = false;
                 if (response.body() != null) {
                     List<OrderListQo> list = response.body().getData();
                     if (list == null || list.isEmpty()) {
-                        System.out.println("qqqqqqqqqqqq1");
                         binding.NoOrders.setVisibility(View.VISIBLE);
                     } else {
                         binding.NoOrders.setVisibility(View.GONE);
@@ -102,6 +102,9 @@ public class OrderFragment extends Fragment {
 
             @Override
             public void onFailure(Call<ResultData<List<OrderListQo>>> call, Throwable t) {
+                show[0] = false;
+
+                binding.NoOrders.setVisibility(View.VISIBLE);
                 MyToast.showCustom(getContext(), "网络超时，请检查网络连接");
             }
         });

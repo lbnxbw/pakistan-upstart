@@ -147,11 +147,7 @@ public class MyFragment extends Fragment {
                     .load(myInfo.getAvatar())
                     .placeholder(R.drawable.ic_default_photo)
                     .into(binding.memberImg);
-            if (myInfo.getRealName() != null) {
-                binding.memberName.setText(myInfo.getRealName());
-            } else {
-                binding.memberName.setText("UpStart");
-            }
+            binding.memberName.setText(myInfo.getRealName() != null ? myInfo.getRealName() : "UpStart");
             binding.memberEmail.setText(myInfo.getEmail());
 
         } else {

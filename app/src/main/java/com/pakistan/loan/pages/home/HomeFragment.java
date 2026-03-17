@@ -353,11 +353,12 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
                 if(Common.isValidReq(response)){
-                    System.out.println("ressss" + response.body().getData().getLimitAmount());
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
-                    binding.identity.setText("贷款进行中");
-                    binding.identity.setTextColor(0XFF016839);
-                    binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
+                    if (response.body().getData().getLimitAmount() == 0) {
+                        binding.identity.setText("贷款进行中");
+                        binding.identity.setTextColor(0XFF016839);
+                        binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
+                    }
                 }
             }
             @Override

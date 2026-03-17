@@ -27,6 +27,9 @@ import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -37,7 +40,19 @@ public class Information extends AppCompatActivity {
     private String frontUrl;
     private String backUrl;
     private String handheldUrl;
-    private GetUserInfoData myInfo = null;
+    private List<String> easyList = new ArrayList<>();
+    private List<String> jazzList = new ArrayList<>();
+    private GetUserInfoData myInfo = new GetUserInfoData();
+
+    String nameInput;
+    String cnicInput;
+    String whatInput;
+    String easyInput1;
+    String easyInput2;
+    String easyInput3;
+    String jazzInput1;
+    String jazzInput2;
+    String jazzInput3;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -66,13 +81,63 @@ public class Information extends AppCompatActivity {
         binding.GoLoan.setOnClickListener(v -> {
             callRegisterApi();
         });
+        dataCreate();
     }
-
+    private void dataCreate() {
+        binding.easyAdd.setOnClickListener(view -> {
+            easyInput1 = binding.easyInput1.getText().toString().trim();
+            easyInput2 = binding.easyInput2.getText().toString().trim();
+            easyInput3 = binding.easyInput3.getText().toString().trim();
+            if (easyInput1.isEmpty()) {
+                return;
+            }
+            if (easyInput2.isEmpty()) {
+                binding.easy2.setVisibility(View.VISIBLE);
+            } else if (easyInput3.isEmpty()) {
+                binding.easy3.setVisibility(View.VISIBLE);
+            }
+        });
+        binding.easyBtn1.setOnClickListener(view -> {
+            binding.easy2.setVisibility(View.GONE);
+            binding.easyInput2.setText("");
+        });
+        binding.easyBtn2.setOnClickListener(view -> {
+            binding.easy3.setVisibility(View.GONE);
+            binding.easyInput3.setText("");
+        });
+        binding.jazzAdd.setOnClickListener(view -> {
+            jazzInput1 = binding.jazzInput1.getText().toString().trim();
+            jazzInput2 = binding.jazzInput2.getText().toString().trim();
+            jazzInput3 = binding.jazzInput3.getText().toString().trim();
+            if (jazzInput1.isEmpty()) {
+                return;
+            }
+            if (jazzInput2.isEmpty()) {
+                binding.jazz2.setVisibility(View.VISIBLE);
+            } else if (jazzInput3.isEmpty()) {
+                binding.jazz3.setVisibility(View.VISIBLE);
+            }
+        });
+        binding.jazzBtn1.setOnClickListener(view -> {
+            binding.jazz2.setVisibility(View.GONE);
+            binding.jazzInput2.setText("");
+        });
+        binding.jazzBtn2.setOnClickListener(view -> {
+            binding.jazz3.setVisibility(View.GONE);
+            binding.jazzInput3.setText("");
+        });
+    }
     private void callRegisterApi() {
-        String nameInput = binding.nameInput.getText().toString().trim();
-        String cnicInput = binding.cnicInput.getText().toString().trim();
-        String passInput = binding.passInput.getText().toString().trim();
-        String passtrueInput = binding.passtrueInput.getText().toString().trim();
+        nameInput = binding.nameInput.getText().toString().trim();
+        cnicInput = binding.cnicInput.getText().toString().trim();
+        whatInput = binding.whatInput.getText().toString().trim();
+        easyInput1 = binding.easyInput1.getText().toString().trim();
+        easyInput2 = binding.easyInput2.getText().toString().trim();
+        easyInput3 = binding.easyInput3.getText().toString().trim();
+        jazzInput1 = binding.jazzInput1.getText().toString().trim();
+        jazzInput2 = binding.jazzInput2.getText().toString().trim();
+        jazzInput3 = binding.jazzInput3.getText().toString().trim();
+
         if (nameInput.isEmpty()) {
             MyToast.showCustom(this, "请输入名称");
             return;
@@ -80,49 +145,71 @@ public class Information extends AppCompatActivity {
         if (cnicInput.isEmpty()) {
             MyToast.showCustom(this, "请输入CNIC");
             return;
-        }
-        if (cnicInput.length() != 13) {
+        }        if (cnicInput.length() != 13) {
             MyToast.showCustom(this, "CNIC格式错误");
             return;
         }
-        if (passInput.isEmpty()) {
-            MyToast.showCustom(this, "请输入钱包账户");
+        if (whatInput.isEmpty()) {
+            MyToast.showCustom(this, "请输入WhatsAPP账号");
             return;
         }
-        if (passInput.charAt(0) != '0') {
-            passInput = "0" + passInput;
-        }
-        if (!Validator.isValidPassword(passInput)) {
-            MyToast.showCustom(this, "钱包账户格式错误");
+        if (easyInput1.isEmpty() && jazzInput2.isEmpty() && jazzInput3.isEmpty() && jazzInput1.isEmpty() && easyInput2.isEmpty() && easyInput3.isEmpty()) {
+            MyToast.showCustom(this, "至少填写一个钱包账户");
             return;
         }
-        if (!passInput.equals(passtrueInput)) {
-            MyToast.showCustom(this, "两次钱包账户不一致");
-            return;
+        String[] easyInputs = {easyInput1, easyInput2, easyInput3};
+        String[] jazzInputs = {jazzInput1, jazzInput2, jazzInput3};
+        // Easypaisa
+        for (String input : easyInputs) {
+            if (input != null && !input.isEmpty()) {
+                if (input.charAt(0) != '0') {
+                    input = "0" + input;
+                }
+                if (!Validator.isValidPhone(input)) {
+                    MyToast.showCustom(this, "Easypaisa账户格式错误");
+                    return;
+                }
+                easyList.add(input);
+            }
         }
-
+        // Jazzcash
+        for (String input : jazzInputs) {
+            if (input != null && !input.isEmpty()) {
+                if (input.charAt(0) != '0') {
+                    input = "0" + input;
+                }
+                if (!Validator.isValidPhone(input)) {
+                    MyToast.showCustom(this, "Jazzcash账户格式错误");
+                    return;
+                }
+                jazzList.add(input);
+            }
+        }
         saveIDCardInfoQo CardInfo = saveIDCardInfoQo.builder()
                 .realName(nameInput)
                 .idCardFront(frontUrl)
                 .idCardReverse(backUrl)
                 .idCardHandheld(handheldUrl)
                 .cnic(cnicInput)
-                .walletAccount(passInput)
+                .whatsApp(whatInput)
+                .easypaisa(easyList)
+                .jazzcash(jazzList)
                 .build();
-
         apiService.saveIDCardInfo(CardInfo).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response) && response.body() != null) {
                     Intent intents = new Intent(Information.this, NumberLoans.class);
                     MyToast.showCustom(Information.this, "提交成功");
-                        // 修改字段值
+                    // 修改字段值
                     myInfo.setRealName(nameInput);
                     myInfo.setIdCardFront(frontUrl);
                     myInfo.setIdCardReverse(backUrl);
                     myInfo.setIdCardHandheld(handheldUrl);
+                    myInfo.setWhatsApp(whatInput);
                     myInfo.setCnic(cnicInput);
-                    myInfo.setWalletAccount(passtrueInput);
+                    myInfo.setEasypaisa(easyList);
+                    myInfo.setJazzcash(jazzList);
                     // 修改完成后，重新保存回 SharedPreferences
                     PrefsUtil.saveUserInfo(Information.this, myInfo);
                     startActivity(intents);
@@ -132,7 +219,6 @@ public class Information extends AppCompatActivity {
                     MyToast.showCustom(Information.this, errorMsg);
                 }
             }
-
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 MyToast.showCustom(Information.this, "网络超时，请检查网络连接");

@@ -133,14 +133,14 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             setupStatusDisplay(order);
 
             // 7. 设置逾期天数
-            if (order.getOverdueDay() > 0) {
-                tvOverdueDays.setVisibility(View.VISIBLE);
-                tvOverdueDays.setText("逾期 " + order.getOverdueDay() + " 天");
-                tvOverdueDays.setTextColor(0xFFFF0000);
-            } else {
-                tvOverdueDays.setVisibility(View.GONE);
-            }
-
+//            if (order.getOverdueDay() > 0) {
+//                tvOverdueDays.setVisibility(View.VISIBLE);
+//                tvOverdueDays.setText("逾期 " + order.getOverdueDay() + " 天");
+//                tvOverdueDays.setTextColor(0xFFFF0000);
+//            } else {
+//
+//            }
+            tvOverdueDays.setVisibility(View.GONE);
             // 8. 设置还款按钮
             setupRepayButton(order);
 
