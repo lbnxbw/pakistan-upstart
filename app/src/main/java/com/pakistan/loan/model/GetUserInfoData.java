@@ -1,5 +1,7 @@
 package com.pakistan.loan.model;
 
+import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -25,4 +27,9 @@ public class  GetUserInfoData {
     private String idCardHandheld; // 身份证3
     private String cnic; // 身份证
     private String walletAccount; // 钱包账户
+    private List<String> easypaisa;
+    private List<String> jazzcash;
+    private List<PUserWallet> easypaisaArr;
+    private List<PUserWallet> jazzcashArr;
+    private String whatsApp;
 }

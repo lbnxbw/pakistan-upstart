@@ -89,7 +89,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
         binding = ActivityFeedbackSuggestionsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-//        loadingDialog = new LoadingDialog(this, "上传中...");
+        loadingDialog = new LoadingDialog(this, "上传中...");
 
         initViews();
         setupStatusBar();
@@ -237,10 +237,6 @@ public class FeedbackSuggestions extends AppCompatActivity {
                         if (uploadedData.getUrls() != null) {
                             uploadedImageUrls = uploadedData.getUrls();
                             String urlsString = String.join(",", uploadedImageUrls);
-
-                            MyToast.showCustom(FeedbackSuggestions.this,
-                                    "上传成功" + uploadedImageUrls.size() + "张图片");
-
                             // 提交反馈
                             feedbackSubmit(urlsString);
                         }
@@ -278,10 +274,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
             submitBoolean = true;
             return;
         }
-
         loadingDialog.show();
-
-        System.out.println("wlllllllxw" + imageUrls);
         feedbackSubmitQo data = feedbackSubmitQo.builder()
                 .message(textarea)
                 .image(imageUrls)

@@ -154,7 +154,7 @@ public class BillDetails extends AppCompatActivity {
                             binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
                             binding.btnNextstep.setVisibility(View.VISIBLE);
                             binding.loanWarning.setVisibility(View.VISIBLE);
-                            binding.loanWarning.setText("贷款已于今日到期，24小时之内还款不会产生逾期利息，如未按时还款自行承担后果");
+                            binding.loanWarning.setText("贷款已于今日到期，24小时之内还款不会产生逾期利息，如未按时还款您的手机被锁定，自行承担后身");
                         } else {
                             binding.loanType.setText("剩余" + daysRemaining + "天");
                             binding.loanType.setTextColor(getResources().getColor(R.color.white));
@@ -176,7 +176,7 @@ public class BillDetails extends AppCompatActivity {
                         binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
                         binding.btnNextstep.setVisibility(View.VISIBLE);
                         binding.loanWarning.setVisibility(View.VISIBLE);
-                        binding.loanWarning.setText("贷款已逾期，请立即还款并支付逾期利息，逾期利息利率以每日4.28%进行计算");
+                        binding.loanWarning.setText("贷款已逾期，请立即还款并支付逾期利息");
 
                     }
 

@@ -100,7 +100,7 @@
                         android:hint="请详细描述您遇到的问题，以便我们快速解决。..."
                         android:inputType="textMultiLine"
                         android:lineSpacingExtra="4dp"
-                        android:maxHeight="200dp"
+                        android:maxHeight="240dp"
                         android:minHeight="120dp"
                         android:paddingTop="23dp"
                         android:padding="14dp"
