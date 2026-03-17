@@ -117,16 +117,15 @@ public class Information extends AppCompatActivity {
                     Intent intents = new Intent(Information.this, NumberLoans.class);
                     MyToast.showCustom(Information.this, "提交成功");
                         // 修改字段值
-//                    闪退
-//                    myInfo.setRealName(nameInput);
-//                    myInfo.setIdCardFront(frontUrl);
-//                    myInfo.setIdCardReverse(backUrl);
-//                    myInfo.setIdCardHandheld(handheldUrl);
-//                    myInfo.setCnic(cnicInput);
-//                    myInfo.setWalletAccount(passtrueInput);
-//                    // 修改完成后，重新保存回 SharedPreferences
-//                    PrefsUtil.saveUserInfo(Information.this, myInfo);
-//                    startActivity(intents);
+                    myInfo.setRealName(nameInput);
+                    myInfo.setIdCardFront(frontUrl);
+                    myInfo.setIdCardReverse(backUrl);
+                    myInfo.setIdCardHandheld(handheldUrl);
+                    myInfo.setCnic(cnicInput);
+                    myInfo.setWalletAccount(passtrueInput);
+                    // 修改完成后，重新保存回 SharedPreferences
+                    PrefsUtil.saveUserInfo(Information.this, myInfo);
+                    startActivity(intents);
 
                 } else {
                     String errorMsg = response.body() != null ? response.body().getMsg() : "注册失败";
