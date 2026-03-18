@@ -37,6 +37,7 @@ import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.pages.home.NumberLoans;
+import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -69,6 +70,7 @@ public class LoginActivity extends AppCompatActivity {
                 binding.topContent.getPaddingBottom()
         );
 
+        homeFragment = new HomeFragment();
         //去注册
         binding.btnRegister.setOnClickListener(view -> {
             Intent intent = new Intent(binding.btnRegister.getContext(), RegisterActivity.class);
@@ -162,8 +164,15 @@ public class LoginActivity extends AppCompatActivity {
                     if(Common.isValidReq(response)){
                         LoginToken loginToken = response.body().getData();
                         PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
-
+                        // 掉一下 首页的 钱数
+//                        ((HomeFragment) homeFragment).getUserMoney();
+                        // 掉一下 首页的 个人数据
+//                        ((HomeFragment) homeFragment).getUserInfo();
                         MyToast.showCustom(LoginActivity.this, "登录成功");
+                        Intent intent = new Intent(LoginActivity.this, TabBar.class);
+                        intent.putExtra("selected_tab", R.id.tab_home);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
                         finish();
                     } else {
                         MyToast.showCustom(getBaseContext(), response.body().getMsg());

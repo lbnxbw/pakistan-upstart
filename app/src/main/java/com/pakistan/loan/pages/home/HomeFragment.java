@@ -43,12 +43,16 @@ import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.model.OrderListQo;
+import com.pakistan.loan.model.PayResult;
 import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.model.UserMoneyData;
+import com.pakistan.loan.model.getRePayMoneyQo;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.login.ResetActivity;
 import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.my.RepaymentStatus;
+import com.pakistan.loan.pages.order.BillDetails;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
@@ -75,6 +79,9 @@ public class HomeFragment extends Fragment {
     private static final String PREFS_NAME = "settings";
     private static final String KEY_LANGUAGE = "language";
 
+    private int status = -1;
+
+    private String orderId = null;
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -127,6 +134,10 @@ public class HomeFragment extends Fragment {
             getIsEditUserInfo();
         });
 
+        //点击订单详情
+        binding.goLoanInfo.setOnClickListener(view -> {
+            goLoanInfo();
+        });
         /* 检查更新 */
         checkUpdates();
 
@@ -138,6 +149,7 @@ public class HomeFragment extends Fragment {
         // 加载保存的语言设置
         loadLanguageSetting();
         getUserMoney();
+        getRePayMoney();
 
         if( PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
           getUserInfo();
@@ -232,7 +244,7 @@ public class HomeFragment extends Fragment {
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     GetUserInfoData myInfo = response.body().getData();
-                    PrefsUtil.saveUserInfo(getContext(),myInfo);
+                    PrefsUtil.saveUserInfo(requireContext(),myInfo);
                 }
             }
             @Override
@@ -347,18 +359,69 @@ public class HomeFragment extends Fragment {
         // 重启当前 Activity 以应用语言变化
         requireActivity().recreate();
     }
+    public void getRePayMoney() {
+        apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
+            @Override
+            public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
+                if(Common.isValidReq(response)){
+                    if (response.body().getData() != null) {
+                        OrderListQo data = response.body().getData();
+                        orderId = data.getId();
+                        binding.layoutEmpty.setVisibility(View.GONE);
+                        binding.repaymentAmount.setText(String.valueOf(data.getAmountDue()));
+                        binding.repaymentDate.setText(data.getRepayTime());
+                        binding.layoutData.setVisibility(View.VISIBLE);
 
+                        if (data.getStatus() == 7) {
+                            binding.repaymentAmount.setTextColor(0xFFB40134);
+                            binding.repaymentCuerrny.setTextColor(0xFFB40134);
+                            binding.repaymentDate.setText("当前贷款已逾期请尽快还款");
+                            binding.repaymentDate.setTextColor(0xFFB40134);
+                            binding.repaymentDatetext.setVisibility(View.GONE);
+                        }
+                    } else {
+                        orderId = null;
+                        binding.layoutEmpty.setVisibility(View.VISIBLE);
+                        binding.layoutData.setVisibility(View.GONE);
+                    }
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<OrderListQo>> call, Throwable t) {
+                System.out.println("请求失败");
+            }
+        });
+    }
+    private void goLoanInfo () {
+        System.out.println("zzzzz" +  orderId);
+        if (orderId != null) {
+            Intent intent = new Intent(getContext(), BillDetails.class);
+            intent.putExtra("order_no", String.valueOf(orderId));
+            startActivity(intent);
+        }
+    }
     public void getUserMoney() {
         apiService.userMoney().enqueue(new Callback<ResultData<UserMoneyData>>() {
             @Override
             public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
                 if(Common.isValidReq(response)){
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
-                    if (response.body().getData().getLimitAmount() == 0) {
-                        binding.identity.setText("贷款进行中");
+                    status = response.body().getData().getStatus();
+                    System.out.println("statusstatus" + status);
+                    if (status == 0) {
+                        binding.identity.setText("未开放");
                         binding.identity.setTextColor(0XFF016839);
                         binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
+                    } else if (status == 2) {
+                        binding.identity.setText("贷款中");
+                        binding.identity.setTextColor(0XFF016839);
+                        binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
+                    } else {
+                        binding.identity.setText("申请贷款");
+                        binding.identity.setTextColor(0XFFFFFFFF);
+                        binding.identity.setBackgroundResource(R.drawable.detailsbutton);
                     }
+                    binding.identity.setVisibility(View.VISIBLE);
                 }
             }
             @Override
@@ -371,7 +434,7 @@ public class HomeFragment extends Fragment {
         }
     }
 
-    private void getIsEditUserInfo() {
+    public void getIsEditUserInfo() {
         token = PrefsUtil.getToken(requireContext());
         if(token == null || token.isEmpty()){
             Intent intent = new Intent(requireActivity(), LoginActivity.class);
@@ -382,6 +445,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
                 if(Common.isValidReq(response)){
+                    if (status != 1) return;
                     if (response.body().getData().getStatus() == 1) {
                         Intent intent = new Intent(requireActivity(), NumberLoans.class);
                         startActivity(intent);

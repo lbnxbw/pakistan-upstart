@@ -27,7 +27,6 @@
             app:navigationIcon="@drawable/ic_return_custom"
             app:title=""
             app:titleCentered="true"
-            android:background="#000"
             app:titleTextColor="@color/white" />
 
         <RelativeLayout
@@ -95,7 +94,7 @@
                     android:hint="邮箱ID"
                     android:inputType="text"
                     android:padding="15dp"
-                    android:text="nl17633195905@163.com"
+                    android:text=""
                     android:textColor="#ff016839"
                     android:textColorHint="#888888"
                     android:textSize="16sp" />
@@ -117,7 +116,7 @@
                         android:inputType="textPassword"
                         android:minEms="8"
                         android:padding="15dp"
-                        android:text="Aa123456"
+                        android:text=""
                         android:textColor="#ff016839"
                         android:textSize="16sp" />
 

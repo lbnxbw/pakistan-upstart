@@ -90,7 +90,7 @@
                 android:layout_marginTop="10dp"/>
 
             <EditText
-                android:text="LBN13020314079@163.COM"
+                android:text=""
                 android:id="@+id/text_input"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"

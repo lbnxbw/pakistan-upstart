@@ -17,6 +17,7 @@ import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityForgotBinding;
 import com.pakistan.loan.model.CaptchaData;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
@@ -37,7 +38,7 @@ public class ForgotActivity extends AppCompatActivity {
     private CountDownTimer countDownTimer;
     private String captchaCode;  // 验证码输入值
     private String captchaUuid;   // 验证码UUID
-    private LoadingDialog loadingDialog;
+    private DialogOrbitLoading loadingDialog;
     private Picasso picasso;
 
     private static final long COUNT_DOWN_TOTAL = 60000; // 60秒
@@ -91,6 +92,7 @@ public class ForgotActivity extends AppCompatActivity {
      */
     private void initLoadingDialog() {
 //        loadingDialog = new LoadingDialog(this, "");
+        loadingDialog = new DialogOrbitLoading(this);
     }
 
     /**
@@ -245,13 +247,12 @@ public class ForgotActivity extends AppCompatActivity {
             return;
         }
 
-//        loadingDialog.show();
-
+        loadingDialog.show();
+        System.out.println("emailemail" + email);
         apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-//                loadingDialog.dismiss();
-
+                loadingDialog.dismiss();
                 if (Common.isValidReq(response)) {
                     startCountDown();
                     MyToast.showCustom(ForgotActivity.this, "验证码已发送");
@@ -268,7 +269,7 @@ public class ForgotActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-//                loadingDialog.dismiss();
+                loadingDialog.dismiss();
                 MyToast.showCustom(ForgotActivity.this, "网络超时，请稍后重试");
             }
         });

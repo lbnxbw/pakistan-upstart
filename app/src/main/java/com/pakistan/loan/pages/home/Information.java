@@ -211,6 +211,7 @@ public class Information extends AppCompatActivity {
                     myInfo.setEasypaisa(easyList);
                     myInfo.setJazzcash(jazzList);
                     // 修改完成后，重新保存回 SharedPreferences
+                    System.out.println("SSSSZZZ" + myInfo);
                     PrefsUtil.saveUserInfo(Information.this, myInfo);
                     startActivity(intents);
 

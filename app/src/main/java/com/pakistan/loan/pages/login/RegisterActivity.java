@@ -9,6 +9,9 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -27,6 +30,7 @@ import com.pakistan.loan.databinding.ActivityRegisterBinding;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.RegisterQo;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.ClickUtils;
@@ -34,6 +38,7 @@ import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
 import com.squareup.picasso.Picasso;
 
@@ -47,7 +52,7 @@ public class RegisterActivity extends AppCompatActivity {
     private CountDownTimer countDownTimer;
     private String captchaCode;      // 图形验证码输入值
     private String captchaUuid;      // 图形验证码UUID
-    private LoadingDialog loadingDialog;
+    DialogOrbitLoading loadingDialog;
     private Picasso picasso;
 
     private static final long COUNT_DOWN_TOTAL = 60000; // 60秒
@@ -102,7 +107,8 @@ public class RegisterActivity extends AppCompatActivity {
      * 初始化组件
      */
     private void initComponents() {
-        loadingDialog = new LoadingDialog(this, "");
+        loadingDialog = new DialogOrbitLoading(this);
+//        loadingDialog = new LoadingDialog(this, "");
         picasso = new Picasso.Builder(this)
                 .addRequestHandler(new Base64RequestHandler())
                 .build();
@@ -140,6 +146,78 @@ public class RegisterActivity extends AppCompatActivity {
                 performRegistration();
             }
         });
+        // 返回登录
+        binding.btnRegister.setOnClickListener(view -> {
+            finish();
+        });
+        //密码框输入事件
+        binding.passInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                // 输入前
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // 输入中
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                // 输入完成后实时验证
+                String password = s.toString().trim();
+                if (password != null && !password.isEmpty() && !Validator.isValidPassword(password)) {
+                    binding.tvPasswordError.setText("密码必须包含大小写字母和数字，长度6-20位");
+                    binding.tvPasswordError.setVisibility(View.VISIBLE);
+                }
+                if (password != null && !password.isEmpty() && Validator.isValidPassword(password)) {
+                    binding.tvPasswordError.setVisibility(View.GONE);
+                }
+            }
+        });
+        //密码框输入事件
+        binding.passtrueInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                // 输入前
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // 输入中
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                // 输入完成后实时验证
+                String password = s.toString().trim();
+                if (password != null && !password.isEmpty() && !password.equals(binding.passInput.getText().toString().trim())) {
+                    binding.tvPasswordError1.setText("两次密码不一致!");
+                    binding.tvPasswordError1.setVisibility(View.VISIBLE);
+                }
+                if (password != null && !password.isEmpty() && password.equals(binding.passInput.getText().toString().trim())) {
+                    binding.tvPasswordError1.setVisibility(View.GONE);
+                }
+            }
+        });
+        // 密码小眼睛
+        binding.loadEyesBox.setOnClickListener(v -> {
+            // 切换选中状态，图片会自动改变
+            binding.loadEyes.setSelected(!binding.loadEyes.isSelected());
+            if (binding.loadEyes.isSelected()) {
+                binding.passInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            } else {
+                binding.passInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            }
+        });
+        // 重复密码小眼睛
+        binding.loadEyesBox1.setOnClickListener(v -> {
+            // 切换选中状态，图片会自动改变
+            binding.loadEyes1.setSelected(!binding.loadEyes1.isSelected());
+            if (binding.loadEyes1.isSelected()) {
+                binding.passtrueInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            } else {
+                binding.passtrueInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            }
+        });
     }
 
     /**
@@ -158,7 +236,7 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         if (!Validator.isValidPassword(password)) {
-            MyToast.showCustom(this, "密码必须包含字母和数字，长度6-20位");
+            MyToast.showCustom(this, "密码必须包含大小写字母和数字，长度6-20位");
             return;
         }
 
@@ -198,15 +276,12 @@ public class RegisterActivity extends AppCompatActivity {
                 .appId(appId)
                 .code(code)
                 .build();
-
-//        loadingDialog.show();
-
         apiService.register(registerData).enqueue(new Callback<ResultData<LoginToken>>() {
             @Override
             public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
-//                loadingDialog.dismiss();
-
                 if (Common.isValidReq(response) && response.body() != null) {
+                    LoginToken loginToken = response.body().getData();
+                    PrefsUtil.saveLoginInfo(RegisterActivity.this,loginToken.getToken());
                     handleRegisterSuccess();
                 } else {
                     String errorMsg = response.body() != null ?
@@ -217,7 +292,6 @@ public class RegisterActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-//                loadingDialog.dismiss();
                 MyToast.showCustom(RegisterActivity.this, "网络超时，请检查网络连接");
             }
         });
@@ -228,8 +302,10 @@ public class RegisterActivity extends AppCompatActivity {
      */
     private void handleRegisterSuccess() {
         MyToast.showCustom(this, "注册成功");
+
         Intent intent = new Intent(this, TabBar.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.putExtra("selected_tab", R.id.tab_home);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
@@ -341,14 +417,11 @@ public class RegisterActivity extends AppCompatActivity {
             MyToast.showCustom(this, "邮箱格式不正确");
             return;
         }
-
-//        loadingDialog.show();
-
+        loadingDialog.show();
         apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-//                loadingDialog.dismiss();
-
+                loadingDialog.dismiss();
                 if (Common.isValidReq(response)) {
                     startCountDown();
                     MyToast.showCustom(RegisterActivity.this, "验证码已发送");
@@ -356,7 +429,6 @@ public class RegisterActivity extends AppCompatActivity {
                     String errorMsg = response.body() != null ?
                             response.body().getMsg() : "发送失败";
                     MyToast.showCustom(RegisterActivity.this, errorMsg);
-
                     // 验证码错误时刷新图形验证码
                     if (isCaptchaError(errorMsg)) {
                         fetchCaptchaImage();
@@ -366,7 +438,7 @@ public class RegisterActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-//                loadingDialog.dismiss();
+                loadingDialog.dismiss();
                 MyToast.showCustom(RegisterActivity.this, "网络超时，请稍后重试");
             }
         });

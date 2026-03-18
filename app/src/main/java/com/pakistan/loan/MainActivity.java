@@ -35,10 +35,10 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public void onReceive(Context context, Intent intent) {
             PrefsUtil.clearLoginInfo(context);
-            MyToast.showCustom(context, "身份验证失败，请重新登录！");
-            Intent loginIntent = new Intent(context, LoginActivity.class);
-            loginIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(loginIntent);
+//            MyToast.showCustom(context, "身份验证失败，请重新登录！");
+//            Intent loginIntent = new Intent(context, LoginActivity.class);
+//            loginIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+//            startActivity(loginIntent);
         }
     };
 

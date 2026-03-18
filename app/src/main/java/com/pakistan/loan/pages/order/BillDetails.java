@@ -30,6 +30,8 @@ import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.model.PayResult;
 import com.pakistan.loan.model.PlaceAnOrderQo;
 import com.pakistan.loan.model.RepayData;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.my.Repayment;
 import com.pakistan.loan.utils.Common;
 
 import retrofit2.Call;
@@ -40,13 +42,17 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.model.OrderDetailsQo;
 import com.pakistan.loan.utils.MyToast;
 
+import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class BillDetails extends AppCompatActivity {
     private ActivityBillDetailsBinding binding;
-
+    DialogOrbitLoading loadingDialog;
     OrderListQo detail = new OrderListQo();
 
     @Override
@@ -57,7 +63,7 @@ public class BillDetails extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         Common.transparentStatusBar(this);
-
+        loadingDialog = new DialogOrbitLoading(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
 
         binding.topContent.setPadding(
@@ -66,9 +72,9 @@ public class BillDetails extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-        binding.btnNextstep.setOnClickListener(view -> {
-            showUnfollowDialog();
-        });
+//        binding.btnNextstep.setOnClickListener(view -> {
+//            showUnfollowDialog();
+//        });
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
@@ -76,28 +82,26 @@ public class BillDetails extends AppCompatActivity {
         binding.btnNextstep.setOnClickListener(view -> {
             PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
             placeAnOrderQo.setOrderNo(detail.getId());
+            loadingDialog.show();
             apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
                 @Override
                 public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
-//                    if(Common.isValidReq(response)){
-//                        RepayData data = response.body().getData().getData();
-//                        System.out.println("1--------" + data);
-//                        Intent intent = new Intent(Intent.ACTION_VIEW);
-//                        intent.setData(Uri.parse(data.getOrder_data()));
-//                        startActivity(intent);
-//                    }else {
-//                        MyToast.showCustom(BillDetails.this, response.body().getMsg());
-//                    }
-                    System.out.println("response.body()-------"+response.body());
+                    loadingDialog.dismiss();
+                    if (Common.isValidReq(response)) {
+                        RepayData data = response.body().getData().getData();
+                        Intent intent = new Intent(Intent.ACTION_VIEW);
+                        intent.setData(Uri.parse(data.getOrder_data()));
+                        startActivity(intent);
+                    } else {
+                        MyToast.showCustom(BillDetails.this, "系统维护，稍后再试");
+                    }
                 }
-
                 @Override
                 public void onFailure(Call<ResultData<PayResult<RepayData>>> call, Throwable t) {
-
+                    loadingDialog.dismiss();
                 }
             });
         });
-
         loadOrder();
     }
 
@@ -151,8 +155,8 @@ public class BillDetails extends AppCompatActivity {
                         binding.loanType.setBackgroundResource(R.drawable.bill_btn0);
                         binding.btnNextstep.setVisibility(View.GONE);
                     } else if (detail.getStatus() == 2) {
-                        binding.loanPrompt.setText("贷款金额");
-                        binding.loanTitle.setText("Rs." + detail.getLoanAmount());
+                        binding.loanPrompt.setText("还款金额");
+                        binding.loanTitle.setText("Rs." + detail.getAmountDue());
                         long daysRemaining = calculateDaysRemaining(detail.getRepayTime());
                         if (daysRemaining == 0) {
                             binding.loanType.setText("今日到期");
@@ -168,15 +172,15 @@ public class BillDetails extends AppCompatActivity {
                             binding.btnNextstep.setVisibility(View.VISIBLE);
                         }
                     } else if (detail.getStatus() == 3 || detail.getStatus() == 4 || detail.getStatus() == 5 || detail.getStatus() == 6) {
-                        binding.loanPrompt.setText("贷款金额");
-                        binding.loanTitle.setText("Rs." + detail.getLoanAmount());
+                        binding.loanPrompt.setText("还款金额");
+                        binding.loanTitle.setText("Rs." + detail.getAmountDue());
                         binding.loanType.setText("已结清");
                         binding.loanType.setTextColor(getResources().getColor(R.color.white));
                         binding.loanType.setBackgroundResource(R.drawable.bill_btn0);
                         binding.btnNextstep.setVisibility(View.GONE);
                     } else if (detail.getStatus() == 7) {
-                        binding.loanPrompt.setText("贷款金额");
-                        binding.loanTitle.setText("Rs." + detail.getLoanAmount());
+                        binding.loanPrompt.setText("还款金额");
+                        binding.loanTitle.setText("Rs." + detail.getAmountDue());
                         binding.loanType.setText("逾期");
                         binding.loanType.setTextColor(getResources().getColor(R.color.red));
                         binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
@@ -185,12 +189,11 @@ public class BillDetails extends AppCompatActivity {
                         binding.loanWarning.setText("贷款已逾期，请立即还款并支付逾期利息");
 
                     }
-
-                    if (detail.getSettlementAccount() == null) {
-                        binding.settlementAccount.setText("--");
-                    } else {
-                        binding.settlementAccount.setText(detail.getSettlementAccount());
-                    }
+//                    if (detail.getSettlementAccount() == null) {
+//                        binding.settlementAccount.setText("--");
+//                    } else {
+//                        binding.settlementAccount.setText(detail.getSettlementAccount());
+//                    }
 
                     binding.overdueTime.setText(detail.getRepayTime());
                     binding.tvAmount.setText("Rs." + detail.getLoanAmount());
@@ -199,10 +202,28 @@ public class BillDetails extends AppCompatActivity {
                     binding.tvInterest.setText("Rs." + detail.getInterest());
                     binding.disbursement.setText("Rs." + detail.getTax());
 
-                    binding.repayment.setText("Rs." + detail.getSettlementAmount());
+                    //贷款金额
+//                    binding.repayment.setText("Rs." + detail.getLoanAmount());
                     binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
 
                     binding.createTime.setText(String.valueOf( detail.getCreateTime()));
+
+                    if (detail.getStatus() == 4 || detail.getStatus() == 5 || detail.getStatus() == 6 || detail.getStatus() == 7) {
+                        binding.dueMoney.setVisibility(View.VISIBLE);
+                        binding.dueInterest.setVisibility(View.VISIBLE);
+                        binding.dueDay.setVisibility(View.VISIBLE);
+                        binding.dueDayTime.setVisibility(View.VISIBLE);
+                        String dueInterestStr = String.format(Locale.getDefault(), "%.2f%%", detail.getOverdueInterest() * 10000 / 100);
+                        binding.tvDueInterest.setText(dueInterestStr);
+                        binding.tvDueDay.setText(detail.getOverdueDay() + "天");
+                        if (!(detail.getStatus() == 4 || detail.getStatus() == 5 || detail.getStatus() == 6)) {
+                            binding.dueNext.setVisibility(View.VISIBLE);
+                            binding.tvDueNext.setText(addTwoDaysToRepayTime(detail.getRepayTime(),Integer.parseInt(detail.getOverdueDay()) + 1));
+                        }
+                        String dueMoneyStr = String.format(Locale.getDefault(), "%.2f", (detail.getAmountDue() - detail.getSettlementAmount()) * 10000 / 10000);
+                        binding.tvDueMoney.setText("Rs." + dueMoneyStr);
+                        binding.tvDueDayTime.setText(detail.getOverdueTime());
+                    }
                 }
             }
             @Override
@@ -211,6 +232,28 @@ public class BillDetails extends AppCompatActivity {
             }
         });
 
+    }
+    public static String addTwoDaysToRepayTime(String repayTime,Integer day) {
+        if (repayTime == null || repayTime.isEmpty()) {
+            return repayTime;
+        }
+
+        try {
+            // 解析时间
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+            Date date = sdf.parse(repayTime);
+
+            // 使用Calendar加2天
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(date);
+            calendar.add(Calendar.DAY_OF_MONTH, day);
+
+            // 格式化返回
+            return sdf.format(calendar.getTime());
+        } catch (Exception e) {
+            e.printStackTrace();
+            return repayTime;
+        }
     }
     public static long calculateDaysRemaining(String targetTimeStr) {
         // 定义时间格式

@@ -3,16 +3,24 @@ package com.pakistan.loan.pages.my;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.support.annotation.Nullable;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.RequestOptions;
+import com.bumptech.glide.request.target.Target;
 import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
@@ -131,7 +139,7 @@ public class MyFragment extends Fragment {
             }
             goLogin();
         });
-
+        getInfo();
         return binding.getRoot();
     }
 
@@ -142,35 +150,45 @@ public class MyFragment extends Fragment {
 
     private void getInfo() {
         myInfo = PrefsUtil.getUserInfo(requireContext());
-        if (myInfo != null) {
-            Glide.with(MyFragment.this)
-                    .load(myInfo.getAvatar())
-                    .placeholder(R.drawable.ic_default_photo)
-                    .into(binding.memberImg);
-            binding.memberName.setText(myInfo.getRealName() != null ? myInfo.getRealName() : "UpStart");
-            binding.memberEmail.setText(myInfo.getEmail());
-
-        } else {
-            apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
-                @Override
-                public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
-                    if (Common.isValidReq(response)) {
-                        GetUserInfoData myInfos = response.body().getData();
-                        Glide.with(MyFragment.this)
-                                .load(myInfos.getAvatar())
-                                .placeholder(R.drawable.ic_default_photo)
-                                .into(binding.memberImg);
-                        binding.memberName.setText(myInfos.getRealName());
-                        binding.memberEmail.setText(myInfos.getEmail());
-                    }
+        apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
+            @Override
+            public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
+                if (Common.isValidReq(response)) {
+                    GetUserInfoData myInfos = response.body().getData();
+                    Glide.with(MyFragment.this)
+                            .load(myInfos.getAvatar())
+                            .placeholder(R.drawable.ic_default_photo)
+//                            .listener(new RequestListener<Drawable>() {
+//                                @Override
+//                                public boolean onLoadFailed(@Nullable GlideException e, Object model,
+//                                                            Target<Drawable> target, boolean isFirstResource) {
+//                                    Log.e("Glide", "图片加载失败", e);
+//                                    if (e != null) {
+//                                        for (Throwable t : e.getRootCauses()) {
+//                                            Log.e("Glide", "原因: " + t.getMessage());
+//                                        }
+//                                    }
+//                                    return false;
+//                                }
+//
+//                                @Override
+//                                public boolean onResourceReady(Drawable resource, Object model,
+//                                                               Target<Drawable> target, DataSource dataSource,
+//                                                               boolean isFirstResource) {
+//                                    Log.d("Glide", "图片加载成功");
+//                                    return false;
+//                                }
+//                            })
+                            .into(binding.memberImg);
+                    binding.memberName.setText(myInfos.getRealName() != null ? myInfos.getRealName() : "UpStart");
+                    binding.memberEmail.setText(myInfos.getEmail());
                 }
-                @Override
-                public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
-                    MyToast.showCustom(getContext(), "网路超时");
-                }
-            });
-        }
-
+            }
+            @Override
+            public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
+                MyToast.showCustom(getContext(), "网路超时");
+            }
+        });
     }
     private void getIsEditUserInfo() {
         token = PrefsUtil.getToken(requireContext());

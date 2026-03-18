@@ -29,6 +29,7 @@ import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityHomeIdentityBinding;
 import com.pakistan.loan.model.HomeUploadData;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -78,7 +79,7 @@ public class HomeIdentity extends AppCompatActivity {
     private ImageView cardHandheldImg;
     private ImageView cardHandheldIcon;
 
-    private LoadingDialog loadingDialog;
+    private DialogOrbitLoading loadingDialog;
     private int currentUploadType = 0; // 0:正面, 1:反面, 2:手持
 
     @Override
@@ -89,7 +90,8 @@ public class HomeIdentity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         // 初始化加载对话框
-        loadingDialog = new LoadingDialog(this, "上传中...");
+//        loadingDialog = new LoadingDialog(this, "上传中...");
+        loadingDialog = new DialogOrbitLoading(this);
 
         // 设置状态栏
         setupStatusBar();
