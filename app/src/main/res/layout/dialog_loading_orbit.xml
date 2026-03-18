@@ -3,14 +3,24 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#66000000"
+    android:background="#33000000"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center">
-    <com.wang.avi.AVLoadingIndicatorView
-        android:id="@+id/avi"
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        app:indicatorColor="#FF016839" />
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/bg_loading"
+        android:padding="24dp"
+        android:elevation="10dp">
+        <com.wang.avi.AVLoadingIndicatorView
+            android:id="@+id/avi"
+            android:layout_gravity="center"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            app:indicatorColor="#66ffffff" />
+    </LinearLayout>
 </FrameLayout>

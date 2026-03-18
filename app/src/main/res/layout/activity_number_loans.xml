@@ -560,51 +560,88 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="55dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
                     android:layout_marginBottom="15dp"
                     android:background="@drawable/ic_apply"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginLeft="20dp"
-                        android:text="收款账户"
-                        android:textColor="#1C6B5A"
-                        android:textSize="18sp"
-
-                        />
-
-                    <RadioGroup
-                        android:id="@+id/radio_group"
+                    android:gravity="center"
+                    android:paddingBottom="10dp"
+                    android:orientation="vertical">
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-                        <RadioButton
-                            android:id="@+id/rb_jazz"
-                            android:layout_width="0dp"
+                        android:layout_marginLeft="15dp"
+                        android:layout_marginRight="15dp"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+                        <TextView
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:buttonTint="#1C6B5A"
-                            android:text="Jazzcash"
-                            android:checked="true"
+                            android:text="收款账户"
                             android:textColor="#1C6B5A"
-                            android:textSize="18sp" />
-
-                        <RadioButton
-                            android:id="@+id/rb_easy"
-                            android:layout_width="0dp"
+                            android:textSize="15sp"
+                            />
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:buttonTint="#1C6B5A"
-                            android:text=" Easypaisa"
-                            android:textColor="#1C6B5A"
-                            android:textSize="18sp" />
-                    </RadioGroup>
+                            android:orientation="horizontal"
+                            android:gravity="right">
+                            <RadioGroup
+                                android:id="@+id/radio_group"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
 
+                                <RadioButton
+                                    android:id="@+id/rb_jazz"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:buttonTint="#1C6B5A"
+                                    android:checked="true"
+                                    android:text="Jazzcash"
+                                    android:textColor="#1C6B5A"
+                                    android:textSize="17sp" />
+
+                                <RadioButton
+                                    android:id="@+id/rb_easy"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:buttonTint="#1C6B5A"
+                                    android:text="Easypaisa"
+                                    android:textColor="#1C6B5A"
+                                    android:textSize="17sp" />
+                            </RadioGroup>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingLeft="15dp"
+                        android:paddingRight="15dp"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="钱包账户"
+                            android:textColor="#1C6B5A"
+                            android:textSize="15sp"
+                            />
+
+                        <TextView
+                            android:id="@+id/user_account"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="15dp"
+                            android:text=""
+                            android:textColor="#1C6B5A"
+                            android:textSize="18sp"
+                            />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <TextView

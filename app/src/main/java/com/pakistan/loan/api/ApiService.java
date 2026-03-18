@@ -15,6 +15,8 @@ import com.pakistan.loan.model.UpdateAvatarQo;
 import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.model.PlaceAnOrderQo;
+import com.pakistan.loan.model.getDeviceInfoQo;
+import com.pakistan.loan.model.getRePayMoneyQo;
 import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.model.retrievePasswordQo;
 import com.pakistan.loan.model.saveIDCardInfoQo;
@@ -23,6 +25,7 @@ import com.pakistan.loan.model.UserMoneyData;
 
 import java.util.List;
 
+import lombok.Getter;
 import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -92,8 +95,14 @@ public interface ApiService {
 
     @GET("order/getOrderDetails")
     Call<ResultData<OrderListQo>> getOrderDetails(@Query("orderNo") String orderNo);
+
+    @GET("order/rePayMoney")
+    Call<ResultData<OrderListQo>> getRePayMoney();
+
     @POST("order/repayment")
     Call<ResultData<PayResult<RepayData>>> repayment(@Body PlaceAnOrderQo placeAnOrder);
 
+    @GET("order/getDeviceInfo")
+    Call<ResultData<getDeviceInfoQo>> getDeviceInfo(@Query("deviceId") String deviceId);
 }
 

@@ -1,6 +1,10 @@
 package com.pakistan.loan.pages.my;
 
+import static com.pakistan.loan.api.RetrofitClient.apiService;
+
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 
@@ -11,15 +15,35 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.pakistan.loan.R;
+import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityRepaymentBinding;
+import com.pakistan.loan.model.OrderListQo;
+import com.pakistan.loan.model.PayResult;
+import com.pakistan.loan.model.PlaceAnOrderQo;
 import com.pakistan.loan.model.QuotaMoneyQo;
+import com.pakistan.loan.model.RepayData;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.MyToast;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class Repayment extends AppCompatActivity {
 
     private ActivityRepaymentBinding binding;
+    private OrderListQo orderData;
+    DialogOrbitLoading loadingDialog;
+
     List<QuotaMoneyQo>list;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,17 +53,16 @@ public class Repayment extends AppCompatActivity {
         setContentView(binding.getRoot());
         List<QuotaMoneyQo> list = Collections.emptyList();
 
-        if (list == null || list.isEmpty()) {
 
+        loadingDialog = new DialogOrbitLoading(this);
+
+        if (list == null || list.isEmpty()) {
             // 没有数据
             binding.layoutEmpty.setVisibility(View.VISIBLE);
-
         } else {
-
             // 有数据
             binding.layoutEmpty.setVisibility(View.GONE);
         }
-
         Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
 
@@ -53,7 +76,94 @@ public class Repayment extends AppCompatActivity {
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
-    }
 
+        binding.btnNextstep.setOnClickListener(view -> {
+            loadingDialog.show();
+            PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
+            placeAnOrderQo.setOrderNo(orderData.getId());
+            apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
+                @Override
+                public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
+                    loadingDialog.dismiss();
+                    if (Common.isValidReq(response)) {
+                        RepayData data = response.body().getData().getData();
+                        Intent intent = new Intent(Intent.ACTION_VIEW);
+                        intent.setData(Uri.parse(data.getOrder_data()));
+                        startActivity(intent);
+                    } else {
+                        MyToast.showCustom(Repayment.this, "系统维护，稍后再试");
+                    }
+                }
+                @Override
+                public void onFailure(Call<ResultData<PayResult<RepayData>>> call, Throwable t) {
+                    loadingDialog.dismiss();
+                }
+            });
+        });
+        getRePayMoney();
+    }
+    public void getRePayMoney() {
+        apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
+            @Override
+            public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
+                if(Common.isValidReq(response)){
+                    System.out.println("responxxx" + response.body().getData());
+                    if (response.body().getData() != null) {
+                        orderData = response.body().getData();
+                        binding.layoutEmpty.setVisibility(View.VISIBLE);
+                        binding.repaymentSettlement.setText(String.valueOf(orderData.getAmountDue()));
+                        binding.repaymentAmount.setText(String.valueOf(orderData.getLoanAmount()));
+                        binding.repaymentInterest.setText("RS. " + String.valueOf(orderData.getInterest()));
+                        binding.repaymentTax.setText("RS. " + String.valueOf(orderData.getTax()));
+                        binding.repaymentDate.setText(String.valueOf(orderData.getRepayTime()));
+                        binding.layoutEmptyNone.setVisibility(View.GONE);
+                        if (orderData.getStatus() == 7) {
+                            binding.dueMoney.setVisibility(View.VISIBLE);
+                            binding.dueInterest.setVisibility(View.VISIBLE);
+                            binding.dueDay.setVisibility(View.VISIBLE);
+                            binding.dueDayTime.setVisibility(View.VISIBLE);
+                            String dueInterestStr = String.format(Locale.getDefault(), "%.2f%%", orderData.getOverdueInterest() * 10000 / 100);
+                            binding.tvDueInterest.setText(dueInterestStr);
+                            binding.tvDueDay.setText(orderData.getOverdueDay() + "天");
+                            binding.dueNext.setVisibility(View.VISIBLE);
+                            binding.tvDueNext.setText(addTwoDaysToRepayTime(orderData.getRepayTime(),Integer.parseInt(orderData.getOverdueDay()) + 1));
+                            String dueMoneyStr = String.format(Locale.getDefault(), "%.2f", (orderData.getAmountDue() - orderData.getSettlementAmount()) * 10000 / 10000);
+                            binding.tvDueMoney.setText("Rs." + dueMoneyStr);
+                            binding.tvDueDayTime.setText(orderData.getOverdueTime());
+                        }
+                    } else {
+                        binding.layoutEmpty.setVisibility(View.GONE);
+                        binding.layoutEmptyNone.setVisibility(View.VISIBLE);
+                    }
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<OrderListQo>> call, Throwable t) {
+                System.out.println("请求失败");
+            }
+        });
+    }
+    public static String addTwoDaysToRepayTime(String repayTime,Integer day) {
+        if (repayTime == null || repayTime.isEmpty()) {
+            return repayTime;
+        }
+
+        try {
+            // 解析时间
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+            Date date = sdf.parse(repayTime);
+
+            // 使用Calendar加2天
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(date);
+            calendar.add(Calendar.DAY_OF_MONTH, day);
+
+            // 格式化返回
+            return sdf.format(calendar.getTime());
+        } catch (Exception e) {
+            e.printStackTrace();
+            return repayTime;
+        }
+    }
 
 }

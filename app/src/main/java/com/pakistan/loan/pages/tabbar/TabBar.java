@@ -64,10 +64,7 @@ public class TabBar extends AppCompatActivity {
         orderFragment = new OrderFragment();
         myFragment = new MyFragment();
 
-
-
         FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-
         ft.add(R.id.container, homeFragment);
         ft.add(R.id.container, orderFragment).hide(orderFragment);
         ft.add(R.id.container, myFragment).hide(myFragment);
@@ -94,6 +91,7 @@ public class TabBar extends AppCompatActivity {
             target = myFragment;
         }
 
+
         if (target != null && target != activeFragment) {
             getSupportFragmentManager().beginTransaction()
                     .hide(activeFragment)
@@ -114,11 +112,10 @@ public class TabBar extends AppCompatActivity {
             textHome.setTypeface(Typeface.DEFAULT_BOLD);
             iconHome.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
             ((HomeFragment) homeFragment).getUserMoney();
-
             if(PrefsUtil.getToken(this) != null &&  !PrefsUtil.getToken(this).isEmpty()){
                 ((HomeFragment) homeFragment).getUserInfo();
+                ((HomeFragment) homeFragment).getRePayMoney();
             }
-
         } else if (tabId == R.id.tab_order) {
             iconOrder.setImageResource(R.drawable.ic_dd1);
             textOrder.setTextColor(Color.parseColor("#FF016839"));

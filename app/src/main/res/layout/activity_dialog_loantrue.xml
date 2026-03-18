@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingTop="22dp"
+    android:paddingBottom="22dp"
+    android:gravity="center_horizontal"
+    android:background="@drawable/dialog_background">  <!-- 添加背景 -->
+    <ImageView
+        android:layout_width="87dp"
+        android:layout_height="87dp"
+        android:layout_marginBottom="10dp"
+        android:src="@drawable/ic_time_icon" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="放款成功"
+        android:layout_marginBottom="15dp"
+        android:textColor="#ff016839"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="您的贷款已审批通过"
+        android:textColor="#ff016839"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="预计24小时内打款到"
+        android:textColor="#ff016839"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <TextView
+        android:id="@+id/money_type"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#ff016839"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <TextView
+        android:id="@+id/money_id"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#ff016839"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <Button
+        android:id="@+id/go_return"
+        android:layout_width="140dp"
+        android:layout_height="44dp"
+        android:background="@drawable/detailsbutton"
+        android:backgroundTint="@null"
+        android:text="确定"
+        android:paddingTop="0dp"
+        android:paddingBottom="0dp"
+        android:layout_marginTop="12dp"
+        android:textColor="#ffffff"
+        android:textSize="19sp"
+        app:backgroundTint="@null" />
+</LinearLayout>

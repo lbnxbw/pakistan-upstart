@@ -15,4 +15,5 @@ public class UserMoneyData {
     private double keepPromises;
     private String productTerms;
     private String createTime;
+    private int status;
 }

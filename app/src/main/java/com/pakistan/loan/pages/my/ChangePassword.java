@@ -5,7 +5,9 @@ import static com.pakistan.loan.api.RetrofitClient.apiService;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -55,6 +57,54 @@ public class ChangePassword extends AppCompatActivity {
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
+        //密码框输入事件
+        binding.passInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                // 输入前
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // 输入中
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                // 输入完成后实时验证
+                String password = s.toString().trim();
+                if (password != null && !password.isEmpty() && !Validator.isValidPassword(password)) {
+                    binding.tvPasswordError1.setText("密码必须包含大小写字母和数字，长度6-20位");
+                    binding.tvPasswordError1.setVisibility(View.VISIBLE);
+                }
+                if (password != null && !password.isEmpty() && Validator.isValidPassword(password)) {
+                    binding.tvPasswordError1.setVisibility(View.GONE);
+                }
+            }
+        });
+        //密码框输入事件
+        binding.passtrueInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                // 输入前
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // 输入中
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                // 输入完成后实时验证
+                String password = s.toString().trim();
+                if (password != null && !password.isEmpty() && !password.equals(binding.passInput.getText().toString().trim())) {
+                    binding.tvPasswordError2.setText("两次密码不一致!");
+                    binding.tvPasswordError2.setVisibility(View.VISIBLE);
+                }
+                if (password != null && !password.isEmpty() && password.equals(binding.passInput.getText().toString().trim())) {
+                    binding.tvPasswordError2.setVisibility(View.GONE);
+                }
+            }
+        });
         binding.loadEyesBox.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
             binding.loadEyes.setSelected(!binding.loadEyes.isSelected());
@@ -64,6 +114,27 @@ public class ChangePassword extends AppCompatActivity {
                 binding.oldpassInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
             }
         });
+        // 密码小眼睛
+        binding.loadEyesBox1.setOnClickListener(v -> {
+            // 切换选中状态，图片会自动改变
+            binding.loadEyes1.setSelected(!binding.loadEyes1.isSelected());
+            if (binding.loadEyes1.isSelected()) {
+                binding.passInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            } else {
+                binding.passInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            }
+        });
+        // 重复密码小眼睛
+        binding.loadEyesBox2.setOnClickListener(v -> {
+            // 切换选中状态，图片会自动改变
+            binding.loadEyes2.setSelected(!binding.loadEyes2.isSelected());
+            if (binding.loadEyes2.isSelected()) {
+                binding.passtrueInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            } else {
+                binding.passtrueInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            }
+        });
+
     }
 
     private void goChangePassword() {
@@ -74,6 +145,8 @@ public class ChangePassword extends AppCompatActivity {
             MyToast.showCustom(this, "密码不符合规范");
         } else if (!password.equals(truepassword)) {
             MyToast.showCustom(this, "两次密码不一致");
+        }  else if (password.equals(oldppassword)) {
+            MyToast.showCustom(this, "新密码无变化");
         } else {
             updatePasswordQo data = updatePasswordQo
                     .builder()

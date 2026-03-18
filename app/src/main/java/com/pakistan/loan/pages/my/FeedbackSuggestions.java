@@ -40,6 +40,7 @@ import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.feedbackSubmitQo;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -81,7 +82,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
     private ImageView[] deleteButtons = new ImageView[3];
 
     private Boolean submitBoolean = true;
-    private LoadingDialog loadingDialog;
+    private DialogOrbitLoading loadingDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -89,7 +90,8 @@ public class FeedbackSuggestions extends AppCompatActivity {
         binding = ActivityFeedbackSuggestionsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        loadingDialog = new LoadingDialog(this, "上传中...");
+//        loadingDialog = new LoadingDialog(this, "上传中...");
+        loadingDialog = new DialogOrbitLoading(this);
 
         initViews();
         setupStatusBar();

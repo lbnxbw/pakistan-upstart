@@ -21,10 +21,11 @@ import lombok.NoArgsConstructor;
         private double interest;
         private double tax;
         private double settlementAmount;
+        private double amountDue;
+        private double overdueInterest;
 
         private String loanAccount;
         private int status;
-
         private String channelId;
         private String channelText;
         private String settlementOrderNo;
@@ -33,7 +34,7 @@ import lombok.NoArgsConstructor;
         private String overdueTime;
         private String createTime;
         private String paymentTime;
-        private int overdueDay;
+        private String overdueDay;
         private String settlementTime;
         private String repayTime;
         private String settlementAccount;
