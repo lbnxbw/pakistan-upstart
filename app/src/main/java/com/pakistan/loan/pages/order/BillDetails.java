@@ -38,6 +38,7 @@ import retrofit2.Response;
 
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.model.OrderDetailsQo;
+import com.pakistan.loan.utils.MyToast;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -78,11 +79,16 @@ public class BillDetails extends AppCompatActivity {
             apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
                 @Override
                 public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
-                    RepayData data = response.body().getData().getData();
-                    System.out.println("1--------" + data.getOrder_data());
-                    Intent intent = new Intent(Intent.ACTION_VIEW);
-                    intent.setData(Uri.parse(data.getOrder_data()));
-                    startActivity(intent);
+//                    if(Common.isValidReq(response)){
+//                        RepayData data = response.body().getData().getData();
+//                        System.out.println("1--------" + data);
+//                        Intent intent = new Intent(Intent.ACTION_VIEW);
+//                        intent.setData(Uri.parse(data.getOrder_data()));
+//                        startActivity(intent);
+//                    }else {
+//                        MyToast.showCustom(BillDetails.this, response.body().getMsg());
+//                    }
+                    System.out.println("response.body()-------"+response.body());
                 }
 
                 @Override
