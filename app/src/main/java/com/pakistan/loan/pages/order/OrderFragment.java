@@ -80,7 +80,6 @@ public class OrderFragment extends Fragment {
             public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
                 if (response.body() != null) {
                     List<OrderListQo> list = response.body().getData();
-                    System.out.println("wwwwwwwssssss" + list);
                     if (list == null || list.isEmpty()) {
                         binding.NoOrders.setVisibility(View.VISIBLE);
                     } else {
@@ -88,6 +87,7 @@ public class OrderFragment extends Fragment {
 
                         // 检查是否有状态为 0,1,8 的订单
                         boolean hasSpecialStatus = false;
+
                         for (OrderListQo order : list) {
                             int status = order.getStatus();
                             if (status == 0 || status == 1 || status == 8) {

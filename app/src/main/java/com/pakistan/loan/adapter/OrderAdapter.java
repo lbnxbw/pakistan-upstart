@@ -348,19 +348,25 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
 
             // 检查是否有保存的剩余时间（用于恢复）
             long savedRemaining = getSavedRemainingTime(getAdapterPosition());
+
+            System.out.println("savedRemaining-------"+savedRemaining);
+
             long startValue = savedRemaining > 0 ? savedRemaining : countdownValue;
 
             countDownTimer = new CountDownTimer(startValue, 1000) {
                 @Override
                 public void onTick(long millisUntilFinished) {
+
                     int totalSeconds = (int) (millisUntilFinished / 1000);
                     int minutes = totalSeconds / 60;
                     int seconds = totalSeconds % 60;
 
                     if (minutes > 0) {
-                        tvStatus.setText(String.format("%d分%d秒", minutes, seconds));
+                        String str = String.format("%d分%d秒", minutes, seconds);
+                        tvStatus.setText(str);
                     } else {
-                        tvStatus.setText(String.format("%d秒", seconds));
+                        String str = String.format("%d秒", seconds);
+                        tvStatus.setText(str);
                     }
 
                     // 保存当前剩余时间
@@ -378,7 +384,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         /**
          * 重置倒计时（归零后重新开始）
          */
-        private void resetCountdown() {
+        public void resetCountdown() {
             // 获取缓存的倒计时值
             long countdownValue = prefs.getLong(KEY_COUNTDOWN_VALUE, DEFAULT_COUNTDOWN);
 
