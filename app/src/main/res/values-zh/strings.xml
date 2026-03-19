@@ -200,4 +200,70 @@
     <string name="agreement_user">《用户协议》</string>
     <string name="agreement_and">和</string>
     <string name="agreement_privacy">《隐私协议》</string>
+
+
+
+<!--    我的主页填写个人信息-->
+    <string name="profile_title">个人资料</string>
+    <string name="reupload_button">重新上传</string>
+    <string name="email_label">邮箱</string>
+    <string name="name_label">名称</string>
+    <string name="whatsapp_label">WhatsApp</string>
+    <string name="cnic_label">身份证号</string>
+    <string name="id_card_label">身份证</string>
+    <string name="not_availablea">暂无</string>
+    <string name="update_button">更新</string>
+
+<!--贷款详情-->
+    <string name="current_loan_amount">当前贷款金额</string>
+    <string name="loan_term_label">贷款期限</string>
+    <string name="days">Days</string>
+    <string name="total_repayment_label">总还款额</string>
+    <string name="due_date_label">到期日</string>
+    <string name="receiving_account_label">收款账户</string>
+    <string name="wallet_account_label">钱包账户</string>
+    <string name="reminder_title">温馨提示</string>
+    <string name="loan_reminder_text">请仔细阅读您的贷款产品，按时还款是必须的责任和义务，否则将严重影响您的信用，并且导致您手机被锁定，您需要支付额外的罚息。</string>
+    <string name="agreement_loan_continue">继续操作即表示您同意《贷款协议》</string>
+
+    <!-- 品牌名（可不翻译） -->
+    <string name="jazzcash">Jazzcash</string>
+    <string name="easypaisa">Easypaisa</string>
+
+
+
+<!--    注册账号-->
+    <string name="register_title">立即注册</string>
+    <string name="have_account">已有账户？</string>
+    <string name="login_now">立即登录</string>
+    <string name="register_button">注册</string>
+
+
+
+
+<!--   还款页面 -->
+    <string name="repayment_title">还款</string>
+    <string name="pending_repayment_label">待还款金额</string>
+
+
+
+<!--    重置密码-->
+    <string name="reset_password">重置密码</string>
+    <string name="reset_new_password">请输入您的新密码</string>
+
+
+
+    <!--    底部导航栏-->
+    <string name="tab_home">首页</string>
+    <string name="tab_order">订单</string>
+    <string name="tab_my">我的</string>
+
+
+<!--    跟新提示-->
+    <string name="update_found_title">发现新版本</string>
+    <string name="update_now">立即更新</string>
+
+<!--    问题问答-->
+    <string name="faq_item_title_placeholder">问题标题</string>
+    <string name="faq_item_content_placeholder">问题解答内容</string>
 </resources>

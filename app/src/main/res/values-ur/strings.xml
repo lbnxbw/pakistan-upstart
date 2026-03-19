@@ -195,4 +195,69 @@
     <string name="agreement_user">صارف معاہدہ</string>
     <string name="agreement_and">اور</string>
     <string name="agreement_privacy">رازداری کا معاہدہ</string>
+
+
+<!--    我的主页个人信息-->
+    <string name="profile_title">پروفائل</string>
+    <string name="reupload_button">دوبارہ اپ لوڈ کریں</string>
+    <string name="email_label">ای میل</string>
+    <string name="name_label">نام</string>
+    <string name="whatsapp_label">WhatsApp</string>
+    <string name="cnic_label">شناختی کارڈ نمبر</string>
+    <string name="id_card_label">شناختی کارڈ</string>
+    <string name="not_availablea">دستیاب نہیں</string>
+    <string name="update_button">اپ ڈیٹ کریں</string>
+
+
+<!--    贷款详情-->
+
+    <string name="current_loan_amount">موجودہ قرض کی رقم</string>
+    <string name="loan_term_label">قرض کی مدت</string>
+    <string name="days">دن</string>
+    <string name="total_repayment_label">کل ادائیگی</string>
+    <string name="due_date_label">واجب الادا تاریخ</string>
+    <string name="receiving_account_label">وصول کنندہ اکاؤنٹ</string>
+    <string name="wallet_account_label">والیٹ اکاؤنٹ</string>
+    <string name="reminder_title">یاد دہانی</string>
+    <string name="loan_reminder_text">براہ کرم اپنی قرض کی مصنوعات کو غور سے پڑھیں۔ بروقت ادائیگی ضروری ذمہ داری اور فرض ہے، بصورت دیگر آپ کا کریڈٹ شدید متاثر ہوگا، آپ کا فون لاک ہو سکتا ہے، اور آپ کو اضافی جرمانہ سود ادا کرنا ہوگا۔</string>
+    <string name="agreement_loan_continue">جاری رکھنے کا مطلب ہے کہ آپ قرض کے معاہدے سے متفق ہیں</string>
+
+    <!-- برانڈ نام -->
+    <string name="jazzcash">Jazzcash</string>
+    <string name="easypaisa">Easypaisa</string>
+
+
+
+<!--    注册账号-->
+    <string name="register_title">رجسٹر کریں</string>
+    <string name="have_account">پہلے سے اکاؤنٹ ہے؟</string>
+    <string name="login_now">ابھی لاگ ان کریں</string>
+    <string name="register_button">رجسٹر کریں</string>
+
+
+<!--    付款页面-->
+    <string name="repayment_title">ادائیگی</string>
+    <string name="pending_repayment_label">زیر التواء ادائیگی</string>
+
+
+
+<!--    重置密码-->
+    <string name="reset_password">پاس ورڈ ری سیٹ کریں</string>
+    <string name="reset_new_password">براہ کرم اپنا نیا پاس ورڈ درج کریں</string>
+
+
+
+    <!--    底部导航栏-->
+    <string name="tab_home">ہوم</string>
+    <string name="tab_order">آرڈرز</string>
+    <string name="tab_my">میرا</string>
+
+    <!--    更新提示-->
+    <string name="update_found_title">نیا ورژن ملا</string>
+    <string name="update_now">ابھی اپ ڈیٹ کریں</string>
+
+
+    <!--    问题问答-->
+    <string name="faq_item_title_placeholder">سوال کا عنوان</string>
+    <string name="faq_item_content_placeholder">جواب کا مواد</string>
 </resources>

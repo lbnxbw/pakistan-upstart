@@ -20,7 +20,7 @@
             app:titleMarginStart="0dp"
             app:contentInsetStartWithNavigation="0dp"
             app:titleTextAppearance="@style/ToolbarTitleStyle"
-            app:title="申请贷款"
+            app:title="@string/apply_loan"
             app:titleTextColor="@color/white" />
 
         <ScrollView
@@ -54,7 +54,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="贷款金额"
+                        android:text="@string/loan_amount_label"
                         android:textColor="#ff016839"
                         android:textSize="17sp" />
 
@@ -74,7 +74,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="PKR"
+                            android:text="@string/currency_pkr"
                             android:layout_marginLeft="10dp"
                             android:textColor="#ff016839"
                             android:textSize="20sp" />
@@ -94,7 +94,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="当前贷款金额"
+                        android:text="@string/current_loan_amount"
                         android:textColor="#ff016839"
                         android:textSize="17sp" />
 
@@ -294,7 +294,7 @@
                     android:layout_marginTop="10dp"
                     android:paddingStart="20dp"
                     android:paddingLeft="20dp"
-                    android:text="贷款期限"
+                    android:text="@string/loan_term_label"
                     android:textColor="#ffffffff"
                     android:textSize="16sp" />
 
@@ -331,7 +331,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="-5dp"
-                            android:text="Days"
+                            android:text="@string/days"
                             android:textColor="#0F6A53"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -373,7 +373,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-5dp"
-                                android:text="Days"
+                                android:text="@string/days"
                                 android:textColor="#ff016839"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
@@ -417,7 +417,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-5dp"
-                                android:text="Days"
+                                android:text="@string/days"
                                 android:textColor="#ff016839"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
@@ -452,7 +452,7 @@
                             android:layout_alignParentStart="true"
                             android:layout_alignParentLeft="true"
                             android:layout_centerVertical="true"
-                            android:text="税费"
+                            android:text="@string/tax_label"
                             android:textColor="#ff016839"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -481,7 +481,7 @@
                             android:layout_alignParentStart="true"
                             android:layout_alignParentLeft="true"
                             android:layout_centerVertical="true"
-                            android:text="利息"
+                            android:text="@string/interest_label"
                             android:textColor="#ff016839"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -510,7 +510,7 @@
                             android:layout_alignParentStart="true"
                             android:layout_alignParentLeft="true"
                             android:layout_centerVertical="true"
-                            android:text="总还款额"
+                            android:text="@string/total_repayment_label"
                             android:textColor="#ff016839"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -539,7 +539,7 @@
                             android:layout_alignParentStart="true"
                             android:layout_alignParentLeft="true"
                             android:layout_centerVertical="true"
-                            android:text="到期日"
+                            android:text="@string/due_date_label"
                             android:textColor="#ff016839"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -578,7 +578,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="收款账户"
+                            android:text="@string/receiving_account_label"
                             android:textColor="#1C6B5A"
                             android:textSize="15sp"
                             />
@@ -599,7 +599,7 @@
                                     android:layout_height="wrap_content"
                                     android:buttonTint="#1C6B5A"
                                     android:checked="true"
-                                    android:text="Jazzcash"
+                                    android:text="@string/jazzcash"
                                     android:textColor="#1C6B5A"
                                     android:textSize="17sp" />
 
@@ -608,7 +608,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:buttonTint="#1C6B5A"
-                                    android:text="Easypaisa"
+                                    android:text="@string/easypaisa"
                                     android:textColor="#1C6B5A"
                                     android:textSize="17sp" />
                             </RadioGroup>
@@ -627,7 +627,7 @@
                             android:layout_width="wrap_content"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:text="钱包账户"
+                            android:text="@string/wallet_account_label"
                             android:textColor="#1C6B5A"
                             android:textSize="15sp"
                             />
@@ -650,7 +650,7 @@
                     android:layout_marginBottom="10dp"
                     android:paddingStart="16dp"
                     android:paddingLeft="16dp"
-                    android:text="温馨提示"
+                    android:text="@string/reminder_title"
                     android:textColor="#ffffffff"
                     android:textSize="14sp" />
 
@@ -660,7 +660,7 @@
                     android:layout_height="wrap_content"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    android:text="青您项目阅读您的贷款产品，按时还款是必须的责任和义务否则将严重影响您的信用，并且导致您手机被锁定，您需要支付额外的罚息."
+                    android:text="@string/loan_reminder_text"
                     android:textColor="#ffffffff"
                     android:textSize="14sp" />
 
@@ -682,7 +682,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:background="@drawable/ic_logininput"
-                android:text="申请贷款"
+                android:text="@string/apply_loan"
                 android:textColor="#ff016839"
                 android:textSize="19sp"
                 app:backgroundTint="@null" />
@@ -706,7 +706,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:layout_marginLeft="5dp"
-                    android:text="继续操作即表示您同意《贷款协议》"
+                    android:text="@string/agreement_loan_continue"
                     android:textColor="#ffffff"
                     android:textSize="13sp" />
             </LinearLayout>
