@@ -27,7 +27,7 @@
             app:titleMarginStart="0dp"
             app:contentInsetStartWithNavigation="0dp"
             app:titleTextAppearance="@style/ToolbarTitleStyle"
-            app:title="常见问题解答"
+            app:title="@string/faq_title"
             app:titleTextColor="@color/white" />
         <LinearLayout
             android:visibility="gone"

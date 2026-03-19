@@ -14,6 +14,7 @@ import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.databinding.ActivityMainBinding;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
+import com.pakistan.loan.pages.order.BillDetails;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 
@@ -21,8 +22,10 @@ public class MainActivity extends AppCompatActivity {
     // 视图绑定
     ActivityMainBinding binding;
 
+
     @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
     @Override
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         RetrofitClient.createService(this);

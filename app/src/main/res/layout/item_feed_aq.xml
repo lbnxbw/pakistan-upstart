@@ -36,7 +36,7 @@
                 android:ellipsize="end"
                 android:gravity="center_vertical"
                 android:maxLines="1"
-                android:text="问题标题"
+                android:text="@string/faq_item_title_placeholder"
                 android:textColor="#ff016839"
                 android:textStyle="bold"
                 android:textSize="15sp" />
@@ -65,7 +65,7 @@
             android:id="@+id/tv_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="问题解答内容"
+            android:text="@string/faq_item_content_placeholder"
             android:textColor="#ff016839"
             android:textSize="14sp" />
     </LinearLayout>

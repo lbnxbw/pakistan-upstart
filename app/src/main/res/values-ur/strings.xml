@@ -1,5 +1,263 @@
 <resources>
-    <string name="app_name">UpStart</string>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">凄凄切切</string>
+    <string name="app_name">قرض ایپ</string>
+    <string name="online_loan">٪100 آن لائن قرض</string>
+    <string name="two_steps">دو مراحل میں قرض کی درخواست مکمل کریں</string>
+    <string name="flexible_quota">لچکدار کوٹہ، فوری منظوری!</string>
+    <string name="max_loan_amount">زیادہ سے زیادہ قرض کی رقم دستیاب ہے</string>
+    <string name="apply_loan">قرض کے لیے درخواست دیں</string>
+    <string name="loan_in_progress">قرض جاری ہے</string>
+    <string name="not_open">کھلا نہیں ہے</string>
+    <string name="choose_loan_amount">آزادانہ طور پر قرض کی رقم کا انتخاب کریں</string>
+    <string name="customer_service">کسٹمر سروس</string>
+    <string name="quick_review">فوری جائزہ</string>
+    <string name="stable_platform">مستحکم پلیٹ فارم</string>
+    <string name="privacy_protection">رازداری کا تحفظ</string>
+    <string name="repayment_amount">ادائیگی کی رقم</string>
+    <string name="repayment_date">ادائیگی کی تاریخ</string>
+    <string name="no_repayment_bill">کوئی ادائیگی بل نہیں</string>
+    <string name="view_bill_details">بل کی تفصیلات دیکھیں</string>
+    <string name="overdue_text">قرض کی مقررہ تاریخ گزر چکی ہے، براہ کرم جلد از جلد ادائیگی کریں</string>
+    <string name="chinese">中文</string>
+    <string name="english">English</string>
+    <string name="urdu">اردو</string>
+    <string name="pkr_currency">PKR</string>
+
+
+    <!--账单详情-->
+    <string name="bill_details_title">بل کی تفصیلات</string>
+    <string name="loan_prompt_text">براہ کرم صبر سے انتظار کریں</string>
+    <string name="loan_title_text">قرض...</string>
+    <string name="loan_status_lending">جاری کردہ</string>
+    <string name="loan_status_repaying">ادائیگی جاری</string>
+    <string name="loan_status_overdue">تاخیر شدہ</string>
+    <string name="loan_status_completed">مکمل شدہ</string>
+    <string name="loan_status_rejected">مسترد شدہ</string>
+
+    <string name="repayment_date_label">ادائیگی کی تاریخ</string>
+    <string name="loan_amount_label">قرض کی رقم</string>
+    <string name="disbursement_amount_label">جاری کردہ رقم</string>
+    <string name="interest_label">سود</string>
+    <string name="tax_label">ٹیکس</string>
+    <string name="loan_account_label">قرض اکاؤنٹ</string>
+    <string name="disbursement_date_label">جاری کرنے کی تاریخ</string>
+
+    <string name="overdue_interest_label">تاخیر سود</string>
+    <string name="overdue_days_label">تاخیر دن</string>
+    <string name="overdue_amount_label">تاخیر رقم</string>
+    <string name="overdue_time_label">تاخیر وقت</string>
+    <string name="next_interest_label">اگلا سود</string>
+
+    <string name="early_repayment_warning">اگر قبل از وقت ادائیگی کی جائے تو، سود کا حساب اصل دنوں کی بنیاد پر کیا جائے گا، اور سالانہ زیادہ سے زیادہ شرح سود 27% سے زیادہ نہیں ہوگی</string>
+    <string name="pay_now_button">ابھی ادائیگی کریں</string>
+    <string name="currency_rs">روپے</string>
+    <string name="date_format">dd-MM-yyyy</string>
+    <string name="not_available">---</string>
+
+    <!--    订单列表-->
+    <string name="order_list_title">آرڈر کی فہرست</string>
+    <string name="no_orders">ابھی تک کوئی آرڈر نہیں</string>
+    <string name="order_status_lending">جاری کردہ</string>
+    <string name="order_status_repaying">ادائیگی جاری</string>
+    <string name="order_status_overdue">تاخیر شدہ</string>
+    <string name="order_status_completed">مکمل شدہ</string>
+    <string name="order_status_rejected">مسترد شدہ</string>
+    <string name="order_status_cancelled">منسوخ شدہ</string>
+    <string name="order_amount">قرض کی رقم</string>
+    <string name="order_date">درخواست کی تاریخ</string>
+    <string name="order_repayment_date">ادائیگی کی تاریخ</string>
+    <string name="order_view_details">تفصیلات دیکھیں</string>
+    <string name="order_repay_now">ابھی ادائیگی کریں</string>
+    <string name="days_remaining">%d دن باقی</string>
+    <string name="due_today">آج واجب الادا</string>
+
+
+    <!--    我的主页-->
+    <string name="my_page_title">میرا اکاؤنٹ</string>
+    <string name="default_username">اپ اسٹارٹ</string>
+    <string name="personal_info">ذاتی معلومات</string>
+    <string name="change_password">پاس ورڈ تبدیل کریں</string>
+    <string name="repayment">ادائیگی</string>
+    <string name="feedback">رائے</string>
+    <string name="faq">عمومی سوالات</string>
+    <string name="logout">لاگ آؤٹ</string>
+    <string name="logout_confirm">کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="confirm">تصدیق کریں</string>
+
+
+    <!--    修改密码-->
+    <string name="reset_password_title">پاس ورڈ ری سیٹ کریں</string>
+    <string name="reset_password_hint">براہ کرم اپنا نیا پاس ورڈ درج کریں</string>
+    <string name="old_password_hint">پرانا پاس ورڈ</string>
+    <string name="new_password_hint">نیا پاس ورڈ</string>
+    <string name="confirm_password_hint">پاس ورڈ کی تصدیق کریں</string>
+    <string name="password_error">غلط پاس ورڈ، براہ کرم دوبارہ کوشش کریں</string>
+    <string name="confirm_button">تصدیق کریں</string>
+
+
+    <!--    申请中弹窗-->
+    <string name="lending_title">قرض جاری ہو رہا ہے</string>
+    <string name="lending_wait">براہ کرم صبر سے انتظار کریں</string>
+    <string name="lending_notice">اکاؤنٹ میں رقم کی وصولی کی تصدیق کریں</string>
+    <string name="lending_contact">24 گھنٹے میں رقم نہ ملنے پر کسٹمر سروس سے رابطہ کریں</string>
+
+
+    <!--    申请成功弹窗-->
+    <string name="lending_success_title">قرض جاری ہو گیا</string>
+    <string name="lending_success_approved">آپ کا قرض منظور ہو گیا ہے</string>
+    <string name="lending_success_transfer">24 گھنٹوں میں اکاؤنٹ میں جمع ہونے کی توقع ہے</string>
+
+
+    <!--    申请失败弹窗-->
+    <string name="network_error_title">نیٹ ورک کنکشن ناکام ہوگیا</string>
+
+
+    <!--    资质不符合弹窗-->
+    <string name="qualification_not_met_title">نااہلی</string>
+    <string name="qualification_not_met_message">معذرت، آپ اس وقت اہل نہیں ہیں!</string>
+    <string name="contact_customer_service">پوچھ گچھ کے لیے براہ کرم کسٹمر سروس سے رابطہ کریں</string>
+
+    <!--    重启手机-->
+    <string name="restart_phone_prompt">براہ کرم فوری طور پر اپنا فون دوبارہ شروع کریں</string>
+    <string name="restart_phone_button">فون دوبارہ شروع کریں</string>
+
+
+    <!--    选择钱包-->
+    <string name="select_payment_method">ادائیگی کا طریقہ منتخب کریں</string>
+
+    <!--    关注弹窗-->
+    <string name="unfollow_confirm_message">کیا آپ واقعی فالو کرنا چھوڑنا چاہتے ہیں؟</string>
+    <string name="agree_and_continue">متافق ہوں اور جاری رکھیں</string>
+
+
+    <!--    问题解答-->
+    <string name="faq_title">عمومی سوالات</string>
+
+    <!--    问题建议-->
+    <string name="feedback_title">رائے اور تجاویز</string>
+    <string name="feedback_hint">مسائل کو تیزی سے حل کرنے کے لیے، براہ کرم مسئلہ پیش آنے پر فوری رائے دیں۔</string>
+    <string name="feedback_hint_detail">براہ کرم اپنے مسئلے کی تفصیل بتائیں تاکہ ہم اسے جلدی حل کر سکیں...</string>
+    <string name="submit">جمع کرائیں</string>
+
+    <!--    忘记密码-->
+    <string name="forgot_password_title">پاس ورڈ بھول گئے؟</string>
+    <string name="forgot_password_hint">براہ کرم اپنا رجسٹرڈ ای میل پتہ درج کریں، ہم آپ کے ای میل پر تصدیقی کوڈ بھیجیں گے۔</string>
+    <string name="email_hint">ای میل آئی ڈی</string>
+    <string name="dynamic_code_hint">متحرک کوڈ درج کریں</string>
+    <string name="email_code_hint">ای میل تصدیقی کوڈ درج کریں</string>
+    <string name="send_code">کوڈ بھیجیں</string>
+    <string name="continue_button">جاری رکھیں</string>
+
+
+<!--    上传身份证-->
+    <string name="upload_id_title">شناختی معلومات اپ لوڈ کریں</string>
+    <string name="upload_id_hint">تصدیق کے لیے شناختی معلومات اپ لوڈ کریں</string>
+    <string name="upload_front_label">شناختی کارڈ کا اگلا حصہ اپ لوڈ کریں</string>
+    <string name="upload_reverse_label">شناختی کارڈ کا پچھلا حصہ اپ لوڈ کریں</string>
+    <string name="upload_handheld_label">شناختی کارڈ کے ساتھ سیلفی اپ لوڈ کریں</string>
+    <string name="next_step">اگلا</string>
+
+
+<!--    个人资料填写-->
+    <string name="identity_title">شناختی معلومات پُر کریں</string>
+    <string name="identity_warning">براہ کرم یقینی بنائیں کہ معلومات درست ہیں۔ غلط معلومات قرض کی ناکامی کا باعث بن سکتی ہیں!</string>
+    <string name="hint_name">اپنا نام درج کریں</string>
+    <string name="hint_cnic">CNIC درج کریں</string>
+    <string name="hint_whatsapp">WhatsApp اکاؤنٹ درج کریں</string>
+    <string name="identity_tip">قرض کی ناکامی سے بچنے کے لیے، براہ کرم اپنے نام پر زیادہ سے زیادہ والیٹ اکاؤنٹس درج کریں۔ درست اندراج کریں تاکہ مالی نقصان سے بچا جا سکے۔</string>
+    <string name="easypaisa_label">Easypaisa</string>
+    <string name="easypaisa_optional">Easypaisa والیٹ اکاؤنٹ (اختیاری)</string>
+    <string name="hint_easypaisa">اپنا Easypaisa والیٹ اکاؤنٹ درج کریں</string>
+    <string name="jazzcash_label">Jazzcash</string>
+    <string name="jazzcash_optional">Jazzcash والیٹ اکاؤنٹ (اختیاری)</string>
+    <string name="hint_jazzcash">اپنا Jazzcash والیٹ اکاؤنٹ درج کریں</string>
+    <string name="wallet_warning">براہ کرم یقینی بنائیں کہ آپ کا والیٹ اکاؤنٹ Easypaisa یا Jazzcash ہے، ورنہ ادائیگی ناکام ہو جائے گی۔</string>
+
+
+<!--    订单状态-->
+    <string name="repayment_amount_label">ادائیگی کی رقم</string>
+    <string name="status_normal">نارمل</string>
+    <string name="repay_button">ادائیگی کریں</string>
+    <string name="overdue_days_format">%d دن تاخیر</string>
+    <string name="currency_pkr">PKR</string>
+
+
+
+<!--    登录页面-->
+    <string name="login_welcome">خوش آمدید</string>
+    <string name="no_account">اکاؤنٹ نہیں ہے؟</string>
+    <string name="register_now">ابھی رجسٹر کریں</string>
+    <string name="password_hint">پاس ورڈ</string>
+    <string name="forgot_password">پاس ورڈ بھول گئے؟</string>
+    <string name="login_button">لاگ ان کریں</string>
+    <string name="agreement_prefix">میں نے پڑھ لیا ہے اور اس سے متفق ہوں</string>
+    <string name="agreement_user">صارف معاہدہ</string>
+    <string name="agreement_and">اور</string>
+    <string name="agreement_privacy">رازداری کا معاہدہ</string>
+
+
+<!--    我的主页个人信息-->
+    <string name="profile_title">پروفائل</string>
+    <string name="reupload_button">دوبارہ اپ لوڈ کریں</string>
+    <string name="email_label">ای میل</string>
+    <string name="name_label">نام</string>
+    <string name="whatsapp_label">WhatsApp</string>
+    <string name="cnic_label">شناختی کارڈ نمبر</string>
+    <string name="id_card_label">شناختی کارڈ</string>
+    <string name="not_availablea">دستیاب نہیں</string>
+    <string name="update_button">اپ ڈیٹ کریں</string>
+
+
+<!--    贷款详情-->
+
+    <string name="current_loan_amount">موجودہ قرض کی رقم</string>
+    <string name="loan_term_label">قرض کی مدت</string>
+    <string name="days">دن</string>
+    <string name="total_repayment_label">کل ادائیگی</string>
+    <string name="due_date_label">واجب الادا تاریخ</string>
+    <string name="receiving_account_label">وصول کنندہ اکاؤنٹ</string>
+    <string name="wallet_account_label">والیٹ اکاؤنٹ</string>
+    <string name="reminder_title">یاد دہانی</string>
+    <string name="loan_reminder_text">براہ کرم اپنی قرض کی مصنوعات کو غور سے پڑھیں۔ بروقت ادائیگی ضروری ذمہ داری اور فرض ہے، بصورت دیگر آپ کا کریڈٹ شدید متاثر ہوگا، آپ کا فون لاک ہو سکتا ہے، اور آپ کو اضافی جرمانہ سود ادا کرنا ہوگا۔</string>
+    <string name="agreement_loan_continue">جاری رکھنے کا مطلب ہے کہ آپ قرض کے معاہدے سے متفق ہیں</string>
+
+    <!-- برانڈ نام -->
+    <string name="jazzcash">Jazzcash</string>
+    <string name="easypaisa">Easypaisa</string>
+
+
+
+<!--    注册账号-->
+    <string name="register_title">رجسٹر کریں</string>
+    <string name="have_account">پہلے سے اکاؤنٹ ہے؟</string>
+    <string name="login_now">ابھی لاگ ان کریں</string>
+    <string name="register_button">رجسٹر کریں</string>
+
+
+<!--    付款页面-->
+    <string name="repayment_title">ادائیگی</string>
+    <string name="pending_repayment_label">زیر التواء ادائیگی</string>
+
+
+
+<!--    重置密码-->
+    <string name="reset_password">پاس ورڈ ری سیٹ کریں</string>
+    <string name="reset_new_password">براہ کرم اپنا نیا پاس ورڈ درج کریں</string>
+
+
+
+    <!--    底部导航栏-->
+    <string name="tab_home">ہوم</string>
+    <string name="tab_order">آرڈرز</string>
+    <string name="tab_my">میرا</string>
+
+    <!--    更新提示-->
+    <string name="update_found_title">نیا ورژن ملا</string>
+    <string name="update_now">ابھی اپ ڈیٹ کریں</string>
+
+
+    <!--    问题问答-->
+    <string name="faq_item_title_placeholder">سوال کا عنوان</string>
+    <string name="faq_item_content_placeholder">جواب کا مواد</string>
 </resources>

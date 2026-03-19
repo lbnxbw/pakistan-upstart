@@ -28,7 +28,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="发现新版本"
+                android:text="@string/update_found_title"
                 android:textColor="#ff016839"
                 android:textSize="21sp"
                 android:textStyle="bold" />
@@ -75,7 +75,7 @@
             android:backgroundTint="@null"
             android:paddingBottom="0dp"
             android:paddingTop="0dp"
-            android:text="立即更新"
+            android:text="@string/update_now"
             android:textColor="#ffffff"
             android:textSize="19sp"
             app:backgroundTint="@null" />

@@ -1,5 +1,269 @@
 <resources>
+
+    <!--    首页-->
     <string name="app_name">UpStart</string>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">你好</string>
+
+    <string name="online_loan">100%%在线贷款</string>
+    <string name="two_steps">两步完成贷款申请</string>
+    <string name="flexible_quota">灵活额度，快速审批！</string>
+    <string name="max_loan_amount">您可借款的最大金额</string>
+    <string name="apply_loan">申请贷款</string>
+    <string name="loan_in_progress">贷款中</string>
+    <string name="not_open">未开放</string>
+    <string name="choose_loan_amount">可自由选择贷款额度</string>
+    <string name="customer_service">在线客服</string>
+    <string name="quick_review">快速审核</string>
+    <string name="stable_platform">稳定平台</string>
+    <string name="privacy_protection">隐私保护</string>
+    <string name="repayment_amount">还款金额</string>
+    <string name="repayment_date">还款日期</string>
+    <string name="no_repayment_bill">暂无还款账单</string>
+    <string name="view_bill_details">查看详细账单</string>
+    <string name="overdue_text">当前贷款已逾期请尽快还款</string>
+    <string name="chinese">中文</string>
+    <string name="english">English</string>
+    <string name="urdu">اردو</string>
+    <string name="pkr_currency">PKR</string>
+
+
+
+    <!--    账单详情-->
+    <string name="bill_details_title">详细账单</string>
+    <string name="loan_prompt_text">请耐心等待</string>
+    <string name="loan_title_text">贷款...</string>
+    <string name="loan_status_lending">放款中</string>
+    <string name="loan_status_repaying">还款中</string>
+    <string name="loan_status_overdue">已逾期</string>
+    <string name="loan_status_completed">已结清</string>
+    <string name="loan_status_rejected">已拒绝</string>
+
+    <string name="repayment_date_label">还款日期</string>
+    <string name="loan_amount_label">贷款金额</string>
+    <string name="disbursement_amount_label">放款金额</string>
+    <string name="interest_label">利息</string>
+    <string name="tax_label">税费</string>
+    <string name="loan_account_label">贷款账户</string>
+    <string name="disbursement_date_label">放款日期</string>
+
+    <string name="overdue_interest_label">逾期利息</string>
+    <string name="overdue_days_label">逾期天数</string>
+    <string name="overdue_amount_label">逾期金额</string>
+    <string name="overdue_time_label">逾期时间</string>
+    <string name="next_interest_label">下次计息</string>
+
+    <string name="early_repayment_warning">如提前还款，利率将根据实际天数计算，且年化最高利率不超过27%</string>
+    <string name="pay_now_button">立即支付</string>
+    <string name="currency_rs">Rs.</string>
+    <string name="date_format">dd-MM-yyyy</string>
+    <string name="not_available">---</string>
+    <!--订单列表-->
+
+    <string name="order_list_title">订单列表</string>
+    <string name="no_orders">暂无订单列表</string>
+    <string name="order_status_lending">放款中</string>
+    <string name="order_status_repaying">还款中</string>
+    <string name="order_status_overdue">已逾期</string>
+    <string name="order_status_completed">已结清</string>
+    <string name="order_status_rejected">已拒绝</string>
+    <string name="order_status_cancelled">已取消</string>
+    <string name="order_amount">贷款金额</string>
+    <string name="order_date">申请日期</string>
+    <string name="order_repayment_date">还款日期</string>
+    <string name="order_view_details">查看详情</string>
+    <string name="order_repay_now">立即还款</string>
+    <string name="days_remaining">剩余%d天</string>
+    <string name="due_today">今日到期</string>
+
+    <!--    我的主页-->
+    <string name="my_page_title">我的</string>
+    <string name="default_username">UpStart</string>
+    <string name="personal_info">个人资料</string>
+    <string name="change_password">修改密码</string>
+    <string name="repayment">还款</string>
+    <string name="feedback">问题反馈</string>
+    <string name="faq">常见问题</string>
+    <string name="logout">退出登录</string>
+    <string name="logout_confirm">确定要退出登录吗？</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确定</string>
+
+    <!--    修改密码-->
+    <string name="reset_password_title">修改密码</string>
+    <string name="reset_password_hint">请输入您的要修改的密码</string>
+    <string name="old_password_hint">旧密码</string>
+    <string name="new_password_hint">新密码</string>
+    <string name="confirm_password_hint">确认密码</string>
+    <string name="password_error">密码错误，请重新输入</string>
+    <string name="confirm_button">确认</string>
+
+
+<!--放款中弹窗-->
+    <string name="lending_title">正在放款中</string>
+    <string name="lending_wait">请耐心等待</string>
+    <string name="lending_notice">及时关注账户到账情况</string>
+    <string name="lending_contact">24小时未到账请联系在线客服</string>
+
+<!--    申请成功弹窗-->
+    <string name="lending_success_title">放款成功</string>
+    <string name="lending_success_approved">您的贷款已审批通过</string>
+    <string name="lending_success_transfer">预计24小时内打款到</string>
+
+
+<!--    申请失败弹窗-->
+    <string name="network_error_title">网络连接失败</string>
+
+<!--    资质不符合弹窗-->
+    <string name="qualification_not_met_title">资质不符合</string>
+    <string name="qualification_not_met_message">抱歉，您的资质暂不符合！</string>
+    <string name="contact_customer_service">如有疑问请联系在线客服</string>
+
+<!--    重启手机-->
+    <string name="restart_phone_prompt">需要您立即重启手机</string>
+    <string name="restart_phone_button">重启手机</string>
+
+<!--    选择钱包-->
+    <string name="select_payment_method">选择还款方式</string>
+
+
+<!--    取消关注-->
+    <string name="unfollow_confirm_message">确定要取消关注吗？</string>
+    <string name="agree_and_continue">同意并继续</string>
+
+
+
+<!--    问题解答-->
+    <string name="faq_title">常见问题解答</string>
+
+
+
+
+<!--    问题建议-->
+    <string name="feedback_title">问题与建议</string>
+    <string name="feedback_hint">为更快解决问题，问题发生时请立即反馈。</string>
+    <string name="feedback_hint_detail">请详细描述您遇到的问题，以便我们快速解决...</string>
+    <string name="submit">提交</string>
+
+
+
+    <!-- 忘记密码页面 -->
+    <string name="forgot_password_title">忘记密码?</string>
+    <string name="forgot_password_hint">请输入您注册的邮箱地址，我们将向您的邮箱发送验证码。</string>
+    <string name="email_hint">邮箱ID</string>
+    <string name="dynamic_code_hint">输入动态验证码</string>
+    <string name="email_code_hint">输入邮箱验证码</string>
+    <string name="send_code">发送验证码</string>
+    <string name="continue_button">继续</string>
+
+
+
+<!--    上传省份正-->
+    <string name="upload_id_title">上传身份信息</string>
+    <string name="upload_id_hint">上传身份信息确保真实有效</string>
+    <string name="upload_front_label">上传身份证正面</string>
+    <string name="upload_reverse_label">上传身份证反面</string>
+    <string name="upload_handheld_label">上传手持身份证的自拍照</string>
+    <string name="next_step">下一步</string>
+
+
+<!--   信息资料填写 -->
+    <string name="identity_title">填写身份信息</string>
+    <string name="identity_warning">请确保您输入的信息真实有效。错误信息将导致贷款失败!</string>
+    <string name="hint_name">输入您的姓名</string>
+    <string name="hint_cnic">输入CNIC</string>
+    <string name="hint_whatsapp">输入WhatsApp账户</string>
+    <string name="identity_tip">避免导致放款失败，请尽可能输入多个自己名下的两种钱包账户，请正确输入避免造成财产损失</string>
+    <string name="easypaisa_label">Easypaisa</string>
+    <string name="easypaisa_optional">Easypaisa钱包账户可不填</string>
+    <string name="hint_easypaisa">输入您的Easypaisa钱包账户</string>
+    <string name="jazzcash_label">Jazzcash</string>
+    <string name="jazzcash_optional">Jazzcash钱包账户可不填</string>
+    <string name="hint_jazzcash">输入您的Jazzcash钱包账户</string>
+    <string name="wallet_warning">请确保您填写的钱包账户是Easypaisa或Jazzcash账户，否则将导致支付失败</string>
+
+<!--    订单状态-->
+    <string name="repayment_amount_label">还款金额</string>
+    <string name="status_normal">正常</string>
+    <string name="repay_button">还款</string>
+    <string name="overdue_days_format">逾期 %d 天</string>
+    <string name="currency_pkr">PKR</string>
+
+
+<!--    登录页面-->
+    <string name="login_welcome">欢迎登录</string>
+    <string name="no_account">没有账号？</string>
+    <string name="register_now">立即注册</string>
+    <string name="password_hint">密码</string>
+    <string name="forgot_password">忘记密码？</string>
+    <string name="login_button">登录</string>
+    <string name="agreement_prefix">已阅读并同意</string>
+    <string name="agreement_user">《用户协议》</string>
+    <string name="agreement_and">和</string>
+    <string name="agreement_privacy">《隐私协议》</string>
+
+
+
+<!--    我的主页填写个人信息-->
+    <string name="profile_title">个人资料</string>
+    <string name="reupload_button">重新上传</string>
+    <string name="email_label">邮箱</string>
+    <string name="name_label">名称</string>
+    <string name="whatsapp_label">WhatsApp</string>
+    <string name="cnic_label">身份证号</string>
+    <string name="id_card_label">身份证</string>
+    <string name="not_availablea">暂无</string>
+    <string name="update_button">更新</string>
+
+<!--贷款详情-->
+    <string name="current_loan_amount">当前贷款金额</string>
+    <string name="loan_term_label">贷款期限</string>
+    <string name="days">Days</string>
+    <string name="total_repayment_label">总还款额</string>
+    <string name="due_date_label">到期日</string>
+    <string name="receiving_account_label">收款账户</string>
+    <string name="wallet_account_label">钱包账户</string>
+    <string name="reminder_title">温馨提示</string>
+    <string name="loan_reminder_text">请仔细阅读您的贷款产品，按时还款是必须的责任和义务，否则将严重影响您的信用，并且导致您手机被锁定，您需要支付额外的罚息。</string>
+    <string name="agreement_loan_continue">继续操作即表示您同意《贷款协议》</string>
+
+    <!-- 品牌名（可不翻译） -->
+    <string name="jazzcash">Jazzcash</string>
+    <string name="easypaisa">Easypaisa</string>
+
+
+
+<!--    注册账号-->
+    <string name="register_title">立即注册</string>
+    <string name="have_account">已有账户？</string>
+    <string name="login_now">立即登录</string>
+    <string name="register_button">注册</string>
+
+
+
+
+<!--   还款页面 -->
+    <string name="repayment_title">还款</string>
+    <string name="pending_repayment_label">待还款金额</string>
+
+
+
+<!--    重置密码-->
+    <string name="reset_password">重置密码</string>
+    <string name="reset_new_password">请输入您的新密码</string>
+
+
+
+    <!--    底部导航栏-->
+    <string name="tab_home">首页</string>
+    <string name="tab_order">订单</string>
+    <string name="tab_my">我的</string>
+
+
+<!--    跟新提示-->
+    <string name="update_found_title">发现新版本</string>
+    <string name="update_now">立即更新</string>
+
+<!--    问题问答-->
+    <string name="faq_item_title_placeholder">问题标题</string>
+    <string name="faq_item_content_placeholder">问题解答内容</string>
 </resources>
