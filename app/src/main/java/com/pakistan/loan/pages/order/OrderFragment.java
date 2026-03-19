@@ -46,6 +46,7 @@ public class OrderFragment extends Fragment {
     private FragmentOrderBinding binding;
     OrderAdapter indexRoomAdapter;
     String token = null;
+    Dialog loanProgressDialog;
     private void initRecycler() {
         binding.list.setLayoutManager(new LinearLayoutManager(getContext()));
         indexRoomAdapter = new OrderAdapter(getContext());
@@ -136,19 +137,21 @@ public class OrderFragment extends Fragment {
         pollingRunnable = new Runnable() {
             @Override
             public void run() {
-                System.out.println("zzzzzzzzz");
                 // 重新请求接口
                 apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
                     @Override
                     public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
                         if (response.body() != null) {
+
                             List<OrderListQo> list = response.body().getData();
-                            if (list != null && !list.isEmpty()) {
-                                // 更新列表数据
+
+                            if(indexRoomAdapter.orderList.isEmpty()){
                                 indexRoomAdapter.clearData();
                                 indexRoomAdapter.addData(list);
+                            }
 
-                                // 再次检查是否还有特殊状态
+                            if (list != null && !list.isEmpty()) {
+                                //再次检查是否还有特殊状态
                                 boolean hasSpecialStatus = false;
                                 for (OrderListQo order : list) {
                                     int status = order.getStatus();
@@ -156,6 +159,8 @@ public class OrderFragment extends Fragment {
                                         hasSpecialStatus = true;
                                         break;
                                     } else if (status  == 2) {
+                                        indexRoomAdapter.clearData();
+                                        indexRoomAdapter.addData(list);
                                         LoanProgressDialog(order);
                                     }
                                 }
@@ -167,6 +172,7 @@ public class OrderFragment extends Fragment {
                                     stopPolling();
                                 }
                             }
+
                         }
                     }
 
@@ -186,30 +192,32 @@ public class OrderFragment extends Fragment {
     }
     // 申请成功弹窗  在放款中 到  成功调用
     private void LoanProgressDialog(OrderListQo order) {
-        Dialog dialog = new Dialog(Objects.requireNonNull(getContext()));
-        dialog.setContentView(R.layout.activity_dialog_loantrue); // 替换为你的布局文件名
-        Button goReturn = dialog.findViewById(R.id.go_return);
-        TextView moneyType = dialog.findViewById(R.id.money_type);
-        TextView moneyId = dialog.findViewById(R.id.money_id);
+        if(loanProgressDialog != null) return;
+        loanProgressDialog = new Dialog(requireContext());
+        loanProgressDialog.setContentView(R.layout.activity_dialog_loantrue); // 替换为你的布局文件名
+        Button goReturn = loanProgressDialog.findViewById(R.id.go_return);
+        TextView moneyType = loanProgressDialog.findViewById(R.id.money_type);
+        TextView moneyId = loanProgressDialog.findViewById(R.id.money_id);
 
         moneyId.setText("钱包类型: " + order.getChannelText());
         moneyType.setText("钱包账户: " + order.getLoanAccount());
         // 设置窗口属性（圆角背景需要）
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+        if (loanProgressDialog.getWindow() != null) {
+            loanProgressDialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = loanProgressDialog.getWindow().getAttributes();
             params.width = dpToPx(260);  // 固定宽度 300dp
             params.height = WindowManager.LayoutParams.WRAP_CONTENT;
             params.gravity = Gravity.CENTER;
-            dialog.getWindow().setAttributes(params);
+            loanProgressDialog.getWindow().setAttributes(params);
         }
         // 设置点击外部是否可取消
-        dialog.setCancelable(false); // 点击外部可以取消
-        dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+        loanProgressDialog.setCancelable(false); // 点击外部可以取消
+        loanProgressDialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
         // 显示弹窗
-        dialog.show();
+        loanProgressDialog.show();
         goReturn.setOnClickListener(v -> {
-            dialog.dismiss();
+            loanProgressDialog.dismiss();
+            loanProgressDialog = null;
         });
     }
     // dp 转 px 工具方法

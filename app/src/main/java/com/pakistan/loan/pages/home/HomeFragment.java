@@ -430,7 +430,7 @@ public class HomeFragment extends Fragment {
             }
         });
         if (binding != null  && binding.tvQuotaMoney.getText().toString().trim().isEmpty()) {
-            binding.tvQuotaMoney.setText("500");
+            binding.tvQuotaMoney.setText("");
         }
     }
 

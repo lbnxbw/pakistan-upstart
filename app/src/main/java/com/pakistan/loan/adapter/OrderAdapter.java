@@ -30,7 +30,7 @@ import java.util.Locale;
 public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHolder> {
 
     private Context context;
-    private List<OrderListQo> orderList = new ArrayList<>();
+    public List<OrderListQo> orderList = new ArrayList<>();
     private OnItemClickListener listener;
 
     // SharedPreferences 常量
@@ -85,6 +85,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
     public void setOnItemClickListener(OnItemClickListener listener) {
         this.listener = listener;
     }
+
 
     public void addData(List<OrderListQo> list) {
         this.orderList.addAll(list);
@@ -361,12 +362,13 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                     int minutes = totalSeconds / 60;
                     int seconds = totalSeconds % 60;
 
+                    String str = seconds < 10 ? "0" + seconds : seconds + "";
+                    String minutesStr = minutes < 10 ? "0" + minutes : minutes + "";
+
                     if (minutes > 0) {
-                        String str = String.format("%d分%d秒", minutes, seconds);
-                        tvStatus.setText(str);
+                        tvStatus.setText(minutesStr + "分" + str + "秒");
                     } else {
-                        String str = String.format("%d秒", seconds);
-                        tvStatus.setText(str);
+                        tvStatus.setText(str + "秒");
                     }
 
                     // 保存当前剩余时间
