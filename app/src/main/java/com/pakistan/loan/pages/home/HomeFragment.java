@@ -78,10 +78,10 @@ public class HomeFragment extends Fragment {
     private String currentLanguage = "中文"; // 默认语言
     private static final String PREFS_NAME = "settings";
     private static final String KEY_LANGUAGE = "language";
-
+    GetUserInfoData myInfo = new GetUserInfoData();
     private int status = -1;
-
     private String orderId = null;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -99,6 +99,24 @@ public class HomeFragment extends Fragment {
             binding.layoutEmpty.setVisibility(View.GONE);
             binding.layoutData.setVisibility(View.VISIBLE);
         }
+
+        binding.server.setOnClickListener(view -> {
+
+            token = PrefsUtil.getToken(requireContext());
+
+            if(token == null || token.isEmpty()){
+                Intent intent = new Intent(requireActivity(), LoginActivity.class);
+                startActivity(intent);
+                return;
+            }
+
+            if(myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
+
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0"));
+            startActivity(intent);
+            
+        });
 
         Common.transparentStatusBar(requireActivity());
 
@@ -151,7 +169,7 @@ public class HomeFragment extends Fragment {
         getUserMoney();
         getRePayMoney();
 
-        if( PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
+        if(PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
           getUserInfo();
         }
         return binding.getRoot();
@@ -243,7 +261,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
-                    GetUserInfoData myInfo = response.body().getData();
+                    myInfo = response.body().getData();
                     PrefsUtil.saveUserInfo(requireContext(),myInfo);
                 }
             }
@@ -430,7 +448,7 @@ public class HomeFragment extends Fragment {
             }
         });
         if (binding != null  && binding.tvQuotaMoney.getText().toString().trim().isEmpty()) {
-            binding.tvQuotaMoney.setText("500");
+            binding.tvQuotaMoney.setText("");
         }
     }
 

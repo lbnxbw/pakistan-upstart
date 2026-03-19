@@ -3,10 +3,19 @@ package com.pakistan.loan.pages.my;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,8 +52,11 @@ public class Repayment extends AppCompatActivity {
     private ActivityRepaymentBinding binding;
     private OrderListQo orderData;
     DialogOrbitLoading loadingDialog;
+    List<QuotaMoneyQo> list;
+    Dialog dialog;
+    Button goReturn;
+    RadioGroup radioGroup;
 
-    List<QuotaMoneyQo>list;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -77,36 +89,61 @@ public class Repayment extends AppCompatActivity {
             finish();
         });
 
+        dialog = new Dialog(this);
+        dialog.setContentView(R.layout.activity_dialog_selection_method); // 替换为你的布局文件名
+        goReturn = dialog.findViewById(R.id.go_return);
+        radioGroup = dialog.findViewById(R.id.radio_group);
+        // 设置窗口属性（圆角背景需要）
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = Common.dp2px(this,260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
         binding.btnNextstep.setOnClickListener(view -> {
-            loadingDialog.show();
-            PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
-            placeAnOrderQo.setOrderNo(orderData.getId());
-            apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
-                @Override
-                public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
-                    loadingDialog.dismiss();
-                    if (Common.isValidReq(response)) {
-                        RepayData data = response.body().getData().getData();
-                        Intent intent = new Intent(Intent.ACTION_VIEW);
-                        intent.setData(Uri.parse(data.getOrder_data()));
-                        startActivity(intent);
-                    } else {
-                        MyToast.showCustom(Repayment.this, "系统维护，稍后再试");
+            // 显示弹窗
+            dialog.show();
+            goReturn.setOnClickListener(v -> {
+                int checkedId = radioGroup.getCheckedRadioButtonId();
+                RadioButton radioButton = dialog.findViewById(checkedId);
+                String text = radioButton.getText().toString();
+                dialog.dismiss();
+                loadingDialog.show();
+                PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
+                placeAnOrderQo.setOrderNo(orderData.getId());
+                placeAnOrderQo.setChannelText(text);
+                apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
+                    @Override
+                    public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
+                        loadingDialog.dismiss();
+                        if (Common.isValidReq(response)) {
+                            RepayData data = response.body().getData().getData();
+                            Intent intent = new Intent(Intent.ACTION_VIEW);
+                            intent.setData(Uri.parse(data.getOrder_data()));
+                            startActivity(intent);
+                        } else {
+                            MyToast.showCustom(Repayment.this, "系统维护，稍后再试");
+                        }
                     }
-                }
-                @Override
-                public void onFailure(Call<ResultData<PayResult<RepayData>>> call, Throwable t) {
-                    loadingDialog.dismiss();
-                }
+                    @Override
+                    public void onFailure(Call<ResultData<PayResult<RepayData>>> call, Throwable t) {
+                        loadingDialog.dismiss();
+                    }
+                });
             });
         });
+
         getRePayMoney();
     }
+
     public void getRePayMoney() {
         apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
             @Override
             public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
-                if(Common.isValidReq(response)){
+                if (Common.isValidReq(response)) {
                     System.out.println("responxxx" + response.body().getData());
                     if (response.body().getData() != null) {
                         orderData = response.body().getData();
@@ -126,7 +163,7 @@ public class Repayment extends AppCompatActivity {
                             binding.tvDueInterest.setText(dueInterestStr);
                             binding.tvDueDay.setText(orderData.getOverdueDay() + "天");
                             binding.dueNext.setVisibility(View.VISIBLE);
-                            binding.tvDueNext.setText(addTwoDaysToRepayTime(orderData.getRepayTime(),Integer.parseInt(orderData.getOverdueDay()) + 1));
+                            binding.tvDueNext.setText(addTwoDaysToRepayTime(orderData.getRepayTime(), Integer.parseInt(orderData.getOverdueDay()) + 1));
                             String dueMoneyStr = String.format(Locale.getDefault(), "%.2f", (orderData.getAmountDue() - orderData.getSettlementAmount()) * 10000 / 10000);
                             binding.tvDueMoney.setText("Rs." + dueMoneyStr);
                             binding.tvDueDayTime.setText(orderData.getOverdueTime());
@@ -137,13 +174,15 @@ public class Repayment extends AppCompatActivity {
                     }
                 }
             }
+
             @Override
             public void onFailure(Call<ResultData<OrderListQo>> call, Throwable t) {
                 System.out.println("请求失败");
             }
         });
     }
-    public static String addTwoDaysToRepayTime(String repayTime,Integer day) {
+
+    public static String addTwoDaysToRepayTime(String repayTime, Integer day) {
         if (repayTime == null || repayTime.isEmpty()) {
             return repayTime;
         }

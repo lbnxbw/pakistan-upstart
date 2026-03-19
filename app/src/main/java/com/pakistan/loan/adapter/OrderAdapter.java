@@ -30,7 +30,7 @@ import java.util.Locale;
 public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHolder> {
 
     private Context context;
-    private List<OrderListQo> orderList = new ArrayList<>();
+    public List<OrderListQo> orderList = new ArrayList<>();
     private OnItemClickListener listener;
 
     // SharedPreferences 常量
@@ -85,6 +85,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
     public void setOnItemClickListener(OnItemClickListener listener) {
         this.listener = listener;
     }
+
 
     public void addData(List<OrderListQo> list) {
         this.orderList.addAll(list);
@@ -348,19 +349,26 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
 
             // 检查是否有保存的剩余时间（用于恢复）
             long savedRemaining = getSavedRemainingTime(getAdapterPosition());
+
+            System.out.println("savedRemaining-------"+savedRemaining);
+
             long startValue = savedRemaining > 0 ? savedRemaining : countdownValue;
 
             countDownTimer = new CountDownTimer(startValue, 1000) {
                 @Override
                 public void onTick(long millisUntilFinished) {
+
                     int totalSeconds = (int) (millisUntilFinished / 1000);
                     int minutes = totalSeconds / 60;
                     int seconds = totalSeconds % 60;
 
+                    String str = seconds < 10 ? "0" + seconds : seconds + "";
+                    String minutesStr = minutes < 10 ? "0" + minutes : minutes + "";
+
                     if (minutes > 0) {
-                        tvStatus.setText(String.format("%d分%d秒", minutes, seconds));
+                        tvStatus.setText(minutesStr + "分" + str + "秒");
                     } else {
-                        tvStatus.setText(String.format("%d秒", seconds));
+                        tvStatus.setText(str + "秒");
                     }
 
                     // 保存当前剩余时间
@@ -378,7 +386,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         /**
          * 重置倒计时（归零后重新开始）
          */
-        private void resetCountdown() {
+        public void resetCountdown() {
             // 获取缓存的倒计时值
             long countdownValue = prefs.getLong(KEY_COUNTDOWN_VALUE, DEFAULT_COUNTDOWN);
 

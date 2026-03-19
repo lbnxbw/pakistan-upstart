@@ -15,6 +15,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -54,6 +56,9 @@ public class BillDetails extends AppCompatActivity {
     private ActivityBillDetailsBinding binding;
     DialogOrbitLoading loadingDialog;
     OrderListQo detail = new OrderListQo();
+    Dialog dialog;
+    Button goReturn;
+    RadioGroup radioGroup;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,36 +77,59 @@ public class BillDetails extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-//        binding.btnNextstep.setOnClickListener(view -> {
-//            showUnfollowDialog();
-//        });
+
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
 
+        dialog = new Dialog(this);
+        dialog.setContentView(R.layout.activity_dialog_selection_method); // 替换为你的布局文件名
+        goReturn = dialog.findViewById(R.id.go_return);
+        radioGroup = dialog.findViewById(R.id.radio_group);
+        // 设置窗口属性（圆角背景需要）
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = Common.dp2px(this,260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
         binding.btnNextstep.setOnClickListener(view -> {
-            PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
-            placeAnOrderQo.setOrderNo(detail.getId());
-            loadingDialog.show();
-            apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
-                @Override
-                public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
-                    loadingDialog.dismiss();
-                    if (Common.isValidReq(response)) {
-                        RepayData data = response.body().getData().getData();
-                        Intent intent = new Intent(Intent.ACTION_VIEW);
-                        intent.setData(Uri.parse(data.getOrder_data()));
-                        startActivity(intent);
-                    } else {
-                        MyToast.showCustom(BillDetails.this, "系统维护，稍后再试");
+            // 显示弹窗
+            dialog.show();
+            goReturn.setOnClickListener(v -> {
+                int checkedId = radioGroup.getCheckedRadioButtonId();
+                RadioButton radioButton = dialog.findViewById(checkedId);
+                String text = radioButton.getText().toString();
+                dialog.dismiss();
+                loadingDialog.show();
+                PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
+                String orderNo = getIntent().getStringExtra("order_no");
+                placeAnOrderQo.setOrderNo(orderNo);
+                placeAnOrderQo.setChannelText(text);
+                apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
+                    @Override
+                    public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
+                        loadingDialog.dismiss();
+                        if (Common.isValidReq(response)) {
+                            RepayData data = response.body().getData().getData();
+                            Intent intent = new Intent(Intent.ACTION_VIEW);
+                            intent.setData(Uri.parse(data.getOrder_data()));
+                            startActivity(intent);
+                        } else {
+                            MyToast.showCustom(BillDetails.this, "系统维护，稍后再试");
+                        }
                     }
-                }
-                @Override
-                public void onFailure(Call<ResultData<PayResult<RepayData>>> call, Throwable t) {
-                    loadingDialog.dismiss();
-                }
+                    @Override
+                    public void onFailure(Call<ResultData<PayResult<RepayData>>> call, Throwable t) {
+                        loadingDialog.dismiss();
+                    }
+                });
             });
         });
+
         loadOrder();
     }
 

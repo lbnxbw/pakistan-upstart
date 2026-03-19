@@ -18,7 +18,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="资质不符合"
+        android:text="@string/qualification_not_met_title"
         android:layout_marginBottom="15dp"
         android:textColor="#FFB40134"
         android:textSize="20sp"
@@ -27,14 +27,14 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="抱歉，您的资质暂不符合！"
+        android:text="@string/qualification_not_met_message"
         android:textColor="#FFB40134"
         android:textSize="15sp"
         android:textStyle="bold" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="如有疑问请联系在线客服"
+        android:text="@string/contact_customer_service"
         android:textColor="#FFB40134"
         android:textSize="15sp"
         android:textStyle="bold" />
@@ -44,7 +44,7 @@
         android:layout_height="44dp"
         android:background="@drawable/details_red_button"
         android:backgroundTint="@null"
-        android:text="确定"
+        android:text="@string/confirm"
         android:paddingTop="0dp"
         android:paddingBottom="0dp"
         android:layout_marginTop="12dp"

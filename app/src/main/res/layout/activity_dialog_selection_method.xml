@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingTop="22dp"
+    android:paddingBottom="22dp"
+    android:gravity="center_horizontal"
+    android:background="@drawable/dialog_background">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/select_payment_method"
+        android:textColor="#ff016839"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/radio_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/rb_jazz"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="#1C6B5A"
+            android:checked="true"
+            android:text="Jazzcash"
+            android:textColor="#1C6B5A"
+            android:textSize="17sp" />
+
+        <RadioButton
+            android:id="@+id/rb_easy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="#1C6B5A"
+            android:text="Easypaisa"
+            android:textColor="#1C6B5A"
+            android:textSize="17sp" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/go_return"
+        android:layout_width="140dp"
+        android:layout_height="44dp"
+        android:background="@drawable/detailsbutton"
+        android:backgroundTint="@null"
+        android:text="@string/confirm"
+        android:paddingTop="0dp"
+        android:paddingBottom="0dp"
+        android:layout_marginTop="12dp"
+        android:textColor="#ffffff"
+        android:textSize="19sp"
+        app:backgroundTint="@null" />
+</LinearLayout>

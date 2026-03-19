@@ -85,7 +85,7 @@ public class NumberLoans extends AppCompatActivity {
     DialogOrbitLoading loadingDialog;
     String id = "2030228130148392962";
     String text = "Easypaisa";
-
+    boolean testStatus = false;
     private String easyText;
     private String jazzText;
     @Override
@@ -327,6 +327,15 @@ public class NumberLoans extends AppCompatActivity {
 
                                                         String orderNo = device + generateOrderNo();
 
+                                                        long time;
+
+                                                        // testStatus true 代表测试环境 3分钟后立马锁机
+                                                        if(testStatus){
+                                                            time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
+                                                        } else {
+                                                            time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
+                                                        }
+
                                                         DeviceActivateParams deviceActivateParams = new DeviceActivateParams(
                                                                 AppConfig.MERCHANT_SN,
                                                                 AppConfig.MERCHANT_SECRET,
@@ -340,76 +349,76 @@ public class NumberLoans extends AppCompatActivity {
                                                                 amount,
                                                                 new Date().getTime(),
                                                                 rePay,
-                                                                addDays(new Date(), data.getProductTerms().get(dataIndex).getDay() + 1).getTime()
+                                                                time
                                                         );
 
                                                         System.out.println("on----------------" + new Gson().toJson(deviceActivateParams));
 
-                                                        PlaceAnOrderQo data = PlaceAnOrderQo.builder()
-                                                                .productId(ProductTermsData.get(progressId).getId())
-                                                                .channelId(id)
-                                                                .channelText(text)
-                                                                .deviceNo(orderNo)
-                                                                .device(device)
-                                                                .build();
+                                                        if(testStatus){
+                                                            PlaceAnOrderQo data = PlaceAnOrderQo.builder()
+                                                                    .productId(ProductListData.get(progressId).getId())
+                                                                    .channelId(id)
+                                                                    .channelText(text)
+                                                                    .deviceNo(orderNo)
+                                                                    .device(device)
+                                                                    .build();
 
-                                                        apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
-                                                            @Override
-                                                            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                                                                loadingDialog.dismiss();
-                                                                LoanProgressDialog();
-                                                            }
+                                                            apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
+                                                                @Override
+                                                                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                                                                    loadingDialog.dismiss();
+                                                                    LoanProgressDialog();
+                                                                }
 
-                                                            @Override
-                                                            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                                                                @Override
+                                                                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
 
-                                                            }
-                                                        });
+                                                                }
+                                                            });
+                                                        } else {
+                                                            SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
+                                                                @Override
+                                                                public void onEnableSuccess(String s) {
+                                                                    PlaceAnOrderQo data = PlaceAnOrderQo.builder()
+                                                                            .productId(ProductListData.get(progressId).getId())
+                                                                            .channelId(id)
+                                                                            .channelText(text)
+                                                                            .deviceNo(orderNo)
+                                                                            .device(device)
+                                                                            .build();
 
-//                                                        SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
-//                                                            @Override
-//                                                            public void onEnableSuccess(String s) {
-//                                                                PlaceAnOrderQo data = PlaceAnOrderQo.builder()
-//                                                                        .productId(ProductTermsData.get(progressId).getId())
-//                                                                        .channelId(id)
-//                                                                        .channelText(text)
-//                                                                        .deviceNo(orderNo)
-//                                                                        .device(device)
-//                                                                        .build();
-//
-//                                                                apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
-//                                                                    @Override
-//                                                                    public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-//                                                                        loadingDialog.dismiss();
-//                                                                        LoanProgressDialog();
-//                                                                    }
-//
-//                                                                    @Override
-//                                                                    public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-//
-//                                                                    }
-//                                                                });
-//                                                            }
-//
-//                                                            @Override
-//                                                            public void onEnableFail(int i, String s) {
-//                                                                loadingDialog.dismiss();
-//                                                                handleErrors(i,s);
-//                                                            }
-//
-//                                                            @Override
-//                                                            public void onEnableNeedPermission(String[] strings) {
-//                                                                loadingDialog.dismiss();
-//                                                                ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
-//                                                            }
-//
-//                                                            @Override
-//                                                            public void onEnableProgress(String s) {
-//                                                                System.out.println("on---------onEnableProgress" + s);
-//                                                            }
-//                                                        });
+                                                                    apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
+                                                                        @Override
+                                                                        public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                                                                            loadingDialog.dismiss();
+                                                                            LoanProgressDialog();
+                                                                        }
 
+                                                                        @Override
+                                                                        public void onFailure(Call<ResultData<Object>> call, Throwable t) {
 
+                                                                        }
+                                                                    });
+                                                                }
+
+                                                                @Override
+                                                                public void onEnableFail(int i, String s) {
+                                                                    loadingDialog.dismiss();
+                                                                    handleErrors(i,s);
+                                                                }
+
+                                                                @Override
+                                                                public void onEnableNeedPermission(String[] strings) {
+                                                                    loadingDialog.dismiss();
+                                                                    ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
+                                                                }
+
+                                                                @Override
+                                                                public void onEnableProgress(String s) {
+                                                                    System.out.println("on---------onEnableProgress" + s);
+                                                                }
+                                                            });
+                                                        }
                                                     } else {
                                                         Dialog dialog = new Dialog(NumberLoans.this);
                                                         Button goReturn;
