@@ -123,9 +123,6 @@ public class Repayment extends AppCompatActivity {
                         loadingDialog.dismiss();
                         if (Common.isValidReq(response)) {
                             RepayData data = response.body().getData().getData();
-//                            Intent intent = new Intent(Intent.ACTION_VIEW);
-//                            intent.setData(Uri.parse(data.getOrder_data()));
-//                            startActivity(intent);
                             Intent intent = new Intent(Repayment.this, WebViewActivity.class);
                             intent.putExtra("url", data.getOrder_data());
                             startActivity(intent);

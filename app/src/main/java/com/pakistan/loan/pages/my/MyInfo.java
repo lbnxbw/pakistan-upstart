@@ -68,7 +68,6 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class MyInfo extends AppCompatActivity {
-
     private Picasso picasso;
     private ActivityMyInfoBinding binding;
     private static final int CAPTCHA_IMAGE_WIDTH = 109;
@@ -965,9 +964,7 @@ public class MyInfo extends AppCompatActivity {
             MyToast.showCustom(this, "请先选择头像图片");
             return;
         }
-
         loadingDialog.show();
-
         try {
             List<MultipartBody.Part> imageParts = new ArrayList<>();
             addImagePart(imageParts, avatarImageUri);

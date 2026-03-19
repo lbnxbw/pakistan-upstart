@@ -16,6 +16,7 @@ import android.os.Build;
 import android.os.Bundle;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 
 import android.text.Html;
@@ -81,7 +82,6 @@ public class HomeFragment extends Fragment {
     GetUserInfoData myInfo = new GetUserInfoData();
     private int status = -1;
     private String orderId = null;
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -117,7 +117,6 @@ public class HomeFragment extends Fragment {
             startActivity(intent);
             
         });
-
         Common.transparentStatusBar(requireActivity());
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -171,6 +170,13 @@ public class HomeFragment extends Fragment {
         if(PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
           getUserInfo();
         }
+
+
+        // 在视图布局完成后滚动到底部
+        binding.scrollView.post(() -> {
+            binding.scrollView.fullScroll(View.FOCUS_DOWN);
+        });
+
         return binding.getRoot();
     }
     /**
