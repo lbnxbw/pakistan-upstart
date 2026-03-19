@@ -33,6 +33,7 @@ import com.pakistan.loan.model.PayResult;
 import com.pakistan.loan.model.PlaceAnOrderQo;
 import com.pakistan.loan.model.RepayData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.my.Repayment;
 import com.pakistan.loan.utils.Common;
 
@@ -115,8 +116,12 @@ public class BillDetails extends AppCompatActivity {
                         loadingDialog.dismiss();
                         if (Common.isValidReq(response)) {
                             RepayData data = response.body().getData().getData();
-                            Intent intent = new Intent(Intent.ACTION_VIEW);
-                            intent.setData(Uri.parse(data.getOrder_data()));
+////                            Intent intent = new Intent(Intent.ACTION_VIEW);
+//                            intent.setData(Uri.parse(data.getOrder_data()));
+//                            startActivity(intent);
+
+                            Intent intent = new Intent(BillDetails.this, WebViewActivity.class);
+                            intent.putExtra("url", data.getOrder_data());
                             startActivity(intent);
                         } else {
                             MyToast.showCustom(BillDetails.this, "系统维护，稍后再试");

@@ -112,8 +112,8 @@ public class HomeFragment extends Fragment {
 
             if(myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
 
-            Intent intent = new Intent(Intent.ACTION_VIEW);
-            intent.setData(Uri.parse("https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0"));
+            Intent intent = new Intent(getActivity(), WebViewActivity.class);
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0");
             startActivity(intent);
             
         });
@@ -151,7 +151,6 @@ public class HomeFragment extends Fragment {
         binding.identity.setOnClickListener(v -> {
             getIsEditUserInfo();
         });
-
         //点击订单详情
         binding.goLoanInfo.setOnClickListener(view -> {
             goLoanInfo();

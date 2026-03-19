@@ -975,7 +975,6 @@ public class MyInfo extends AppCompatActivity {
                 @Override
                 public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
                     loadingDialog.dismiss();
-
                     if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
                         HomeUploadData uploadedImages = response.body().getData();
 

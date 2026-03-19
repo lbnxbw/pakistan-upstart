@@ -324,9 +324,7 @@ public class HomeIdentity extends AppCompatActivity {
             MyToast.showCustom(this, "请先选择三张图片");
             return;
         }
-
         loadingDialog.show();
-
         try {
             // 创建 MultipartBody.Part 列表
             List<MultipartBody.Part> imageParts = new ArrayList<>();
@@ -338,7 +336,6 @@ public class HomeIdentity extends AppCompatActivity {
             apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
                 @Override
                 public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
-                    loadingDialog.dismiss();
 
                     if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
                         HomeUploadData uploadedImages = response.body().getData();
@@ -349,6 +346,7 @@ public class HomeIdentity extends AppCompatActivity {
                             handheldImageUrl = uploadedImages.getUrls().get(2);
                             MyToast.showCustom(HomeIdentity.this, "所有图片上传成功");
                             // 跳转到下一个页面
+                            loadingDialog.dismiss();
                             Intent intent = new Intent(HomeIdentity.this, Information.class);
                             intent.putExtra("front_image_url", frontImageUrl);
                             intent.putExtra("back_image_url", backImageUrl);
@@ -356,6 +354,7 @@ public class HomeIdentity extends AppCompatActivity {
                             startActivity(intent);
                         }
                     } else {
+                        loadingDialog.dismiss();
                         String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
                         MyToast.showCustom(HomeIdentity.this, errorMsg);
                     }
