@@ -173,9 +173,9 @@ public class HomeFragment extends Fragment {
 
 
         // 在视图布局完成后滚动到底部
-        binding.scrollView.post(() -> {
-            binding.scrollView.fullScroll(View.FOCUS_DOWN);
-        });
+//        binding.scrollView.post(() -> {
+//            binding.scrollView.fullScroll(View.FOCUS_DOWN);
+//        });
 
         return binding.getRoot();
     }
