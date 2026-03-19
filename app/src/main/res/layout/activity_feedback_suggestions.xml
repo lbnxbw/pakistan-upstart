@@ -26,7 +26,7 @@
             app:titleMarginStart="0dp"
             app:contentInsetStartWithNavigation="0dp"
             app:titleTextAppearance="@style/ToolbarTitleStyle"
-            app:title="问题与建议"
+            app:title="@string/feedback_title"
             app:titleTextColor="@color/white" />
         <LinearLayout
             android:visibility="gone"
@@ -73,7 +73,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:text="为更快解决问题，问题发生时请立即反馈。"
+                    android:text="@string/feedback_hint"
                     android:gravity="center"
                     android:layout_marginLeft="7dp"
                     android:textColor="#ff016839"
@@ -97,7 +97,7 @@
                         android:layout_height="wrap_content"
                         android:background="@null"
                         android:gravity="top|left"
-                        android:hint="请详细描述您遇到的问题，以便我们快速解决。..."
+                        android:hint="@string/feedback_hint_detail"
                         android:inputType="textMultiLine"
                         android:lineSpacingExtra="4dp"
                         android:maxHeight="240dp"
@@ -231,7 +231,7 @@
                 android:layout_marginBottom="20dp"
                 android:background="@drawable/detailsbutton"
                 android:backgroundTint="@null"
-                android:text="提交"
+                android:text="@string/submit"
                 android:textColor="#ffffff"
                 android:textSize="16sp"
                 android:textStyle="bold"

@@ -118,4 +118,87 @@
     <string name="qualification_not_met_title">Qualification Not Met</string>
     <string name="qualification_not_met_message">Sorry, you are not eligible at this time!</string>
     <string name="contact_customer_service">Please contact customer service for inquiries</string>
+
+<!--    重启手机弹窗-->
+    <string name="restart_phone_prompt">Please restart your phone immediately</string>
+    <string name="restart_phone_button">Restart Phone</string>
+
+
+<!--    选择钱包-->
+    <string name="select_payment_method">Select Payment Method</string>
+
+
+
+<!--    关注弹窗-->
+    <string name="unfollow_confirm_message">Are you sure you want to unfollow?</string>
+    <string name="agree_and_continue">Agree and continue</string>
+
+
+<!--    问题解答-->
+
+    <string name="faq_title">Frequently Asked Questions</string>
+
+
+<!--    问题建议-->
+    <string name="feedback_title">Feedback and Suggestions</string>
+    <string name="feedback_hint">To resolve issues faster, please provide feedback immediately when a problem occurs.</string>
+    <string name="feedback_hint_detail">Please describe your issue in detail so we can resolve it quickly...</string>
+    <string name="submit">Submit</string>
+
+
+
+<!--    忘记密码页面-->
+    <string name="forgot_password_title">Forgot Password?</string>
+    <string name="forgot_password_hint">Enter your registered email address, we will send a verification code to your email.</string>
+    <string name="email_hint">Email ID</string>
+    <string name="dynamic_code_hint">Enter dynamic code</string>
+    <string name="email_code_hint">Enter email verification code</string>
+    <string name="send_code">Send Code</string>
+    <string name="continue_button">Continue</string>
+
+
+
+<!--    上传身份证-->
+    <string name="upload_id_title">Upload ID Information</string>
+    <string name="upload_id_hint">Upload ID information to ensure authenticity</string>
+    <string name="upload_front_label">Upload ID Card Front</string>
+    <string name="upload_reverse_label">Upload ID Card Back</string>
+    <string name="upload_handheld_label">Upload Selfie with ID Card</string>
+    <string name="next_step">Next</string>
+
+
+<!--    个人资料填写-->
+    <string name="identity_title">Fill Identity Information</string>
+    <string name="identity_warning">Please ensure the information is accurate. Incorrect information may lead to loan failure!</string>
+    <string name="hint_name">Enter your name</string>
+    <string name="hint_cnic">Enter CNIC</string>
+    <string name="hint_whatsapp">Enter WhatsApp account</string>
+    <string name="identity_tip">To avoid loan failure, please enter as many wallet accounts under your name as possible. Enter correctly to prevent financial loss.</string>
+    <string name="easypaisa_label">Easypaisa</string>
+    <string name="easypaisa_optional">Easypaisa wallet account (optional)</string>
+    <string name="hint_easypaisa">Enter your Easypaisa wallet account</string>
+    <string name="jazzcash_label">Jazzcash</string>
+    <string name="jazzcash_optional">Jazzcash wallet account (optional)</string>
+    <string name="hint_jazzcash">Enter your Jazzcash wallet account</string>
+    <string name="wallet_warning">Please ensure your wallet account is Easypaisa or Jazzcash, otherwise payment will fail.</string>
+
+
+<!--    订单状态-->
+    <string name="repayment_amount_label">Repayment Amount</string>
+    <string name="status_normal">Normal</string>
+    <string name="repay_button">Repay</string>
+    <string name="overdue_days_format">Overdue %d days</string>
+    <string name="currency_pkr">PKR</string>
+
+<!--    登录页面-->
+    <string name="login_welcome">Welcome</string>
+    <string name="no_account">No account?</string>
+    <string name="register_now">Register now</string>
+    <string name="password_hint">Password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="login_button">Log in</string>
+    <string name="agreement_prefix">I have read and agree to</string>
+    <string name="agreement_user">User Agreement</string>
+    <string name="agreement_and">and</string>
+    <string name="agreement_privacy">Privacy Agreement</string>
 </resources>

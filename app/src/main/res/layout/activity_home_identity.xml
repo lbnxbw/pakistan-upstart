@@ -85,7 +85,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="上传身份信息"
+                            android:text="@string/upload_id_title"
                             android:layout_marginTop="10dp"
                             android:textColor="#ff016839"
                             android:textSize="31sp"
@@ -96,7 +96,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:text="上传身份信息确保真实有效"
+                            android:text="@string/upload_id_hint"
                             android:textColor="#ff016839"
                             android:textSize="15sp" />
 
@@ -105,7 +105,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="19dp"
                             android:layout_marginBottom="15dp"
-                            android:text="上传身份证正面"
+                            android:text="@string/upload_front_label"
                             android:textColor="#ff016839"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -154,10 +154,10 @@
 
                         <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="17dp"
                             android:layout_marginTop="15dp"
                             android:layout_marginBottom="15dp"
-                            android:text="上传身份证反面"
+                            android:text="@string/upload_reverse_label"
                             android:textColor="#ff016839"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -211,7 +211,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="15dp"
                             android:layout_marginBottom="15dp"
-                            android:text="上传手持身份证的自拍照"
+                            android:text="@string/upload_handheld_label"
                             android:textColor="#ff016839"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -265,7 +265,7 @@
                             android:layout_marginBottom="30dp"
                             android:background="@drawable/detailsbutton"
                             android:backgroundTint="@null"
-                            android:text="下一步"
+                            android:text="@string/next_step"
                             android:textColor="#ffffff"
                             android:textSize="16sp"
                             android:textStyle="bold"

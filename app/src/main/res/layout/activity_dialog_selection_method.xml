@@ -12,7 +12,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="选择还款方式"
+        android:text="@string/select_payment_method"
         android:textColor="#ff016839"
         android:textSize="20sp"
         android:textStyle="bold" />
@@ -49,7 +49,7 @@
         android:layout_height="44dp"
         android:background="@drawable/detailsbutton"
         android:backgroundTint="@null"
-        android:text="确定"
+        android:text="@string/confirm"
         android:paddingTop="0dp"
         android:paddingBottom="0dp"
         android:layout_marginTop="12dp"

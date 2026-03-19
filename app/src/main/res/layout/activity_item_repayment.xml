@@ -31,7 +31,7 @@
                     android:id="@+id/tv_duration_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="还款金额"
+                    android:text="@string/repayment_amount_label"
                     android:textColor="#1C7A4D"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -43,7 +43,7 @@
                     android:layout_marginLeft="10dp"
                     android:background="@drawable/daysremaining"
                     android:gravity="center"
-                    android:text="正常"
+                    android:text="@string/status_normal"
                     android:textColor="#ff016839"
                     android:fontFamily="monospace"
                     android:textSize="12sp"
@@ -73,7 +73,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="6dp"
                     android:layout_marginBottom="4dp"
-                    android:text="PKR"
+                    android:text="@string/currency_pkr"
                     android:textColor="#1C7A4D"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -90,7 +90,7 @@
             android:layout_centerVertical="true"
             android:background="@drawable/greenbar"
             android:gravity="center"
-            android:text="还款"
+            android:text="@string/repay_button"
             android:textColor="#ffffffff"
             android:textSize="14sp"
             android:textStyle="bold"
@@ -104,7 +104,7 @@
             android:layout_below="@id/repay_button"
             android:layout_alignParentRight="true"
             android:layout_marginTop="4dp"
-            android:text="逾期 3 天"
+            android:text="@string/overdue_days_format"
             android:textColor="#FF0000"
             android:textSize="12sp"
             android:textStyle="bold"
@@ -121,7 +121,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="利息"
+            android:text="@string/interest_label"
             android:textColor="#1C7A4D"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -147,7 +147,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="税费"
+            android:text="@string/tax_label"
             android:textColor="#1C7A4D"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -172,7 +172,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="贷款金额"
+            android:text="@string/loan_amount_label"
             android:textColor="#1C7A4D"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -198,7 +198,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="放款日期"
+            android:text="@string/disbursement_date_label"
             android:textColor="#1C7A4D"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -225,7 +225,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="还款日期"
+            android:text="@string/repayment_date_label"
             android:textColor="#1C7A4D"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -252,7 +252,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="逾期利息"
+            android:text="@string/overdue_interest_label"
             android:textColor="#B40134"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -279,7 +279,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="逾期天数"
+            android:text="@string/overdue_days_label"
             android:textColor="#B40134"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -306,7 +306,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="下次计息"
+            android:text="@string/next_interest_label"
             android:textColor="#B40134"
             android:textSize="15sp"
             android:textStyle="bold" />

@@ -55,7 +55,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
-                    android:text="欢迎登录"
+                    android:text="@string/login_welcome"
                     android:textColor="#ff016839"
                     android:textSize="31sp"
                     android:textStyle="bold" />
@@ -69,7 +69,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="没有账号？"
+                        android:text="@string/no_account"
                         android:textColor="#ff888888"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -78,7 +78,7 @@
                         android:id="@+id/btn_register"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="立即注册"
+                        android:text="@string/register_now"
                         android:textColor="#ff016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -91,7 +91,7 @@
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="16dp"
                     android:background="@drawable/ic_logininput"
-                    android:hint="邮箱ID"
+                    android:hint="@string/email_hint"
                     android:inputType="text"
                     android:padding="15dp"
                     android:text=""
@@ -112,7 +112,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:background="@drawable/ic_logininput"
-                        android:hint="密码"
+                        android:hint="@string/password_hint"
                         android:inputType="textPassword"
                         android:minEms="8"
                         android:padding="15dp"
@@ -146,7 +146,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentRight="true"
-                        android:text="忘记密码？"
+                        android:text="@string/forgot_password"
                         android:textColor="#ff016839"
                         android:textColorHint="#888888"
                         android:textSize="14sp"
@@ -164,7 +164,7 @@
                         android:layout_height="49dp"
                         android:background="@drawable/detailsbutton"
                         android:backgroundTint="@null"
-                        android:text="登录"
+                        android:text="@string/login_button"
                         android:textColor="#ffffff"
                         android:textSize="16sp"
                         android:textStyle="bold"
@@ -190,23 +190,23 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="5dp"
-                        android:text="已阅读并同意" />
+                        android:text="@string/agreement_prefix"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="《用户协议》"
+                        android:text="@string/agreement_user"
                         android:textColor="#016839" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="和" />
+                        android:text="@string/agreement_and" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="《隐私协议》"
+                        android:text="@string/agreement_privacy"
                         android:textColor="#016839" />
                 </LinearLayout>
             </LinearLayout>

@@ -117,4 +117,87 @@
     <string name="qualification_not_met_title">资质不符合</string>
     <string name="qualification_not_met_message">抱歉，您的资质暂不符合！</string>
     <string name="contact_customer_service">如有疑问请联系在线客服</string>
+
+<!--    重启手机-->
+    <string name="restart_phone_prompt">需要您立即重启手机</string>
+    <string name="restart_phone_button">重启手机</string>
+
+<!--    选择钱包-->
+    <string name="select_payment_method">选择还款方式</string>
+
+
+<!--    取消关注-->
+    <string name="unfollow_confirm_message">确定要取消关注吗？</string>
+    <string name="agree_and_continue">同意并继续</string>
+
+
+
+<!--    问题解答-->
+    <string name="faq_title">常见问题解答</string>
+
+
+
+
+<!--    问题建议-->
+    <string name="feedback_title">问题与建议</string>
+    <string name="feedback_hint">为更快解决问题，问题发生时请立即反馈。</string>
+    <string name="feedback_hint_detail">请详细描述您遇到的问题，以便我们快速解决...</string>
+    <string name="submit">提交</string>
+
+
+
+    <!-- 忘记密码页面 -->
+    <string name="forgot_password_title">忘记密码?</string>
+    <string name="forgot_password_hint">请输入您注册的邮箱地址，我们将向您的邮箱发送验证码。</string>
+    <string name="email_hint">邮箱ID</string>
+    <string name="dynamic_code_hint">输入动态验证码</string>
+    <string name="email_code_hint">输入邮箱验证码</string>
+    <string name="send_code">发送验证码</string>
+    <string name="continue_button">继续</string>
+
+
+
+<!--    上传省份正-->
+    <string name="upload_id_title">上传身份信息</string>
+    <string name="upload_id_hint">上传身份信息确保真实有效</string>
+    <string name="upload_front_label">上传身份证正面</string>
+    <string name="upload_reverse_label">上传身份证反面</string>
+    <string name="upload_handheld_label">上传手持身份证的自拍照</string>
+    <string name="next_step">下一步</string>
+
+
+<!--   信息资料填写 -->
+    <string name="identity_title">填写身份信息</string>
+    <string name="identity_warning">请确保您输入的信息真实有效。错误信息将导致贷款失败!</string>
+    <string name="hint_name">输入您的姓名</string>
+    <string name="hint_cnic">输入CNIC</string>
+    <string name="hint_whatsapp">输入WhatsApp账户</string>
+    <string name="identity_tip">避免导致放款失败，请尽可能输入多个自己名下的两种钱包账户，请正确输入避免造成财产损失</string>
+    <string name="easypaisa_label">Easypaisa</string>
+    <string name="easypaisa_optional">Easypaisa钱包账户可不填</string>
+    <string name="hint_easypaisa">输入您的Easypaisa钱包账户</string>
+    <string name="jazzcash_label">Jazzcash</string>
+    <string name="jazzcash_optional">Jazzcash钱包账户可不填</string>
+    <string name="hint_jazzcash">输入您的Jazzcash钱包账户</string>
+    <string name="wallet_warning">请确保您填写的钱包账户是Easypaisa或Jazzcash账户，否则将导致支付失败</string>
+
+<!--    订单状态-->
+    <string name="repayment_amount_label">还款金额</string>
+    <string name="status_normal">正常</string>
+    <string name="repay_button">还款</string>
+    <string name="overdue_days_format">逾期 %d 天</string>
+    <string name="currency_pkr">PKR</string>
+
+
+<!--    登录页面-->
+    <string name="login_welcome">欢迎登录</string>
+    <string name="no_account">没有账号？</string>
+    <string name="register_now">立即注册</string>
+    <string name="password_hint">密码</string>
+    <string name="forgot_password">忘记密码？</string>
+    <string name="login_button">登录</string>
+    <string name="agreement_prefix">已阅读并同意</string>
+    <string name="agreement_user">《用户协议》</string>
+    <string name="agreement_and">和</string>
+    <string name="agreement_privacy">《隐私协议》</string>
 </resources>

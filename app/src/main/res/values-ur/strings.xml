@@ -24,10 +24,7 @@
     <string name="pkr_currency">PKR</string>
 
 
-
-
-
-<!--账单详情-->
+    <!--账单详情-->
     <string name="bill_details_title">بل کی تفصیلات</string>
     <string name="loan_prompt_text">براہ کرم صبر سے انتظار کریں</string>
     <string name="loan_title_text">قرض...</string>
@@ -57,7 +54,7 @@
     <string name="date_format">dd-MM-yyyy</string>
     <string name="not_available">---</string>
 
-<!--    订单列表-->
+    <!--    订单列表-->
     <string name="order_list_title">آرڈر کی فہرست</string>
     <string name="no_orders">ابھی تک کوئی آرڈر نہیں</string>
     <string name="order_status_lending">جاری کردہ</string>
@@ -75,7 +72,7 @@
     <string name="due_today">آج واجب الادا</string>
 
 
-<!--    我的主页-->
+    <!--    我的主页-->
     <string name="my_page_title">میرا اکاؤنٹ</string>
     <string name="default_username">اپ اسٹارٹ</string>
     <string name="personal_info">ذاتی معلومات</string>
@@ -89,8 +86,7 @@
     <string name="confirm">تصدیق کریں</string>
 
 
-
-<!--    修改密码-->
+    <!--    修改密码-->
     <string name="reset_password_title">پاس ورڈ ری سیٹ کریں</string>
     <string name="reset_password_hint">براہ کرم اپنا نیا پاس ورڈ درج کریں</string>
     <string name="old_password_hint">پرانا پاس ورڈ</string>
@@ -100,27 +96,103 @@
     <string name="confirm_button">تصدیق کریں</string>
 
 
-<!--    申请中弹窗-->
+    <!--    申请中弹窗-->
     <string name="lending_title">قرض جاری ہو رہا ہے</string>
     <string name="lending_wait">براہ کرم صبر سے انتظار کریں</string>
     <string name="lending_notice">اکاؤنٹ میں رقم کی وصولی کی تصدیق کریں</string>
     <string name="lending_contact">24 گھنٹے میں رقم نہ ملنے پر کسٹمر سروس سے رابطہ کریں</string>
 
 
-
-<!--    申请成功弹窗-->
+    <!--    申请成功弹窗-->
     <string name="lending_success_title">قرض جاری ہو گیا</string>
     <string name="lending_success_approved">آپ کا قرض منظور ہو گیا ہے</string>
     <string name="lending_success_transfer">24 گھنٹوں میں اکاؤنٹ میں جمع ہونے کی توقع ہے</string>
 
 
-
-<!--    申请失败弹窗-->
+    <!--    申请失败弹窗-->
     <string name="network_error_title">نیٹ ورک کنکشن ناکام ہوگیا</string>
 
 
-<!--    资质不符合弹窗-->
+    <!--    资质不符合弹窗-->
     <string name="qualification_not_met_title">نااہلی</string>
     <string name="qualification_not_met_message">معذرت، آپ اس وقت اہل نہیں ہیں!</string>
     <string name="contact_customer_service">پوچھ گچھ کے لیے براہ کرم کسٹمر سروس سے رابطہ کریں</string>
+
+    <!--    重启手机-->
+    <string name="restart_phone_prompt">براہ کرم فوری طور پر اپنا فون دوبارہ شروع کریں</string>
+    <string name="restart_phone_button">فون دوبارہ شروع کریں</string>
+
+
+    <!--    选择钱包-->
+    <string name="select_payment_method">ادائیگی کا طریقہ منتخب کریں</string>
+
+    <!--    关注弹窗-->
+    <string name="unfollow_confirm_message">کیا آپ واقعی فالو کرنا چھوڑنا چاہتے ہیں؟</string>
+    <string name="agree_and_continue">متافق ہوں اور جاری رکھیں</string>
+
+
+    <!--    问题解答-->
+    <string name="faq_title">عمومی سوالات</string>
+
+    <!--    问题建议-->
+    <string name="feedback_title">رائے اور تجاویز</string>
+    <string name="feedback_hint">مسائل کو تیزی سے حل کرنے کے لیے، براہ کرم مسئلہ پیش آنے پر فوری رائے دیں۔</string>
+    <string name="feedback_hint_detail">براہ کرم اپنے مسئلے کی تفصیل بتائیں تاکہ ہم اسے جلدی حل کر سکیں...</string>
+    <string name="submit">جمع کرائیں</string>
+
+    <!--    忘记密码-->
+    <string name="forgot_password_title">پاس ورڈ بھول گئے؟</string>
+    <string name="forgot_password_hint">براہ کرم اپنا رجسٹرڈ ای میل پتہ درج کریں، ہم آپ کے ای میل پر تصدیقی کوڈ بھیجیں گے۔</string>
+    <string name="email_hint">ای میل آئی ڈی</string>
+    <string name="dynamic_code_hint">متحرک کوڈ درج کریں</string>
+    <string name="email_code_hint">ای میل تصدیقی کوڈ درج کریں</string>
+    <string name="send_code">کوڈ بھیجیں</string>
+    <string name="continue_button">جاری رکھیں</string>
+
+
+<!--    上传身份证-->
+    <string name="upload_id_title">شناختی معلومات اپ لوڈ کریں</string>
+    <string name="upload_id_hint">تصدیق کے لیے شناختی معلومات اپ لوڈ کریں</string>
+    <string name="upload_front_label">شناختی کارڈ کا اگلا حصہ اپ لوڈ کریں</string>
+    <string name="upload_reverse_label">شناختی کارڈ کا پچھلا حصہ اپ لوڈ کریں</string>
+    <string name="upload_handheld_label">شناختی کارڈ کے ساتھ سیلفی اپ لوڈ کریں</string>
+    <string name="next_step">اگلا</string>
+
+
+<!--    个人资料填写-->
+    <string name="identity_title">شناختی معلومات پُر کریں</string>
+    <string name="identity_warning">براہ کرم یقینی بنائیں کہ معلومات درست ہیں۔ غلط معلومات قرض کی ناکامی کا باعث بن سکتی ہیں!</string>
+    <string name="hint_name">اپنا نام درج کریں</string>
+    <string name="hint_cnic">CNIC درج کریں</string>
+    <string name="hint_whatsapp">WhatsApp اکاؤنٹ درج کریں</string>
+    <string name="identity_tip">قرض کی ناکامی سے بچنے کے لیے، براہ کرم اپنے نام پر زیادہ سے زیادہ والیٹ اکاؤنٹس درج کریں۔ درست اندراج کریں تاکہ مالی نقصان سے بچا جا سکے۔</string>
+    <string name="easypaisa_label">Easypaisa</string>
+    <string name="easypaisa_optional">Easypaisa والیٹ اکاؤنٹ (اختیاری)</string>
+    <string name="hint_easypaisa">اپنا Easypaisa والیٹ اکاؤنٹ درج کریں</string>
+    <string name="jazzcash_label">Jazzcash</string>
+    <string name="jazzcash_optional">Jazzcash والیٹ اکاؤنٹ (اختیاری)</string>
+    <string name="hint_jazzcash">اپنا Jazzcash والیٹ اکاؤنٹ درج کریں</string>
+    <string name="wallet_warning">براہ کرم یقینی بنائیں کہ آپ کا والیٹ اکاؤنٹ Easypaisa یا Jazzcash ہے، ورنہ ادائیگی ناکام ہو جائے گی۔</string>
+
+
+<!--    订单状态-->
+    <string name="repayment_amount_label">ادائیگی کی رقم</string>
+    <string name="status_normal">نارمل</string>
+    <string name="repay_button">ادائیگی کریں</string>
+    <string name="overdue_days_format">%d دن تاخیر</string>
+    <string name="currency_pkr">PKR</string>
+
+
+
+<!--    登录页面-->
+    <string name="login_welcome">خوش آمدید</string>
+    <string name="no_account">اکاؤنٹ نہیں ہے؟</string>
+    <string name="register_now">ابھی رجسٹر کریں</string>
+    <string name="password_hint">پاس ورڈ</string>
+    <string name="forgot_password">پاس ورڈ بھول گئے؟</string>
+    <string name="login_button">لاگ ان کریں</string>
+    <string name="agreement_prefix">میں نے پڑھ لیا ہے اور اس سے متفق ہوں</string>
+    <string name="agreement_user">صارف معاہدہ</string>
+    <string name="agreement_and">اور</string>
+    <string name="agreement_privacy">رازداری کا معاہدہ</string>
 </resources>
