@@ -118,6 +118,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
     // ViewHolder 类
     static class OrderViewHolder extends RecyclerView.ViewHolder {
 
+        private final Context context;
         private TextView tvDueInterest, tvDueDay, tvDueNext;       // 逾期
         private View  dueInterest, dueDay, dueNext;  // 逾期
         private TextView tvLoanAmount, tvDurationTitle;        // 贷款金额
@@ -137,6 +138,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         OrderViewHolder(@NonNull View itemView) {
             super(itemView);
             this.itemView = itemView;
+            this.context = itemView.getContext();
             this.prefs = itemView.getContext().getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
 
             // 初始化所有视图
@@ -179,7 +181,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                 dueDay.setVisibility(View.VISIBLE);
                 String dueInterestStr = String.format(Locale.getDefault(), "%.2f%%", order.getOverdueInterest() * 10000 / 100);
                 tvDueInterest.setText(dueInterestStr);
-                tvDueDay.setText(order.getOverdueDay() + "天");
+                tvDueDay.setText( context.getString(R.string.overdue_days_format, Integer.parseInt(order.getOverdueDay())));
 
                 if (!(order.getStatus() == 4 || order.getStatus() == 5 || order.getStatus() == 6)) {
                     dueNext.setVisibility(View.VISIBLE);
@@ -266,7 +268,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                     tvStatus.setBackgroundResource(R.drawable.repayment_btn2);
                     tvStatus.setTextColor(0xFFB40134);
                     startCountDownForOrder();
-                    tvDurationTitle.setText("放款金额");
+                    tvDurationTitle.setText(R.string.loan_disbursed_amount);
                     String loanAmountStr = String.format(Locale.getDefault(), "%.2f", order.getLoanAmount());
                     tvLoanAmount.setText(loanAmountStr);
                     break;
@@ -275,15 +277,16 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                     // 待还款状态 - 显示剩余天数
                     long days = calculateDaysRemaining(order.getRepayTime());
                     if (days == 0) {
-                        tvStatus.setText("今日到期");
+                        tvStatus.setText(R.string.due_today);
                         tvStatus.setBackgroundResource(R.drawable.repayment_btn0);
                         tvStatus.setTextColor(0xFF1C7A4D);
                     } else if (days > 0) {
-                        tvStatus.setText("剩余" + days + "天");
+                        tvStatus.setText(context.getString(R.string.overdue_days_format,
+                                Integer.parseInt(order.getOverdueDay())));
                         tvStatus.setBackgroundResource(R.drawable.repayment_btn0);
                         tvStatus.setTextColor(0xFF1C7A4D);
                     } else {
-                        tvStatus.setText("已逾期");
+                        tvStatus.setText(R.string.overdue_status);
                         tvStatus.setBackgroundResource(R.drawable.repayment_btn2);
                         tvStatus.setTextColor(0xFFB40134);
                     }
@@ -291,7 +294,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
 
                 case 7:
                     // 逾期状态
-                    tvStatus.setText("逾期");
+                    tvStatus.setText(R.string.overdue);
                     tvStatus.setBackgroundResource(R.drawable.repayment_btn2);
                     tvStatus.setTextColor(0xFFB40134);
                     break;
@@ -313,14 +316,14 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                 case 0:
                 case 1:
                 case 8:
-                    btnText.setText("放款中");
+                    btnText.setText(R.string.lending_status);
                     btnText.setBackgroundResource(R.drawable.repayment_btn2);
                     btnText.setTextColor(0xFFB40134);
                     break;
 
                 case 2:
                 case 7:
-                    btnText.setText("还款");
+                    btnText.setText(R.string.repay);
                     btnText.setBackgroundResource(R.drawable.repayment_btn1);
                     btnText.setTextColor(0xFFFFFFFF);
                     break;
@@ -329,7 +332,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                 case 4:
                 case 5:
                 case 6:
-                    btnText.setText("已结清");
+                    btnText.setText(R.string.settled_status);
                     btnText.setBackgroundResource(R.drawable.repayment_btn0);
                     btnText.setTextColor(0xFF016839);
                     break;
@@ -366,9 +369,9 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                     String minutesStr = minutes < 10 ? "0" + minutes : minutes + "";
 
                     if (minutes > 0) {
-                        tvStatus.setText(minutesStr + "分" + str + "秒");
+                        tvStatus.setText(minutesStr + context.getString(R.string.divide) + str + context.getString(R.string.second));
                     } else {
-                        tvStatus.setText(str + "秒");
+                        tvStatus.setText(str + context.getString(R.string.second));
                     }
 
                     // 保存当前剩余时间
@@ -404,13 +407,11 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                     int totalSeconds = (int) (millisUntilFinished / 1000);
                     int minutes = totalSeconds / 60;
                     int seconds = totalSeconds % 60;
-
                     if (minutes > 0) {
-                        tvStatus.setText(String.format("%d分%d秒", minutes, seconds));
+                        tvStatus.setText(minutes + context.getString(R.string.divide) + seconds + context.getString(R.string.second));
                     } else {
-                        tvStatus.setText(String.format("%d秒", seconds));
+                        tvStatus.setText(seconds + context.getString(R.string.second));
                     }
-
                     // 保存当前剩余时间
                     saveRemainingTime(getAdapterPosition(), millisUntilFinished);
                 }

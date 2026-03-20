@@ -415,4 +415,18 @@
 
 <string name="system_maintenance_try_again">سسٹم کی دیکھ بھال جاری ہے، براہ کرم بعد میں کوشش کریں</string>
 
+    <string name="loan_disbursed_amount">جاری کردہ رقم</string>
+    <string name="remaining_days_format">%d دن باقی</string>
+    <string name="overdue_status">تاخیر شدہ</string>
+    <string name="overdue">تاخیر شدہ</string>
+    <string name="lending_status">جاری کردہ</string>
+    <string name="repay">ادائیگی کریں</string>
+    <string name="settled_status">مکمل شدہ</string>
+    <string name="minutes_unit">منٹ</string>
+    <string name="seconds_unit">سیکنڈ</string>
+    <string name="countdown_minutes_seconds_format">%s منٹ %s سیکنڈ</string>
+    <string name="countdown_seconds_format">%s سیکنڈ</string>
+    <string name="divide">منٹ</string>
+    <string name="second">سیکنڈ</string>
+
 </resources>
