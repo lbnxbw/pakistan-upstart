@@ -26,6 +26,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityRepaymentBinding;
+import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.model.PayResult;
 import com.pakistan.loan.model.PlaceAnOrderQo;
@@ -34,10 +35,12 @@ import com.pakistan.loan.model.RepayData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.home.WebViewActivity;
+import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.order.BillDetails;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -59,7 +62,8 @@ public class Repayment extends AppCompatActivity {
     Dialog dialog;
     Button goReturn;
     RadioGroup radioGroup;
-
+    String token = null;
+    GetUserInfoData myInfo = new GetUserInfoData();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -91,7 +95,20 @@ public class Repayment extends AppCompatActivity {
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
+        getUserInfo();
 
+        binding.server.setOnClickListener(view -> {
+            token = PrefsUtil.getToken(this);
+            if(token == null || token.isEmpty()){
+                Intent intent = new Intent(this, LoginActivity.class);
+                startActivity(intent);
+                return;
+            }
+            if(myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
+            Intent intent = new Intent(this, WebViewActivity.class);
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0");
+            startActivity(intent);
+        });
         dialog = new Dialog(this);
         dialog.setContentView(R.layout.activity_dialog_selection_method); // 替换为你的布局文件名
         goReturn = dialog.findViewById(R.id.go_return);
@@ -144,7 +161,20 @@ public class Repayment extends AppCompatActivity {
 
         getRePayMoney();
     }
-
+    public void getUserInfo() {
+        apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
+            @Override
+            public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
+                if (Common.isValidReq(response)) {
+                    myInfo = response.body().getData();
+                    PrefsUtil.saveUserInfo(Repayment.this,myInfo);
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
+            }
+        });
+    }
     public void getRePayMoney() {
         apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
             @Override
