@@ -354,12 +354,9 @@ public class HomeIdentity extends AppCompatActivity {
                             startActivity(intent);
                         }
                     } else {
-<<<<<<< HEAD
                         String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.toast_upload_failed);
-=======
                         loadingDialog.dismiss();
-                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
->>>>>>> 12eda97018a0100a732d24cb708579898a126ad6
+//                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
                         MyToast.showCustom(HomeIdentity.this, errorMsg);
                     }
                 }

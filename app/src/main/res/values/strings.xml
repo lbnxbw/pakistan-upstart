@@ -336,22 +336,12 @@
 
 
     <!--注册ja-->
-    <string name="hint_enter_captcha">Please enter the captcha</string>
+
     <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 6-20 characters</string>
     <string name="error_password_mismatch">Passwords do not match</string>
-    <string name="error_email_format">Invalid email format</string>
     <string name="hint_enter_verification_code">Please enter verification code</string>
     <string name="dialog_agree_terms">Please read and agree to the User Agreement and Privacy Policy first</string>
-    <string name="msg_code_sent">Verification code sent</string>
-    <string name="msg_send_failed">Failed to send</string>
-    <string name="error_network_check">Network timeout, please check your connection</string>
-    <string name="hint_enter_email">Please enter your email</string>
-    <string name="error_email_invalid">Invalid email format</string>
     <string name="msg_register_failed">Registration failed</string>
     <string name="msg_register_success">Registration successful</string>
-    <string name="error_network_retry">Network timeout, please try again later</string>
-    <string name="error_captcha_wrong">Captcha error</string>
     <string name="msg_captcha_fetch_failed">Failed to fetch captcha</string>
-    <string name="send_code">Send Code</string>
-    <string name="countdown_retry_format">Retry in %02d seconds</string>
 </resources>
