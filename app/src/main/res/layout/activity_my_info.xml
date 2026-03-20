@@ -214,10 +214,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/ic_my_box"
-                    android:hint="@string/hint_easypaisa"
-                    android:inputType="text"
                     android:enabled="false"
                     android:gravity="left"
+                    android:hint="@string/hint_easypaisa"
+                    android:inputType="text"
 
                     android:padding="15dp"
                     android:textColor="#ff016839"
@@ -490,6 +490,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:text="@string/id_card_label"
+                    android:gravity="left"
                     android:textStyle="bold"
                     android:textColor="#ff016839"
                     android:textSize="16sp" />

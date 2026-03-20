@@ -89,14 +89,14 @@ public class DialogEmailHelper {
                             .resize(99, 33)
                             .into(ivCaptchaImage);
                 } else {
-                    String errorMsg = response.body() != null ? response.body().getMsg() : "验证码获取失败";
+                    String errorMsg = response.body() != null ? response.body().getMsg() : context.getString(R.string.msg_captcha_fetch_failed);
                     MyToast.showCustom(context, errorMsg);
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<CaptchaData>> call, Throwable t) {
-                MyToast.showCustom(context, "网络超时，请检查网络连接");
+                MyToast.showCustom(context, context.getString(R.string.error_network_check));
             }
         });
     }
@@ -110,7 +110,7 @@ public class DialogEmailHelper {
             captchaCode = etCaptchaCode.getText().toString().trim();
 
             if (captchaCode.isEmpty()) {
-                MyToast.showCustom(context, "请输入图形验证码");
+                MyToast.showCustom(context, context.getString(R.string.hint_enter_captcha));
             } else {
                 sendEmailCode(Objects.requireNonNull(PrefsUtil.getUserInfo(context)).getEmail());
             }
@@ -132,21 +132,20 @@ public class DialogEmailHelper {
         btnSendCode.setEnabled(false);
         btnSendCode.setAlpha(0.3f);
         loadingDialog.show();
-        System.out.println("emailemailemailemail" + email);
         apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {
                     startCountDown();
                     loadingDialog.dismiss();
-                    MyToast.showCustom(context, "验证码已发送");
+                    MyToast.showCustom(context, context.getString(R.string.msg_code_sent));
                 } else {
                     btnSendCode.setEnabled(true);
                     btnSendCode.setAlpha(1.0f);
-                    String errorMsg = response.body() != null ? response.body().getMsg() : "发送失败";
+                    String errorMsg = response.body() != null ? response.body().getMsg() : context.getString(R.string.msg_send_failed);
                     MyToast.showCustom(context, errorMsg);
                     loadingDialog.dismiss();
-                    if ("验证码错误".equals(errorMsg) || "captcha error".equalsIgnoreCase(errorMsg)) {
+                    if (context.getString(R.string.error_captcha_wrong).equals(errorMsg) || "captcha error".equalsIgnoreCase(errorMsg)) {
                         fetchCaptchaImage();
                     }
                 }
@@ -157,7 +156,7 @@ public class DialogEmailHelper {
                 btnSendCode.setEnabled(true);
                 btnSendCode.setAlpha(1.0f);
                 loadingDialog.dismiss();
-                MyToast.showCustom(context, "网络超时，请稍后重试");
+                MyToast.showCustom(context, context.getString(R.string.network_timeout_retry));
             }
         });
     }
@@ -167,7 +166,8 @@ public class DialogEmailHelper {
             @Override
             public void onTick(long millisUntilFinished) {
                 int seconds = (int) (millisUntilFinished / 1000);
-                btnSendCode.setText(String.format("%02d秒后重试", seconds));
+//                btnSendCode.setText(String.format("%02d秒后重试", seconds));
+                btnSendCode.setText(String.format(context.getString(R.string.countdown_retry_format), seconds));
             }
 
             @Override
@@ -180,7 +180,7 @@ public class DialogEmailHelper {
     private void resetCountDownButton() {
         btnSendCode.setEnabled(true);
         btnSendCode.setAlpha(1.0f);
-        btnSendCode.setText("获取验证码");
+        btnSendCode.setText(context.getString(R.string.send_code));
     }
 
     public void setOnNextListener(OnNextListener listener) {
