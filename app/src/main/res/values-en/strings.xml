@@ -134,7 +134,7 @@
 
     <!--    问题解答-->
 
-    <string name="faq_title">Frequently Asked Questions</string>
+    <string name="faq_title">FAQ</string>
 
 
     <!--    问题建议-->
@@ -216,8 +216,8 @@
     <string name="days">Days</string>
     <string name="total_repayment_label">Total Repayment</string>
     <string name="due_date_label">Due Date</string>
-    <string name="receiving_account_label">Receiving Account</string>
-    <string name="wallet_account_label">Wallet Account</string>
+    <string name="receiving_account_label">Type</string>
+    <string name="wallet_account_label">Account</string>
     <string name="reminder_title">Reminder</string>
     <string name="loan_reminder_text">Please read your loan product carefully. Timely repayment is a must responsibility and obligation, otherwise your credit will be severely affected, your phone may be locked, and you will need to pay additional penalty interest.</string>
     <string name="agreement_loan_continue">By continuing, you agree to the Loan Agreement</string>
