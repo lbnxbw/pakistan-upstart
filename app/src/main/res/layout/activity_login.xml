@@ -61,6 +61,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:text="@string/login_welcome"
+                    android:gravity="left"
+
                     android:textColor="#ff016839"
                     android:textSize="31sp"
                     android:textStyle="bold" />
@@ -76,6 +78,8 @@
                         android:layout_height="wrap_content"
                         android:text="@string/no_account"
                         android:textColor="#ff888888"
+                        android:gravity="left"
+
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -85,6 +89,8 @@
                         android:layout_height="wrap_content"
                         android:text="@string/register_now"
                         android:textColor="#ff016839"
+                        android:gravity="left"
+                        android:layout_marginStart="5dp"
                         android:textSize="15sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -121,6 +127,8 @@
                         android:hint="@string/password_hint"
                         android:inputType="textPassword"
                         android:minEms="8"
+                        android:gravity="left"
+
                         android:padding="15dp"
                         android:text=""
                         android:textColor="#ff016839"

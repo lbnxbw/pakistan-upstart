@@ -33,6 +33,8 @@
                     android:layout_height="wrap_content"
                     android:text="@string/repayment_amount_label"
                     android:textColor="#1C7A4D"
+                    android:gravity="left"
+
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -123,6 +125,8 @@
             android:layout_height="wrap_content"
             android:text="@string/interest_label"
             android:textColor="#1C7A4D"
+            android:gravity="left"
+
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -149,6 +153,8 @@
             android:layout_height="wrap_content"
             android:text="@string/tax_label"
             android:textColor="#1C7A4D"
+            android:gravity="left"
+
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -175,6 +181,8 @@
             android:text="@string/loan_amount_label"
             android:textColor="#1C7A4D"
             android:textSize="15sp"
+            android:gravity="left"
+
             android:textStyle="bold" />
 
         <TextView
@@ -201,6 +209,8 @@
             android:text="@string/disbursement_date_label"
             android:textColor="#1C7A4D"
             android:textSize="15sp"
+            android:gravity="left"
+
             android:textStyle="bold" />
 
         <TextView
@@ -228,6 +238,8 @@
             android:text="@string/repayment_date_label"
             android:textColor="#1C7A4D"
             android:textSize="15sp"
+            android:gravity="left"
+
             android:textStyle="bold" />
 
         <TextView
