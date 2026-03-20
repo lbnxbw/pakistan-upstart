@@ -156,8 +156,8 @@ public class Repayment extends AppCompatActivity {
                         binding.layoutEmpty.setVisibility(View.VISIBLE);
                         binding.repaymentSettlement.setText(String.valueOf(orderData.getAmountDue()));
                         binding.repaymentAmount.setText(String.valueOf(orderData.getLoanAmount()));
-                        binding.repaymentInterest.setText("RS. " + String.valueOf(orderData.getInterest()));
-                        binding.repaymentTax.setText("RS. " + String.valueOf(orderData.getTax()));
+                        binding.repaymentInterest.setText(getString(R.string.currency_rs) + " " + orderData.getInterest());
+                        binding.repaymentTax.setText(getString(R.string.currency_rs) + " " + orderData.getTax());
                         binding.repaymentDate.setText(String.valueOf(orderData.getRepayTime()));
                         binding.layoutEmptyNone.setVisibility(View.GONE);
                         if (orderData.getStatus() == 7) {
@@ -167,11 +167,11 @@ public class Repayment extends AppCompatActivity {
                             binding.dueDayTime.setVisibility(View.VISIBLE);
                             String dueInterestStr = String.format(Locale.getDefault(), "%.2f%%", orderData.getOverdueInterest() * 10000 / 100);
                             binding.tvDueInterest.setText(dueInterestStr);
-                            binding.tvDueDay.setText(orderData.getOverdueDay() + "天");
+                            binding.tvDueDay.setText(getString(R.string.overdue_days_format, Integer.parseInt(orderData.getOverdueDay())));
                             binding.dueNext.setVisibility(View.VISIBLE);
                             binding.tvDueNext.setText(addTwoDaysToRepayTime(orderData.getRepayTime(), Integer.parseInt(orderData.getOverdueDay()) + 1));
                             String dueMoneyStr = String.format(Locale.getDefault(), "%.2f", (orderData.getAmountDue() - orderData.getSettlementAmount()) * 10000 / 10000);
-                            binding.tvDueMoney.setText("Rs." + dueMoneyStr);
+                            binding.tvDueMoney.setText(getString(R.string.currency_rs) + dueMoneyStr);
                             binding.tvDueDayTime.setText(orderData.getOverdueTime());
                         }
                     } else {
@@ -183,7 +183,7 @@ public class Repayment extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<OrderListQo>> call, Throwable t) {
-                System.out.println("请求失败");
+                System.out.println(getString(R.string.network_request_failed));
             }
         });
     }

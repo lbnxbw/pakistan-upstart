@@ -277,7 +277,7 @@ public class MyInfo extends AppCompatActivity {
                         break;
                 }
             } else {
-                MyToast.showCustom(this, "需要存储权限才能选择图片");
+                MyToast.showCustom(this, getString(R.string.permission_storage_required));
                 openAppPermissionSettings();
             }
         }
@@ -371,24 +371,24 @@ public class MyInfo extends AppCompatActivity {
                             List<String> urls = uploadedImages.getUrls();
 
                             // 根据之前记录的位置，把URL赋值给对应的变量
-                            StringBuilder uploadedInfo = new StringBuilder("上传成功：");
+                            StringBuilder uploadedInfo = new StringBuilder(getString(R.string.upload_success_prefix));
 
                             // 正面图片
                             if (positiveIndex >= 0 && positiveIndex < urls.size()) {
                                 positiveImageUrl = urls.get(positiveIndex);
-                                uploadedInfo.append("正面、");
+                                uploadedInfo.append(getString(R.string.image_type_front));
                             }
 
                             // 反面图片
                             if (backIndex >= 0 && backIndex < urls.size()) {
                                 backImageUrl = urls.get(backIndex);
-                                uploadedInfo.append("反面、");
+                                uploadedInfo.append(getString(R.string.image_type_back));
                             }
 
                             // 手持图片
                             if (handheldIndex >= 0 && handheldIndex < urls.size()) {
                                 handheldImageUrl = urls.get(handheldIndex);
-                                uploadedInfo.append("手持、");
+                                uploadedInfo.append(getString(R.string.image_type_handheld));
                             }
 
                             // 去掉最后的顿号
@@ -404,7 +404,7 @@ public class MyInfo extends AppCompatActivity {
                             updateInfo();
                         }
                     } else {
-                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+                        String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.upload_failed);
                         MyToast.showCustom(MyInfo.this, errorMsg);
                     }
                 }
@@ -412,14 +412,14 @@ public class MyInfo extends AppCompatActivity {
                 @Override
                 public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
                     loadingDialog.dismiss();
-                    MyToast.showCustom(MyInfo.this, "网络连接失败");
+                    MyToast.showCustom(MyInfo.this, getString(R.string.network_connection_failed));
                 }
             });
 
         } catch (Exception e) {
             e.printStackTrace();
             loadingDialog.dismiss();
-            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
+            MyToast.showCustom(this, getString(R.string.image_processing_failed, e.getMessage()));
         }
     }
 
@@ -559,7 +559,7 @@ public class MyInfo extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<List<payChannelData>>> call, Throwable t) {
-                MyToast.showCustom(MyInfo.this, "网络超时");
+                MyToast.showCustom(MyInfo.this, getString(R.string.network_timeout));
             }
         });
     }
@@ -673,13 +673,13 @@ public class MyInfo extends AppCompatActivity {
                         }
                     }
                 } else {
-                    MyToast.showCustom(MyInfo.this, response.body() != null ? response.body().getMsg() : "获取信息失败");
+                    MyToast.showCustom(MyInfo.this, response.body() != null ? response.body().getMsg() : getString(R.string.get_info_failed));
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
-                MyToast.showCustom(MyInfo.this, "网络连接失败");
+                MyToast.showCustom(MyInfo.this, getString(R.string.network_connection_failed));
             }
         });
     }
@@ -766,7 +766,7 @@ public class MyInfo extends AppCompatActivity {
                     (jazzInput1 == null || jazzInput1.isEmpty()) &&
                     (jazzInput2 == null || jazzInput2.isEmpty()) &&
                     (jazzInput3 == null || jazzInput3.isEmpty())) {
-            MyToast.showCustom(this, "至少填写一个钱包账户");
+            MyToast.showCustom(this, getString(R.string.wallet_account_required));
             return;
         }
 
@@ -783,7 +783,7 @@ public class MyInfo extends AppCompatActivity {
                     data.setAccount("0" + data.getAccount());
                 }
                 if (!Validator.isValidPhone(data.getAccount())) {
-                    MyToast.showCustom(this, "Easypaisa账户格式错误");
+                    MyToast.showCustom(this, getString(R.string.error_easypaisa_invalid));
                     return;
                 }
             }
@@ -799,7 +799,7 @@ public class MyInfo extends AppCompatActivity {
                     data.setAccount("0" + data.getAccount());
                 }
                 if (!Validator.isValidPhone(data.getAccount())) {
-                    MyToast.showCustom(this, "Easypaisa账户格式错误");
+                    MyToast.showCustom(this, getString(R.string.error_easypaisa_invalid));
                     return;
                 }
             }
@@ -853,7 +853,7 @@ public class MyInfo extends AppCompatActivity {
                         PrefsUtil.saveUserInfo(MyInfo.this, myInfo);
                     }
                 } else {
-                    MyToast.showCustom(MyInfo.this, "更新失败");
+                    MyToast.showCustom(MyInfo.this, getString(R.string.update_failed));
                 }
             }
 
@@ -861,7 +861,7 @@ public class MyInfo extends AppCompatActivity {
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 loadingDialog.dismiss();
                 runOnUiThread(() -> {
-                    MyToast.showCustom(MyInfo.this, "网络请求失败");
+                    MyToast.showCustom(MyInfo.this, getString(R.string.network_request_failed));
                 });
             }
         });
@@ -872,7 +872,7 @@ public class MyInfo extends AppCompatActivity {
      */
     private void goUpheaderImg() {
         if (avatarImageUri == null) {
-            MyToast.showCustom(this, "请先选择头像图片");
+            MyToast.showCustom(this, getString(R.string.please_select_avatar));
             return;
         }
         loadingDialog.show();
@@ -892,7 +892,7 @@ public class MyInfo extends AppCompatActivity {
                             updateAvatar();
                         }
                     } else {
-                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+                        String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.upload_failed);
                         MyToast.showCustom(MyInfo.this, errorMsg);
                     }
                 }
@@ -900,14 +900,14 @@ public class MyInfo extends AppCompatActivity {
                 @Override
                 public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
                     loadingDialog.dismiss();
-                    MyToast.showCustom(MyInfo.this, "网络连接失败");
+                    MyToast.showCustom(MyInfo.this, getString(R.string.network_connection_failed));
                 }
             });
 
         } catch (Exception e) {
             e.printStackTrace();
             loadingDialog.dismiss();
-            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
+            MyToast.showCustom(this, getString(R.string.image_processing_failed, e.getMessage()));
         }
     }
 
@@ -918,7 +918,7 @@ public class MyInfo extends AppCompatActivity {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if(Common.isValidReq(response)){
-                    MyToast.showCustom(MyInfo.this, "头像上传成功");
+                    MyToast.showCustom(MyInfo.this, getString(R.string.avatar_upload_success));
                     if (myInfo != null) {
                         // 修改字段值
                         myInfo.setAvatar(finalAvatarUrl);
@@ -931,7 +931,7 @@ public class MyInfo extends AppCompatActivity {
             }
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                MyToast.showCustom(getBaseContext(), "网络超时");
+                MyToast.showCustom(getBaseContext(), getString(R.string.network_timeout));
             }
         });
     }

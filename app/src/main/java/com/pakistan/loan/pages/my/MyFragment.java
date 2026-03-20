@@ -86,10 +86,10 @@ public class MyFragment extends Fragment {
     public void onload() {
         token = PrefsUtil.getToken(requireContext());
         if(token == null || token.isEmpty()){
-            binding.loginOut.setText("登录");
+            binding.loginOut.setText(R.string.login);
         } else {
             getInfo();
-            binding.loginOut.setText("退出登录");
+            binding.loginOut.setText(R.string.logout);
         }
     }
 
@@ -163,7 +163,7 @@ public class MyFragment extends Fragment {
                     binding.memberName.setText("UpStart");
                     binding.memberEmail.setText("");
                 }, 1000);
-                MyToast.showCustom(requireContext(),"退出成功");
+                MyToast.showCustom(requireContext(),getString(R.string.logout_success));
             }
             goLogin();
         });
@@ -237,13 +237,13 @@ public class MyFragment extends Fragment {
                     startActivity(intent);
                     dialog.dismiss();
                 } else {
-                    MyToast.showCustom(getContext(), "验证失败");
+                    MyToast.showCustom(getContext(), getString(R.string.verification_failed));
                     dialog.dismiss();
                 }
             }
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                MyToast.showCustom(getContext(), "网络超时，请稍后重试");
+                MyToast.showCustom(getContext(), getString(R.string.network_timeout_retry));
                 dialog.dismiss();
             }
         });
@@ -290,7 +290,7 @@ public class MyFragment extends Fragment {
             }
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
-                MyToast.showCustom(getContext(), "网路超时");
+                MyToast.showCustom(getContext(), getString(R.string.network_timeout));
             }
         });
     }
@@ -318,7 +318,7 @@ public class MyFragment extends Fragment {
             }
             @Override
             public void onFailure(Call<ResultData<GetIsEditUserInfoData>> call, Throwable t) {
-                MyToast.showCustom(requireContext(), "网络超时");
+                MyToast.showCustom(requireContext(), getString(R.string.network_timeout));
             }
         });
     }

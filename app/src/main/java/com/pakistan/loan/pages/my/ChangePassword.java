@@ -15,6 +15,7 @@ import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityChangePasswordBinding;
 import com.pakistan.loan.model.LoginToken;
@@ -73,7 +74,7 @@ public class ChangePassword extends AppCompatActivity {
                 // 输入完成后实时验证
                 String password = s.toString().trim();
                 if (password != null && !password.isEmpty() && !Validator.isValidPassword(password)) {
-                    binding.tvPasswordError1.setText("密码必须包含大小写字母和数字，长度6-20位");
+                    binding.tvPasswordError1.setText(getString(R.string.error_password_rule));
                     binding.tvPasswordError1.setVisibility(View.VISIBLE);
                 }
                 if (password != null && !password.isEmpty() && Validator.isValidPassword(password)) {
@@ -97,7 +98,7 @@ public class ChangePassword extends AppCompatActivity {
                 // 输入完成后实时验证
                 String password = s.toString().trim();
                 if (password != null && !password.isEmpty() && !password.equals(binding.passInput.getText().toString().trim())) {
-                    binding.tvPasswordError2.setText("两次密码不一致!");
+                    binding.tvPasswordError2.setText(getString(R.string.error_password_mismatch));
                     binding.tvPasswordError2.setVisibility(View.VISIBLE);
                 }
                 if (password != null && !password.isEmpty() && password.equals(binding.passInput.getText().toString().trim())) {
@@ -142,11 +143,11 @@ public class ChangePassword extends AppCompatActivity {
         String password = binding.passInput.getText().toString().trim();
         String truepassword = binding.passtrueInput.getText().toString().trim();
         if (!Validator.isValidPassword(password)) {
-            MyToast.showCustom(this, "密码不符合规范");
+            MyToast.showCustom(this, getString(R.string.error_password_invalid));
         } else if (!password.equals(truepassword)) {
-            MyToast.showCustom(this, "两次密码不一致");
+            MyToast.showCustom(this, getString(R.string.error_password_mismatch));
         }  else if (password.equals(oldppassword)) {
-            MyToast.showCustom(this, "新密码无变化");
+            MyToast.showCustom(this, getString(R.string.error_password_no_change));
         } else {
             updatePasswordQo data = updatePasswordQo
                     .builder()
@@ -158,7 +159,7 @@ public class ChangePassword extends AppCompatActivity {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
                     if (Common.isValidReq(response)) {
-                        MyToast.showCustom(ChangePassword.this,"修改成功");
+                        MyToast.showCustom(ChangePassword.this,getString(R.string.msg_change_password_success));
                         finish();
                     } else {
                         MyToast.showCustom(ChangePassword.this, response.body().getMsg());
@@ -167,7 +168,7 @@ public class ChangePassword extends AppCompatActivity {
 
                 @Override
                 public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                    MyToast.showCustom(ChangePassword.this, "网路超时");
+                    MyToast.showCustom(ChangePassword.this, getString(R.string.error_network_timeout));
                 }
             });
         }

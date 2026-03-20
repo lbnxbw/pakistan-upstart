@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.pakistan.loan.R;
 import com.pakistan.loan.adapter.FeedAqadapter;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityFeedAQBinding;
@@ -110,7 +111,7 @@ public class FeedAQ extends AppCompatActivity {
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 runOnUiThread(() -> {
-                    MyToast.showCustom(FeedAQ.this, "网络请求失败");
+                    MyToast.showCustom(FeedAQ.this,  getString(R.string.error_network_failed));
                 });
             }
         });

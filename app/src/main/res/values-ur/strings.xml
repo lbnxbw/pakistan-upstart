@@ -366,4 +366,53 @@
 
 <!--    退出-->
     <string name="press_again_to_exit">ایپ سے باہر نکلنے کے لیے دوبارہ دبائیں!</string>
+
+
+
+<!--    修改密码-->
+    <string name="error_password_no_change">نیا پاس ورڈ تبدیل نہیں ہوا</string>
+    <string name="msg_change_password_success">پاس ورڈ کامیابی سے تبدیل ہوگیا</string>
+    <string name="error_network_failed">نیٹ ورک کی درخواست ناکام ہوگئی</string>
+
+
+
+
+    <string name="feedback_max_images">آپ زیادہ سے زیادہ %d تصاویر اپ لوڈ کر سکتے ہیں</string>
+    <string name="feedback_enter_content">براہ کرم اپنی رائے درج کریں</string>
+    <string name="feedback_storage_permission_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
+    <string name="feedback_upload_failed">اپ لوڈ ناکام ہوگیا</string>
+    <string name="feedback_network_failed">نیٹ ورک کنکشن ناکام ہوگیا</string>
+    <string name="feedback_image_processing_failed">تصویر پروسیسنگ ناکام: %s</string>
+    <string name="feedback_submit_success">کامیابی سے جمع کر دیا گیا</string>
+    <string name="feedback_submit_failed">جمع کرنے میں ناکامی</string>
+    <string name="feedback_network_timeout">نیٹ ورک ٹائم آؤٹ</string>
+
+
+
+
+    <string name="login">لاگ ان کریں</string>
+    <string name="logout_success">لاگ آؤٹ کامیاب</string>
+    <string name="verification_failed">تصدیق ناکام ہوگئی</string>
+    <string name="network_timeout_retry">نیٹ ورک ٹائم آؤٹ، براہ کرم بعد میں دوبارہ کوشش کریں</string>
+
+
+
+    <string name="permission_storage_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
+    <string name="upload_failed">اپ لوڈ ناکام ہوگیا</string>
+    <string name="network_connection_failed">نیٹ ورک کنکشن ناکام ہوگیا</string>
+    <string name="image_processing_failed">تصویر پروسیسنگ ناکام: %s</string>
+    <string name="get_info_failed">معلومات حاصل کرنے میں ناکامی</string>
+    <string name="wallet_account_required">براہ کرم کم از کم ایک والیٹ اکاؤنٹ درج کریں</string>
+    <string name="update_failed">اپ ڈیٹ ناکام ہوگیا</string>
+    <string name="network_request_failed">نیٹ ورک کی درخواست ناکام ہوگئی</string>
+    <string name="please_select_avatar">براہ کرم پہلے اوتار تصویر منتخب کریں</string>
+    <string name="avatar_upload_success">اوتار کامیابی سے اپ لوڈ ہوگیا</string>
+    <string name="upload_success_prefix">اپ لوڈ کردہ: </string>
+    <string name="image_type_front">سامنے</string>
+    <string name="image_type_back">پیچھے</string>
+    <string name="image_type_handheld">ہاتھ میں</string>
+
+
+    <string name="system_maintenance_try_again">سسٹم کی دیکھ بھال جاری ہے، براہ کرم بعد میں کوشش کریں</string>
+
 </resources>
