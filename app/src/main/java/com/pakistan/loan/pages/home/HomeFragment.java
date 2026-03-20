@@ -285,7 +285,6 @@ public class HomeFragment extends Fragment {
         TextView layoutChinese = popupView.findViewById(R.id.layout_chinese);
         TextView layoutEnglish = popupView.findViewById(R.id.layout_english);
         TextView layoutUrdu = popupView.findViewById(R.id.layout_urdu);
-
         // 根据当前语言设置选中状态
         updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
 

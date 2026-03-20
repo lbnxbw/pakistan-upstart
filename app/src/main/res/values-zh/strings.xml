@@ -428,424 +428,419 @@
 
 <!--</resources>-->
 <resources>
-
-    <!--    首页-->
-    <string name="app_name">UpStart</string>
     <!-- TODO: Remove or change this placeholder text -->
-
-    <string name="online_loan">100% Online Loan</string>
-    <string name="two_steps">Complete loan application in two steps</string>
-    <string name="flexible_quota">Flexible quota, fast approval!</string>
-    <string name="max_loan_amount">Maximum loan amount available</string>
-    <string name="apply_loan">Apply Loan</string>
-    <string name="loan_in_progress">Loan in Progress</string>
-    <string name="not_open">Not Open</string>
-    <string name="choose_loan_amount">Choose loan amount freely</string>
-    <string name="customer_service">Customer Service</string>
-    <string name="quick_review">Quick Review</string>
-    <string name="stable_platform">Stable Platform</string>
-    <string name="privacy_protection">Privacy Protection</string>
-    <string name="repayment_amount">Repayment Amount</string>
-    <string name="repayment_date">Repayment Date</string>
-    <string name="no_repayment_bill">No repayment bill</string>
-    <string name="view_bill_details">View Bill Details</string>
-    <string name="overdue_text">Loan overdue, please repay as soon as possible</string>
+    <string name="app_name">قرض ایپ</string>
+    <string name="online_loan">٪100 آن لائن قرض</string>
+    <string name="two_steps">دو مراحل میں قرض کی درخواست مکمل کریں</string>
+    <string name="flexible_quota">لچکدار کوٹہ، فوری منظوری!</string>
+    <string name="max_loan_amount">زیادہ سے زیادہ قرض کی رقم دستیاب ہے</string>
+    <string name="apply_loan">قرض کے لیے درخواست دیں</string>
+    <string name="loan_in_progress">قرض جاری ہے</string>
+    <string name="not_open">کھلا نہیں ہے</string>
+    <string name="choose_loan_amount">آزادانہ طور پر قرض کی رقم کا انتخاب کریں</string>
+    <string name="customer_service">کسٹمر سروس</string>
+    <string name="quick_review">فوری جائزہ</string>
+    <string name="stable_platform">مستحکم پلیٹ فارم</string>
+    <string name="privacy_protection">رازداری کا تحفظ</string>
+    <string name="repayment_amount">ادائیگی کی رقم</string>
+    <string name="repayment_date">ادائیگی کی تاریخ</string>
+    <string name="no_repayment_bill">کوئی ادائیگی بل نہیں</string>
+    <string name="view_bill_details">بل کی تفصیلات دیکھیں</string>
+    <string name="overdue_text">قرض کی مقررہ تاریخ گزر چکی ہے، براہ کرم جلد از جلد ادائیگی کریں</string>
     <string name="chinese">中文</string>
     <string name="english">English</string>
     <string name="urdu">اردو</string>
     <string name="pkr_currency">PKR</string>
 
 
-    <!--    详情账单-->
-    <string name="bill_details_title">Bill Details</string>
-    <string name="loan_prompt_text">Please wait patiently</string>
-    <string name="loan_title_text">Loan...</string>
-    <string name="loan_status_lending">Lending</string>
-    <string name="loan_status_repaying">Repaying</string>
-    <string name="loan_status_overdue">Overdue</string>
-    <string name="loan_status_completed">Completed</string>
-    <string name="loan_status_rejected">Rejected</string>
+    <!--账单详情-->
+    <string name="bill_details_title">بل کی تفصیلات</string>
+    <string name="loan_prompt_text">براہ کرم صبر سے انتظار کریں</string>
+    <string name="loan_title_text">قرض...</string>
+    <string name="loan_status_lending">جاری کردہ</string>
+    <string name="loan_status_repaying">ادائیگی جاری</string>
+    <string name="loan_status_overdue">تاخیر شدہ</string>
+    <string name="loan_status_completed">مکمل شدہ</string>
+    <string name="loan_status_rejected">مسترد شدہ</string>
 
-    <string name="repayment_date_label">Repayment Date</string>
-    <string name="loan_amount_label">Loan Amount</string>
-    <string name="disbursement_amount_label">Disbursement Amount</string>
-    <string name="interest_label">Interest</string>
-    <string name="tax_label">Tax</string>
-    <string name="loan_account_label">Loan Account</string>
-    <string name="disbursement_date_label">Disbursement Date</string>
+    <string name="repayment_date_label">ادائیگی کی تاریخ</string>
+    <string name="loan_amount_label">قرض کی رقم</string>
+    <string name="disbursement_amount_label">جاری کردہ رقم</string>
+    <string name="interest_label">سود</string>
+    <string name="tax_label">ٹیکس</string>
+    <string name="loan_account_label">قرض اکاؤنٹ</string>
+    <string name="disbursement_date_label">جاری کرنے کی تاریخ</string>
 
-    <string name="overdue_interest_label">Overdue Interest</string>
-    <string name="overdue_days_label">Overdue Days</string>
-    <string name="overdue_amount_label">Overdue Amount</string>
-    <string name="overdue_time_label">Overdue Time</string>
-    <string name="next_interest_label">Next Interest</string>
+    <string name="overdue_interest_label">تاخیر سود</string>
+    <string name="overdue_days_label">تاخیر دن</string>
+    <string name="overdue_amount_label">تاخیر رقم</string>
+    <string name="overdue_time_label">تاخیر وقت</string>
+    <string name="next_interest_label">اگلا سود</string>
 
-    <string name="early_repayment_warning">If repaid early, interest will be calculated based on actual days, and the maximum annual interest rate shall not exceed 27%</string>
-    <string name="pay_now_button">Pay Now</string>
-    <string name="currency_rs">Rs.</string>
+    <string name="early_repayment_warning">اگر قبل از وقت ادائیگی کی جائے تو، سود کا حساب اصل دنوں کی بنیاد پر کیا جائے گا، اور سالانہ زیادہ سے زیادہ شرح سود 27% سے زیادہ نہیں ہوگی</string>
+    <string name="pay_now_button">ابھی ادائیگی کریں</string>
+    <string name="currency_rs">روپے</string>
     <string name="date_format">dd-MM-yyyy</string>
     <string name="not_available">---</string>
 
-
     <!--    订单列表-->
-    <string name="order_list_title">Order List</string>
-    <string name="no_orders">No orders yet</string>
-    <string name="order_status_lending">Lending</string>
-    <string name="order_status_repaying">Repaying</string>
-    <string name="order_status_overdue">Overdue</string>
-    <string name="order_status_completed">Completed</string>
-    <string name="order_status_rejected">Rejected</string>
-    <string name="order_status_cancelled">Cancelled</string>
-    <string name="order_amount">Loan Amount</string>
-    <string name="order_date">Apply Date</string>
-    <string name="order_repayment_date">Repayment Date</string>
-    <string name="order_view_details">View Details</string>
-    <string name="order_repay_now">Repay Now</string>
-    <string name="days_remaining">%d days left</string>
-    <string name="due_today">Due Today</string>
+    <string name="order_list_title">آرڈر کی فہرست</string>
+    <string name="no_orders">ابھی تک کوئی آرڈر نہیں</string>
+    <string name="order_status_lending">جاری کردہ</string>
+    <string name="order_status_repaying">ادائیگی جاری</string>
+    <string name="order_status_overdue">تاخیر شدہ</string>
+    <string name="order_status_completed">مکمل شدہ</string>
+    <string name="order_status_rejected">مسترد شدہ</string>
+    <string name="order_status_cancelled">منسوخ شدہ</string>
+    <string name="order_amount">قرض کی رقم</string>
+    <string name="order_date">درخواست کی تاریخ</string>
+    <string name="order_repayment_date">ادائیگی کی تاریخ</string>
+    <string name="order_view_details">تفصیلات دیکھیں</string>
+    <string name="order_repay_now">ابھی ادائیگی کریں</string>
+    <string name="days_remaining">%d دن باقی</string>
+    <string name="due_today">آج واجب الادا</string>
 
 
     <!--    我的主页-->
-    <string name="my_page_title">My Account</string>
-    <string name="default_username">UpStart</string>
-    <string name="personal_info">Personal Info</string>
-    <string name="change_password">Change Password</string>
-    <string name="repayment">Repayment</string>
-    <string name="feedback">Feedback</string>
-    <string name="faq">FAQ</string>
-    <string name="logout">Logout</string>
-    <string name="logout_confirm">Are you sure you want to logout?</string>
-    <string name="cancel">Cancel</string>
-    <string name="confirm">Confirm</string>
+    <string name="my_page_title">میرا اکاؤنٹ</string>
+    <string name="default_username">اپ اسٹارٹ</string>
+    <string name="personal_info">ذاتی معلومات</string>
+    <string name="change_password">پاس ورڈ تبدیل کریں</string>
+    <string name="repayment">ادائیگی</string>
+    <string name="feedback">رائے</string>
+    <string name="faq">عمومی سوالات</string>
+    <string name="logout">لاگ آؤٹ</string>
+    <string name="logout_confirm">کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="confirm">تصدیق کریں</string>
 
 
     <!--    修改密码-->
-    <string name="reset_password_title">Reset Password</string>
-    <string name="reset_password_hint">Please enter your new password</string>
-    <string name="old_password_hint">Old Password</string>
-    <string name="new_password_hint">New Password</string>
-    <string name="confirm_password_hint">Confirm Password</string>
-    <string name="password_error">Incorrect password, please try again</string>
-    <string name="confirm_button">Confirm</string>
+    <string name="reset_password_title">پاس ورڈ ری سیٹ کریں</string>
+    <string name="reset_password_hint">براہ کرم اپنا نیا پاس ورڈ درج کریں</string>
+    <string name="old_password_hint">پرانا پاس ورڈ</string>
+    <string name="new_password_hint">نیا پاس ورڈ</string>
+    <string name="confirm_password_hint">پاس ورڈ کی تصدیق کریں</string>
+    <string name="password_error">غلط پاس ورڈ، براہ کرم دوبارہ کوشش کریں</string>
+    <string name="confirm_button">تصدیق کریں</string>
+
 
     <!--    申请中弹窗-->
-    <string name="lending_title">Lending in Progress</string>
-    <string name="lending_wait">Please wait patiently</string>
-    <string name="lending_notice">Check your account for receipt</string>
-    <string name="lending_contact">Contact customer service if not received within 24 hours</string>
+    <string name="lending_title">قرض جاری ہو رہا ہے</string>
+    <string name="lending_wait">براہ کرم صبر سے انتظار کریں</string>
+    <string name="lending_notice">اکاؤنٹ میں رقم کی وصولی کی تصدیق کریں</string>
+    <string name="lending_contact">24 گھنٹے میں رقم نہ ملنے پر کسٹمر سروس سے رابطہ کریں</string>
+
 
     <!--    申请成功弹窗-->
-    <string name="lending_success_title">Loan Disbursed</string>
-    <string name="lending_success_approved">Your loan has been approved</string>
-    <string name="lending_success_transfer">Expected to be credited within 24 hours to</string>
-    <!--申请失败弹窗-->
-    <string name="network_error_title">Network Connection Failed</string>
+    <string name="lending_success_title">قرض جاری ہو گیا</string>
+    <string name="lending_success_approved">آپ کا قرض منظور ہو گیا ہے</string>
+    <string name="lending_success_transfer">24 گھنٹوں میں اکاؤنٹ میں جمع ہونے کی توقع ہے</string>
+
+
+    <!--    申请失败弹窗-->
+    <string name="network_error_title">نیٹ ورک کنکشن ناکام ہوگیا</string>
 
 
     <!--    资质不符合弹窗-->
-    <string name="qualification_not_met_title">Qualification Not Met</string>
-    <string name="qualification_not_met_message">Sorry, you are not eligible at this time!</string>
-    <string name="contact_customer_service">Please contact customer service for inquiries</string>
+    <string name="qualification_not_met_title">نااہلی</string>
+    <string name="qualification_not_met_message">معذرت، آپ اس وقت اہل نہیں ہیں!</string>
+    <string name="contact_customer_service">پوچھ گچھ کے لیے براہ کرم کسٹمر سروس سے رابطہ کریں</string>
 
-    <!--    重启手机弹窗-->
-    <string name="restart_phone_prompt">Please restart your phone immediately</string>
-    <string name="restart_phone_button">Restart Phone</string>
+    <!--    重启手机-->
+    <string name="restart_phone_prompt">براہ کرم فوری طور پر اپنا فون دوبارہ شروع کریں</string>
+    <string name="restart_phone_button">فون دوبارہ شروع کریں</string>
 
 
     <!--    选择钱包-->
-    <string name="select_payment_method">Select Payment Method</string>
-
+    <string name="select_payment_method">ادائیگی کا طریقہ منتخب کریں</string>
 
     <!--    关注弹窗-->
-    <string name="unfollow_confirm_message">Are you sure you want to unfollow?</string>
-    <string name="agree_and_continue">Agree and continue</string>
+    <string name="unfollow_confirm_message">کیا آپ واقعی فالو کرنا چھوڑنا چاہتے ہیں؟</string>
+    <string name="agree_and_continue">متافق ہوں اور جاری رکھیں</string>
 
 
     <!--    问题解答-->
-
-    <string name="faq_title">Frequently Asked Questions</string>
-
+    <string name="faq_title">عمومی سوالات</string>
 
     <!--    问题建议-->
-    <string name="feedback_title">Feedback and Suggestions</string>
-    <string name="feedback_hint">To resolve issues faster, please provide feedback immediately when a problem occurs.</string>
-    <string name="feedback_hint_detail">Please describe your issue in detail so we can resolve it quickly...</string>
-    <string name="submit">Submit</string>
+    <string name="feedback_title">رائے اور تجاویز</string>
+    <string name="feedback_hint">مسائل کو تیزی سے حل کرنے کے لیے، براہ کرم مسئلہ پیش آنے پر فوری رائے دیں۔</string>
+    <string name="feedback_hint_detail">براہ کرم اپنے مسئلے کی تفصیل بتائیں تاکہ ہم اسے جلدی حل کر سکیں...</string>
+    <string name="submit">جمع کرائیں</string>
 
-
-    <!--    忘记密码页面-->
-    <string name="forgot_password_title">Forgot Password?</string>
-    <string name="forgot_password_hint">Enter your registered email address, we will send a verification code to your email.</string>
-    <string name="email_hint">Email ID</string>
-    <string name="dynamic_code_hint">Enter dynamic code</string>
-    <string name="email_code_hint">Enter email verification code</string>
-    <string name="send_code">Send Code</string>
-    <string name="continue_button">Continue</string>
+    <!--    忘记密码-->
+    <string name="forgot_password_title">پاس ورڈ بھول گئے؟</string>
+    <string name="forgot_password_hint">براہ کرم اپنا رجسٹرڈ ای میل پتہ درج کریں، ہم آپ کے ای میل پر تصدیقی کوڈ بھیجیں گے۔</string>
+    <string name="email_hint">ای میل آئی ڈی</string>
+    <string name="dynamic_code_hint">متحرک کوڈ درج کریں</string>
+    <string name="email_code_hint">ای میل تصدیقی کوڈ درج کریں</string>
+    <string name="send_code">کوڈ بھیجیں</string>
+    <string name="continue_button">جاری رکھیں</string>
 
 
     <!--    上传身份证-->
-    <string name="upload_id_title">Upload ID Information</string>
-    <string name="upload_id_hint">Upload ID information to ensure authenticity</string>
-    <string name="upload_front_label">Upload ID Card Front</string>
-    <string name="upload_reverse_label">Upload ID Card Back</string>
-    <string name="upload_handheld_label">Upload Selfie with ID Card</string>
-    <string name="next_step">Next</string>
+    <string name="upload_id_title">شناختی معلومات اپ لوڈ کریں</string>
+    <string name="upload_id_hint">تصدیق کے لیے شناختی معلومات اپ لوڈ کریں</string>
+    <string name="upload_front_label">شناختی کارڈ کا اگلا حصہ اپ لوڈ کریں</string>
+    <string name="upload_reverse_label">شناختی کارڈ کا پچھلا حصہ اپ لوڈ کریں</string>
+    <string name="upload_handheld_label">شناختی کارڈ کے ساتھ سیلفی اپ لوڈ کریں</string>
+    <string name="next_step">اگلا</string>
 
 
     <!--    个人资料填写-->
-    <string name="identity_title">Fill Identity Information</string>
-    <string name="identity_warning">Please ensure the information is accurate. Incorrect information may lead to loan failure!</string>
-    <string name="hint_name">Enter your name</string>
-    <string name="hint_cnic">Enter CNIC</string>
-    <string name="hint_whatsapp">Enter WhatsApp account</string>
-    <string name="identity_tip">To avoid loan failure, please enter as many wallet accounts under your name as possible. Enter correctly to prevent financial loss.</string>
+    <string name="identity_title">شناختی معلومات پُر کریں</string>
+    <string name="identity_warning">براہ کرم یقینی بنائیں کہ معلومات درست ہیں۔ غلط معلومات قرض کی ناکامی کا باعث بن سکتی ہیں!</string>
+    <string name="hint_name">اپنا نام درج کریں</string>
+    <string name="hint_cnic">CNIC درج کریں</string>
+    <string name="hint_whatsapp">WhatsApp اکاؤنٹ درج کریں</string>
+    <string name="identity_tip">قرض کی ناکامی سے بچنے کے لیے، براہ کرم اپنے نام پر زیادہ سے زیادہ والیٹ اکاؤنٹس درج کریں۔ درست اندراج کریں تاکہ مالی نقصان سے بچا جا سکے۔</string>
     <string name="easypaisa_label">Easypaisa</string>
-    <string name="easypaisa_optional">Easypaisa wallet account (optional)</string>
-    <string name="hint_easypaisa">Enter your Easypaisa wallet account</string>
+    <string name="easypaisa_optional">Easypaisa والیٹ اکاؤنٹ (اختیاری)</string>
+    <string name="hint_easypaisa">اپنا Easypaisa والیٹ اکاؤنٹ درج کریں</string>
     <string name="jazzcash_label">Jazzcash</string>
-    <string name="jazzcash_optional">Jazzcash wallet account (optional)</string>
-    <string name="hint_jazzcash">Enter your Jazzcash wallet account</string>
-    <string name="wallet_warning">Please ensure your wallet account is Easypaisa or Jazzcash, otherwise payment will fail.</string>
+    <string name="jazzcash_optional">Jazzcash والیٹ اکاؤنٹ (اختیاری)</string>
+    <string name="hint_jazzcash">اپنا Jazzcash والیٹ اکاؤنٹ درج کریں</string>
+    <string name="wallet_warning">براہ کرم یقینی بنائیں کہ آپ کا والیٹ اکاؤنٹ Easypaisa یا Jazzcash ہے، ورنہ ادائیگی ناکام ہو جائے گی۔</string>
 
 
     <!--    订单状态-->
-    <string name="repayment_amount_label">Repayment Amount</string>
-    <string name="status_normal">Normal</string>
-    <string name="repay_button">Repay</string>
-    <string name="overdue_days_format">Overdue %d days</string>
+    <string name="repayment_amount_label">ادائیگی کی رقم</string>
+    <string name="status_normal">نارمل</string>
+    <string name="repay_button">ادائیگی کریں</string>
+    <string name="overdue_days_format">%d دن تاخیر</string>
     <string name="currency_pkr">PKR</string>
 
+
     <!--    登录页面-->
-    <string name="login_welcome">Welcome</string>
-    <string name="no_account">No account?</string>
-    <string name="register_now">Register now</string>
-    <string name="password_hint">Password</string>
-    <string name="forgot_password">Forgot password?</string>
-    <string name="login_button">Log in</string>
-    <string name="agreement_prefix">I have read and agree to</string>
-    <string name="agreement_user">User Agreement</string>
-    <string name="agreement_and">and</string>
-    <string name="agreement_privacy">Privacy Agreement</string>
+    <string name="login_welcome">خوش آمدید</string>
+    <string name="no_account">اکاؤنٹ نہیں ہے؟</string>
+    <string name="register_now">ابھی رجسٹر کریں</string>
+    <string name="password_hint">پاس ورڈ</string>
+    <string name="forgot_password">پاس ورڈ بھول گئے؟</string>
+    <string name="login_button">لاگ ان کریں</string>
+    <string name="agreement_prefix">میں نے پڑھ لیا ہے اور اس سے متفق ہوں</string>
+    <string name="agreement_user">صارف معاہدہ</string>
+    <string name="agreement_and">اور</string>
+    <string name="agreement_privacy">رازداری کا معاہدہ</string>
 
 
     <!--    我的主页个人信息-->
-    <string name="profile_title">Profile</string>
-    <string name="reupload_button">Re-upload</string>
-    <string name="email_label">Email</string>
-    <string name="name_label">Name</string>
+    <string name="profile_title">پروفائل</string>
+    <string name="reupload_button">دوبارہ اپ لوڈ کریں</string>
+    <string name="email_label">ای میل</string>
+    <string name="name_label">نام</string>
     <string name="whatsapp_label">WhatsApp</string>
-    <string name="cnic_label">CNIC</string>
-    <string name="id_card_label">ID Card</string>
-    <string name="not_availablea">N/A</string>
-    <string name="update_button">Update</string>
+    <string name="cnic_label">شناختی کارڈ نمبر</string>
+    <string name="id_card_label">شناختی کارڈ</string>
+    <string name="not_availablea">دستیاب نہیں</string>
+    <string name="update_button">اپ ڈیٹ کریں</string>
 
-    <!--贷款详情-->
-    <string name="current_loan_amount">Current Loan Amount</string>
-    <string name="loan_term_label">Loan Term</string>
-    <string name="days">Days</string>
-    <string name="total_repayment_label">Total Repayment</string>
-    <string name="due_date_label">Due Date</string>
-    <string name="receiving_account_label">Receiving Account</string>
-    <string name="wallet_account_label">Wallet Account</string>
-    <string name="reminder_title">Reminder</string>
-    <string name="loan_reminder_text">Please read your loan product carefully. Timely repayment is a must responsibility and obligation, otherwise your credit will be severely affected, your phone may be locked, and you will need to pay additional penalty interest.</string>
-    <string name="agreement_loan_continue">By continuing, you agree to the Loan Agreement</string>
 
-    <!-- Brand names -->
+    <!--    贷款详情-->
+
+    <string name="current_loan_amount">موجودہ قرض کی رقم</string>
+    <string name="loan_term_label">قرض کی مدت</string>
+    <string name="days">دن</string>
+    <string name="total_repayment_label">کل ادائیگی</string>
+    <string name="due_date_label">واجب الادا تاریخ</string>
+    <string name="receiving_account_label">وصول کنندہ اکاؤنٹ</string>
+    <string name="wallet_account_label">والیٹ اکاؤنٹ</string>
+    <string name="reminder_title">یاد دہانی</string>
+    <string name="loan_reminder_text">براہ کرم اپنی قرض کی مصنوعات کو غور سے پڑھیں۔ بروقت ادائیگی ضروری ذمہ داری اور فرض ہے، بصورت دیگر آپ کا کریڈٹ شدید متاثر ہوگا، آپ کا فون لاک ہو سکتا ہے، اور آپ کو اضافی جرمانہ سود ادا کرنا ہوگا۔</string>
+    <string name="agreement_loan_continue">جاری رکھنے کا مطلب ہے کہ آپ قرض کے معاہدے سے متفق ہیں</string>
+
+    <!-- برانڈ نام -->
     <string name="jazzcash">Jazzcash</string>
     <string name="easypaisa">Easypaisa</string>
 
 
     <!--    注册账号-->
-    <string name="register_title">Register</string>
-    <string name="have_account">Already have an account?</string>
-    <string name="login_now">Login now</string>
-    <string name="register_button">Register</string>
+    <string name="register_title">رجسٹر کریں</string>
+    <string name="have_account">پہلے سے اکاؤنٹ ہے؟</string>
+    <string name="login_now">ابھی لاگ ان کریں</string>
+    <string name="register_button">رجسٹر کریں</string>
 
-    <!--    还款页面-->
-    <string name="repayment_title">Repayment</string>
-    <string name="pending_repayment_label">Pending Repayment</string>
+
+    <!--    付款页面-->
+    <string name="repayment_title">ادائیگی</string>
+    <string name="pending_repayment_label">زیر التواء ادائیگی</string>
 
 
     <!--    重置密码-->
-    <string name="reset_password">Reset Password</string>
-    <string name="reset_new_password">Please enter your new password</string>
+    <string name="reset_password">پاس ورڈ ری سیٹ کریں</string>
+    <string name="reset_new_password">براہ کرم اپنا نیا پاس ورڈ درج کریں</string>
 
 
     <!--    底部导航栏-->
-    <string name="tab_home">Home</string>
-    <string name="tab_order">Orders</string>
-    <string name="tab_my">Profile</string>
-
+    <string name="tab_home">ہوم</string>
+    <string name="tab_order">آرڈرز</string>
+    <string name="tab_my">میرا</string>
 
     <!--    更新提示-->
-    <string name="update_found_title">New Version Found</string>
-    <string name="update_now">Update Now</string>
+    <string name="update_found_title">نیا ورژن ملا</string>
+    <string name="update_now">ابھی اپ ڈیٹ کریں</string>
 
 
     <!--    问题问答-->
-    <string name="faq_item_title_placeholder">Question Title</string>
-    <string name="faq_item_content_placeholder">Answer Content</string>
+    <string name="faq_item_title_placeholder">سوال کا عنوان</string>
+    <string name="faq_item_content_placeholder">جواب کا مواد</string>
 
 
     <!--    注册页面js-->
+    <string name="hint_enter_captcha">Please enter the captcha</string>
+    <string name="hint_enter_code">Please enter the verification code</string>
+    <string name="error_email_format">Invalid email format</string>
+    <string name="msg_code_sent">Verification code sent</string>
+    <string name="msg_send_failed">Failed to send</string>
+    <string name="error_network_check">Network timeout, please check your connection</string>
+    <string name="error_network_retry">Network timeout, please try again later</string>
+    <string name="hint_enter_email">Please enter your email</string>
+    <string name="error_email_invalid">Email format is incorrect</string>
 
-    <string name="hint_enter_captcha">براہ کرم کیپچا درج کریں</string>
-    <string name="hint_enter_code">براہ کرم تصدیقی کوڈ درج کریں</string>
-    <string name="error_email_format">غلط ای میل فارمیٹ</string>
-    <string name="msg_code_sent">تصدیقی کوڈ بھیج دیا گیا</string>
-    <string name="msg_send_failed">بھیجنے میں ناکام</string>
-    <string name="error_network_check">نیٹ ورک ٹائم آؤٹ، براہ کرم اپنا کنکشن چیک کریں</string>
-    <string name="error_network_retry">نیٹ ورک ٹائم آؤٹ، براہ کرم بعد میں دوبارہ کوشش کریں</string>
-    <string name="hint_enter_email">براہ کرم اپنا ای میل درج کریں</string>
-    <string name="error_email_invalid">ای میل فارمیٹ غلط ہے</string>
-
-    <string name="countdown_retry">%02d سیکنڈ میں دوبارہ کوشش کریں</string>
-    <string name="error_captcha_wrong">کیپچا غلط ہے</string>
+    <string name="countdown_retry">Retry in %02d seconds</string>
+    <string name="error_captcha_wrong">Captcha error</string>
 
 
     <!--    主页ja-->
-    <string name="network_timeout">Network Timeout</string>
-    <string name="update_default_message">New version found, please update</string>
-    <string name="cannot_open_link">Cannot open download link</string>
+    <string name="network_timeout">نیٹ ورک ٹائم آؤٹ</string>
+    <string name="update_default_message">نیا ورژن ملا، براہ کرم اپ ڈیٹ کریں</string>
+    <string name="cannot_open_link">ڈاؤن لوڈ لنک نہیں کھول سکتے</string>
 
 
     <!--    身份证ja-->
-    <string name="toast_upload_all_images_first">Please upload all three ID card photos first</string>
-    <string name="toast_storage_permission_required">Storage permission required to select images</string>
-    <string name="toast_all_images_upload_success">All images uploaded successfully</string>
-    <string name="toast_upload_failed">Upload failed</string>
-    <string name="toast_network_failed">Network connection failed</string>
-    <string name="toast_image_processing_failed">Image processing failed: %s</string>
-
+    <string name="toast_upload_all_images_first">براہ کرم پہلے تینوں شناختی کارڈ کی تصاویر اپ لوڈ کریں</string>
+    <string name="toast_storage_permission_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
+    <string name="toast_all_images_upload_success">تمام تصاویر کامیابی سے اپ لوڈ ہوگئیں</string>
+    <string name="toast_upload_failed">اپ لوڈ ناکام ہوگیا</string>
+    <string name="toast_network_failed">نیٹ ورک کنکشن ناکام ہوگیا</string>
+    <string name="toast_image_processing_failed">تصویر پروسیسنگ ناکام: %s</string>
 
 
     <!--    填写个人信息-->
-    <string name="error_name_required">Please enter your name</string>
-    <string name="error_cnic_required">Please enter CNIC</string>
-    <string name="error_cnic_invalid">Invalid CNIC format</string>
-    <string name="error_whatsapp_required">Please enter WhatsApp account</string>
-    <string name="error_wallet_required">Please fill in at least one wallet account</string>
-    <string name="error_easypaisa_invalid">Invalid Easypaisa account format</string>
-    <string name="error_jazzcash_invalid">Invalid Jazzcash account format</string>
-    <string name="msg_submit_success">Submitted successfully</string>
-    <string name="msg_submit_failed">Registration failed</string>
-    <string name="error_network_timeout">Network timeout, please check your connection</string>
-
-
+    <string name="error_name_required">براہ کرم اپنا نام درج کریں</string>
+    <string name="error_cnic_required">براہ کرم CNIC درج کریں</string>
+    <string name="error_cnic_invalid">CNIC کا فارمیٹ غلط ہے</string>
+    <string name="error_whatsapp_required">براہ کرم WhatsApp اکاؤنٹ درج کریں</string>
+    <string name="error_wallet_required">براہ کرم کم از کم ایک والیٹ اکاؤنٹ درج کریں</string>
+    <string name="error_easypaisa_invalid">Easypaisa اکاؤنٹ کا فارمیٹ غلط ہے</string>
+    <string name="error_jazzcash_invalid">Jazzcash اکاؤنٹ کا فارمیٹ غلط ہے</string>
+    <string name="msg_submit_success">کامیابی سے جمع کر دیا گیا</string>
+    <string name="msg_submit_failed">رجسٹریشن ناکام ہوگئی</string>
+    <string name="error_network_timeout">نیٹ ورک ٹائم آؤٹ، براہ کرم اپنا کنکشن چیک کریں</string>
 
 
     <!--    设备激活-->
-    <string name="error_network_abnormal">Network error, please try again!</string>
-    <string name="error_agreement_not_signed">Privacy agreement not signed!</string>
-    <string name="dialog_agree_loan_agreement">Do you agree to the Loan Agreement?</string>
-    <string name="dialog_device_activated">Your device has been activated!</string>
-    <string name="dialog_network_fluctuation">Network fluctuation, please try again!</string>
-    <string name="dialog_system_error">System error, please try again later!</string>
-    <string name="dialog_unknown_error">Unknown error, please contact customer service!</string>
-    <string name="dialog_version_too_low">Version too low, please reinstall the app!</string>
-    <string name="dialog_no_permission">No permission, please enable it in settings!</string>
-    <string name="dialog_permission_phone_required">Phone permission is required, please go to settings to enable it, otherwise some functions may not work?</string>
-    <string name="button_grant_permission">Grant</string>
 
+    <string name="error_network_abnormal">نیٹ ورک کی خرابی، براہ کرم دوبارہ کوشش کریں!</string>
+    <string name="error_agreement_not_signed">پرائیویسی معاہدہ پر دستخط نہیں کیے گئے!</string>
+    <string name="dialog_agree_loan_agreement">کیا آپ قرض کے معاہدے سے متفق ہیں؟</string>
+    <string name="dialog_device_activated">آپ کا آلہ ایکٹیویٹ ہو چکا ہے!</string>
+    <string name="dialog_network_fluctuation">نیٹ ورک میں اتار چڑھاؤ، براہ کرم دوبارہ کوشش کریں!</string>
+    <string name="dialog_system_error">سسٹم کی خرابی، براہ کرم بعد میں دوبارہ کوشش کریں!</string>
+    <string name="dialog_unknown_error">نامعلوم خرابی، براہ کرم کسٹمر سروس سے رابطہ کریں!</string>
+    <string name="dialog_version_too_low">ورژن بہت پرانا ہے، براہ کرم ایپ دوبارہ انسٹال کریں!</string>
+    <string name="dialog_no_permission">کوئی اجازت نہیں، براہ کرم ترتیبات میں اسے فعال کریں!</string>
+    <string name="dialog_permission_phone_required">فون کی اجازت درکار ہے، براہ کرم ترتیبات میں جاکر اسے فعال کریں، ورنہ کچھ فنکشنز کام نہیں کریں گے؟</string>
+    <string name="button_grant_permission">اجازت دیں</string>
 
 
     <!--    注册ja-->
 
-    <string name="countdown_retry_format">Retry in %02d seconds</string>
-
+    <string name="countdown_retry_format">%02d سیکنڈ میں دوبارہ کوشش کریں</string>
 
 
     <!--    登录js-->
-    <string name="dialog_agree_user_privacy">Do you agree to the User Agreement and Privacy Policy?</string>
-
-    <string name="error_password_invalid">Invalid password</string>
-    <string name="msg_login_success">Login successful</string>
-
+    <string name="dialog_agree_user_privacy">کیا آپ صارف معاہدہ اور رازداری کی پالیسی سے متفق ہیں؟</string>
+    <string name="error_password_invalid">غلط پاس ورڈ</string>
+    <string name="msg_login_success">لاگ ان کامیاب</string>
 
 
     <!--注册ja-->
+    <string name="hint_enter_verification_code">براہ کرم تصدیقی کوڈ درج کریں</string>
+    <string name="dialog_agree_terms">براہ کرم پہلے صارف معاہدہ اور رازداری کی پالیسی پڑھیں اور اس سے متفق ہوں</string>
+    <string name="msg_register_failed">رجسٹریشن ناکام ہوگئی</string>
+    <string name="msg_register_success">رجسٹریشن کامیاب</string>
+    <string name="msg_captcha_fetch_failed">کیپچا حاصل کرنے میں ناکام</string>
 
-    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 6-20 characters</string>
-    <string name="error_password_mismatch">Passwords do not match</string>
-    <string name="hint_enter_verification_code">Please enter verification code</string>
-    <string name="dialog_agree_terms">Please read and agree to the User Agreement and Privacy Policy first</string>
-    <string name="msg_register_failed">Registration failed</string>
-    <string name="msg_register_success">Registration successful</string>
-    <string name="msg_captcha_fetch_failed">Failed to fetch captcha</string>
 
 
 
     <!--    重置密码ja-->
-    <string name="msg_reset_success">Reset successful</string>
+    <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 6-20 حروف</string>
+    <string name="error_password_mismatch">پاس ورڈز مماثل نہیں ہیں</string>
+    <string name="msg_reset_success">ری سیٹ کامیاب</string>
+
 
 
 
 
     <!--    订单列表ja-->
-    <string name="system_maintenance">System maintenance, please try again later</string>
-    <string name="loan_prompt_wait">Please wait patiently</string>
-    <string name="loan_title_placeholder">Loan...</string>
-    <string name="loan_prompt_repayment">Repayment Amount</string>
-    <string name="loan_status_due_today">Due Today</string>
-    <string name="remaining_days">%d days left</string>
-    <string name="loan_status_settled">Settled</string>
-    <string name="warning_due_today">The loan is due today. Repayment within 24 hours will not incur overdue interest. If not repaid on time, your phone will be locked at your own risk.</string>
-    <string name="warning_overdue">Loan overdue, please repay immediately and pay overdue interest.</string>
-    <string name="unit_days">days</string>
+    <string name="system_maintenance">سسٹم کی دیکھ بھال جاری ہے، براہ کرم بعد میں کوشش کریں</string>
+    <string name="loan_prompt_wait">براہ کرم صبر سے انتظار کریں</string>
+    <string name="loan_title_placeholder">قرض...</string>
+    <string name="loan_prompt_repayment">ادائیگی کی رقم</string>
+    <string name="loan_status_due_today">آج واجب الادا</string>
+    <string name="remaining_days">%d دن باقی</string>
+    <string name="loan_status_settled">مکمل شدہ</string>
+    <string name="warning_due_today">قرض آج واجب الادا ہے۔ 24 گھنٹوں کے اندر ادائیگی کرنے سے تاخیر سود نہیں لگے گا۔ بروقت ادائیگی نہ کرنے کی صورت میں آپ کا فون لاک ہو جائے گا، جس کی ذمہ داری آپ پر ہوگی۔</string>
+    <string name="warning_overdue">قرض کی مقررہ تاریخ گزر چکی ہے۔ براہ کرم فوری ادائیگی کریں اور تاخیر سود ادا کریں۔</string>
+    <string name="unit_days">دن</string>
 
 
     <!--    订单ja-->
-    <string name="wallet_type_label">Wallet Type: %s</string>
+    <string name="wallet_type_label">والیٹ کی قسم: %s</string>
 
-    <!--    退出ja-->
-    <string name="press_again_to_exit">Press again to exit the app!</string>
+
+
+    <!--    退出-->
+    <string name="press_again_to_exit">ایپ سے باہر نکلنے کے لیے دوبارہ دبائیں!</string>
+
+
 
     <!--    修改密码-->
-    <string name="error_password_no_change">New password is unchanged</string>
-    <string name="msg_change_password_success">Password changed successfully</string>
-    <string name="error_network_failed">Network request failed</string>
+    <string name="error_password_no_change">نیا پاس ورڈ تبدیل نہیں ہوا</string>
+    <string name="msg_change_password_success">پاس ورڈ کامیابی سے تبدیل ہوگیا</string>
+    <string name="error_network_failed">نیٹ ورک کی درخواست ناکام ہوگئی</string>
+
+
+
+    <string name="feedback_max_images">آپ زیادہ سے زیادہ %d تصاویر اپ لوڈ کر سکتے ہیں</string>
+    <string name="feedback_enter_content">براہ کرم اپنی رائے درج کریں</string>
+    <string name="feedback_storage_permission_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
+    <string name="feedback_upload_failed">اپ لوڈ ناکام ہوگیا</string>
+    <string name="feedback_network_failed">نیٹ ورک کنکشن ناکام ہوگیا</string>
+    <string name="feedback_image_processing_failed">تصویر پروسیسنگ ناکام: %s</string>
+    <string name="feedback_submit_success">کامیابی سے جمع کر دیا گیا</string>
+    <string name="feedback_submit_failed">جمع کرنے میں ناکامی</string>
+    <string name="feedback_network_timeout">نیٹ ورک ٹائم آؤٹ</string>
 
 
 
 
-
-    <string name="feedback_max_images">You can upload up to %d images</string>
-    <string name="feedback_enter_content">Please enter your feedback</string>
-    <string name="feedback_storage_permission_required">Storage permission required to select images</string>
-    <string name="feedback_upload_failed">Upload failed</string>
-    <string name="feedback_network_failed">Network connection failed</string>
-    <string name="feedback_image_processing_failed">Image processing failed: %s</string>
-    <string name="feedback_submit_success">Submitted successfully</string>
-    <string name="feedback_submit_failed">Submission failed</string>
-    <string name="feedback_network_timeout">Network timeout</string>
+    <string name="login">لاگ ان کریں</string>
+    <string name="logout_success">لاگ آؤٹ کامیاب</string>
+    <string name="verification_failed">تصدیق ناکام ہوگئی</string>
+    <string name="network_timeout_retry">نیٹ ورک ٹائم آؤٹ، براہ کرم بعد میں دوبارہ کوشش کریں</string>
 
 
 
-
-    <string name="login">Login</string>
-    <string name="logout_success">Logged out</string>
-    <string name="verification_failed">Verification failed</string>
-    <string name="network_timeout_retry">Network timeout, please try again later</string>
-
-
-
-    <string name="permission_storage_required">Storage permission required to select images</string>
-    <string name="upload_failed">Upload failed</string>
-    <string name="network_connection_failed">Network connection failed</string>
-    <string name="image_processing_failed">Image processing failed: %s</string>
-    <string name="get_info_failed">Failed to get information</string>
-    <string name="wallet_account_required">Please fill in at least one wallet account</string>
-    <string name="update_failed">Update failed</string>
-    <string name="network_request_failed">Network request failed</string>
-    <string name="please_select_avatar">Please select an avatar image first</string>
-    <string name="avatar_upload_success">Avatar uploaded successfully</string>
-    <string name="upload_success_prefix">Uploaded: </string>
-    <string name="image_type_front">Front</string>
-    <string name="image_type_back">Back</string>
-    <string name="image_type_handheld">Handheld</string>
+    <string name="permission_storage_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
+    <string name="upload_failed">اپ لوڈ ناکام ہوگیا</string>
+    <string name="network_connection_failed">نیٹ ورک کنکشن ناکام ہوگیا</string>
+    <string name="image_processing_failed">تصویر پروسیسنگ ناکام: %s</string>
+    <string name="get_info_failed">معلومات حاصل کرنے میں ناکامی</string>
+    <string name="wallet_account_required">براہ کرم کم از کم ایک والیٹ اکاؤنٹ درج کریں</string>
+    <string name="update_failed">اپ ڈیٹ ناکام ہوگیا</string>
+    <string name="network_request_failed">نیٹ ورک کی درخواست ناکام ہوگئی</string>
+    <string name="please_select_avatar">براہ کرم پہلے اوتار تصویر منتخب کریں</string>
+    <string name="avatar_upload_success">اوتار کامیابی سے اپ لوڈ ہوگیا</string>
+    <string name="upload_success_prefix">اپ لوڈ کردہ: </string>
+    <string name="image_type_front">سامنے</string>
+    <string name="image_type_back">پیچھے</string>
+    <string name="image_type_handheld">ہاتھ میں</string>
 
 
+    <string name="system_maintenance_try_again">سسٹم کی دیکھ بھال جاری ہے، براہ کرم بعد میں کوشش کریں</string>
 
-    <string name="system_maintenance_try_again">System maintenance, please try again later</string>
 </resources>
