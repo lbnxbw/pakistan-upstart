@@ -27,8 +27,7 @@
             app:navigationIcon="@drawable/ic_return_custom"
             app:title=""
             app:titleCentered="true"
-            app:titleTextColor="@color/white" />
-
+            app:titleTextColor="@color/white"/>
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -41,15 +40,21 @@
                 android:paddingLeft="30dp"
                 android:paddingRight="30dp">
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
+                <RelativeLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
-                    <ImageView
-                        android:layout_width="140dp"
-                        android:layout_height="43dp"
-                        android:src="@drawable/ic_logos_green" />
-                </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="140dp"
+                            android:layout_height="43dp"
+                            android:src="@drawable/ic_logos_green" />
+                    </LinearLayout>
+                </RelativeLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -152,7 +157,6 @@
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </RelativeLayout>
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -189,12 +193,6 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="5dp"
-                        android:text="@string/agreement_prefix"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
                         android:text="@string/agreement_user"
                         android:textColor="#016839" />
 
@@ -211,5 +209,11 @@
                 </LinearLayout>
             </LinearLayout>
         </RelativeLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:text="@string/agreement_prefix" />
     </LinearLayout>
 </FrameLayout>

@@ -101,21 +101,16 @@ public class HomeFragment extends Fragment {
         }
 
         binding.server.setOnClickListener(view -> {
-
             token = PrefsUtil.getToken(requireContext());
-
             if(token == null || token.isEmpty()){
                 Intent intent = new Intent(requireActivity(), LoginActivity.class);
                 startActivity(intent);
                 return;
             }
-
             if(myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
-
             Intent intent = new Intent(getActivity(), WebViewActivity.class);
             intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0");
             startActivity(intent);
-            
         });
         Common.transparentStatusBar(requireActivity());
 
