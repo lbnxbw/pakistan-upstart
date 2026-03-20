@@ -173,7 +173,7 @@ public class HomeFragment extends Fragment {
         });
 
         // 加载保存的语言设置
-//        loadLanguageSetting();
+        loadLanguageSetting();
         getUserMoney();
         getRePayMoney();
 
