@@ -150,7 +150,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
             if (selectedImageUris.size() < MAX_IMAGE_COUNT) {
                 checkPermissionAndSelectImage();
             } else {
-                MyToast.showCustom(this, "最多只能上传" + MAX_IMAGE_COUNT + "张图片");
+                MyToast.showCustom(this,  getString(R.string.feedback_max_images, MAX_IMAGE_COUNT));
             }
         });
 
@@ -161,7 +161,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
                     uploadAllImages();
                 } else {
                     submitBoolean = true;
-                    MyToast.showCustom(this, "请输入反馈内容");
+                    MyToast.showCustom(this, getString(R.string.feedback_enter_content));
                 }
             }
         });
@@ -243,7 +243,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
                             feedbackSubmit(urlsString);
                         }
                     } else {
-                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+                        String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.feedback_upload_failed);
                         MyToast.showCustom(FeedbackSuggestions.this, errorMsg);
                         submitBoolean = true;
                     }
@@ -252,7 +252,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
                 @Override
                 public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
                     loadingDialog.dismiss();
-                    MyToast.showCustom(FeedbackSuggestions.this, "网络连接失败");
+                    MyToast.showCustom(FeedbackSuggestions.this, getString(R.string.feedback_network_failed));
                     submitBoolean = true;
                 }
             });
@@ -260,7 +260,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
         } catch (Exception e) {
             e.printStackTrace();
             loadingDialog.dismiss();
-            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
+            MyToast.showCustom(this, getString(R.string.feedback_image_processing_failed, e.getMessage()));
             submitBoolean = true;
         }
     }
@@ -272,7 +272,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
         String textarea = binding.etTextarea.getText().toString().trim();
 
         if (textarea.isEmpty()) {
-            MyToast.showCustom(this, "请输入反馈内容");
+            MyToast.showCustom(this, getString(R.string.feedback_enter_content));
             submitBoolean = true;
             return;
         }
@@ -289,10 +289,10 @@ public class FeedbackSuggestions extends AppCompatActivity {
                 loadingDialog.dismiss();
 
                 if (Common.isValidReq(response)) {
-                    MyToast.showCustom(FeedbackSuggestions.this, "提交成功");
+                    MyToast.showCustom(FeedbackSuggestions.this, getString(R.string.feedback_submit_success));
                     finish();
                 } else {
-                    String errorMsg = response.body() != null ? response.body().getMsg() : "提交失败";
+                    String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.feedback_submit_failed);
                     MyToast.showCustom(FeedbackSuggestions.this, errorMsg);
                 }
                 submitBoolean = true;
@@ -301,7 +301,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 loadingDialog.dismiss();
-                MyToast.showCustom(FeedbackSuggestions.this, "网络超时");
+                MyToast.showCustom(FeedbackSuggestions.this, getString(R.string.feedback_network_timeout));
                 submitBoolean = true;
             }
         });
@@ -346,7 +346,7 @@ public class FeedbackSuggestions extends AppCompatActivity {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 openImagePicker();
             } else {
-                MyToast.showCustom(this, "需要存储权限才能选择图片");
+                MyToast.showCustom(this, getString(R.string.feedback_storage_permission_required));
 //                openAppPermissionSettings();
             }
         }

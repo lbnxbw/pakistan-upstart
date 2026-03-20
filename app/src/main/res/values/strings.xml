@@ -371,4 +371,52 @@
 
 <!--    退出ja-->
     <string name="press_again_to_exit">Press again to exit the app!</string>
+
+<!--    修改密码-->
+    <string name="error_password_no_change">New password is unchanged</string>
+    <string name="msg_change_password_success">Password changed successfully</string>
+    <string name="error_network_failed">Network request failed</string>
+
+
+
+
+
+    <string name="feedback_max_images">You can upload up to %d images</string>
+    <string name="feedback_enter_content">Please enter your feedback</string>
+    <string name="feedback_storage_permission_required">Storage permission required to select images</string>
+    <string name="feedback_upload_failed">Upload failed</string>
+    <string name="feedback_network_failed">Network connection failed</string>
+    <string name="feedback_image_processing_failed">Image processing failed: %s</string>
+    <string name="feedback_submit_success">Submitted successfully</string>
+    <string name="feedback_submit_failed">Submission failed</string>
+    <string name="feedback_network_timeout">Network timeout</string>
+
+
+
+
+    <string name="login">Login</string>
+    <string name="logout_success">Logged out</string>
+    <string name="verification_failed">Verification failed</string>
+    <string name="network_timeout_retry">Network timeout, please try again later</string>
+
+
+
+    <string name="permission_storage_required">Storage permission required to select images</string>
+    <string name="upload_failed">Upload failed</string>
+    <string name="network_connection_failed">Network connection failed</string>
+    <string name="image_processing_failed">Image processing failed: %s</string>
+    <string name="get_info_failed">Failed to get information</string>
+    <string name="wallet_account_required">Please fill in at least one wallet account</string>
+    <string name="update_failed">Update failed</string>
+    <string name="network_request_failed">Network request failed</string>
+    <string name="please_select_avatar">Please select an avatar image first</string>
+    <string name="avatar_upload_success">Avatar uploaded successfully</string>
+    <string name="upload_success_prefix">Uploaded: </string>
+    <string name="image_type_front">Front</string>
+    <string name="image_type_back">Back</string>
+    <string name="image_type_handheld">Handheld</string>
+
+
+
+    <string name="system_maintenance_try_again">System maintenance, please try again later</string>
 </resources>
