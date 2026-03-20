@@ -112,7 +112,7 @@ public class ForgotActivity extends AppCompatActivity {
         binding.btnSendCode.setOnClickListener(v -> {
             captchaCode = binding.numcodeInput.getText().toString().trim();
             if (captchaCode.isEmpty()) {
-                MyToast.showCustom(this, "请输入图形验证码");
+                MyToast.showCustom(this, getString(R.string.hint_enter_captcha));
             } else if (!ClickUtils.isFastClick(1000)) {
                 sendEmailCode();
             }
@@ -141,9 +141,9 @@ public class ForgotActivity extends AppCompatActivity {
         String code = binding.codeInput.getText().toString().trim();
 
         if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, "邮箱格式错误");
+            MyToast.showCustom(this, getString(R.string.error_email_format));
         } else if (code.isEmpty()) {
-            MyToast.showCustom(this, "请输入验证码");
+            MyToast.showCustom(this, getString(R.string.hint_enter_code));
         } else {
             Intent intent = new Intent(this, ResetActivity.class);
             intent.putExtra("email", email);
@@ -163,7 +163,7 @@ public class ForgotActivity extends AppCompatActivity {
             @Override
             public void onTick(long millisUntilFinished) {
                 int seconds = (int) (millisUntilFinished / 1000);
-                binding.btnSendCode.setText(String.format("%02d秒后重试", seconds));
+                binding.btnSendCode.setText(String.format(getString(R.string.countdown_retry_format), seconds));
             }
 
             @Override
@@ -179,7 +179,7 @@ public class ForgotActivity extends AppCompatActivity {
     private void resetCountDownButton() {
         binding.btnSendCode.setEnabled(true);
         binding.btnSendCode.setAlpha(1.0f);
-        binding.btnSendCode.setText("发送验证码");
+        binding.btnSendCode.setText(getString(R.string.send_code));
     }
 
     /**
@@ -207,14 +207,14 @@ public class ForgotActivity extends AppCompatActivity {
 //                            .override(99, 33)  // 直接指定目标大小，减少解码时间
 //                            .into(binding.btnSendNumcode);
                 } else {
-                    String errorMsg = response.body() != null ? response.body().getMsg() : "验证码获取失败";
+                    String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.error_network_check);
                     MyToast.showCustom(ForgotActivity.this, errorMsg);
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<CaptchaData>> call, Throwable t) {
-                MyToast.showCustom(ForgotActivity.this, "网络超时，请检查网络连接");
+                MyToast.showCustom(ForgotActivity.this, getString(R.string.error_network_check));
             }
         });
     }
@@ -238,12 +238,12 @@ public class ForgotActivity extends AppCompatActivity {
         String email = binding.textInput.getText().toString().trim();
 
         if (email.isEmpty()) {
-            MyToast.showCustom(this, "请输入邮箱");
+            MyToast.showCustom(this, getString(R.string.hint_enter_email));
             return;
         }
 
         if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, "邮箱格式不正确");
+            MyToast.showCustom(this, getString(R.string.error_email_invalid));
             return;
         }
 
@@ -255,13 +255,13 @@ public class ForgotActivity extends AppCompatActivity {
                 loadingDialog.dismiss();
                 if (Common.isValidReq(response)) {
                     startCountDown();
-                    MyToast.showCustom(ForgotActivity.this, "验证码已发送");
+                    MyToast.showCustom(ForgotActivity.this, getString(R.string.msg_code_sent));
                 } else {
-                    String errorMsg = response.body() != null ? response.body().getMsg() : "发送失败";
+                    String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.msg_send_failed);
                     MyToast.showCustom(ForgotActivity.this, errorMsg);
 
                     // 验证码错误时刷新图形验证码
-                    if ("验证码错误".equals(errorMsg) || "captcha error".equalsIgnoreCase(errorMsg)) {
+                    if (getString(R.string.error_captcha_wrong).equals(errorMsg) || "captcha error".equalsIgnoreCase(errorMsg)) {
                         fetchCaptchaImage();
                     }
                 }
@@ -270,7 +270,7 @@ public class ForgotActivity extends AppCompatActivity {
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 loadingDialog.dismiss();
-                MyToast.showCustom(ForgotActivity.this, "网络超时，请稍后重试");
+                MyToast.showCustom(ForgotActivity.this, getString(R.string.error_network_retry));
             }
         });
     }

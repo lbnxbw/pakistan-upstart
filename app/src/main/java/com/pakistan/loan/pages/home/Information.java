@@ -12,6 +12,7 @@ import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityHomeInformationBinding;
@@ -26,6 +27,7 @@ import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -139,22 +141,22 @@ public class Information extends AppCompatActivity {
         jazzInput3 = binding.jazzInput3.getText().toString().trim();
 
         if (nameInput.isEmpty()) {
-            MyToast.showCustom(this, "请输入名称");
+            MyToast.showCustom(this, getString(R.string.error_name_required));
             return;
         }
         if (cnicInput.isEmpty()) {
-            MyToast.showCustom(this, "请输入CNIC");
+            MyToast.showCustom(this, getString(R.string.error_cnic_required));
             return;
         }        if (cnicInput.length() != 13) {
-            MyToast.showCustom(this, "CNIC格式错误");
+            MyToast.showCustom(this, getString(R.string.error_cnic_invalid));
             return;
         }
         if (whatInput.isEmpty()) {
-            MyToast.showCustom(this, "请输入WhatsAPP账号");
+            MyToast.showCustom(this, getString(R.string.error_whatsapp_required));
             return;
         }
         if (easyInput1.isEmpty() && jazzInput2.isEmpty() && jazzInput3.isEmpty() && jazzInput1.isEmpty() && easyInput2.isEmpty() && easyInput3.isEmpty()) {
-            MyToast.showCustom(this, "至少填写一个钱包账户");
+            MyToast.showCustom(this, getString(R.string.error_wallet_required));
             return;
         }
         String[] easyInputs = {easyInput1, easyInput2, easyInput3};
@@ -166,7 +168,7 @@ public class Information extends AppCompatActivity {
                     input = "0" + input;
                 }
                 if (!Validator.isValidPhone(input)) {
-                    MyToast.showCustom(this, "Easypaisa账户格式错误");
+                    MyToast.showCustom(this, getString(R.string.error_easypaisa_invalid));
                     return;
                 }
                 easyList.add(input);
@@ -179,7 +181,7 @@ public class Information extends AppCompatActivity {
                     input = "0" + input;
                 }
                 if (!Validator.isValidPhone(input)) {
-                    MyToast.showCustom(this, "Jazzcash账户格式错误");
+                    MyToast.showCustom(this, getString(R.string.error_jazzcash_invalid));
                     return;
                 }
                 jazzList.add(input);
@@ -200,7 +202,7 @@ public class Information extends AppCompatActivity {
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response) && response.body() != null) {
                     Intent intents = new Intent(Information.this, NumberLoans.class);
-                    MyToast.showCustom(Information.this, "提交成功");
+                    MyToast.showCustom(Information.this, getString(R.string.msg_submit_success));
                     // 修改字段值
                     myInfo.setRealName(nameInput);
                     myInfo.setIdCardFront(frontUrl);
@@ -216,13 +218,13 @@ public class Information extends AppCompatActivity {
                     startActivity(intents);
 
                 } else {
-                    String errorMsg = response.body() != null ? response.body().getMsg() : "注册失败";
+                    String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.msg_submit_failed);
                     MyToast.showCustom(Information.this, errorMsg);
                 }
             }
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                MyToast.showCustom(Information.this, "网络超时，请检查网络连接");
+                MyToast.showCustom(Information.this, getString(R.string.error_network_timeout));
             }
         });
     }

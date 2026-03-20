@@ -150,7 +150,7 @@
     <string name="continue_button">جاری رکھیں</string>
 
 
-<!--    上传身份证-->
+    <!--    上传身份证-->
     <string name="upload_id_title">شناختی معلومات اپ لوڈ کریں</string>
     <string name="upload_id_hint">تصدیق کے لیے شناختی معلومات اپ لوڈ کریں</string>
     <string name="upload_front_label">شناختی کارڈ کا اگلا حصہ اپ لوڈ کریں</string>
@@ -159,7 +159,7 @@
     <string name="next_step">اگلا</string>
 
 
-<!--    个人资料填写-->
+    <!--    个人资料填写-->
     <string name="identity_title">شناختی معلومات پُر کریں</string>
     <string name="identity_warning">براہ کرم یقینی بنائیں کہ معلومات درست ہیں۔ غلط معلومات قرض کی ناکامی کا باعث بن سکتی ہیں!</string>
     <string name="hint_name">اپنا نام درج کریں</string>
@@ -175,7 +175,7 @@
     <string name="wallet_warning">براہ کرم یقینی بنائیں کہ آپ کا والیٹ اکاؤنٹ Easypaisa یا Jazzcash ہے، ورنہ ادائیگی ناکام ہو جائے گی۔</string>
 
 
-<!--    订单状态-->
+    <!--    订单状态-->
     <string name="repayment_amount_label">ادائیگی کی رقم</string>
     <string name="status_normal">نارمل</string>
     <string name="repay_button">ادائیگی کریں</string>
@@ -183,8 +183,7 @@
     <string name="currency_pkr">PKR</string>
 
 
-
-<!--    登录页面-->
+    <!--    登录页面-->
     <string name="login_welcome">خوش آمدید</string>
     <string name="no_account">اکاؤنٹ نہیں ہے؟</string>
     <string name="register_now">ابھی رجسٹر کریں</string>
@@ -197,7 +196,7 @@
     <string name="agreement_privacy">رازداری کا معاہدہ</string>
 
 
-<!--    我的主页个人信息-->
+    <!--    我的主页个人信息-->
     <string name="profile_title">پروفائل</string>
     <string name="reupload_button">دوبارہ اپ لوڈ کریں</string>
     <string name="email_label">ای میل</string>
@@ -209,7 +208,7 @@
     <string name="update_button">اپ ڈیٹ کریں</string>
 
 
-<!--    贷款详情-->
+    <!--    贷款详情-->
 
     <string name="current_loan_amount">موجودہ قرض کی رقم</string>
     <string name="loan_term_label">قرض کی مدت</string>
@@ -227,24 +226,21 @@
     <string name="easypaisa">Easypaisa</string>
 
 
-
-<!--    注册账号-->
+    <!--    注册账号-->
     <string name="register_title">رجسٹر کریں</string>
     <string name="have_account">پہلے سے اکاؤنٹ ہے؟</string>
     <string name="login_now">ابھی لاگ ان کریں</string>
     <string name="register_button">رجسٹر کریں</string>
 
 
-<!--    付款页面-->
+    <!--    付款页面-->
     <string name="repayment_title">ادائیگی</string>
     <string name="pending_repayment_label">زیر التواء ادائیگی</string>
 
 
-
-<!--    重置密码-->
+    <!--    重置密码-->
     <string name="reset_password">پاس ورڈ ری سیٹ کریں</string>
     <string name="reset_new_password">براہ کرم اپنا نیا پاس ورڈ درج کریں</string>
-
 
 
     <!--    底部导航栏-->
@@ -260,4 +256,94 @@
     <!--    问题问答-->
     <string name="faq_item_title_placeholder">سوال کا عنوان</string>
     <string name="faq_item_content_placeholder">جواب کا مواد</string>
+
+
+    <!--    注册页面js-->
+    <string name="hint_enter_captcha">Please enter the captcha</string>
+    <string name="hint_enter_code">Please enter the verification code</string>
+    <string name="error_email_format">Invalid email format</string>
+    <string name="msg_code_sent">Verification code sent</string>
+    <string name="msg_send_failed">Failed to send</string>
+    <string name="error_network_check">Network timeout, please check your connection</string>
+    <string name="error_network_retry">Network timeout, please try again later</string>
+    <string name="hint_enter_email">Please enter your email</string>
+    <string name="error_email_invalid">Email format is incorrect</string>
+
+    <string name="countdown_retry">Retry in %02d seconds</string>
+    <string name="error_captcha_wrong">Captcha error</string>
+
+
+    <!--    主页ja-->
+    <string name="network_timeout">نیٹ ورک ٹائم آؤٹ</string>
+    <string name="update_default_message">نیا ورژن ملا، براہ کرم اپ ڈیٹ کریں</string>
+    <string name="cannot_open_link">ڈاؤن لوڈ لنک نہیں کھول سکتے</string>
+
+
+    <!--    身份证ja-->
+    <string name="toast_upload_all_images_first">براہ کرم پہلے تینوں شناختی کارڈ کی تصاویر اپ لوڈ کریں</string>
+    <string name="toast_storage_permission_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
+    <string name="toast_all_images_upload_success">تمام تصاویر کامیابی سے اپ لوڈ ہوگئیں</string>
+    <string name="toast_upload_failed">اپ لوڈ ناکام ہوگیا</string>
+    <string name="toast_network_failed">نیٹ ورک کنکشن ناکام ہوگیا</string>
+    <string name="toast_image_processing_failed">تصویر پروسیسنگ ناکام: %s</string>
+
+
+    <!--    填写个人信息-->
+    <string name="error_name_required">براہ کرم اپنا نام درج کریں</string>
+    <string name="error_cnic_required">براہ کرم CNIC درج کریں</string>
+    <string name="error_cnic_invalid">CNIC کا فارمیٹ غلط ہے</string>
+    <string name="error_whatsapp_required">براہ کرم WhatsApp اکاؤنٹ درج کریں</string>
+    <string name="error_wallet_required">براہ کرم کم از کم ایک والیٹ اکاؤنٹ درج کریں</string>
+    <string name="error_easypaisa_invalid">Easypaisa اکاؤنٹ کا فارمیٹ غلط ہے</string>
+    <string name="error_jazzcash_invalid">Jazzcash اکاؤنٹ کا فارمیٹ غلط ہے</string>
+    <string name="msg_submit_success">کامیابی سے جمع کر دیا گیا</string>
+    <string name="msg_submit_failed">رجسٹریشن ناکام ہوگئی</string>
+    <string name="error_network_timeout">نیٹ ورک ٹائم آؤٹ، براہ کرم اپنا کنکشن چیک کریں</string>
+
+
+    <!--    设备激活-->
+
+    <string name="error_network_abnormal">نیٹ ورک کی خرابی، براہ کرم دوبارہ کوشش کریں!</string>
+    <string name="error_agreement_not_signed">پرائیویسی معاہدہ پر دستخط نہیں کیے گئے!</string>
+    <string name="dialog_agree_loan_agreement">کیا آپ قرض کے معاہدے سے متفق ہیں؟</string>
+    <string name="dialog_device_activated">آپ کا آلہ ایکٹیویٹ ہو چکا ہے!</string>
+    <string name="dialog_network_fluctuation">نیٹ ورک میں اتار چڑھاؤ، براہ کرم دوبارہ کوشش کریں!</string>
+    <string name="dialog_system_error">سسٹم کی خرابی، براہ کرم بعد میں دوبارہ کوشش کریں!</string>
+    <string name="dialog_unknown_error">نامعلوم خرابی، براہ کرم کسٹمر سروس سے رابطہ کریں!</string>
+    <string name="dialog_version_too_low">ورژن بہت پرانا ہے، براہ کرم ایپ دوبارہ انسٹال کریں!</string>
+    <string name="dialog_no_permission">کوئی اجازت نہیں، براہ کرم ترتیبات میں اسے فعال کریں!</string>
+    <string name="dialog_permission_phone_required">فون کی اجازت درکار ہے، براہ کرم ترتیبات میں جاکر اسے فعال کریں، ورنہ کچھ فنکشنز کام نہیں کریں گے؟</string>
+    <string name="button_grant_permission">اجازت دیں</string>
+
+
+    <!--    注册ja-->
+
+    <string name="countdown_retry_format">%02d سیکنڈ میں دوبارہ کوشش کریں</string>
+
+
+    <!--    登录js-->
+    <string name="dialog_agree_user_privacy">کیا آپ صارف معاہدہ اور رازداری کی پالیسی سے متفق ہیں؟</string>
+    <string name="error_password_invalid">غلط پاس ورڈ</string>
+    <string name="msg_login_success">لاگ ان کامیاب</string>
+
+
+    <!--注册ja-->
+    <string name="hint_enter_captcha">Please enter the captcha</string>
+    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 6-20 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_email_format">Invalid email format</string>
+    <string name="hint_enter_verification_code">Please enter verification code</string>
+    <string name="dialog_agree_terms">Please read and agree to the User Agreement and Privacy Policy first</string>
+    <string name="msg_code_sent">Verification code sent</string>
+    <string name="msg_send_failed">Failed to send</string>
+    <string name="error_network_check">Network timeout, please check your connection</string>
+    <string name="hint_enter_email">Please enter your email</string>
+    <string name="error_email_invalid">Invalid email format</string>
+    <string name="msg_register_failed">Registration failed</string>
+    <string name="msg_register_success">Registration successful</string>
+    <string name="error_network_retry">Network timeout, please try again later</string>
+    <string name="error_captcha_wrong">Captcha error</string>
+    <string name="msg_captcha_fetch_failed">Failed to fetch captcha</string>
+    <string name="send_code">Send Code</string>
+    <string name="countdown_retry_format">Retry in %02d seconds</string>
 </resources>

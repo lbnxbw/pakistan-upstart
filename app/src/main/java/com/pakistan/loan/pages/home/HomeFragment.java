@@ -375,7 +375,7 @@ public class HomeFragment extends Fragment {
                         if (data.getStatus() == 7) {
                             binding.repaymentAmount.setTextColor(0xFFB40134);
                             binding.repaymentCuerrny.setTextColor(0xFFB40134);
-                            binding.repaymentDate.setText("当前贷款已逾期请尽快还款");
+                            binding.repaymentDate.setText(getString(R.string.overdue_text));
                             binding.repaymentDate.setTextColor(0xFFB40134);
                             binding.repaymentDatetext.setVisibility(View.GONE);
                         }
@@ -409,15 +409,15 @@ public class HomeFragment extends Fragment {
                     status = response.body().getData().getStatus();
                     System.out.println("statusstatus" + status);
                     if (status == 0) {
-                        binding.identity.setText("未开放");
+                        binding.identity.setText(R.string.not_open);
                         binding.identity.setTextColor(0XFF016839);
                         binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
                     } else if (status == 2) {
-                        binding.identity.setText("贷款中");
+                        binding.identity.setText(R.string.loan_in_progress);
                         binding.identity.setTextColor(0XFF016839);
                         binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
                     } else {
-                        binding.identity.setText("申请贷款");
+                        binding.identity.setText(R.string.apply_loan);
                         binding.identity.setTextColor(0XFFFFFFFF);
                         binding.identity.setBackgroundResource(R.drawable.detailsbutton);
                     }
@@ -459,7 +459,7 @@ public class HomeFragment extends Fragment {
             }
             @Override
             public void onFailure(Call<ResultData<GetIsEditUserInfoData>> call, Throwable t) {
-                MyToast.showCustom(requireContext(), "网络超时");
+                MyToast.showCustom(requireContext(), getString(R.string.network_timeout));
             }
         });
     }
@@ -562,7 +562,7 @@ public class HomeFragment extends Fragment {
 
                             // 设置更新内容
                             if (note == null || note.isEmpty()) {
-                                note = "发现新版本，请及时更新";
+                                note = getString(R.string.update_default_message);
                             }
                             note = note.replace("\\n", "\n");
                             textView.setText(note);
@@ -591,7 +591,7 @@ public class HomeFragment extends Fragment {
                                     startActivity(intent);
                                     dialog.dismiss();
                                 } catch (Exception e) {
-                                    MyToast.showCustom(requireContext(), "无法打开下载链接");
+                                    MyToast.showCustom(requireContext(), getString(R.string.cannot_open_link));
                                 }
                             });
 
