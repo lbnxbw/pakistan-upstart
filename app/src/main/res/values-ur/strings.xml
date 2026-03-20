@@ -145,7 +145,7 @@
 <string name="forgot_password_hint">براہ کرم اپنا رجسٹرڈ ای میل پتہ درج کریں، ہم آپ کے ای میل پر تصدیقی کوڈ بھیجیں گے۔</string>
 <string name="email_hint">ای میل آئی ڈی</string>
 <string name="dynamic_code_hint">متحرک کوڈ درج کریں</string>
-<string name="email_code_hint">ای میل تصدیقی کوڈ درج کریں</string>
+<string name="email_code_hint">تصدیقی کوڈا</string>
 <string name="send_code">کوڈ بھیجیں</string>
 <string name="continue_button">جاری رکھیں</string>
 
