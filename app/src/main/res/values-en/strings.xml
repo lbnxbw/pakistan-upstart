@@ -320,7 +320,7 @@
 
 
     <!--    注册ja-->
-    <string name="countdown_retry_format">Retry in %02d seconds</string>
+    <string name="countdown_retry_format">%02d s</string>
 
 
 
