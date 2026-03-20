@@ -216,9 +216,7 @@
                             android:id="@+id/tv_agreement"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:layout_marginLeft="5dp"
-                            android:lineSpacingExtra="4dp"/>
+                            android:layout_marginLeft="5dp"/>
                 </LinearLayout>
             </LinearLayout>
         </RelativeLayout>

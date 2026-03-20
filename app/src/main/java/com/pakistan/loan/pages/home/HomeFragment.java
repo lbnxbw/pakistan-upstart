@@ -76,7 +76,7 @@ public class HomeFragment extends Fragment {
 
     // 添加语言选择相关的变量
     private PopupWindow languagePopup;
-    private String currentLanguage = "中文"; // 默认语言
+    private String currentLanguage = "اردو"; // 默认语言
     private static final String PREFS_NAME = "settings";
     private static final String KEY_LANGUAGE = "language";
     GetUserInfoData myInfo = new GetUserInfoData();

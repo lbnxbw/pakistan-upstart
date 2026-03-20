@@ -107,8 +107,9 @@ public class RegisterActivity extends AppCompatActivity {
 
         setupAgreementText();
     }
+
     private void setupAgreementText() {
-        String text = "我已阅读并同意《用户协议》和《隐私政策》";
+        String text = getString(R.string.agreement_prefix) + getString(R.string.agreement_user) + " " +getString(R.string.agreement_and) + " " + getString(R.string.agreement_privacy);
         SpannableString spannableString = new SpannableString(text);
 
         // 设置所有文字为灰色
@@ -116,14 +117,14 @@ public class RegisterActivity extends AppCompatActivity {
                 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         // 设置《用户协议》为绿色
-        int userStart = text.indexOf("《用户协议》");
-        int userEnd = userStart + "《用户协议》".length();
+        int userStart = text.indexOf(getString(R.string.agreement_user));
+        int userEnd = userStart + getString(R.string.agreement_user).length();
         spannableString.setSpan(new ForegroundColorSpan(Color.parseColor("#016839")),
                 userStart, userEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         // 设置《隐私政策》为绿色
-        int privacyStart = text.indexOf("《隐私政策》");
-        int privacyEnd = privacyStart + "《隐私政策》".length();
+        int privacyStart = text.indexOf(getString(R.string.agreement_privacy));
+        int privacyEnd = privacyStart + getString(R.string.agreement_privacy).length();
         spannableString.setSpan(new ForegroundColorSpan(Color.parseColor("#016839")),
                 privacyStart, privacyEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
@@ -140,8 +141,6 @@ public class RegisterActivity extends AppCompatActivity {
                 ds.setUnderlineText(false);
             }
         };
-
-
         spannableString.setSpan(userClickSpan, userStart, userEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         ClickableSpan privacyClickSpan = new ClickableSpan() {
