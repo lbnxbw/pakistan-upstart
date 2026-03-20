@@ -131,6 +131,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:gravity="right"
             android:id="@+id/tv_interest"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -160,6 +161,7 @@
 
         <TextView
             android:id="@+id/tv_value"
+            android:gravity="right"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
@@ -186,6 +188,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:gravity="right"
             android:id="@+id/iv_selected"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

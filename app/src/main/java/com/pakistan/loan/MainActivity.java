@@ -25,7 +25,6 @@ public class MainActivity extends AppCompatActivity {
 
     @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
     @Override
-
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         RetrofitClient.createService(this);
@@ -38,10 +37,10 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public void onReceive(Context context, Intent intent) {
             PrefsUtil.clearLoginInfo(context);
-//            MyToast.showCustom(context, "身份验证失败，请重新登录！");
-//            Intent loginIntent = new Intent(context, LoginActivity.class);
-//            loginIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-//            startActivity(loginIntent);
+            MyToast.showCustom(context, "Identity verification failed, please log in again!");
+            Intent loginIntent = new Intent(context, LoginActivity.class);
+            loginIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(loginIntent);
         }
     };
 

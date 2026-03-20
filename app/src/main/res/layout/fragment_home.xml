@@ -255,6 +255,7 @@
                             android:src="@drawable/ic_stable" />
 
                         <TextView
+                            android:gravity="center"
                             android:id="@+id/tv_stable_platform"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"

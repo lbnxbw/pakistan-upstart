@@ -215,7 +215,7 @@
 <string name="days">دن</string>
 <string name="total_repayment_label">کل ادائیگی</string>
 <string name="due_date_label">واجب الادا تاریخ</string>
-<string name="receiving_account_label">وصول کنندہ اکاؤنٹ</string>
+<string name="receiving_account_label">اکاؤنٹ</string>
 <string name="wallet_account_label">والیٹ اکاؤنٹ</string>
 <string name="reminder_title">یاد دہانی</string>
 <string name="loan_reminder_text">براہ کرم اپنی قرض کی مصنوعات کو غور سے پڑھیں۔ بروقت ادائیگی ضروری ذمہ داری اور فرض ہے، بصورت دیگر آپ کا کریڈٹ شدید متاثر ہوگا، آپ کا فون لاک ہو سکتا ہے، اور آپ کو اضافی جرمانہ سود ادا کرنا ہوگا۔</string>
@@ -414,5 +414,19 @@
 
 
 <string name="system_maintenance_try_again">سسٹم کی دیکھ بھال جاری ہے، براہ کرم بعد میں کوشش کریں</string>
+
+    <string name="loan_disbursed_amount">جاری کردہ رقم</string>
+    <string name="remaining_days_format">%d دن باقی</string>
+    <string name="overdue_status">تاخیر شدہ</string>
+    <string name="overdue">تاخیر شدہ</string>
+    <string name="lending_status">جاری کردہ</string>
+    <string name="repay">ادائیگی کریں</string>
+    <string name="settled_status">مکمل شدہ</string>
+    <string name="minutes_unit">منٹ</string>
+    <string name="seconds_unit">سیکنڈ</string>
+    <string name="countdown_minutes_seconds_format">%s منٹ %s سیکنڈ</string>
+    <string name="countdown_seconds_format">%s سیکنڈ</string>
+    <string name="divide">منٹ</string>
+    <string name="second">سیکنڈ</string>
 
 </resources>
