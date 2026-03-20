@@ -259,18 +259,18 @@
 
 
 <!--    注册页面js-->
-<string name="hint_enter_captcha">Please enter the captcha</string>
-<string name="hint_enter_code">Please enter the verification code</string>
-<string name="error_email_format">Invalid email format</string>
-<string name="msg_code_sent">Verification code sent</string>
-<string name="msg_send_failed">Failed to send</string>
-<string name="error_network_check">Network timeout, please check your connection</string>
-<string name="error_network_retry">Network timeout, please try again later</string>
-<string name="hint_enter_email">Please enter your email</string>
-<string name="error_email_invalid">Email format is incorrect</string>
+<string name="hint_enter_captcha">براہ کرم تصویری کوڈ درج کریں</string>
+<string name="hint_enter_code">براہ کرم تصدیقی کوڈ درج کریں</string>
+<string name="error_email_format">ای میل کی شکل غلط ہے</string>
+<string name="msg_code_sent">تصدیقی کوڈ بھیج دیا گیا</string>
+<string name="msg_send_failed">بھیجنے میں ناکامی</string>
+<string name="error_network_check">نیٹ ورک کا وقت ختم ہو گیا، براہ کرم اپنا کنکشن چیک کریں</string>
+<string name="error_network_retry">نیٹ ورک کا وقت ختم ہو گیا، براہ کرم بعد میں دوبارہ کوشش کریں</string>
+<string name="hint_enter_email">براہ کرم اپنا ای میل درج کریں</string>
+<string name="error_email_invalid">ای میل کی شکل غلط ہے</string>
 
-<string name="countdown_retry">Retry in %02d seconds</string>
-<string name="error_captcha_wrong">Captcha error</string>
+<string name="countdown_retry">%02d سیکنڈ میں دوبارہ کوشش کریں</string>
+<string name="error_captcha_wrong">تصویری کوڈ غلط ہے</string>
 
 
 <!--    主页ja-->
