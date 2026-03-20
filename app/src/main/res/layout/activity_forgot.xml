@@ -77,6 +77,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/forgot_password_title"
                 android:layout_marginTop="5dp"
+                android:gravity="left"
                 android:textColor="#ff016839"
                 android:textSize="31sp"
                 android:textStyle="bold"/>
@@ -87,6 +88,7 @@
                 android:text="@string/forgot_password_hint"
                 android:textColor="#ff016839"
                 android:textSize="15sp"
+                android:gravity="left"
                 android:layout_marginTop="10dp"/>
 
             <EditText
@@ -118,6 +120,7 @@
                     android:background="@drawable/ic_logininput"
                     android:hint="@string/dynamic_code_hint"
                     android:maxLength="4"
+                    android:gravity="left"
                     android:textColor="#ff016839"
                     android:textColorHint="#888888"
                     android:inputType="text"
@@ -150,6 +153,7 @@
                     android:textColorHint="#888888"
                     android:textColor="#ff016839"
                     android:inputType="text"
+                    android:gravity="left"
                     android:padding="15dp"
                     android:textSize="16sp" />
 

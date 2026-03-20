@@ -63,6 +63,7 @@
             android:text="@string/loan_prompt_text"
             android:textStyle="bold"
             android:textColor="#ffffff"
+
             android:textSize="16sp" />
 
         <TextView
@@ -72,6 +73,7 @@
             android:gravity="center_horizontal"
             android:text="@string/loan_title_text"
             android:layout_marginTop="0dp"
+
             android:textStyle="bold"
             android:layout_marginLeft="16dp"
             android:layout_marginRight="16dp"
@@ -123,6 +125,7 @@
                         android:text="@string/repayment_date_label"
                         android:textColor="#016839"
                         android:textSize="15sp"
+                        android:gravity="left"
                         android:textStyle="bold" />
 
                     <TextView
@@ -152,6 +155,7 @@
                         android:layout_weight="2"
                         android:text="@string/loan_amount_label"
                         android:textColor="#016839"
+                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -181,6 +185,7 @@
                         android:layout_weight="2"
                         android:text="@string/disbursement_amount_label"
                         android:textColor="#016839"
+                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -219,6 +224,7 @@
                         android:layout_weight="2"
                         android:text="@string/interest_label"
                         android:textColor="#016839"
+                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -249,6 +255,7 @@
                         android:layout_weight="2"
                         android:text="@string/tax_label"
                         android:textColor="#016839"
+                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -309,6 +316,7 @@
                         android:layout_weight="2"
                         android:text="@string/loan_account_label"
                         android:textColor="#016839"
+                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -340,6 +348,7 @@
                         android:text="@string/disbursement_date_label"
                         android:textColor="#016839"
                         android:textSize="15sp"
+                        android:gravity="left"
                         android:textStyle="bold" />
 
                     <TextView
