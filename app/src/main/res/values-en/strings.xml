@@ -1,0 +1,418 @@
+<resources>
+
+    <!--    首页-->
+    <string name="app_name">UpStart</string>
+    <!-- TODO: Remove or change this placeholder text -->
+
+    <string name="online_loan">100% Online Loan</string>
+    <string name="two_steps">Complete loan application in two steps</string>
+    <string name="flexible_quota">Quick Approval, Flex Limits!</string>
+    <string name="max_loan_amount">Maximum loan amount available</string>
+    <string name="apply_loan">Apply Loan</string>
+    <string name="loan_in_progress">Loan in Progress</string>
+    <string name="not_open">Not Open</string>
+    <string name="choose_loan_amount">Choose loan amount freely</string>
+    <string name="customer_service">Contact Support</string>
+    <string name="quick_review">Quick Review</string>
+    <string name="stable_platform">Stable Platform</string>
+    <string name="privacy_protection">Privacy Safe</string>
+    <string name="repayment_amount">Repayment Amount</string>
+    <string name="repayment_date">Repayment Date</string>
+    <string name="no_repayment_bill">No repayment bill</string>
+    <string name="view_bill_details">View Bill Details</string>
+    <string name="overdue_text">Loan overdue, please repay as soon as possible</string>
+    <string name="chinese">中文</string>
+    <string name="english">English</string>
+    <string name="urdu">اردو</string>
+    <string name="pkr_currency">PKR</string>
+
+
+    <!--    详情账单-->
+    <string name="bill_details_title">Bill Details</string>
+    <string name="loan_prompt_text">Please wait patiently</string>
+    <string name="loan_title_text">Loan...</string>
+    <string name="loan_status_lending">Lending</string>
+    <string name="loan_status_repaying">Repaying</string>
+    <string name="loan_status_overdue">Overdue</string>
+    <string name="loan_status_completed">Completed</string>
+    <string name="loan_status_rejected">Rejected</string>
+
+    <string name="repayment_date_label">Repayment Date</string>
+    <string name="loan_amount_label">Loan Amount</string>
+    <string name="disbursement_amount_label">Disbursement Amount</string>
+    <string name="interest_label">Interest</string>
+    <string name="tax_label">Tax</string>
+    <string name="loan_account_label">Loan Account</string>
+    <string name="disbursement_date_label">Disbursement Date</string>
+
+    <string name="overdue_interest_label">Overdue Interest</string>
+    <string name="overdue_days_label">Overdue Days</string>
+    <string name="overdue_amount_label">Overdue Amount</string>
+    <string name="overdue_time_label">Overdue Time</string>
+    <string name="next_interest_label">Next Interest</string>
+
+    <string name="early_repayment_warning">If repaid early, interest will be calculated based on actual days, and the maximum annual interest rate shall not exceed 27%</string>
+    <string name="pay_now_button">Pay Now</string>
+    <string name="currency_rs">Rs.</string>
+    <string name="date_format">dd-MM-yyyy</string>
+    <string name="not_available">---</string>
+
+
+    <!--    订单列表-->
+    <string name="order_list_title">Order List</string>
+    <string name="no_orders">No orders yet</string>
+    <string name="order_status_lending">Lending</string>
+    <string name="order_status_repaying">Repaying</string>
+    <string name="order_status_overdue">Overdue</string>
+    <string name="order_status_completed">Completed</string>
+    <string name="order_status_rejected">Rejected</string>
+    <string name="order_status_cancelled">Cancelled</string>
+    <string name="order_amount">Loan Amount</string>
+    <string name="order_date">Apply Date</string>
+    <string name="order_repayment_date">Repayment Date</string>
+    <string name="order_view_details">View Details</string>
+    <string name="order_repay_now">Repay Now</string>
+    <string name="days_remaining">%d days left</string>
+    <string name="due_today">Due Today</string>
+
+
+    <!--    我的主页-->
+    <string name="my_page_title">My Account</string>
+    <string name="default_username">UpStart</string>
+    <string name="personal_info">Personal Info</string>
+    <string name="change_password">Change Password</string>
+    <string name="repayment">Repayment</string>
+    <string name="feedback">Feedback</string>
+    <string name="faq">FAQ</string>
+    <string name="logout">Logout</string>
+    <string name="logout_confirm">Are you sure you want to logout?</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+
+
+    <!--    修改密码-->
+    <string name="reset_password_title">Reset Password</string>
+    <string name="reset_password_hint">Please enter your new password</string>
+    <string name="old_password_hint">Old Password</string>
+    <string name="new_password_hint">New Password</string>
+    <string name="confirm_password_hint">Confirm Password</string>
+    <string name="password_error">Incorrect password, please try again</string>
+    <string name="confirm_button">Confirm</string>
+
+    <!--    申请中弹窗-->
+    <string name="lending_title">Lending in Progress</string>
+    <string name="lending_wait">Please wait patiently</string>
+    <string name="lending_notice">Check your account for receipt</string>
+    <string name="lending_contact">Contact customer service if not received within 24 hours</string>
+
+    <!--    申请成功弹窗-->
+    <string name="lending_success_title">Loan Disbursed</string>
+    <string name="lending_success_approved">Your loan has been approved</string>
+    <string name="lending_success_transfer">Expected to be credited within 24 hours to</string>
+    <!--申请失败弹窗-->
+    <string name="network_error_title">Network Connection Failed</string>
+
+
+    <!--    资质不符合弹窗-->
+    <string name="qualification_not_met_title">Qualification Not Met</string>
+    <string name="qualification_not_met_message">Sorry, you are not eligible at this time!</string>
+    <string name="contact_customer_service">Please contact customer service for inquiries</string>
+
+    <!--    重启手机弹窗-->
+    <string name="restart_phone_prompt">Please restart your phone immediately</string>
+    <string name="restart_phone_button">Restart Phone</string>
+
+
+    <!--    选择钱包-->
+    <string name="select_payment_method">Select Payment Method</string>
+
+
+    <!--    关注弹窗-->
+    <string name="unfollow_confirm_message">Are you sure you want to unfollow?</string>
+    <string name="agree_and_continue">Agree and continue</string>
+
+
+    <!--    问题解答-->
+
+    <string name="faq_title">Frequently Asked Questions</string>
+
+
+    <!--    问题建议-->
+    <string name="feedback_title">Feedback and Suggestions</string>
+    <string name="feedback_hint">To resolve issues faster, please provide feedback immediately when a problem occurs.</string>
+    <string name="feedback_hint_detail">Please describe your issue in detail so we can resolve it quickly...</string>
+    <string name="submit">Submit</string>
+
+
+    <!--    忘记密码页面-->
+    <string name="forgot_password_title">Forgot Password?</string>
+    <string name="forgot_password_hint">Enter your registered email address, we will send a verification code to your email.</string>
+    <string name="email_hint">Email ID</string>
+    <string name="dynamic_code_hint">Enter dynamic code</string>
+    <string name="email_code_hint">Enter email verification code</string>
+    <string name="send_code">Send Code</string>
+    <string name="continue_button">Continue</string>
+
+
+    <!--    上传身份证-->
+    <string name="upload_id_title">Upload ID Information</string>
+    <string name="upload_id_hint">Upload ID information to ensure authenticity</string>
+    <string name="upload_front_label">Upload ID Card Front</string>
+    <string name="upload_reverse_label">Upload ID Card Back</string>
+    <string name="upload_handheld_label">Upload Selfie with ID Card</string>
+    <string name="next_step">Next</string>
+
+
+    <!--    个人资料填写-->
+    <string name="identity_title">Fill Identity Information</string>
+    <string name="identity_warning">Please ensure the information is accurate. Incorrect information may lead to loan failure!</string>
+    <string name="hint_name">Enter your name</string>
+    <string name="hint_cnic">Enter CNIC</string>
+    <string name="hint_whatsapp">Enter WhatsApp account</string>
+    <string name="identity_tip">To avoid loan failure, please enter as many wallet accounts under your name as possible. Enter correctly to prevent financial loss.</string>
+    <string name="easypaisa_label">Easypaisa</string>
+    <string name="easypaisa_optional">Easypaisa wallet account (optional)</string>
+    <string name="hint_easypaisa">Enter your Easypaisa wallet account</string>
+    <string name="jazzcash_label">Jazzcash</string>
+    <string name="jazzcash_optional">Jazzcash wallet account (optional)</string>
+    <string name="hint_jazzcash">Enter your Jazzcash wallet account</string>
+    <string name="wallet_warning">Please ensure your wallet account is Easypaisa or Jazzcash, otherwise payment will fail.</string>
+
+
+    <!--    订单状态-->
+    <string name="repayment_amount_label">Repayment Amount</string>
+    <string name="status_normal">Normal</string>
+    <string name="repay_button">Repay</string>
+    <string name="overdue_days_format">Overdue %d days</string>
+    <string name="currency_pkr">PKR</string>
+
+    <!--    登录页面-->
+    <string name="login_welcome">Welcome</string>
+    <string name="no_account">No account?</string>
+    <string name="register_now">Register now</string>
+    <string name="password_hint">Password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="login_button">Log in</string>
+    <string name="agreement_prefix">I have read and agree to</string>
+    <string name="agreement_user">User Agreement</string>
+    <string name="agreement_and">and</string>
+    <string name="agreement_privacy">Privacy Agreement</string>
+
+
+    <!--    我的主页个人信息-->
+    <string name="profile_title">Profile</string>
+    <string name="reupload_button">Re-upload</string>
+    <string name="email_label">Email</string>
+    <string name="name_label">Name</string>
+    <string name="whatsapp_label">WhatsApp</string>
+    <string name="cnic_label">CNIC</string>
+    <string name="id_card_label">ID Card</string>
+    <string name="not_availablea">N/A</string>
+    <string name="update_button">Update</string>
+
+    <!--贷款详情-->
+    <string name="current_loan_amount">Current Loan Amount</string>
+    <string name="loan_term_label">Loan Term</string>
+    <string name="days">Days</string>
+    <string name="total_repayment_label">Total Repayment</string>
+    <string name="due_date_label">Due Date</string>
+    <string name="receiving_account_label">Receiving Account</string>
+    <string name="wallet_account_label">Wallet Account</string>
+    <string name="reminder_title">Reminder</string>
+    <string name="loan_reminder_text">Please read your loan product carefully. Timely repayment is a must responsibility and obligation, otherwise your credit will be severely affected, your phone may be locked, and you will need to pay additional penalty interest.</string>
+    <string name="agreement_loan_continue">By continuing, you agree to the Loan Agreement</string>
+
+    <!-- Brand names -->
+    <string name="jazzcash">Jazzcash</string>
+    <string name="easypaisa">Easypaisa</string>
+
+
+    <!--    注册账号-->
+    <string name="register_title">Register</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="login_now">Login now</string>
+    <string name="register_button">Register</string>
+
+    <!--    还款页面-->
+    <string name="repayment_title">Repayment</string>
+    <string name="pending_repayment_label">Pending Repayment</string>
+
+
+    <!--    重置密码-->
+    <string name="reset_password">Reset Password</string>
+    <string name="reset_new_password">Please enter your new password</string>
+
+
+    <!--    底部导航栏-->
+    <string name="tab_home">Home</string>
+    <string name="tab_order">Orders</string>
+    <string name="tab_my">Profile</string>
+
+
+    <!--    更新提示-->
+    <string name="update_found_title">New Version Found</string>
+    <string name="update_now">Update Now</string>
+
+
+    <!--    问题问答-->
+    <string name="faq_item_title_placeholder">Question Title</string>
+    <string name="faq_item_content_placeholder">Answer Content</string>
+
+
+    <!--    注册页面js-->
+
+    <string name="hint_enter_captcha">Please enter captcha</string>
+    <string name="hint_enter_code">Please enter the verification code</string>
+    <string name="error_email_format">Invalid email format</string>
+    <string name="msg_code_sent">Verification code sent</string>
+    <string name="msg_send_failed">Send failed</string>
+    <string name="error_network_check">Network timed out, please check your connection</string>
+    <string name="error_network_retry">Network timed out, please try again later</string>
+    <string name="hint_enter_email">Please enter your email</string>
+    <string name="error_email_invalid">Email format is invalid</string>
+    <string name="countdown_retry">%02d seconds retry</string>
+    <string name="error_captcha_wrong">Captcha is incorrect</string>
+
+
+    <!--    主页ja-->
+    <string name="network_timeout">Network Timeout</string>
+    <string name="update_default_message">New version found, please update</string>
+    <string name="cannot_open_link">Cannot open download link</string>
+
+
+    <!--    身份证ja-->
+    <string name="toast_upload_all_images_first">Please upload all three ID card photos first</string>
+    <string name="toast_storage_permission_required">Storage permission required to select images</string>
+    <string name="toast_all_images_upload_success">All images uploaded successfully</string>
+    <string name="toast_upload_failed">Upload failed</string>
+    <string name="toast_network_failed">Network connection failed</string>
+    <string name="toast_image_processing_failed">Image processing failed: %s</string>
+
+
+
+    <!--    填写个人信息-->
+    <string name="error_name_required">Please enter your name</string>
+    <string name="error_cnic_required">Please enter CNIC</string>
+    <string name="error_cnic_invalid">Invalid CNIC format</string>
+    <string name="error_whatsapp_required">Please enter WhatsApp account</string>
+    <string name="error_wallet_required">Please fill in at least one wallet account</string>
+    <string name="error_easypaisa_invalid">Invalid Easypaisa account format</string>
+    <string name="error_jazzcash_invalid">Invalid Jazzcash account format</string>
+    <string name="msg_submit_success">Submitted successfully</string>
+    <string name="msg_submit_failed">Registration failed</string>
+    <string name="error_network_timeout">Network timeout, please check your connection</string>
+
+
+
+
+    <!--    设备激活-->
+    <string name="error_network_abnormal">Network error, please try again!</string>
+    <string name="error_agreement_not_signed">Privacy agreement not signed!</string>
+    <string name="dialog_agree_loan_agreement">Do you agree to the Loan Agreement?</string>
+    <string name="dialog_device_activated">Your device has been activated!</string>
+    <string name="dialog_network_fluctuation">Network fluctuation, please try again!</string>
+    <string name="dialog_system_error">System error, please try again later!</string>
+    <string name="dialog_unknown_error">Unknown error, please contact customer service!</string>
+    <string name="dialog_version_too_low">Version too low, please reinstall the app!</string>
+    <string name="dialog_no_permission">No permission, please enable it in settings!</string>
+    <string name="dialog_permission_phone_required">Phone permission is required, please go to settings to enable it, otherwise some functions may not work?</string>
+    <string name="button_grant_permission">Grant</string>
+
+
+    <!--    注册ja-->
+    <string name="countdown_retry_format">Retry in %02d seconds</string>
+
+
+
+    <!--    登录js-->
+    <string name="dialog_agree_user_privacy">Do you agree to the User Agreement and Privacy Policy?</string>
+
+    <string name="error_password_invalid">Invalid password</string>
+    <string name="msg_login_success">Login successful</string>
+
+
+
+    <!--注册ja-->
+
+    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 6-20 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="hint_enter_verification_code">Please enter verification code</string>
+    <string name="dialog_agree_terms">Please read and agree to the User Agreement and Privacy Policy first</string>
+    <string name="msg_register_failed">Registration failed</string>
+    <string name="msg_register_success">Registration successful</string>
+    <string name="msg_captcha_fetch_failed">Failed to fetch captcha</string>
+
+
+    <!--    重置密码ja-->
+    <string name="msg_reset_success">Reset successful</string>
+
+
+
+
+    <!--    订单列表ja-->
+    <string name="system_maintenance">System maintenance, please try again later</string>
+    <string name="loan_prompt_wait">Please wait patiently</string>
+    <string name="loan_title_placeholder">Loan...</string>
+    <string name="loan_prompt_repayment">Repayment Amount</string>
+    <string name="loan_status_due_today">Due Today</string>
+    <string name="remaining_days">%d days left</string>
+    <string name="loan_status_settled">Settled</string>
+    <string name="warning_due_today">The loan is due today. Repayment within 24 hours will not incur overdue interest. If not repaid on time, your phone will be locked at your own risk.</string>
+    <string name="warning_overdue">Loan overdue, please repay immediately and pay overdue interest.</string>
+    <string name="unit_days">days</string>
+
+
+    <!--    订单ja-->
+    <string name="wallet_type_label">Wallet Type: %s</string>
+
+    <!--    退出ja-->
+    <string name="press_again_to_exit">Press again to exit the app!</string>
+
+    <!--    修改密码-->
+    <string name="error_password_no_change">New password is unchanged</string>
+    <string name="msg_change_password_success">Password changed successfully</string>
+    <string name="error_network_failed">Network request failed</string>
+
+
+
+
+
+    <string name="feedback_max_images">You can upload up to %d images</string>
+    <string name="feedback_enter_content">Please enter your feedback</string>
+    <string name="feedback_storage_permission_required">Storage permission required to select images</string>
+    <string name="feedback_upload_failed">Upload failed</string>
+    <string name="feedback_network_failed">Network connection failed</string>
+    <string name="feedback_image_processing_failed">Image processing failed: %s</string>
+    <string name="feedback_submit_success">Submitted successfully</string>
+    <string name="feedback_submit_failed">Submission failed</string>
+    <string name="feedback_network_timeout">Network timeout</string>
+
+
+
+
+    <string name="login">Login</string>
+    <string name="logout_success">Logged out</string>
+    <string name="verification_failed">Verification failed</string>
+    <string name="network_timeout_retry">Network timeout, please try again later</string>
+
+
+
+    <string name="permission_storage_required">Storage permission required to select images</string>
+    <string name="upload_failed">Upload failed</string>
+    <string name="network_connection_failed">Network connection failed</string>
+    <string name="image_processing_failed">Image processing failed: %s</string>
+    <string name="get_info_failed">Failed to get information</string>
+    <string name="wallet_account_required">Please fill in at least one wallet account</string>
+    <string name="update_failed">Update failed</string>
+    <string name="network_request_failed">Network request failed</string>
+    <string name="please_select_avatar">Please select an avatar image first</string>
+    <string name="avatar_upload_success">Avatar uploaded successfully</string>
+    <string name="upload_success_prefix">Uploaded: </string>
+    <string name="image_type_front">Front</string>
+    <string name="image_type_back">Back</string>
+    <string name="image_type_handheld">Handheld</string>
+
+
+
+    <string name="system_maintenance_try_again">System maintenance, please try again later</string>
+</resources>
