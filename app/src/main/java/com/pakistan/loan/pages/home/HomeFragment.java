@@ -76,7 +76,7 @@ public class HomeFragment extends Fragment {
 
     // 添加语言选择相关的变量
     private PopupWindow languagePopup;
-    private String currentLanguage = "中文"; // 默认语言
+    private String currentLanguage = "اردو"; // 默认语言
     private static final String PREFS_NAME = "settings";
     private static final String KEY_LANGUAGE = "language";
     GetUserInfoData myInfo = new GetUserInfoData();
@@ -173,7 +173,7 @@ public class HomeFragment extends Fragment {
         });
 
         // 加载保存的语言设置
-        loadLanguageSetting();
+//        loadLanguageSetting();
         getUserMoney();
         getRePayMoney();
 
@@ -187,7 +187,7 @@ public class HomeFragment extends Fragment {
      */
     private void loadLanguageSetting() {
         SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        currentLanguage = prefs.getString(KEY_LANGUAGE, "English");
+        currentLanguage = prefs.getString(KEY_LANGUAGE, "اردو");
         binding.zh.setText(currentLanguage);
     }
 

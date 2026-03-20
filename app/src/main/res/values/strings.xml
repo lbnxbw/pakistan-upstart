@@ -275,13 +275,13 @@
     <string name="error_captcha_wrong">کیپچا غلط ہے</string>
 
 
-<!--    主页ja-->
+    <!--    主页ja-->
     <string name="network_timeout">Network Timeout</string>
     <string name="update_default_message">New version found, please update</string>
     <string name="cannot_open_link">Cannot open download link</string>
 
 
-<!--    身份证ja-->
+    <!--    身份证ja-->
     <string name="toast_upload_all_images_first">Please upload all three ID card photos first</string>
     <string name="toast_storage_permission_required">Storage permission required to select images</string>
     <string name="toast_all_images_upload_success">All images uploaded successfully</string>
@@ -327,7 +327,7 @@
 
 
 
-<!--    登录js-->
+    <!--    登录js-->
     <string name="dialog_agree_user_privacy">Do you agree to the User Agreement and Privacy Policy?</string>
 
     <string name="error_password_invalid">Invalid password</string>
@@ -369,10 +369,10 @@
     <!--    订单ja-->
     <string name="wallet_type_label">Wallet Type: %s</string>
 
-<!--    退出ja-->
+    <!--    退出ja-->
     <string name="press_again_to_exit">Press again to exit the app!</string>
 
-<!--    修改密码-->
+    <!--    修改密码-->
     <string name="error_password_no_change">New password is unchanged</string>
     <string name="msg_change_password_success">Password changed successfully</string>
     <string name="error_network_failed">Network request failed</string>
