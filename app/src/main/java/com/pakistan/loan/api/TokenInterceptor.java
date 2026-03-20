@@ -36,7 +36,7 @@ public class TokenInterceptor implements Interceptor {
 
         // 打印日志
 //        System.out.println("loan-> 请求接口：" + response);
-        System.out.println("loan-> 请求接口：" + token);
+        System.out.println("loan-> 请求接口：" + request.url());
         ResponseBody body = response.body();
 
         if (body != null) {

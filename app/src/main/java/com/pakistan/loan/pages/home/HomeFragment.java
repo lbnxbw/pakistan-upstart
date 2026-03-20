@@ -85,6 +85,7 @@ public class HomeFragment extends Fragment {
     GetUserInfoData myInfo = new GetUserInfoData();
     private int status = -1;
     private String orderId = null;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -98,7 +99,7 @@ public class HomeFragment extends Fragment {
             binding.scrollView.post(() -> {
                 binding.scrollView.fullScroll(View.FOCUS_DOWN);
             });
-            PrefsUtil.saveShow(requireActivity(),null);
+            PrefsUtil.saveShow(requireActivity(), null);
         }
     }
 
@@ -117,12 +118,12 @@ public class HomeFragment extends Fragment {
 
         binding.server.setOnClickListener(view -> {
             token = PrefsUtil.getToken(requireContext());
-            if(token == null || token.isEmpty()){
+            if (token == null || token.isEmpty()) {
                 Intent intent = new Intent(requireActivity(), LoginActivity.class);
                 startActivity(intent);
                 return;
             }
-            if(myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
+            if (myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
             Intent intent = new Intent(getActivity(), WebViewActivity.class);
             intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0");
             startActivity(intent);
@@ -178,13 +179,15 @@ public class HomeFragment extends Fragment {
         // 加载保存的语言设置
         loadLanguageSetting();
         getUserMoney();
-        getRePayMoney();
 
-        if(PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
-          getUserInfo();
+        if (PrefsUtil.getToken(requireContext()) != null && !PrefsUtil.getToken(requireContext()).isEmpty()) {
+            getUserInfo();
+            getRePayMoney();
         }
+
         return binding.getRoot();
     }
+
     /**
      * 加载保存的语言设置
      */
@@ -267,20 +270,23 @@ public class HomeFragment extends Fragment {
         // 显示在指定位置
         languagePopup.showAtLocation(anchorView, Gravity.NO_GRAVITY, x, y);
     }
+
     public void getUserInfo() {
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
-                    PrefsUtil.saveUserInfo(requireContext(),myInfo);
+                    PrefsUtil.saveUserInfo(requireContext(), myInfo);
                 }
             }
+
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
             }
         });
     }
+
     /**
      * 初始化弹窗内的视图
      */
@@ -377,9 +383,9 @@ public class HomeFragment extends Fragment {
 
         String str = "ur";
 
-        if(languageCode.equals("ur")) str = "اردو";
-        if(languageCode.equals("en")) str = "English";
-        if(languageCode.equals("zh")) str = "中文";
+        if (languageCode.equals("ur")) str = "اردو";
+        if (languageCode.equals("en")) str = "English";
+        if (languageCode.equals("zh")) str = "中文";
 
         prefs.edit().putString(KEY_LANGUAGE, str).apply();
 
@@ -396,11 +402,12 @@ public class HomeFragment extends Fragment {
 //
 //        requireActivity().recreate();
     }
+
     public void getRePayMoney() {
         apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
             @Override
             public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
-                if(Common.isValidReq(response)){
+                if (Common.isValidReq(response)) {
                     if (response.body().getData() != null) {
                         OrderListQo data = response.body().getData();
                         orderId = data.getId();
@@ -423,25 +430,27 @@ public class HomeFragment extends Fragment {
                     }
                 }
             }
+
             @Override
             public void onFailure(Call<ResultData<OrderListQo>> call, Throwable t) {
                 System.out.println("请求失败");
             }
         });
     }
-    private void goLoanInfo () {
-        System.out.println("zzzzz" +  orderId);
+
+    private void goLoanInfo() {
         if (orderId != null) {
             Intent intent = new Intent(getContext(), BillDetails.class);
             intent.putExtra("order_no", String.valueOf(orderId));
             startActivity(intent);
         }
     }
+
     public void getUserMoney() {
         apiService.userMoney().enqueue(new Callback<ResultData<UserMoneyData>>() {
             @Override
             public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
-                if(Common.isValidReq(response)){
+                if (Common.isValidReq(response)) {
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
                     status = response.body().getData().getStatus();
                     System.out.println("statusstatus" + status);
@@ -457,7 +466,7 @@ public class HomeFragment extends Fragment {
                         binding.identity.setText(R.string.loan_status_lending);
                         binding.identity.setTextColor(0XFF016839);
                         binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
-                    }else {
+                    } else {
                         binding.identity.setText(R.string.apply_loan);
                         binding.identity.setTextColor(0XFFFFFFFF);
                         binding.identity.setBackgroundResource(R.drawable.detailsbutton);
@@ -465,19 +474,20 @@ public class HomeFragment extends Fragment {
                     binding.identity.setVisibility(View.VISIBLE);
                 }
             }
+
             @Override
             public void onFailure(Call<ResultData<UserMoneyData>> call, Throwable t) {
                 System.out.println(getString(R.string.network_request_failed));
             }
         });
-        if (binding != null  && binding.tvQuotaMoney.getText().toString().trim().isEmpty()) {
+        if (binding != null && binding.tvQuotaMoney.getText().toString().trim().isEmpty()) {
             binding.tvQuotaMoney.setText("");
         }
     }
 
     public void getIsEditUserInfo() {
         token = PrefsUtil.getToken(requireContext());
-        if(token == null || token.isEmpty()){
+        if (token == null || token.isEmpty()) {
             Intent intent = new Intent(requireActivity(), LoginActivity.class);
             startActivity(intent);
             return;
@@ -485,7 +495,7 @@ public class HomeFragment extends Fragment {
         apiService.getIsEditUserInfo().enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
-                if(Common.isValidReq(response)){
+                if (Common.isValidReq(response)) {
                     if (status != 1) return;
                     if (response.body().getData().getStatus() == 1) {
                         Intent intent = new Intent(requireActivity(), NumberLoans.class);
@@ -498,6 +508,7 @@ public class HomeFragment extends Fragment {
                     MyToast.showCustom(requireContext(), response.body().getMsg());
                 }
             }
+
             @Override
             public void onFailure(Call<ResultData<GetIsEditUserInfoData>> call, Throwable t) {
                 MyToast.showCustom(requireContext(), getString(R.string.network_timeout));
@@ -505,7 +516,7 @@ public class HomeFragment extends Fragment {
         });
     }
 
-//    void checkUpdates() {
+    //    void checkUpdates() {
 //        int code = Common.getVersionCode(requireContext());
 //        apiService.checkUpdates(code, AppConfig.APP_ID)
 //                .enqueue(new Callback<ResultData<VersionData>>() {
@@ -609,10 +620,10 @@ public class HomeFragment extends Fragment {
                             textView.setText(note);
 
                             // 设置 Dialog 标题（可选，如果布局中有标题控件）
-                             TextView titleView = dialog.findViewById(R.id.title);
-                             if (titleView != null) {
-                                 titleView.setText(versionData.getLatestVersionName());
-                             }
+                            TextView titleView = dialog.findViewById(R.id.title);
+                            if (titleView != null) {
+                                titleView.setText(versionData.getLatestVersionName());
+                            }
 
                             // 设置窗口属性
                             if (dialog.getWindow() != null) {

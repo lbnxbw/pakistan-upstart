@@ -64,7 +64,7 @@ public class FeedAQ extends AppCompatActivity {
     }
 
     private void feedbackSubmit() {
-        apiService.getQAList("ur").enqueue(new Callback<ResultData<Object>>() {
+        apiService.getQAList("en").enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {

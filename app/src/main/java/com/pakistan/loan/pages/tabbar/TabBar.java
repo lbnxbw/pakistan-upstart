@@ -127,7 +127,9 @@ public class TabBar extends AppCompatActivity {
             textMy.setTextColor(Color.parseColor("#FF016839"));
             textMy.setTypeface(Typeface.DEFAULT_BOLD);
             iconMy.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
-            ((MyFragment) myFragment).onload();
+            if(PrefsUtil.getToken(this) != null &&  !PrefsUtil.getToken(this).isEmpty()){
+                ((MyFragment) myFragment).onload();
+            }
         }
     }
 
