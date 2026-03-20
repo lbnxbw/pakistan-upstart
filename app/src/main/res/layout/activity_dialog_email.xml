@@ -4,7 +4,10 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="22dp"
+    android:paddingTop="22dp"
+    android:paddingBottom="22dp"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp"
     android:gravity="center_horizontal"
     android:background="@drawable/dialog_background">  <!-- 添加背景 -->
     <EditText
@@ -12,9 +15,9 @@
         android:id="@+id/text_input"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:layout_marginTop="20dp"
         android:paddingLeft="10dp"
         android:hint="@string/email_hint"
+        android:enabled="false"
         android:textColorHint="#888888"
         android:textColor="#ff016839"
         android:inputType="text"

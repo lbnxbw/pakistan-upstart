@@ -10,12 +10,62 @@ import com.pakistan.loan.model.GetUserInfoData;
 public class PrefsUtil {
     private static final String PREF_NAME = "app_prefs";
 
+    private static final String PREFS_NAME = "id_cache";
+    private static final String KEY_GENERATED_ID = "generated_id";
+    // 保存 token 和 userId
+    public static void saveShow(Context context, String text) {
+        SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        sp.edit()
+                .putString("homeshow", text)
+                .apply();
+    }
+
+    public static String getsaveShow(Context context) {
+        SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        return sp.getString("homeshow", null);
+    }
+    /**
+     * 生成并保存ID到缓存
+     */
+    public static String generateAndSaveId(Context context) {
+        long time = System.currentTimeMillis();
+        int random = (int) (Math.random() * 10000);
+        String id = (time + "" + random).substring(3, 13) + "@upstart.com";
+
+        // 保存到SharedPreferences
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putString(KEY_GENERATED_ID, id).apply();
+
+        return id;
+    }
+
+    /**
+     * 从缓存获取ID
+     */
+    public static String getCachedId(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        return prefs.getString(KEY_GENERATED_ID, null);
+    }
+
+    /**
+     * 清除缓存
+     */
+    public static void clearCachedId(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().remove(KEY_GENERATED_ID).apply();
+    }
+
     // 保存 token 和 userId
     public static void saveLoginInfo(Context context, String token) {
         SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         sp.edit()
                 .putString("token", token)
                 .apply();
+    }
+
+    public static String getToken(Context context) {
+        SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        return sp.getString("token", null);
     }
 
     // 保存 个人信息
@@ -47,11 +97,6 @@ public class PrefsUtil {
             return gson.fromJson(jsonString, GetUserInfoData.class);
         }
         return null;
-    }
-
-    public static String getToken(Context context) {
-        SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        return sp.getString("token", null);
     }
 
     // 获取 userId

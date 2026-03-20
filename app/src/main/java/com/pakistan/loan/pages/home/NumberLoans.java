@@ -50,6 +50,7 @@ import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 import com.skytech.devicelock.wrapper.DeviceActivateParams;
 import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 
@@ -112,6 +113,9 @@ public class NumberLoans extends AppCompatActivity {
         );
 
         binding.PaymentInformation.setOnClickListener(view -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
             goApply();
         });
 
@@ -122,16 +126,10 @@ public class NumberLoans extends AppCompatActivity {
 
         loadingDialog = new DialogOrbitLoading(this);
 
-        binding.toolbar.setOnClickListener(view -> {
-            finish();
-        });
-
         binding.rbJazz.setOnClickListener(view -> {
-            System.out.println("wwwmmm");
             binding.userAccount.setText(jazzText);
         });
         binding.rbEasy.setOnClickListener(view -> {
-            System.out.println("wwwmmm");
             binding.userAccount.setText(easyText);
         });
         // 初始化
@@ -277,6 +275,7 @@ public class NumberLoans extends AppCompatActivity {
         dialog.show();
         goReturn.setOnClickListener(v -> {
             dialog.dismiss();
+            PrefsUtil.saveShow(this,"bottom");
             finish();
         });
     }

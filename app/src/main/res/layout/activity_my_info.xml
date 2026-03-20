@@ -178,19 +178,19 @@
                             android:layout_marginBottom="10dp"
                             />
                     </LinearLayout>
-                    <LinearLayout
-                        android:id="@+id/easy_add"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="26dp"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:src="@drawable/ic_add_info" />
-                    </LinearLayout>
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/easy_add"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="match_parent"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal">-->
+<!--                        <ImageView-->
+<!--                            android:layout_width="24dp"-->
+<!--                            android:layout_height="26dp"-->
+<!--                            android:layout_marginLeft="17dp"-->
+<!--                            android:layout_marginRight="17dp"-->
+<!--                            android:src="@drawable/ic_add_info" />-->
+<!--                    </LinearLayout>-->
                 </LinearLayout>
 
                 <EditText
@@ -200,6 +200,7 @@
                     android:background="@drawable/ic_my_box"
                     android:hint="@string/hint_easypaisa"
                     android:inputType="text"
+                    android:enabled="false"
                     android:padding="15dp"
                     android:textColor="#ff016839"
                     android:textColorHint="#888888"
@@ -221,25 +222,26 @@
                         android:background="@drawable/ic_my_box"
                         android:hint="@string/hint_easypaisa"
                         android:inputType="text"
+                        android:enabled="false"
                         android:minEms="8"
                         android:padding="15dp"
                         android:textColor="#ff016839"
                         android:textSize="16sp" />
 
-                    <LinearLayout
-                        android:id="@+id/easy_btn1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/easy_btn1"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="match_parent"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal">-->
 
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:src="@drawable/ic_de_info" />
-                    </LinearLayout>
+<!--                        <ImageView-->
+<!--                            android:layout_width="24dp"-->
+<!--                            android:layout_height="24dp"-->
+<!--                            android:layout_marginLeft="17dp"-->
+<!--                            android:layout_marginRight="17dp"-->
+<!--                            android:src="@drawable/ic_de_info" />-->
+<!--                    </LinearLayout>-->
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/easy3"
@@ -258,25 +260,26 @@
                         android:background="@drawable/ic_my_box"
                         android:hint="@string/hint_easypaisa"
                         android:inputType="text"
+                        android:enabled="false"
                         android:minEms="8"
                         android:padding="15dp"
                         android:textColor="#ff016839"
                         android:textSize="16sp" />
 
-                    <LinearLayout
-                        android:id="@+id/easy_btn2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/easy_btn2"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="match_parent"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal">-->
 
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:src="@drawable/ic_de_info" />
-                    </LinearLayout>
+<!--                        <ImageView-->
+<!--                            android:layout_width="24dp"-->
+<!--                            android:layout_height="24dp"-->
+<!--                            android:layout_marginLeft="17dp"-->
+<!--                            android:layout_marginRight="17dp"-->
+<!--                            android:src="@drawable/ic_de_info" />-->
+<!--                    </LinearLayout>-->
                 </LinearLayout>
                 <!-- Jazzcash  -->
                 <LinearLayout
@@ -306,19 +309,19 @@
                             android:layout_marginBottom="10dp"
                             />
                     </LinearLayout>
-                    <LinearLayout
-                        android:id="@+id/jazz_add"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="26dp"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:src="@drawable/ic_add_info" />
-                    </LinearLayout>
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/jazz_add"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="match_parent"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal">-->
+<!--                        <ImageView-->
+<!--                            android:layout_width="24dp"-->
+<!--                            android:layout_height="26dp"-->
+<!--                            android:layout_marginLeft="17dp"-->
+<!--                            android:layout_marginRight="17dp"-->
+<!--                            android:src="@drawable/ic_add_info" />-->
+<!--                    </LinearLayout>-->
                 </LinearLayout>
 
                 <EditText
@@ -328,6 +331,7 @@
                     android:background="@drawable/ic_my_box"
                     android:hint="@string/hint_jazzcash"
                     android:inputType="text"
+                    android:enabled="false"
                     android:padding="15dp"
                     android:textColor="#ff016839"
                     android:textColorHint="#888888"
@@ -350,25 +354,26 @@
                         android:background="@drawable/ic_my_box"
                         android:hint="@string/hint_jazzcash"
                         android:inputType="text"
+                        android:enabled="false"
                         android:minEms="8"
                         android:padding="15dp"
                         android:textColor="#ff016839"
                         android:textSize="16sp" />
 
-                    <LinearLayout
-                        android:id="@+id/jazz_btn1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/jazz_btn1"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="match_parent"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal">-->
 
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:src="@drawable/ic_de_info" />
-                    </LinearLayout>
+<!--                        <ImageView-->
+<!--                            android:layout_width="24dp"-->
+<!--                            android:layout_height="24dp"-->
+<!--                            android:layout_marginLeft="17dp"-->
+<!--                            android:layout_marginRight="17dp"-->
+<!--                            android:src="@drawable/ic_de_info" />-->
+<!--                    </LinearLayout>-->
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/jazz3"
@@ -387,25 +392,26 @@
                         android:background="@drawable/ic_my_box"
                         android:hint="@string/hint_jazzcash"
                         android:inputType="text"
+                        android:enabled="false"
                         android:minEms="8"
                         android:padding="15dp"
                         android:textColor="#ff016839"
                         android:textSize="16sp" />
 
-                    <LinearLayout
-                        android:id="@+id/jazz_btn2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/jazz_btn2"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="match_parent"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal">-->
 
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:src="@drawable/ic_de_info" />
-                    </LinearLayout>
+<!--                        <ImageView-->
+<!--                            android:layout_width="24dp"-->
+<!--                            android:layout_height="24dp"-->
+<!--                            android:layout_marginLeft="17dp"-->
+<!--                            android:layout_marginRight="17dp"-->
+<!--                            android:src="@drawable/ic_de_info" />-->
+<!--                    </LinearLayout>-->
                 </LinearLayout>
 <!--                <TextView-->
 <!--                    android:layout_width="match_parent"-->

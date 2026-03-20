@@ -24,6 +24,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.pakistan.loan.R;
+import com.pakistan.loan.api.ApiService;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityRegisterBinding;
@@ -44,6 +45,7 @@ import com.pakistan.loan.utils.Validator;
 import com.squareup.picasso.Picasso;
 
 import java.util.Random;
+import java.util.UUID;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -62,7 +64,7 @@ public class RegisterActivity extends AppCompatActivity {
     private static final long COUNT_DOWN_INTERVAL = 1000; // 1秒间隔
     private static final int CAPTCHA_IMAGE_WIDTH = 99;
     private static final int CAPTCHA_IMAGE_HEIGHT = 33;
-
+    private String cachedId;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -80,14 +82,18 @@ public class RegisterActivity extends AppCompatActivity {
         );
         binding.server.setOnClickListener(view -> {
             Intent intent = new Intent(this, WebViewActivity.class);
-            String randomEmail = generateRandomString(10);
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + randomEmail + "&code=Aa11111&chatIdx=0");
+
+            if (PrefsUtil.getCachedId(this) != null) {
+                cachedId = PrefsUtil.getCachedId(this);
+            } else {
+                cachedId = PrefsUtil.generateAndSaveId(this);
+            }
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + cachedId + "&code=Aa11111&chatIdx=0");
             startActivity(intent);
         });
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
-
         initComponents();
         initListeners();
         fetchCaptchaImage();

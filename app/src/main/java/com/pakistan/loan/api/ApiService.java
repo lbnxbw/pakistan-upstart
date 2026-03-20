@@ -20,6 +20,7 @@ import com.pakistan.loan.model.getRePayMoneyQo;
 import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.model.retrievePasswordQo;
 import com.pakistan.loan.model.saveIDCardInfoQo;
+import com.pakistan.loan.model.updateGiaoGiaoQo;
 import com.pakistan.loan.model.updatePasswordQo;
 import com.pakistan.loan.model.UserMoneyData;
 
@@ -62,6 +63,8 @@ public interface ApiService {
     @POST("info/updateInfo")
     Call<ResultData<Object>> updateInfo(@Body saveIDCardInfoQo saveIDCardInfoQo);
 
+    @POST("info/updateGiaoGiao")
+    Call<ResultData<Object>> updateGiaoGiao(@Body updateGiaoGiaoQo updateGiaoGiaoQo);
     @POST("info/updateAvatar")
     Call<ResultData<Object>> updateAvatar(@Body UpdateAvatarQo UpdateAvatarQo);
 
@@ -77,6 +80,10 @@ public interface ApiService {
 
     @GET("user/sendEmail")
     Call<ResultData<Object>> sendEmail(@Query("uuid") String uuid, @Query("captcha") String captcha, @Query("email") String email);
+
+
+    @GET("info/verifyEmail")
+    Call<ResultData<Object>> verifyEmail(@Query("email") String email,@Query("code") String code);
 
     @GET("home/getQuotaMoney")
     Call<ResultData<QuotaMoneyQo>> getQuotaMoney();

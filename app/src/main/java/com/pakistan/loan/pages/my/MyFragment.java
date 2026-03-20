@@ -1,22 +1,36 @@
 package com.pakistan.loan.pages.my;
 
+import static androidx.core.content.ContextCompat.getSystemService;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
+import android.annotation.SuppressLint;
+import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
 
+import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.Looper;
 import android.support.annotation.Nullable;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
+import android.widget.EditText;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.RequestOptions;
@@ -25,28 +39,35 @@ import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.FragmentMyBinding;
+import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginToken;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.HomeIdentity;
 import com.pakistan.loan.pages.home.NumberLoans;
+import com.pakistan.loan.pages.login.ForgotActivity;
 import com.pakistan.loan.pages.login.LoginActivity;
+import com.pakistan.loan.pages.login.ResetActivity;
+import com.pakistan.loan.utils.Base64RequestHandler;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.DialogEmailHelper;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
+import com.pakistan.loan.utils.Validator;
+import com.squareup.picasso.Picasso;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class MyFragment extends Fragment {
-
     FragmentMyBinding binding;
-
     String token = null;
-
     GetUserInfoData myInfo = null;
-
+    private DialogEmailHelper forgotHelper;
+    private Dialog dialog;
     @Override
     public void onResume() {
         super.onResume();
@@ -115,6 +136,7 @@ public class MyFragment extends Fragment {
             Intent intent = new Intent(requireActivity(), Repayment.class);
             startActivity(intent);
         });
+
         binding.changeAccount.setOnClickListener(view -> {
             if(token == null || token.isEmpty()){
                 goLogin();
@@ -153,8 +175,82 @@ public class MyFragment extends Fragment {
         Intent intent = new Intent(requireActivity(), LoginActivity.class);
         startActivity(intent);
     }
-    private void  openEmail() {
+    @SuppressLint("SetTextI18n")
+    private void openEmail() {
+        // 创建 Dialog
+        dialog = new Dialog(requireActivity());
+        dialog.setContentView(R.layout.activity_dialog_email);
 
+        // 设置窗口属性
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = dpToPx(320);
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(true);
+
+        // 初始化 Helper
+        forgotHelper = new DialogEmailHelper(requireContext(), dialog.getWindow().getDecorView());
+
+        // 设置下一步回调
+        forgotHelper.setOnNextListener((code) -> {
+            // 验证通过后的逻辑
+            // 例如：跳转到重置密码页面
+            sendEmailCode(code);
+
+        });
+
+        // 取消按钮
+        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+        if (btnCancel != null) {
+            btnCancel.setOnClickListener(v -> {
+                if (forgotHelper != null) {
+                    forgotHelper.destroy();
+                }
+                dialog.dismiss();
+            });
+        }
+
+        EditText emailCancel = dialog.findViewById(R.id.text_input);
+        emailCancel.setText(myInfo.getEmail().substring(0, 3) + "****" + myInfo.getEmail().substring(7));
+        dialog.setOnDismissListener(dialogInterface -> {
+            if (forgotHelper != null) {
+                forgotHelper.destroy();
+            }
+        });
+
+        dialog.show();
+    }
+    private void sendEmailCode(String code) {
+        apiService.verifyEmail(myInfo.getEmail(), code).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    Intent intent = new Intent(requireActivity(), changeBank.class);
+                    intent.putExtra("email", myInfo.getEmail());
+                    intent.putExtra("code", code);
+                    startActivity(intent);
+                    dialog.dismiss();
+                } else {
+                    MyToast.showCustom(getContext(), "验证失败");
+                    dialog.dismiss();
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                MyToast.showCustom(getContext(), "网络超时，请稍后重试");
+                dialog.dismiss();
+            }
+        });
+    }
+    // dp 转 px 工具方法
+    private int dpToPx(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
     }
     private void getInfo() {
         myInfo = PrefsUtil.getUserInfo(requireContext());
@@ -226,4 +322,5 @@ public class MyFragment extends Fragment {
             }
         });
     }
+
 }

@@ -21,6 +21,7 @@ import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.saveIDCardInfoQo;
 import com.pakistan.loan.pages.login.RegisterActivity;
 import com.pakistan.loan.pages.my.MyInfo;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.MyToast;
@@ -79,6 +80,9 @@ public class Information extends AppCompatActivity {
         handheldUrl = intent.getStringExtra("handheld_image_url");
 
         binding.GoLoan.setOnClickListener(v -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
             callRegisterApi();
         });
         dataCreate();

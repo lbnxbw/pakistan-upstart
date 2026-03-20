@@ -35,6 +35,7 @@ import com.pakistan.loan.model.RepayData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.my.Repayment;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 
 import retrofit2.Call;
@@ -98,6 +99,9 @@ public class BillDetails extends AppCompatActivity {
         }
 
         binding.btnNextstep.setOnClickListener(view -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
             // 显示弹窗
             dialog.show();
             goReturn.setOnClickListener(v -> {

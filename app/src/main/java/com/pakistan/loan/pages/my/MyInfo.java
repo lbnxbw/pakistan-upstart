@@ -44,6 +44,7 @@ import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.Base64RequestHandler;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -181,6 +182,9 @@ public class MyInfo extends AppCompatActivity {
 
         // 保存按钮
         binding.btnSave.setOnClickListener(v -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
             // 先上传图片，再更新信息
             uploadAllImages();
         });
@@ -487,59 +491,59 @@ public class MyInfo extends AppCompatActivity {
         return super.dispatchTouchEvent(ev);
     }
     private void dataCreate() {
-        binding.easyAdd.setOnClickListener(view -> {
-            easyInput1 = binding.easyInput1.getText().toString().trim();
-            easyInput2 = binding.easyInput2.getText().toString().trim();
-            easyInput3 = binding.easyInput3.getText().toString().trim();
-            if (easyInput1.isEmpty()) {
-                return;
-            }
-            if (easyInput2.isEmpty()) {
-                easyList.add(new PUserWallet());
-                binding.easy2.setVisibility(View.VISIBLE);
-            } else if (easyInput3.isEmpty()) {
-                easyList.add(new PUserWallet());
-                binding.easy3.setVisibility(View.VISIBLE);
-            }
-        });
-
-        binding.easyBtn1.setOnClickListener(view -> {
-            binding.easy2.setVisibility(View.GONE);
-            binding.easyInput2.setText("");
-            easyList.remove(1);
-        });
-
-        binding.easyBtn2.setOnClickListener(view -> {
-            binding.easy3.setVisibility(View.GONE);
-            binding.easyInput3.setText("");
-            easyList.remove(2);
-        });
-
-        binding.jazzAdd.setOnClickListener(view -> {
-            jazzInput1 = binding.jazzInput1.getText().toString().trim();
-            jazzInput2 = binding.jazzInput2.getText().toString().trim();
-            jazzInput3 = binding.jazzInput3.getText().toString().trim();
-            if (jazzInput1.isEmpty()) {
-                return;
-            }
-            if (jazzInput2.isEmpty()) {
-                jazzList.add(new PUserWallet());
-                binding.jazz2.setVisibility(View.VISIBLE);
-            } else if (jazzInput3.isEmpty()) {
-                jazzList.add(new PUserWallet());
-                binding.jazz3.setVisibility(View.VISIBLE);
-            }
-        });
-        binding.jazzBtn1.setOnClickListener(view -> {
-            binding.jazz2.setVisibility(View.GONE);
-            binding.jazzInput2.setText("");
-            jazzList.remove(1);
-        });
-        binding.jazzBtn2.setOnClickListener(view -> {
-            binding.jazz3.setVisibility(View.GONE);
-            binding.jazzInput3.setText("");
-            jazzList.remove(2);
-        });
+//        binding.easyAdd.setOnClickListener(view -> {
+//            easyInput1 = binding.easyInput1.getText().toString().trim();
+//            easyInput2 = binding.easyInput2.getText().toString().trim();
+//            easyInput3 = binding.easyInput3.getText().toString().trim();
+//            if (easyInput1.isEmpty()) {
+//                return;
+//            }
+//            if (easyInput2.isEmpty()) {
+//                easyList.add(new PUserWallet());
+//                binding.easy2.setVisibility(View.VISIBLE);
+//            } else if (easyInput3.isEmpty()) {
+//                easyList.add(new PUserWallet());
+//                binding.easy3.setVisibility(View.VISIBLE);
+//            }
+//        });
+//
+//        binding.easyBtn1.setOnClickListener(view -> {
+//            binding.easy2.setVisibility(View.GONE);
+//            binding.easyInput2.setText("");
+//            easyList.remove(1);
+//        });
+//
+//        binding.easyBtn2.setOnClickListener(view -> {
+//            binding.easy3.setVisibility(View.GONE);
+//            binding.easyInput3.setText("");
+//            easyList.remove(2);
+//        });
+//
+//        binding.jazzAdd.setOnClickListener(view -> {
+//            jazzInput1 = binding.jazzInput1.getText().toString().trim();
+//            jazzInput2 = binding.jazzInput2.getText().toString().trim();
+//            jazzInput3 = binding.jazzInput3.getText().toString().trim();
+//            if (jazzInput1.isEmpty()) {
+//                return;
+//            }
+//            if (jazzInput2.isEmpty()) {
+//                jazzList.add(new PUserWallet());
+//                binding.jazz2.setVisibility(View.VISIBLE);
+//            } else if (jazzInput3.isEmpty()) {
+//                jazzList.add(new PUserWallet());
+//                binding.jazz3.setVisibility(View.VISIBLE);
+//            }
+//        });
+//        binding.jazzBtn1.setOnClickListener(view -> {
+//            binding.jazz2.setVisibility(View.GONE);
+//            binding.jazzInput2.setText("");
+//            jazzList.remove(1);
+//        });
+//        binding.jazzBtn2.setOnClickListener(view -> {
+//            binding.jazz3.setVisibility(View.GONE);
+//            binding.jazzInput3.setText("");
+//            jazzList.remove(2);
+//        });
     }
     private void getpayChannel() {
         apiService.payChannel().enqueue(new Callback<ResultData<List<payChannelData>>>() {
@@ -561,98 +565,7 @@ public class MyInfo extends AppCompatActivity {
     }
     private void getInfo() {
         myInfo = PrefsUtil.getUserInfo(MyInfo.this);
-//        originalInfo = myInfo;
-//        if (myInfo != null) {
-//            // 加载头像 - 保存原始头像URL
-//            if (myInfo.getAvatar() != null && !myInfo.getAvatar().isEmpty()) {
-//                originalAvatarUrl = myInfo.getAvatar();
-//                picasso.load(myInfo.getAvatar())
-//                        .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
-//                        .into(binding.memberImg);
-//            }
-//
-//            // 设置姓名
-//            if (myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
-//                binding.memberName.setText(myInfo.getRealName().trim());
-//            }
-//
-//            // 设置邮箱
-//            if (myInfo.getEmail() != null) {
-//                binding.memberEmail.setText(myInfo.getEmail());
-//            }
-//
-//            // 设置银行账户
-//            if (myInfo.getWalletAccount() != null && !myInfo.getWalletAccount().trim().isEmpty()) {
-////                binding.memberBank.setText(myInfo.getWalletAccount());
-//            }
-//
-//            if (myInfo.getWhatsApp() != null && !myInfo.getWhatsApp().trim().isEmpty()) {
-//                binding.whatInput.setText(myInfo.getWhatsApp());
-//            }
-//            if (myInfo.getJazzcashArr() != null && !myInfo.getJazzcashArr().isEmpty()) {
-//                List<PUserWallet> jazzList = myInfo.getJazzcashArr();
-//                if (jazzList.size() > 0) {
-//                    binding.jazzInput1.setText(jazzList.get(0).getAccount());
-//                }
-//                if (jazzList.size() > 1) {
-//                    binding.jazzInput2.setText(jazzList.get(1).getAccount());
-//                    binding.jazz2.setVisibility(View.VISIBLE);
-//                }
-//                if (jazzList.size() > 2) {
-//                    binding.jazzInput3.setText(jazzList.get(2).getAccount());
-//                    binding.jazz3.setVisibility(View.VISIBLE);
-//                }
-//            }
-//            if (myInfo.getEasypaisaArr() != null && !myInfo.getEasypaisaArr().isEmpty()) {
-//                List<PUserWallet> easyList = myInfo.getEasypaisaArr();
-//                if (easyList.size() > 0) {
-//                    binding.easyInput1.setText(easyList.get(0).getAccount());
-//                }
-//                if (easyList.size() > 1) {
-//                    binding.easyInput2.setText(easyList.get(1).getAccount());
-//                    binding.easy2.setVisibility(View.VISIBLE);
-//                }
-//                if (easyList.size() > 2) {
-//                    binding.easyInput3.setText(easyList.get(2).getAccount());
-//                    binding.easy3.setVisibility(View.VISIBLE);
-//                }
-//            }
-//            // 设置身份证号
-//            if (myInfo.getCnic() != null && !myInfo.getCnic().trim().isEmpty()) {
-//                binding.memberCnic.setText(myInfo.getCnic());
-//            }
-//
-//            // 保存原始图片URL
-//            if (myInfo.getIdCardFront() != null) {
-//                originalPositiveImageUrl = myInfo.getIdCardFront();
-//            }
-//            if (myInfo.getIdCardReverse() != null) {
-//                originalBackImageUrl = myInfo.getIdCardReverse();
-//            }
-//            if (myInfo.getIdCardHandheld() != null) {
-//                originalHandheldImageUrl = myInfo.getIdCardHandheld();
-//            }
-//
-//            // 加载身份证图片（如果有）
-//            if (myInfo.getIdCardFront()!= null && !myInfo.getIdCardFront().isEmpty()) {
-//                picasso.load(myInfo.getIdCardFront())
-//                        .resize(200, 150)
-//                        .into(binding.positiveIdentity);
-//            }
-//
-//            if (myInfo.getIdCardReverse() != null && !myInfo.getIdCardReverse().isEmpty()) {
-//                picasso.load(myInfo.getIdCardReverse())
-//                        .resize(200, 150)
-//                        .into(binding.reverseSide);
-//            }
-//
-//            if (myInfo.getIdCardHandheld() != null && !myInfo.getIdCardHandheld().isEmpty()) {
-//                picasso.load(myInfo.getIdCardHandheld())
-//                        .resize(200, 150)
-//                        .into(binding.handheld);
-//            }
-//        } else {
-            apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
+        apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
@@ -680,7 +593,7 @@ public class MyInfo extends AppCompatActivity {
 
                         // 设置银行账户
                         if (myInfo.getWalletAccount() != null && !myInfo.getWalletAccount().trim().isEmpty()) {
-//                            binding.memberBank.setText(myInfo.getWalletAccount());
+    //                            binding.memberBank.setText(myInfo.getWalletAccount());
                         }
 
                         // whatsapp
@@ -769,7 +682,6 @@ public class MyInfo extends AppCompatActivity {
                 MyToast.showCustom(MyInfo.this, "网络连接失败");
             }
         });
-//        }
     }
 
     @Override
@@ -840,7 +752,6 @@ public class MyInfo extends AppCompatActivity {
 //                avatarChanged;
 //
 //    }
-
     private void updateInfo() {
         whatInput = binding.whatInput.getText().toString().trim();
         easyInput1 = binding.easyInput1.getText().toString().trim();

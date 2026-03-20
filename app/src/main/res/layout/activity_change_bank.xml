@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#ffffff">
+    android:background="#f5f5f5">
 
     <ImageView
         android:id="@+id/btn_finish"
@@ -51,191 +51,294 @@
                 app:tabTextColor="#80FFFFFF" />
 
         </LinearLayout>
-        <RelativeLayout
-            android:layout_marginTop="50dp"
+        <!-- Easypaisa  -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:padding="22dp"
+            android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingLeft="30dp"
-                android:paddingRight="30dp"
-                android:orientation="vertical"
-                >
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    >
-                    <ImageView
-                        android:layout_width="140dp"
-                        android:layout_height="43dp"
-                        android:src="@drawable/ic_logos_green" />
-                </LinearLayout>
-
+                android:layout_weight="1"
+                android:orientation="vertical">
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/reset_password_title"
+                    android:text="@string/easypaisa_label"
+                    android:textStyle="bold"
                     android:textColor="#ff016839"
-                    android:layout_marginTop="5dp"
-                    android:textSize="31sp"
-                    android:textStyle="bold"/>
+                    android:textSize="19sp"
+                    />
                 <TextView
-                    android:id="@+id/btn_register"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/reset_password_hint"
-                    android:layout_marginTop="10dp"
+                    android:text="@string/easypaisa_optional"
                     android:textColor="#ff016839"
-                    android:textSize="15sp"/>
-                <LinearLayout
-                    android:layout_marginTop="20dp"
-                    android:layout_width="match_parent"
-                    android:background="@drawable/ic_logininput"
-                    android:gravity="center_vertical"
-                    android:layout_height="wrap_content">
-                    <EditText
-                        android:layout_weight="1"
-                        android:id="@+id/oldpass_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/ic_logininput"
-                        android:hint="@string/old_password_hint"
-                        android:inputType="textPassword"
-                        android:textColor="#ff016839"
-                        android:padding="15dp"
-                        android:minEms="8"
-                        android:textSize="16sp"
-                        android:text="" />
-                    <LinearLayout
-                        android:id="@+id/load_eyes_box"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-                        <ImageView
-                            android:id="@+id/load_eyes"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:layout_width="17dp"
-                            android:layout_height="12dp"
-                            android:src="@drawable/ic_password_eye" />
-                    </LinearLayout>
-                </LinearLayout>
+                    android:textSize="13sp"
+                    android:layout_marginBottom="10dp"
+                    />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/easy_add"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="26dp"
+                    android:layout_marginLeft="17dp"
+                    android:layout_marginRight="17dp"
+                    android:src="@drawable/ic_add_info" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/easy_input1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ic_my_box"
+            android:hint="@string/hint_easypaisa"
+            android:inputType="text"
+            android:padding="15dp"
+            android:textColor="#ff016839"
+            android:textColorHint="#888888"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:id="@+id/easy2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/ic_my_box"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+            <EditText
+                android:id="@+id/easy_input2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/ic_my_box"
+                android:hint="@string/hint_easypaisa"
+                android:inputType="text"
+                android:minEms="8"
+                android:padding="15dp"
+                android:textColor="#ff016839"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/easy_btn1"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginLeft="17dp"
+                    android:layout_marginRight="17dp"
+                    android:src="@drawable/ic_de_info" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/easy3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/ic_my_box"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/easy_input3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/ic_my_box"
+                android:hint="@string/hint_easypaisa"
+                android:inputType="text"
+                android:minEms="8"
+                android:padding="15dp"
+                android:textColor="#ff016839"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/easy_btn2"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginLeft="17dp"
+                    android:layout_marginRight="17dp"
+                    android:src="@drawable/ic_de_info" />
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Jazzcash  -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
                 <TextView
-                    android:id="@+id/tv_password_error"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="密码错误，请重新输入"
-                    android:textColor="#FF4444"
-                    android:layout_marginStart="15dp"
-                    android:visibility="gone"
-                    android:textSize="12sp" />
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_marginTop="16dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/ic_logininput"
-                    android:gravity="center_vertical">
-
-                    <EditText
-                        android:id="@+id/pass_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/ic_logininput"
-                        android:hint="@string/new_password_hint"
-                        android:inputType="textPassword"
-                        android:minEms="8"
-                        android:padding="15dp"
-                        android:text=""
-                        android:textColor="#ff016839"
-                        android:textSize="16sp" />
-
-                    <LinearLayout
-                        android:id="@+id/load_eyes_box1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:id="@+id/load_eyes1"
-                            android:layout_width="17dp"
-                            android:layout_height="12dp"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:src="@drawable/ic_password_eye" />
-                    </LinearLayout>
-                </LinearLayout>
+                    android:text="@string/jazzcash_label"
+                    android:textColor="#ff016839"
+                    android:textStyle="bold"
+                    android:textSize="19sp"
+                    />
                 <TextView
-                    android:id="@+id/tv_password_error1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="密码错误，请重新输入"
-                    android:textColor="#FF4444"
-                    android:layout_marginStart="15dp"
-                    android:visibility="gone"
-                    android:textSize="12sp" />
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_marginTop="16dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/ic_logininput"
-                    android:gravity="center_vertical">
+                    android:text="@string/jazzcash_optional"
+                    android:textColor="#ff016839"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="10dp"
+                    />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/jazz_add"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="26dp"
+                    android:layout_marginLeft="17dp"
+                    android:layout_marginRight="17dp"
+                    android:src="@drawable/ic_add_info" />
+            </LinearLayout>
+        </LinearLayout>
 
-                    <EditText
-                        android:id="@+id/passtrue_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/ic_logininput"
-                        android:hint="@string/confirm_password_hint"
-                        android:inputType="textPassword"
-                        android:minEms="8"
-                        android:padding="15dp"
-                        android:text=""
-                        android:textColor="#ff016839"
-                        android:textSize="16sp" />
+        <EditText
+            android:id="@+id/jazz_input1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ic_my_box"
+            android:hint="@string/hint_jazzcash"
+            android:inputType="text"
+            android:padding="15dp"
+            android:textColor="#ff016839"
+            android:textColorHint="#888888"
+            android:textSize="16sp" />
 
-                    <LinearLayout
-                        android:id="@+id/load_eyes_box2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/jazz2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/ic_my_box"
+            android:gravity="center_vertical"
+            android:visibility="gone">
 
-                        <ImageView
-                            android:id="@+id/load_eyes2"
-                            android:layout_width="17dp"
-                            android:layout_height="12dp"
-                            android:layout_marginLeft="17dp"
-                            android:layout_marginRight="17dp"
-                            android:src="@drawable/ic_password_eye" />
-                    </LinearLayout>
-                </LinearLayout>
-                <TextView
-                    android:id="@+id/tv_password_error2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="密码错误，请重新输入"
-                    android:textColor="#FF4444"
-                    android:layout_marginStart="15dp"
-                    android:visibility="gone"
-                    android:textSize="12sp" />
+            <EditText
+                android:id="@+id/jazz_input2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/ic_my_box"
+                android:hint="@string/hint_jazzcash"
+                android:inputType="text"
+                android:minEms="8"
+                android:padding="15dp"
+                android:textColor="#ff016839"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/jazz_btn1"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginLeft="17dp"
+                    android:layout_marginRight="17dp"
+                    android:src="@drawable/ic_de_info" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/jazz3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/ic_my_box"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/jazz_input3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/ic_my_box"
+                android:hint="@string/hint_jazzcash"
+                android:inputType="text"
+                android:minEms="8"
+                android:padding="15dp"
+                android:textColor="#ff016839"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/jazz_btn2"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginLeft="17dp"
+                    android:layout_marginRight="17dp"
+                    android:src="@drawable/ic_de_info" />
+            </LinearLayout>
+        </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="请确保您填写的钱包账户是Easypaisa或Jazzcash账户，否则将导致支付失败"
+                android:textColor="#ff016839"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:layout_marginBottom="30dp">
+
                 <Button
-                    android:id="@+id/btn_confirmed"
+                    android:id="@+id/btnSave"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="49dp"
                     android:background="@drawable/detailsbutton"
                     android:backgroundTint="@null"
-                    android:text="@string/confirm_button"
+                    android:text="@string/update_button"
                     android:textColor="#ffffff"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    app:backgroundTint="@null"
-                    android:layout_marginTop="100dp"/>
+                    app:backgroundTint="@null"/>
             </LinearLayout>
-        </RelativeLayout>
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

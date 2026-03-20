@@ -88,6 +88,18 @@ public class HomeFragment extends Fragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        // 在视图布局完成后滚动到底部
+        if (PrefsUtil.getsaveShow(requireContext()) != null) {
+            binding.scrollView.post(() -> {
+                binding.scrollView.fullScroll(View.FOCUS_DOWN);
+            });
+            PrefsUtil.saveShow(requireActivity(),null);
+        }
+    }
+
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
 
@@ -143,6 +155,9 @@ public class HomeFragment extends Fragment {
         );
 
         binding.identity.setOnClickListener(v -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
             getIsEditUserInfo();
         });
         //点击订单详情
@@ -165,13 +180,6 @@ public class HomeFragment extends Fragment {
         if(PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
           getUserInfo();
         }
-
-
-        // 在视图布局完成后滚动到底部
-//        binding.scrollView.post(() -> {
-//            binding.scrollView.fullScroll(View.FOCUS_DOWN);
-//        });
-
         return binding.getRoot();
     }
     /**
@@ -434,7 +442,11 @@ public class HomeFragment extends Fragment {
                         binding.identity.setText("贷款中");
                         binding.identity.setTextColor(0XFF016839);
                         binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
-                    } else {
+                    } else if (status == 3) {
+                        binding.identity.setText("放款中");
+                        binding.identity.setTextColor(0XFF016839);
+                        binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
+                    }else {
                         binding.identity.setText("申请贷款");
                         binding.identity.setTextColor(0XFFFFFFFF);
                         binding.identity.setBackgroundResource(R.drawable.detailsbutton);

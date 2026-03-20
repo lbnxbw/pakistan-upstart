@@ -38,6 +38,7 @@ import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.tabbar.TabBar;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -105,6 +106,9 @@ public class LoginActivity extends AppCompatActivity {
 
         // 绑定布局根节点
         binding.login.setOnClickListener(view -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
             goLogin();
         });
     }

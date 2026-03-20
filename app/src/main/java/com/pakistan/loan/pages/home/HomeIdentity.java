@@ -30,6 +30,7 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityHomeIdentityBinding;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -167,6 +168,9 @@ public class HomeIdentity extends AppCompatActivity {
 
         // 下一步按钮 - 三张图片一起上传
         binding.information.setOnClickListener(v -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
             if (checkAllImagesSelected()) {
                 uploadAllImages();
             } else {

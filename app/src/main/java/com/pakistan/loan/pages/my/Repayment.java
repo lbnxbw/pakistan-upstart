@@ -35,6 +35,7 @@ import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.order.BillDetails;
+import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 
@@ -106,6 +107,9 @@ public class Repayment extends AppCompatActivity {
         }
 
         binding.btnNextstep.setOnClickListener(view -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
             // 显示弹窗
             dialog.show();
             goReturn.setOnClickListener(v -> {
