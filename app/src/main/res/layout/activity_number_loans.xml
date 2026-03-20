@@ -55,6 +55,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/loan_amount_label"
+
                         android:textColor="#ff016839"
                         android:textSize="17sp" />
 
@@ -294,6 +295,7 @@
                     android:layout_marginTop="10dp"
                     android:paddingStart="20dp"
                     android:paddingLeft="20dp"
+                    android:gravity="left"
                     android:text="@string/loan_term_label"
                     android:textColor="#ffffffff"
                     android:textSize="16sp" />
@@ -454,6 +456,7 @@
                             android:layout_centerVertical="true"
                             android:text="@string/tax_label"
                             android:textColor="#ff016839"
+                            android:gravity="left"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -481,6 +484,7 @@
                             android:layout_alignParentStart="true"
                             android:layout_alignParentLeft="true"
                             android:layout_centerVertical="true"
+                            android:gravity="left"
                             android:text="@string/interest_label"
                             android:textColor="#ff016839"
                             android:textSize="15sp"
@@ -512,6 +516,7 @@
                             android:layout_centerVertical="true"
                             android:text="@string/total_repayment_label"
                             android:textColor="#ff016839"
+                            android:gravity="left"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -541,6 +546,7 @@
                             android:layout_centerVertical="true"
                             android:text="@string/due_date_label"
                             android:textColor="#ff016839"
+                            android:gravity="left"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -645,6 +651,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -653,14 +660,15 @@
                     android:paddingLeft="16dp"
                     android:text="@string/reminder_title"
                     android:textColor="#ffffffff"
+                    android:gravity="left"
                     android:textSize="14sp" />
-
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
+                    android:gravity="left"
                     android:text="@string/loan_reminder_text"
                     android:textColor="#ffffffff"
                     android:textSize="14sp" />
@@ -707,6 +715,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:layout_marginLeft="5dp"
+                    android:gravity="left"
                     android:text="@string/agreement_loan_continue"
                     android:textColor="#ffffff"
                     android:textSize="13sp" />

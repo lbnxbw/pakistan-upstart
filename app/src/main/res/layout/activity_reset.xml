@@ -77,6 +77,7 @@
           android:layout_height="wrap_content"
           android:text="@string/reset_password"
           android:textColor="#ff016839"
+          android:gravity="left"
           android:layout_marginTop="5dp"
           android:textSize="31sp"
           android:textStyle="bold"/>
@@ -85,6 +86,7 @@
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:text="@string/reset_new_password"
+          android:gravity="left"
           android:layout_marginTop="10dp"
           android:textColor="#ff016839"
           android:textSize="15sp"/>
@@ -103,6 +105,7 @@
             android:background="@drawable/ic_logininput"
             android:hint="@string/new_password_hint"
             android:inputType="textPassword"
+            android:gravity="left"
             android:minEms="8"
             android:padding="15dp"
             android:text=""
@@ -149,6 +152,7 @@
             android:background="@drawable/ic_logininput"
             android:hint="@string/confirm_password_hint"
             android:inputType="textPassword"
+            android:gravity="left"
             android:minEms="8"
             android:padding="15dp"
             android:text=""

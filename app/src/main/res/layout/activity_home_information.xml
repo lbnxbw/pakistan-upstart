@@ -89,6 +89,7 @@
                             android:layout_marginTop="10dp"
                             android:text="@string/identity_title"
                             android:textColor="#ff016839"
+                            android:gravity="left"
                             android:textSize="31sp" />
 
                         <LinearLayout
@@ -101,6 +102,7 @@
                             <TextView
                                 android:id="@+id/btn_register"
                                 android:layout_width="wrap_content"
+                                android:gravity="left"
                                 android:layout_height="wrap_content"
                                 android:text="@string/identity_warning"
                                 android:textColor="#ff016839"
@@ -112,6 +114,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="16dp"
+                            android:gravity="left"
                             android:background="@drawable/ic_logininput"
                             android:hint="@string/hint_name"
                             android:inputType="text"
@@ -125,6 +128,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="16dp"
+                            android:gravity="left"
                             android:background="@drawable/ic_logininput"
                             android:hint="@string/hint_cnic"
                             android:inputType="text"
@@ -138,6 +142,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="16dp"
+                            android:gravity="left"
                             android:background="@drawable/ic_logininput"
                             android:hint="@string/hint_whatsapp"
                             android:inputType="text"
@@ -150,6 +155,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="5dp"
+                            android:gravity="left"
                             android:text="@string/identity_tip"
                             android:textColor="#ffb40134"
                             android:textSize="14sp" />
@@ -170,6 +176,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:text="@string/easypaisa_label"
+                                    android:gravity="left"
                                     android:textColor="#ff016839"
                                     android:textSize="19sp" />
 
@@ -177,6 +184,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginBottom="10dp"
+                                    android:gravity="left"
                                     android:text="@string/easypaisa_optional"
                                     android:textColor="#ff016839"
                                     android:textSize="13sp" />
@@ -206,6 +214,7 @@
                             android:hint="@string/hint_easypaisa"
                             android:inputType="text"
                             android:padding="15dp"
+                            android:gravity="left"
                             android:textColor="#ff016839"
                             android:textColorHint="#888888"
                             android:textSize="16sp" />
@@ -302,6 +311,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:text="@string/jazzcash_label"
+                                    android:gravity="left"
                                     android:textColor="#ff016839"
                                     android:textSize="19sp" />
 
@@ -309,6 +319,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginBottom="10dp"
+                                    android:gravity="left"
                                     android:text="@string/jazzcash_optional"
                                     android:textColor="#ff016839"
                                     android:textSize="13sp" />
@@ -338,6 +349,7 @@
                             android:hint="@string/hint_jazzcash"
                             android:inputType="text"
                             android:padding="15dp"
+                            android:gravity="left"
                             android:textColor="#ff016839"
                             android:textColorHint="#888888"
                             android:textSize="16sp" />
