@@ -119,7 +119,7 @@ public class OrderFragment extends Fragment {
             @Override
             public void onFailure(Call<ResultData<List<OrderListQo>>> call, Throwable t) {
                 binding.NoOrders.setVisibility(View.VISIBLE);
-                MyToast.showCustom(getContext(), "网络超时，请检查网络连接");
+                MyToast.showCustom(getContext(), getString(R.string.error_network_check));
             }
         });
     }
@@ -199,8 +199,8 @@ public class OrderFragment extends Fragment {
         TextView moneyType = loanProgressDialog.findViewById(R.id.money_type);
         TextView moneyId = loanProgressDialog.findViewById(R.id.money_id);
 
-        moneyId.setText("钱包类型: " + order.getChannelText());
-        moneyType.setText("钱包账户: " + order.getLoanAccount());
+        moneyId.setText(getString(R.string.wallet_type_label) + order.getChannelText());
+        moneyType.setText(getString(R.string.wallet_account_label) + order.getLoanAccount());
         // 设置窗口属性（圆角背景需要）
         if (loanProgressDialog.getWindow() != null) {
             loanProgressDialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));

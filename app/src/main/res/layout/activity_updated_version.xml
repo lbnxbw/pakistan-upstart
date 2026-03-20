@@ -65,7 +65,7 @@
 
         <Button
             android:id="@+id/go_return"
-            android:layout_width="140dp"
+            android:layout_width="170dp"
             android:layout_height="44dp"
             android:layout_alignParentBottom="true"
             android:layout_centerInParent="true"

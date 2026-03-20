@@ -347,4 +347,31 @@
     <string name="msg_register_failed">注册失败</string>
     <string name="msg_register_success">注册成功</string>
     <string name="msg_captcha_fetch_failed">验证码获取失败</string>
+
+
+<!--    重置密码ja-->
+    <string name="msg_reset_success">重置成功</string>
+
+
+
+
+<!--    订单列表ja-->
+    <string name="system_maintenance">系统维护，稍后再试</string>
+    <string name="loan_prompt_wait">请耐心等待</string>
+    <string name="loan_title_placeholder">贷款...</string>
+    <string name="loan_prompt_repayment">还款金额</string>
+    <string name="loan_status_due_today">今日到期</string>
+    <string name="remaining_days">剩余%d天</string>
+    <string name="loan_status_settled">已结清</string>
+    <string name="warning_due_today">贷款已于今日到期，24小时之内还款不会产生逾期利息，如未按时还款您的手机被锁定，自行承担后果</string>
+    <string name="warning_overdue">贷款已逾期，请立即还款并支付逾期利息</string>
+    <string name="unit_days">天</string>
+
+
+
+<!--    订单ja-->
+    <string name="wallet_type_label">钱包类型: %s</string>
+
+<!--    退出ja-->
+    <string name="press_again_to_exit">再按一次退出应用！</string>
 </resources>

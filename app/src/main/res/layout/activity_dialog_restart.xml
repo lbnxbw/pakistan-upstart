@@ -20,16 +20,17 @@
         android:textColor="#ff016839"
         android:textSize="15sp"
         android:textStyle="bold" />
+
     <Button
         android:id="@+id/go_return"
-        android:layout_width="140dp"
+        android:layout_width="wrap_content"
         android:layout_height="44dp"
+        android:layout_marginTop="24dp"
         android:background="@drawable/detailsbutton"
         android:backgroundTint="@null"
-        android:text="@string/restart_phone_button"
         android:paddingTop="0dp"
         android:paddingBottom="0dp"
-        android:layout_marginTop="24dp"
+        android:text="@string/restart_phone_button"
         android:textColor="#ffffff"
         android:textSize="19sp"
         app:backgroundTint="@null" />

@@ -191,12 +191,14 @@
 
                     <TextView
                         android:id="@+id/tv_customer_service"
-                        android:layout_width="wrap_content"
+                        android:layout_width="60dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="@string/customer_service"
                         android:textColor="#ff016839"
-                        android:textSize="13sp" />
+                        android:textSize="13sp"
+                        android:gravity="center"
+                        />
                 </LinearLayout>
             </RelativeLayout>
 
@@ -212,7 +214,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="148dp"
                     android:background="@drawable/ic_shadow_box1"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    >
 
                     <LinearLayout
                         android:layout_width="0dp"

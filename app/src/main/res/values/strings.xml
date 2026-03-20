@@ -344,4 +344,31 @@
     <string name="msg_register_failed">Registration failed</string>
     <string name="msg_register_success">Registration successful</string>
     <string name="msg_captcha_fetch_failed">Failed to fetch captcha</string>
+
+
+
+    <!--    重置密码ja-->
+    <string name="msg_reset_success">Reset successful</string>
+
+
+
+
+    <!--    订单列表ja-->
+    <string name="system_maintenance">System maintenance, please try again later</string>
+    <string name="loan_prompt_wait">Please wait patiently</string>
+    <string name="loan_title_placeholder">Loan...</string>
+    <string name="loan_prompt_repayment">Repayment Amount</string>
+    <string name="loan_status_due_today">Due Today</string>
+    <string name="remaining_days">%d days left</string>
+    <string name="loan_status_settled">Settled</string>
+    <string name="warning_due_today">The loan is due today. Repayment within 24 hours will not incur overdue interest. If not repaid on time, your phone will be locked at your own risk.</string>
+    <string name="warning_overdue">Loan overdue, please repay immediately and pay overdue interest.</string>
+    <string name="unit_days">days</string>
+
+
+    <!--    订单ja-->
+    <string name="wallet_type_label">Wallet Type: %s</string>
+
+<!--    退出ja-->
+    <string name="press_again_to_exit">Press again to exit the app!</string>
 </resources>

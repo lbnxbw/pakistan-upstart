@@ -149,7 +149,7 @@ public class TabBar extends AppCompatActivity {
             finishAffinity(); // 退出应用
         } else {
             lastBackTime = now;
-            MyToast.showCustomBottom(this, "再按一次退出应用！");
+            MyToast.showCustomBottom(this, getString(R.string.press_again_to_exit));
         }
     }
 

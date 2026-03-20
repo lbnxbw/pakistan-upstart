@@ -328,11 +328,42 @@
 
 
     <!--注册ja-->
-    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 6-20 characters</string>
-    <string name="error_password_mismatch">Passwords do not match</string>
-    <string name="hint_enter_verification_code">Please enter verification code</string>
-    <string name="dialog_agree_terms">Please read and agree to the User Agreement and Privacy Policy first</string>
-    <string name="msg_register_failed">Registration failed</string>
-    <string name="msg_register_success">Registration successful</string>
-    <string name="msg_captcha_fetch_failed">Failed to fetch captcha</string>
+    <string name="hint_enter_verification_code">براہ کرم تصدیقی کوڈ درج کریں</string>
+    <string name="dialog_agree_terms">براہ کرم پہلے صارف معاہدہ اور رازداری کی پالیسی پڑھیں اور اس سے متفق ہوں</string>
+    <string name="msg_register_failed">رجسٹریشن ناکام ہوگئی</string>
+    <string name="msg_register_success">رجسٹریشن کامیاب</string>
+    <string name="msg_captcha_fetch_failed">کیپچا حاصل کرنے میں ناکام</string>
+
+
+
+
+    <!--    重置密码ja-->
+    <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 6-20 حروف</string>
+    <string name="error_password_mismatch">پاس ورڈز مماثل نہیں ہیں</string>
+    <string name="msg_reset_success">ری سیٹ کامیاب</string>
+
+
+
+
+
+    <!--    订单列表ja-->
+    <string name="system_maintenance">سسٹم کی دیکھ بھال جاری ہے، براہ کرم بعد میں کوشش کریں</string>
+    <string name="loan_prompt_wait">براہ کرم صبر سے انتظار کریں</string>
+    <string name="loan_title_placeholder">قرض...</string>
+    <string name="loan_prompt_repayment">ادائیگی کی رقم</string>
+    <string name="loan_status_due_today">آج واجب الادا</string>
+    <string name="remaining_days">%d دن باقی</string>
+    <string name="loan_status_settled">مکمل شدہ</string>
+    <string name="warning_due_today">قرض آج واجب الادا ہے۔ 24 گھنٹوں کے اندر ادائیگی کرنے سے تاخیر سود نہیں لگے گا۔ بروقت ادائیگی نہ کرنے کی صورت میں آپ کا فون لاک ہو جائے گا، جس کی ذمہ داری آپ پر ہوگی۔</string>
+    <string name="warning_overdue">قرض کی مقررہ تاریخ گزر چکی ہے۔ براہ کرم فوری ادائیگی کریں اور تاخیر سود ادا کریں۔</string>
+    <string name="unit_days">دن</string>
+
+
+    <!--    订单ja-->
+    <string name="wallet_type_label">والیٹ کی قسم: %s</string>
+
+
+
+<!--    退出-->
+    <string name="press_again_to_exit">ایپ سے باہر نکلنے کے لیے دوبارہ دبائیں!</string>
 </resources>

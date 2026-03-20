@@ -179,7 +179,7 @@ public class HomeFragment extends Fragment {
      */
     private void loadLanguageSetting() {
         SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        currentLanguage = prefs.getString(KEY_LANGUAGE, "中文");
+        currentLanguage = prefs.getString(KEY_LANGUAGE, "English");
         binding.zh.setText(currentLanguage);
     }
 
@@ -282,18 +282,19 @@ public class HomeFragment extends Fragment {
         updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
 
         // 中文选项点击
-        layoutChinese.setOnClickListener(v -> {
-            currentLanguage = "中文";
-            binding.zh.setText("中文");
-            updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
-            languagePopup.dismiss();
-
-            // 保存语言设置
-            saveLanguageSetting("中文");
-
-            // 切换语言
-            changeLanguage("zh");
-        });
+        layoutChinese.setVisibility(View.GONE);
+//        layoutChinese.setOnClickListener(v -> {
+//            currentLanguage = "中文";
+//            binding.zh.setText("中文");
+//            updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
+//            languagePopup.dismiss();
+//
+//            // 保存语言设置
+//            saveLanguageSetting("中文");
+//
+//            // 切换语言
+//            changeLanguage("zh");
+//        });
 
         // 英文选项点击
         layoutEnglish.setOnClickListener(v -> {
