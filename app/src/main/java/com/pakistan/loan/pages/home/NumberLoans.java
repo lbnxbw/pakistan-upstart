@@ -45,6 +45,7 @@ import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.model.getDeviceInfoQo;
 import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.login.RegisterActivity;
 import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.ClickUtils;
@@ -131,6 +132,12 @@ public class NumberLoans extends AppCompatActivity {
         });
         binding.rbEasy.setOnClickListener(view -> {
             binding.userAccount.setText(easyText);
+        });
+
+        binding.tvAgreement.setOnClickListener(view -> {
+            Intent intent = new Intent(NumberLoans.this, WebViewActivity.class);
+            intent.putExtra("url", "https://download.upstart.fit/uloan.html");
+            startActivity(intent);
         });
         // 初始化
         initLoading();

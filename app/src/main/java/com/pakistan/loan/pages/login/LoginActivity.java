@@ -9,8 +9,15 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.support.annotation.NonNull;
 import android.text.InputType;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextPaint;
 import android.text.TextUtils;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import com.pakistan.loan.pages.home.HomeFragment;
@@ -37,6 +44,7 @@ import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.pages.home.NumberLoans;
+import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
@@ -111,8 +119,60 @@ public class LoginActivity extends AppCompatActivity {
             }
             goLogin();
         });
+        setupAgreementText();
     }
+    private void setupAgreementText() {
+        String text = "我已阅读并同意《用户协议》和《隐私政策》";
+        SpannableString spannableString = new SpannableString(text);
 
+        // 设置所有文字为灰色
+        spannableString.setSpan(new ForegroundColorSpan(Color.parseColor("#666666")),
+                0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        // 设置《用户协议》为绿色
+        int userStart = text.indexOf("《用户协议》");
+        int userEnd = userStart + "《用户协议》".length();
+        spannableString.setSpan(new ForegroundColorSpan(Color.parseColor("#016839")),
+                userStart, userEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        // 设置《隐私政策》为绿色
+        int privacyStart = text.indexOf("《隐私政策》");
+        int privacyEnd = privacyStart + "《隐私政策》".length();
+        spannableString.setSpan(new ForegroundColorSpan(Color.parseColor("#016839")),
+                privacyStart, privacyEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        // 设置点击事件
+        ClickableSpan userClickSpan = new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View widget) {
+                Intent intent = new Intent(LoginActivity.this, WebViewActivity.class);
+                intent.putExtra("url", "https://download.upstart.fit/uuser.html");
+                startActivity(intent);
+            }
+            @Override
+            public void updateDrawState(@NonNull TextPaint ds) {
+                ds.setUnderlineText(false);
+            }
+        };
+        spannableString.setSpan(userClickSpan, userStart, userEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        ClickableSpan privacyClickSpan = new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View widget) {
+                Intent intent = new Intent(LoginActivity.this, WebViewActivity.class);
+                intent.putExtra("url", "https://download.upstart.fit/uysxy.html");
+                startActivity(intent);
+            }
+            @Override
+            public void updateDrawState(@NonNull TextPaint ds) {
+                ds.setUnderlineText(false);
+            }
+        };
+        spannableString.setSpan(privacyClickSpan, privacyStart, privacyEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        binding.tvAgreement.setText(spannableString);
+        binding.tvAgreement.setMovementMethod(LinkMovementMethod.getInstance());
+    }
     //弹窗
     private void showUnfollowDialog() {
         // 直接使用 Dialog，而不是 AlertDialog.Builder

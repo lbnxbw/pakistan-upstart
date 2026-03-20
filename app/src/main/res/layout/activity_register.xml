@@ -358,28 +358,35 @@
                     android:scaleType="fitXY"
                     android:src="@drawable/ic_login_selector" />
 
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginLeft="5dp"-->
+<!--                    android:text="@string/agreement_prefix" />-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="@string/agreement_user"-->
+<!--                    android:textColor="#016839"/>-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="@string/agreement_and" />-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="@string/agreement_privacy"-->
+<!--                    android:textColor="#016839"/>-->
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tv_agreement"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center"
                     android:layout_marginLeft="5dp"
-                    android:text="@string/agreement_prefix" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/agreement_user"
-                    android:textColor="#016839"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/agreement_and" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/agreement_privacy"
-                    android:textColor="#016839"/>
+                    android:lineSpacingExtra="4dp"/>
             </LinearLayout>
         </LinearLayout>
     </RelativeLayout>
