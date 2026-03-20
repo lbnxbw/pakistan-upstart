@@ -15,7 +15,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
+import androidx.core.os.LocaleListCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 
@@ -63,6 +65,7 @@ import com.pakistan.loan.model.QuotaMoneyQo;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -366,24 +369,32 @@ public class HomeFragment extends Fragment {
      * 切换应用语言
      */
     private void changeLanguage(String languageCode) {
+
+        System.out.println("languageCode-------" + languageCode);
+
         // 保存语言设置到 SharedPreferences
         SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().putString(KEY_LANGUAGE,
-                languageCode.equals("zh") ? "中文" :
-                        languageCode.equals("en") ? "English" : "اردو").apply();
 
-        // 设置语言
-        Locale locale = new Locale(languageCode);
-        Locale.setDefault(locale);
-        Configuration config = new Configuration();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-            config.setLocale(locale);
-        }
-        requireActivity().getResources().updateConfiguration(config,
-                requireActivity().getResources().getDisplayMetrics());
+        String str = "ur";
 
-        // 重启当前 Activity 以应用语言变化
-        requireActivity().recreate();
+        if(languageCode.equals("ur")) str = "اردو";
+        if(languageCode.equals("en")) str = "English";
+        if(languageCode.equals("zh")) str = "中文";
+
+        prefs.edit().putString(KEY_LANGUAGE, str).apply();
+
+//        Locale locale = new Locale(languageCode);
+//        Locale.setDefault(locale);
+//        Configuration config = new Configuration();
+
+        AppCompatDelegate.setApplicationLocales(
+                LocaleListCompat.forLanguageTags(languageCode)
+        );
+
+//        requireActivity().getResources().updateConfiguration(config,
+//                requireActivity().getResources().getDisplayMetrics());
+//
+//        requireActivity().recreate();
     }
     public void getRePayMoney() {
         apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
