@@ -167,7 +167,11 @@ public class MyFragment extends Fragment {
             }
             goLogin();
         });
-        getInfo();
+
+        if (PrefsUtil.getToken(requireContext()) != null && !PrefsUtil.getToken(requireContext()).isEmpty()) {
+            getInfo();
+        }
+
         return binding.getRoot();
     }
 
