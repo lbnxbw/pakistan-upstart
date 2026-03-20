@@ -149,7 +149,7 @@
     <string name="forgot_password_hint">Enter your registered email address, we will send a verification code to your email.</string>
     <string name="email_hint">Email ID</string>
     <string name="dynamic_code_hint">Enter dynamic code</string>
-    <string name="email_code_hint">Enter email verification code</string>
+    <string name="email_code_hint">Enter email code</string>
     <string name="send_code">Send Code</string>
     <string name="continue_button">Continue</string>
 
