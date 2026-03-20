@@ -430,7 +430,6 @@ public class HomeFragment extends Fragment {
         });
     }
     private void goLoanInfo () {
-        System.out.println("zzzzz" +  orderId);
         if (orderId != null) {
             Intent intent = new Intent(getContext(), BillDetails.class);
             intent.putExtra("order_no", String.valueOf(orderId));
