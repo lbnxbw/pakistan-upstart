@@ -187,7 +187,7 @@ public class HomeFragment extends Fragment {
      */
     private void loadLanguageSetting() {
         SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        currentLanguage = prefs.getString(KEY_LANGUAGE, "English");
+        currentLanguage = prefs.getString(KEY_LANGUAGE, "اردو");
         binding.zh.setText(currentLanguage);
     }
 
@@ -285,7 +285,6 @@ public class HomeFragment extends Fragment {
         TextView layoutChinese = popupView.findViewById(R.id.layout_chinese);
         TextView layoutEnglish = popupView.findViewById(R.id.layout_english);
         TextView layoutUrdu = popupView.findViewById(R.id.layout_urdu);
-
         // 根据当前语言设置选中状态
         updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
 

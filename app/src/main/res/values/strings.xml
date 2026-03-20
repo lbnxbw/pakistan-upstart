@@ -320,9 +320,7 @@
     <string name="button_grant_permission">Grant</string>
 
 
-
     <!--    注册ja-->
-
     <string name="countdown_retry_format">Retry in %02d seconds</string>
 
 
@@ -344,7 +342,6 @@
     <string name="msg_register_failed">Registration failed</string>
     <string name="msg_register_success">Registration successful</string>
     <string name="msg_captcha_fetch_failed">Failed to fetch captcha</string>
-
 
 
     <!--    重置密码ja-->
