@@ -71,13 +71,13 @@ public class Repayment extends AppCompatActivity {
 
         loadingDialog = new DialogOrbitLoading(this);
 
-        if (list == null || list.isEmpty()) {
-            // 没有数据
-            binding.layoutEmpty.setVisibility(View.VISIBLE);
-        } else {
-            // 有数据
-            binding.layoutEmpty.setVisibility(View.GONE);
-        }
+//        if (list == null || list.isEmpty()) {
+//            // 没有数据
+//            binding.layoutEmpty.setVisibility(View.GONE);
+//        } else {
+//            // 有数据
+//            binding.layoutEmpty.setVisibility(View.VISIBLE);
+//        }
         Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
 
