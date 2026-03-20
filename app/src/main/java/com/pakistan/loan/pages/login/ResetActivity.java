@@ -82,7 +82,7 @@ public class ResetActivity extends AppCompatActivity {
                 // 输入完成后实时验证
                 String password = s.toString().trim();
                 if (password != null && !password.isEmpty() && !Validator.isValidPassword(password)) {
-                    binding.tvPasswordError.setText("密码必须包含大小写字母和数字，长度6-20位");
+                    binding.tvPasswordError.setText(getString(R.string.error_password_rule));
                     binding.tvPasswordError.setVisibility(View.VISIBLE);
                 }
                 if (password != null && !password.isEmpty() && Validator.isValidPassword(password)) {
@@ -106,7 +106,7 @@ public class ResetActivity extends AppCompatActivity {
                 // 输入完成后实时验证
                 String password = s.toString().trim();
                 if (password != null && !password.isEmpty() && !password.equals(binding.passInput.getText().toString().trim())) {
-                    binding.tvPasswordError1.setText("两次密码不一致!");
+                    binding.tvPasswordError1.setText(getString(R.string.error_password_mismatch));
                     binding.tvPasswordError1.setVisibility(View.VISIBLE);
                 }
                 if (password != null && !password.isEmpty() && password.equals(binding.passInput.getText().toString().trim())) {
@@ -162,13 +162,13 @@ public class ResetActivity extends AppCompatActivity {
         String truepassword = binding.passtrueInput.getText().toString().trim();
 
         if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, "邮箱格式错误");
+            MyToast.showCustom(this, getString(R.string.error_email_format));
         } else if (!Validator.isValidPassword(password)) {
-            MyToast.showCustom(this, "密码不符合规范");
+            MyToast.showCustom(this, getString(R.string.error_password_rule));
         } else if (!password.equals(truepassword)) {
-            MyToast.showCustom(this, "两次密码不一致");
+            MyToast.showCustom(this, getString(R.string.error_password_mismatch));
         }  else if (code.isEmpty()) {
-            MyToast.showCustom(this, "请输入验证码");
+            MyToast.showCustom(this, getString(R.string.hint_enter_code));
         } else {
             retrievePasswordQo data = retrievePasswordQo
                     .builder()
@@ -181,7 +181,7 @@ public class ResetActivity extends AppCompatActivity {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
                     if (Common.isValidReq(response)) {
-                        MyToast.showCustom(ResetActivity.this,"重置成功");
+                        MyToast.showCustom(ResetActivity.this,getString(R.string.msg_reset_success));
 
                         Intent intent = new Intent(ResetActivity.this, LoginActivity.class);
                         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -194,7 +194,7 @@ public class ResetActivity extends AppCompatActivity {
 
                 @Override
                 public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                    MyToast.showCustom(ResetActivity.this, "网路超时");
+                    MyToast.showCustom(ResetActivity.this,  getString(R.string.error_network_timeout));
                 }
             });
         }

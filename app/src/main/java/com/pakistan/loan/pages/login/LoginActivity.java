@@ -119,7 +119,7 @@ public class LoginActivity extends AppCompatActivity {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.activity_dialog_unfollow);
         TextView textView = dialog.findViewById(R.id.text);
-        textView.setText("是否同意《用户协议》和《隐私协议》");
+        textView.setText(getString(R.string.dialog_agree_user_privacy));
 
         // 设置窗口属性
         if (dialog.getWindow() != null) {
@@ -157,9 +157,9 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
         if (!Validator.isValidEmail(account)) {
-            MyToast.showCustom(this, "邮箱格式错误");
+            MyToast.showCustom(this, getString(R.string.error_email_format));
         } else if (!Validator.isValidPassword(password)) {
-            MyToast.showCustom(this, "密码输入错误");
+            MyToast.showCustom(this, getString(R.string.error_password_invalid));
         } else {
             LoginQo data = LoginQo.builder().email(account).password(password).build();
             apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
@@ -172,7 +172,7 @@ public class LoginActivity extends AppCompatActivity {
 //                        ((HomeFragment) homeFragment).getUserMoney();
                         // 掉一下 首页的 个人数据
 //                        ((HomeFragment) homeFragment).getUserInfo();
-                        MyToast.showCustom(LoginActivity.this, "登录成功");
+                        MyToast.showCustom(LoginActivity.this, getString(R.string.msg_login_success));
                         Intent intent = new Intent(LoginActivity.this, TabBar.class);
                         intent.putExtra("selected_tab", R.id.tab_home);
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -184,7 +184,7 @@ public class LoginActivity extends AppCompatActivity {
                 }
                 @Override
                 public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                    MyToast.showCustom(getBaseContext(), "网络超时");
+                    MyToast.showCustom(getBaseContext(), getString(R.string.error_network_timeout));
                 }
             });
         }

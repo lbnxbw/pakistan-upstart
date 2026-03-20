@@ -266,4 +266,112 @@
 <!--    问题问答-->
     <string name="faq_item_title_placeholder">问题标题</string>
     <string name="faq_item_content_placeholder">问题解答内容</string>
+
+
+<!--    注册页面js-->
+    <string name="hint_enter_captcha">请输入图形验证码</string>
+    <string name="hint_enter_code">请输入验证码</string>
+    <string name="error_email_format">邮箱格式错误</string>
+    <string name="msg_code_sent">验证码已发送</string>
+    <string name="msg_send_failed">发送失败</string>
+    <string name="error_network_check">网络超时，请检查网络连接</string>
+    <string name="error_network_retry">网络超时，请稍后重试</string>
+    <string name="hint_enter_email">请输入邮箱</string>
+    <string name="error_email_invalid">邮箱格式不正确</string>
+    <string name="countdown_retry">%02d秒后重试</string>
+    <string name="error_captcha_wrong">验证码错误</string>
+
+
+<!--   主页ja-->
+    <string name="network_timeout">网络超时</string>
+    <string name="update_default_message">发现新版本，请及时更新</string>
+    <string name="cannot_open_link">无法打开下载链接</string>
+
+
+<!--    身份证ja-->
+    <string name="toast_upload_all_images_first">请先上传三张身份证照片</string>
+    <string name="toast_storage_permission_required">需要存储权限才能选择图片</string>
+    <string name="toast_all_images_upload_success">所有图片上传成功</string>
+    <string name="toast_upload_failed">上传失败</string>
+    <string name="toast_network_failed">网络连接失败</string>
+    <string name="toast_image_processing_failed">处理图片失败: %s</string>
+
+
+
+<!--    填写个人信息-->
+    <string name="error_name_required">请输入名称</string>
+    <string name="error_cnic_required">请输入CNIC</string>
+    <string name="error_cnic_invalid">CNIC格式错误</string>
+    <string name="error_whatsapp_required">请输入WhatsAPP账号</string>
+    <string name="error_wallet_required">至少填写一个钱包账户</string>
+    <string name="error_easypaisa_invalid">Easypaisa账户格式错误</string>
+    <string name="error_jazzcash_invalid">Jazzcash账户格式错误</string>
+    <string name="msg_submit_success">提交成功</string>
+    <string name="msg_submit_failed">注册失败</string>
+    <string name="error_network_timeout">网络超时，请检查网络连接</string>
+
+
+
+<!--    设备激活-->
+
+    <string name="error_network_abnormal">网络异常，请重试!</string>
+    <string name="error_agreement_not_signed">未签署隐私协议!</string>
+    <string name="dialog_agree_loan_agreement">是否同意《贷款协议》</string>
+    <string name="dialog_device_activated">您的设备已被激活！</string>
+    <string name="dialog_network_fluctuation">网络波动，请重新尝试！</string>
+    <string name="dialog_system_error">系统错误，请稍后重试！</string>
+    <string name="dialog_unknown_error">未知错误，请联系客服！</string>
+    <string name="dialog_version_too_low">版本过低，请重新安装APP！</string>
+    <string name="dialog_no_permission">暂无权限，请前往设置中打开！</string>
+    <string name="dialog_permission_phone_required">需要电话权限，请前往设置开启权限，否则部分功能无法使用?</string>
+    <string name="button_grant_permission">去授权</string>
+
+
+
+<!--    注册ja-->
+    <string name="countdown_retry_format">%02d秒后重试</string>
+
+
+
+<!--    登录ja-->
+    <string name="dialog_agree_user_privacy">是否同意《用户协议》和《隐私协议》</string>
+    <string name="error_password_invalid">密码输入错误</string>
+    <string name="msg_login_success">登录成功</string>
+
+
+<!--注册ja-->
+    <string name="error_password_rule">密码必须包含大小写字母和数字，长度6-20位</string>
+    <string name="error_password_mismatch">两次密码不一致</string>
+    <string name="hint_enter_verification_code">请输入验证码</string>
+    <string name="dialog_agree_terms">请先阅读并同意《用户协议》和《隐私政策》</string>
+    <string name="msg_register_failed">注册失败</string>
+    <string name="msg_register_success">注册成功</string>
+    <string name="msg_captcha_fetch_failed">验证码获取失败</string>
+
+
+<!--    重置密码ja-->
+    <string name="msg_reset_success">重置成功</string>
+
+
+
+
+<!--    订单列表ja-->
+    <string name="system_maintenance">系统维护，稍后再试</string>
+    <string name="loan_prompt_wait">请耐心等待</string>
+    <string name="loan_title_placeholder">贷款...</string>
+    <string name="loan_prompt_repayment">还款金额</string>
+    <string name="loan_status_due_today">今日到期</string>
+    <string name="remaining_days">剩余%d天</string>
+    <string name="loan_status_settled">已结清</string>
+    <string name="warning_due_today">贷款已于今日到期，24小时之内还款不会产生逾期利息，如未按时还款您的手机被锁定，自行承担后果</string>
+    <string name="warning_overdue">贷款已逾期，请立即还款并支付逾期利息</string>
+    <string name="unit_days">天</string>
+
+
+
+<!--    订单ja-->
+    <string name="wallet_type_label">钱包类型: %s</string>
+
+<!--    退出ja-->
+    <string name="press_again_to_exit">再按一次退出应用！</string>
 </resources>

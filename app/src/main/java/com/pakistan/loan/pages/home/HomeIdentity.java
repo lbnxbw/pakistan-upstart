@@ -174,7 +174,7 @@ public class HomeIdentity extends AppCompatActivity {
             if (checkAllImagesSelected()) {
                 uploadAllImages();
             } else {
-                MyToast.showCustom(this, "请先上传三张身份证照片");
+                MyToast.showCustom(this, getString(R.string.toast_upload_all_images_first));
             }
         });
     }
@@ -274,7 +274,7 @@ public class HomeIdentity extends AppCompatActivity {
                         break;
                 }
             } else {
-                MyToast.showCustom(this, "需要存储权限才能选择图片");
+                MyToast.showCustom(this, getString(R.string.toast_storage_permission_required));
                 openAppPermissionSettings();
             }
         }
@@ -325,7 +325,7 @@ public class HomeIdentity extends AppCompatActivity {
     private void uploadAllImages() {
         // 检查三张图片是否都已选择
         if (!checkAllImagesSelected()) {
-            MyToast.showCustom(this, "请先选择三张图片");
+            MyToast.showCustom(this, getString(R.string.toast_upload_all_images_first));
             return;
         }
         loadingDialog.show();
@@ -348,7 +348,7 @@ public class HomeIdentity extends AppCompatActivity {
                             frontImageUrl = uploadedImages.getUrls().get(0);
                             backImageUrl = uploadedImages.getUrls().get(1);
                             handheldImageUrl = uploadedImages.getUrls().get(2);
-                            MyToast.showCustom(HomeIdentity.this, "所有图片上传成功");
+                            MyToast.showCustom(HomeIdentity.this, getString(R.string.toast_all_images_upload_success));
                             // 跳转到下一个页面
                             loadingDialog.dismiss();
                             Intent intent = new Intent(HomeIdentity.this, Information.class);
@@ -358,8 +358,9 @@ public class HomeIdentity extends AppCompatActivity {
                             startActivity(intent);
                         }
                     } else {
+                        String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.toast_upload_failed);
                         loadingDialog.dismiss();
-                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+//                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
                         MyToast.showCustom(HomeIdentity.this, errorMsg);
                     }
                 }
@@ -367,14 +368,14 @@ public class HomeIdentity extends AppCompatActivity {
                 @Override
                 public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
                     loadingDialog.dismiss();
-                    MyToast.showCustom(HomeIdentity.this, "网络连接失败");
+                    MyToast.showCustom(HomeIdentity.this, getString(R.string.toast_network_failed));
                 }
             });
 
         } catch (Exception e) {
             e.printStackTrace();
             loadingDialog.dismiss();
-            MyToast.showCustom(this, "处理图片失败: " + e.getMessage());
+            MyToast.showCustom(this, getString(R.string.toast_image_processing_failed, e.getMessage()));
         }
     }
 

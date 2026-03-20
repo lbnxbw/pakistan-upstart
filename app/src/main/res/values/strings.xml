@@ -257,4 +257,118 @@
     <!--    问题问答-->
     <string name="faq_item_title_placeholder">Question Title</string>
     <string name="faq_item_content_placeholder">Answer Content</string>
+
+
+    <!--    注册页面js-->
+
+    <string name="hint_enter_captcha">براہ کرم کیپچا درج کریں</string>
+    <string name="hint_enter_code">براہ کرم تصدیقی کوڈ درج کریں</string>
+    <string name="error_email_format">غلط ای میل فارمیٹ</string>
+    <string name="msg_code_sent">تصدیقی کوڈ بھیج دیا گیا</string>
+    <string name="msg_send_failed">بھیجنے میں ناکام</string>
+    <string name="error_network_check">نیٹ ورک ٹائم آؤٹ، براہ کرم اپنا کنکشن چیک کریں</string>
+    <string name="error_network_retry">نیٹ ورک ٹائم آؤٹ، براہ کرم بعد میں دوبارہ کوشش کریں</string>
+    <string name="hint_enter_email">براہ کرم اپنا ای میل درج کریں</string>
+    <string name="error_email_invalid">ای میل فارمیٹ غلط ہے</string>
+
+    <string name="countdown_retry">%02d سیکنڈ میں دوبارہ کوشش کریں</string>
+    <string name="error_captcha_wrong">کیپچا غلط ہے</string>
+
+
+<!--    主页ja-->
+    <string name="network_timeout">Network Timeout</string>
+    <string name="update_default_message">New version found, please update</string>
+    <string name="cannot_open_link">Cannot open download link</string>
+
+
+<!--    身份证ja-->
+    <string name="toast_upload_all_images_first">Please upload all three ID card photos first</string>
+    <string name="toast_storage_permission_required">Storage permission required to select images</string>
+    <string name="toast_all_images_upload_success">All images uploaded successfully</string>
+    <string name="toast_upload_failed">Upload failed</string>
+    <string name="toast_network_failed">Network connection failed</string>
+    <string name="toast_image_processing_failed">Image processing failed: %s</string>
+
+
+
+    <!--    填写个人信息-->
+    <string name="error_name_required">Please enter your name</string>
+    <string name="error_cnic_required">Please enter CNIC</string>
+    <string name="error_cnic_invalid">Invalid CNIC format</string>
+    <string name="error_whatsapp_required">Please enter WhatsApp account</string>
+    <string name="error_wallet_required">Please fill in at least one wallet account</string>
+    <string name="error_easypaisa_invalid">Invalid Easypaisa account format</string>
+    <string name="error_jazzcash_invalid">Invalid Jazzcash account format</string>
+    <string name="msg_submit_success">Submitted successfully</string>
+    <string name="msg_submit_failed">Registration failed</string>
+    <string name="error_network_timeout">Network timeout, please check your connection</string>
+
+
+
+
+    <!--    设备激活-->
+    <string name="error_network_abnormal">Network error, please try again!</string>
+    <string name="error_agreement_not_signed">Privacy agreement not signed!</string>
+    <string name="dialog_agree_loan_agreement">Do you agree to the Loan Agreement?</string>
+    <string name="dialog_device_activated">Your device has been activated!</string>
+    <string name="dialog_network_fluctuation">Network fluctuation, please try again!</string>
+    <string name="dialog_system_error">System error, please try again later!</string>
+    <string name="dialog_unknown_error">Unknown error, please contact customer service!</string>
+    <string name="dialog_version_too_low">Version too low, please reinstall the app!</string>
+    <string name="dialog_no_permission">No permission, please enable it in settings!</string>
+    <string name="dialog_permission_phone_required">Phone permission is required, please go to settings to enable it, otherwise some functions may not work?</string>
+    <string name="button_grant_permission">Grant</string>
+
+
+
+    <!--    注册ja-->
+
+    <string name="countdown_retry_format">Retry in %02d seconds</string>
+
+
+
+<!--    登录js-->
+    <string name="dialog_agree_user_privacy">Do you agree to the User Agreement and Privacy Policy?</string>
+
+    <string name="error_password_invalid">Invalid password</string>
+    <string name="msg_login_success">Login successful</string>
+
+
+
+    <!--注册ja-->
+
+    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 6-20 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="hint_enter_verification_code">Please enter verification code</string>
+    <string name="dialog_agree_terms">Please read and agree to the User Agreement and Privacy Policy first</string>
+    <string name="msg_register_failed">Registration failed</string>
+    <string name="msg_register_success">Registration successful</string>
+    <string name="msg_captcha_fetch_failed">Failed to fetch captcha</string>
+
+
+
+    <!--    重置密码ja-->
+    <string name="msg_reset_success">Reset successful</string>
+
+
+
+
+    <!--    订单列表ja-->
+    <string name="system_maintenance">System maintenance, please try again later</string>
+    <string name="loan_prompt_wait">Please wait patiently</string>
+    <string name="loan_title_placeholder">Loan...</string>
+    <string name="loan_prompt_repayment">Repayment Amount</string>
+    <string name="loan_status_due_today">Due Today</string>
+    <string name="remaining_days">%d days left</string>
+    <string name="loan_status_settled">Settled</string>
+    <string name="warning_due_today">The loan is due today. Repayment within 24 hours will not incur overdue interest. If not repaid on time, your phone will be locked at your own risk.</string>
+    <string name="warning_overdue">Loan overdue, please repay immediately and pay overdue interest.</string>
+    <string name="unit_days">days</string>
+
+
+    <!--    订单ja-->
+    <string name="wallet_type_label">Wallet Type: %s</string>
+
+<!--    退出ja-->
+    <string name="press_again_to_exit">Press again to exit the app!</string>
 </resources>

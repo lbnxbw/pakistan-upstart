@@ -178,7 +178,7 @@ public class NumberLoans extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<QuotaMoneyQo>> call, Throwable t) {
-                MyToast.showCustom(NumberLoans.this, "网络超时");
+                MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
             }
         });
     }
@@ -225,7 +225,7 @@ public class NumberLoans extends AppCompatActivity {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.activity_dialog_unfollow);
         TextView textView = dialog.findViewById(R.id.text);
-        textView.setText("是否同意《贷款协议》");
+        textView.setText((R.string.dialog_agree_loan_agreement));
 
         // 设置窗口属性
         if (dialog.getWindow() != null) {
@@ -425,7 +425,7 @@ public class NumberLoans extends AppCompatActivity {
                                                         dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
                                                         goReturn = dialog.findViewById(R.id.go_return);
                                                         title = dialog.findViewById(R.id.title);
-                                                        title.setText("您的设备已被激活！");
+                                                        title.setText(getString(R.string.dialog_device_activated));
                                                         // 设置窗口属性（圆角背景需要）
                                                         if (dialog.getWindow() != null) {
                                                             dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -449,7 +449,7 @@ public class NumberLoans extends AppCompatActivity {
                                             }
                                             @Override
                                             public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
-                                                MyToast.showCustom(NumberLoans.this, "网路超时");
+                                                MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
                                             }
                                         });
 
@@ -588,7 +588,7 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
                 goReturn = dialog.findViewById(R.id.go_return);
                 title = dialog.findViewById(R.id.title);
-                title.setText("网络波动，请重新尝试！");
+                title.setText(getString(R.string.dialog_network_fluctuation));
                 // 设置窗口属性（圆角背景需要）
                 if (dialog.getWindow() != null) {
                     dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -613,7 +613,7 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
                 goReturn = dialog.findViewById(R.id.go_return);
                 title = dialog.findViewById(R.id.title);
-                title.setText("您的设备已被激活！");
+                title.setText(getString(R.string.dialog_device_activated));
                 // 设置窗口属性（圆角背景需要）
                 if (dialog.getWindow() != null) {
                     dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -637,7 +637,7 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
                 goReturn = dialog.findViewById(R.id.go_return);
                 title = dialog.findViewById(R.id.title);
-                title.setText("系统错误，请稍后重试！");
+                title.setText(getString(R.string.dialog_system_error));
                 // 设置窗口属性（圆角背景需要）
                 if (dialog.getWindow() != null) {
                     dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -677,7 +677,7 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
                 goReturn = dialog.findViewById(R.id.go_return);
                 title = dialog.findViewById(R.id.title);
-                title.setText("未知错误，请联系客服！");
+                title.setText(getString(R.string.dialog_unknown_error));
                 // 设置窗口属性（圆角背景需要）
                 if (dialog.getWindow() != null) {
                     dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -702,7 +702,7 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
                 goReturn = dialog.findViewById(R.id.go_return);
                 title = dialog.findViewById(R.id.title);
-                title.setText("版本过低，请重新安装APP！");
+                title.setText(getString(R.string.dialog_version_too_low));
                 // 设置窗口属性（圆角背景需要）
                 if (dialog.getWindow() != null) {
                     dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -726,7 +726,7 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
                 goReturn = dialog.findViewById(R.id.go_return);
                 title = dialog.findViewById(R.id.title);
-                title.setText("暂无权限，请前往设置中打开！");
+                title.setText(getString(R.string.dialog_no_permission));
                 // 设置窗口属性（圆角背景需要）
                 if (dialog.getWindow() != null) {
                     dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -747,10 +747,10 @@ public class NumberLoans extends AppCompatActivity {
                 });
                 break;
             case -16:
-                MyToast.showCustom(this,"未签署隐私协议!");
+                MyToast.showCustom(this,getString(R.string.error_agreement_not_signed));
                 break;
             case 1212:
-                MyToast.showCustom(this,"网络异常，请重试!");
+                MyToast.showCustom(this,getString(R.string.error_network_abnormal));
                 break;
             case -1:
             case -2:
@@ -834,7 +834,7 @@ public class NumberLoans extends AppCompatActivity {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.activity_dialog_unfollow);
         TextView textView = dialog.findViewById(R.id.text);
-        textView.setText("需要电话权限，请前往设置开启权限，否则部分功能无法使用?");
+        textView.setText(getString(R.string.dialog_permission_phone_required));
 
         // 设置窗口属性
         if (dialog.getWindow() != null) {
@@ -851,7 +851,7 @@ public class NumberLoans extends AppCompatActivity {
         // 设置按钮点击事件
         Button btnCancel = dialog.findViewById(R.id.btn_cancel);
         Button btnConfirm = dialog.findViewById(R.id.btn_confirm);
-        btnConfirm.setText("去授权");
+        btnConfirm.setText(getString(R.string.button_grant_permission));
         btnCancel.setOnClickListener(v -> {
             dialog.dismiss();
         });
@@ -900,7 +900,7 @@ public class NumberLoans extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<List<payChannelData>>> call, Throwable t) {
-                MyToast.showCustom(NumberLoans.this, "网络超时");
+                MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
             }
         });
     }

@@ -153,7 +153,7 @@ public class RegisterActivity extends AppCompatActivity {
         binding.btnSendCode.setOnClickListener(v -> {
             captchaCode = binding.numcodeInput.getText().toString().trim();
             if (captchaCode.isEmpty()) {
-                MyToast.showCustom(this, "请输入图形验证码");
+                MyToast.showCustom(this, getString(R.string.hint_enter_captcha));
             } else if (!ClickUtils.isFastClick(1000)) {
                 sendEmailCode();
             }
@@ -192,7 +192,7 @@ public class RegisterActivity extends AppCompatActivity {
                 // 输入完成后实时验证
                 String password = s.toString().trim();
                 if (password != null && !password.isEmpty() && !Validator.isValidPassword(password)) {
-                    binding.tvPasswordError.setText("密码必须包含大小写字母和数字，长度6-20位");
+                    binding.tvPasswordError.setText(getString(R.string.error_password_rule));
                     binding.tvPasswordError.setVisibility(View.VISIBLE);
                 }
                 if (password != null && !password.isEmpty() && Validator.isValidPassword(password)) {
@@ -216,7 +216,7 @@ public class RegisterActivity extends AppCompatActivity {
                 // 输入完成后实时验证
                 String password = s.toString().trim();
                 if (password != null && !password.isEmpty() && !password.equals(binding.passInput.getText().toString().trim())) {
-                    binding.tvPasswordError1.setText("两次密码不一致!");
+                    binding.tvPasswordError1.setText(getString(R.string.error_password_mismatch));
                     binding.tvPasswordError1.setVisibility(View.VISIBLE);
                 }
                 if (password != null && !password.isEmpty() && password.equals(binding.passInput.getText().toString().trim())) {
@@ -257,22 +257,22 @@ public class RegisterActivity extends AppCompatActivity {
 
         // 表单验证
         if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, "邮箱格式错误");
+            MyToast.showCustom(this, getString(R.string.error_email_format));
             return;
         }
 
         if (!Validator.isValidPassword(password)) {
-            MyToast.showCustom(this, "密码必须包含大小写字母和数字，长度6-20位");
+            MyToast.showCustom(this, getString(R.string.error_password_rule));
             return;
         }
 
         if (!password.equals(confirmPassword)) {
-            MyToast.showCustom(this, "两次密码不一致");
+            MyToast.showCustom(this, getString(R.string.error_password_mismatch));
             return;
         }
 
         if (code.isEmpty()) {
-            MyToast.showCustom(this, "请输入验证码");
+            MyToast.showCustom(this, getString(R.string.hint_enter_verification_code));
             return;
         }
         // 检查用户协议是否勾选
@@ -311,14 +311,14 @@ public class RegisterActivity extends AppCompatActivity {
                     handleRegisterSuccess();
                 } else {
                     String errorMsg = response.body() != null ?
-                            response.body().getMsg() : "注册失败";
+                            response.body().getMsg() : getString(R.string.msg_register_failed);
                     MyToast.showCustom(RegisterActivity.this, errorMsg);
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                MyToast.showCustom(RegisterActivity.this, "网络超时，请检查网络连接");
+                MyToast.showCustom(RegisterActivity.this, getString(R.string.error_network_check));
             }
         });
     }
@@ -327,7 +327,7 @@ public class RegisterActivity extends AppCompatActivity {
      * 处理注册成功
      */
     private void handleRegisterSuccess() {
-        MyToast.showCustom(this, "注册成功");
+        MyToast.showCustom(this, getString(R.string.msg_register_success));
 
         Intent intent = new Intent(this, TabBar.class);
         intent.putExtra("selected_tab", R.id.tab_home);
@@ -353,7 +353,7 @@ public class RegisterActivity extends AppCompatActivity {
             dialog.getWindow().setAttributes(params);
 
             TextView text = dialog.findViewById(R.id.text);
-            text.setText("请先阅读并同意《用户协议》和《隐私政策》");
+            text.setText(getString(R.string.dialog_agree_terms));
         }
 
         Button btnCancel = dialog.findViewById(R.id.btn_cancel);
@@ -380,7 +380,7 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onTick(long millisUntilFinished) {
                 int seconds = (int) (millisUntilFinished / 1000);
-                binding.btnSendCode.setText(String.format("%02d秒后重试", seconds));
+                binding.btnSendCode.setText(String.format(getString(R.string.countdown_retry_format), seconds));
             }
 
             @Override
@@ -396,7 +396,7 @@ public class RegisterActivity extends AppCompatActivity {
     private void resetCountDownButton() {
         binding.btnSendCode.setEnabled(true);
         binding.btnSendCode.setAlpha(1.0f);
-        binding.btnSendCode.setText("发送验证码");
+        binding.btnSendCode.setText(getString(R.string.send_code));
     }
 
     /**
@@ -416,14 +416,14 @@ public class RegisterActivity extends AppCompatActivity {
                             .into(binding.btnSendNumcode);
                 } else {
                     String errorMsg = response.body() != null ?
-                            response.body().getMsg() : "验证码获取失败";
+                            response.body().getMsg() : getString(R.string.msg_captcha_fetch_failed);
                     MyToast.showCustom(RegisterActivity.this, errorMsg);
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<CaptchaData>> call, Throwable t) {
-                MyToast.showCustom(RegisterActivity.this, "网络超时，请检查网络连接");
+                MyToast.showCustom(RegisterActivity.this,  getString(R.string.error_network_check));
             }
         });
     }
@@ -435,12 +435,12 @@ public class RegisterActivity extends AppCompatActivity {
         String email = binding.textInput.getText().toString().trim();
 
         if (email.isEmpty()) {
-            MyToast.showCustom(this, "请输入邮箱");
+            MyToast.showCustom(this, getString(R.string.hint_enter_email));
             return;
         }
 
         if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, "邮箱格式不正确");
+            MyToast.showCustom(this, getString(R.string.error_email_invalid));
             return;
         }
         loadingDialog.show();
@@ -450,10 +450,10 @@ public class RegisterActivity extends AppCompatActivity {
                 loadingDialog.dismiss();
                 if (Common.isValidReq(response)) {
                     startCountDown();
-                    MyToast.showCustom(RegisterActivity.this, "验证码已发送");
+                    MyToast.showCustom(RegisterActivity.this, getString(R.string.msg_code_sent));
                 } else {
                     String errorMsg = response.body() != null ?
-                            response.body().getMsg() : "发送失败";
+                            response.body().getMsg() : getString(R.string.msg_send_failed);
                     MyToast.showCustom(RegisterActivity.this, errorMsg);
                     // 验证码错误时刷新图形验证码
                     if (isCaptchaError(errorMsg)) {
@@ -465,7 +465,7 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 loadingDialog.dismiss();
-                MyToast.showCustom(RegisterActivity.this, "网络超时，请稍后重试");
+                MyToast.showCustom(RegisterActivity.this, getString(R.string.error_network_retry));
             }
         });
     }
@@ -474,7 +474,7 @@ public class RegisterActivity extends AppCompatActivity {
      * 判断是否为验证码错误
      */
     private boolean isCaptchaError(String errorMsg) {
-        return "验证码错误".equals(errorMsg) ||
+        return getString(R.string.error_captcha_wrong).equals(errorMsg) ||
                 "captcha error".equalsIgnoreCase(errorMsg) ||
                 (errorMsg != null && errorMsg.contains("captcha"));
     }
