@@ -6,7 +6,7 @@
 
     <string name="online_loan">100% Online Loan</string>
     <string name="two_steps">Complete loan application in two steps</string>
-    <string name="flexible_quota">Flexible quota, fast approval!</string>
+    <string name="flexible_quota">Quick Approval, Flex Limits!</string>
     <string name="max_loan_amount">Maximum loan amount available</string>
     <string name="apply_loan">Apply Loan</string>
     <string name="loan_in_progress">Loan in Progress</string>
@@ -15,7 +15,7 @@
     <string name="customer_service">Contact Support</string>
     <string name="quick_review">Quick Review</string>
     <string name="stable_platform">Stable Platform</string>
-    <string name="privacy_protection">Privacy Protection</string>
+    <string name="privacy_protection">Privacy Safe</string>
     <string name="repayment_amount">Repayment Amount</string>
     <string name="repayment_date">Repayment Date</string>
     <string name="no_repayment_bill">No repayment bill</string>
