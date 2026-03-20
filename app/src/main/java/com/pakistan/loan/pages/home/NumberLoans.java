@@ -333,7 +333,7 @@ public class NumberLoans extends AppCompatActivity {
                                                         if(testStatus){
                                                             time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
                                                         } else {
-                                                            time = new Date().getTime() - 24 * 60 * 60 * 1000 + 5 * 60 * 1000;
+                                                            time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
                                                         }
 
                                                         DeviceActivateParams deviceActivateParams = new DeviceActivateParams(

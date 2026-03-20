@@ -16,6 +16,7 @@ import android.os.Build;
 import android.os.Bundle;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 
 import android.text.Html;
@@ -78,9 +79,8 @@ public class HomeFragment extends Fragment {
     private String currentLanguage = "中文"; // 默认语言
     private static final String PREFS_NAME = "settings";
     private static final String KEY_LANGUAGE = "language";
-
+    GetUserInfoData myInfo = new GetUserInfoData();
     private int status = -1;
-
     private String orderId = null;
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -100,6 +100,18 @@ public class HomeFragment extends Fragment {
             binding.layoutData.setVisibility(View.VISIBLE);
         }
 
+        binding.server.setOnClickListener(view -> {
+            token = PrefsUtil.getToken(requireContext());
+            if(token == null || token.isEmpty()){
+                Intent intent = new Intent(requireActivity(), LoginActivity.class);
+                startActivity(intent);
+                return;
+            }
+            if(myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
+            Intent intent = new Intent(getActivity(), WebViewActivity.class);
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0");
+            startActivity(intent);
+        });
         Common.transparentStatusBar(requireActivity());
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -133,7 +145,6 @@ public class HomeFragment extends Fragment {
         binding.identity.setOnClickListener(v -> {
             getIsEditUserInfo();
         });
-
         //点击订单详情
         binding.goLoanInfo.setOnClickListener(view -> {
             goLoanInfo();
@@ -151,9 +162,16 @@ public class HomeFragment extends Fragment {
         getUserMoney();
         getRePayMoney();
 
-        if( PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
+        if(PrefsUtil.getToken(getContext()) != null &&  !PrefsUtil.getToken(getContext()).isEmpty()){
           getUserInfo();
         }
+
+
+        // 在视图布局完成后滚动到底部
+//        binding.scrollView.post(() -> {
+//            binding.scrollView.fullScroll(View.FOCUS_DOWN);
+//        });
+
         return binding.getRoot();
     }
     /**
@@ -243,7 +261,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
-                    GetUserInfoData myInfo = response.body().getData();
+                    myInfo = response.body().getData();
                     PrefsUtil.saveUserInfo(requireContext(),myInfo);
                 }
             }

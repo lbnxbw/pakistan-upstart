@@ -31,6 +31,7 @@ import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.ClickUtils;
@@ -41,6 +42,8 @@ import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
 import com.squareup.picasso.Picasso;
+
+import java.util.Random;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -75,7 +78,12 @@ public class RegisterActivity extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
-
+        binding.server.setOnClickListener(view -> {
+            Intent intent = new Intent(this, WebViewActivity.class);
+            String randomEmail = generateRandomString(10);
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + randomEmail + "&code=Aa11111&chatIdx=0");
+            startActivity(intent);
+        });
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
@@ -83,6 +91,18 @@ public class RegisterActivity extends AppCompatActivity {
         initComponents();
         initListeners();
         fetchCaptchaImage();
+    }
+    public static String generateRandomString(int length) {
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        StringBuilder result = new StringBuilder(length);
+        Random random = new Random();
+
+        for (int i = 0; i < length; i++) {
+            int index = random.nextInt(characters.length());
+            result.append(characters.charAt(index));
+        }
+
+        return result.toString();
     }
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {

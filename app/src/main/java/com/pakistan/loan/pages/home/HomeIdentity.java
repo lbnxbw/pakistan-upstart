@@ -324,9 +324,7 @@ public class HomeIdentity extends AppCompatActivity {
             MyToast.showCustom(this, getString(R.string.toast_upload_all_images_first));
             return;
         }
-
         loadingDialog.show();
-
         try {
             // 创建 MultipartBody.Part 列表
             List<MultipartBody.Part> imageParts = new ArrayList<>();
@@ -338,7 +336,6 @@ public class HomeIdentity extends AppCompatActivity {
             apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
                 @Override
                 public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
-                    loadingDialog.dismiss();
 
                     if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
                         HomeUploadData uploadedImages = response.body().getData();
@@ -349,6 +346,7 @@ public class HomeIdentity extends AppCompatActivity {
                             handheldImageUrl = uploadedImages.getUrls().get(2);
                             MyToast.showCustom(HomeIdentity.this, getString(R.string.toast_all_images_upload_success));
                             // 跳转到下一个页面
+                            loadingDialog.dismiss();
                             Intent intent = new Intent(HomeIdentity.this, Information.class);
                             intent.putExtra("front_image_url", frontImageUrl);
                             intent.putExtra("back_image_url", backImageUrl);
@@ -356,7 +354,12 @@ public class HomeIdentity extends AppCompatActivity {
                             startActivity(intent);
                         }
                     } else {
+<<<<<<< HEAD
                         String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.toast_upload_failed);
+=======
+                        loadingDialog.dismiss();
+                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
+>>>>>>> 12eda97018a0100a732d24cb708579898a126ad6
                         MyToast.showCustom(HomeIdentity.this, errorMsg);
                     }
                 }

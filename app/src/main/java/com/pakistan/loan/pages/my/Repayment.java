@@ -33,6 +33,8 @@ import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.model.RepayData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.NumberLoans;
+import com.pakistan.loan.pages.home.WebViewActivity;
+import com.pakistan.loan.pages.order.BillDetails;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 
@@ -121,8 +123,8 @@ public class Repayment extends AppCompatActivity {
                         loadingDialog.dismiss();
                         if (Common.isValidReq(response)) {
                             RepayData data = response.body().getData().getData();
-                            Intent intent = new Intent(Intent.ACTION_VIEW);
-                            intent.setData(Uri.parse(data.getOrder_data()));
+                            Intent intent = new Intent(Repayment.this, WebViewActivity.class);
+                            intent.putExtra("url", data.getOrder_data());
                             startActivity(intent);
                         } else {
                             MyToast.showCustom(Repayment.this, "系统维护，稍后再试");

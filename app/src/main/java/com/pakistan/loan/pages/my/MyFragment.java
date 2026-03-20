@@ -115,7 +115,13 @@ public class MyFragment extends Fragment {
             Intent intent = new Intent(requireActivity(), Repayment.class);
             startActivity(intent);
         });
-
+        binding.changeAccount.setOnClickListener(view -> {
+            if(token == null || token.isEmpty()){
+                goLogin();
+                return;
+            }
+            openEmail();
+        });
         binding.changePassword.setOnClickListener(view -> {
             if(token == null || token.isEmpty()){
                 goLogin();
@@ -147,7 +153,9 @@ public class MyFragment extends Fragment {
         Intent intent = new Intent(requireActivity(), LoginActivity.class);
         startActivity(intent);
     }
+    private void  openEmail() {
 
+    }
     private void getInfo() {
         myInfo = PrefsUtil.getUserInfo(requireContext());
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {

@@ -105,49 +105,46 @@
     <string name="lending_notice">Check your account for receipt</string>
     <string name="lending_contact">Contact customer service if not received within 24 hours</string>
 
-<!--    申请成功弹窗-->
+    <!--    申请成功弹窗-->
     <string name="lending_success_title">Loan Disbursed</string>
     <string name="lending_success_approved">Your loan has been approved</string>
     <string name="lending_success_transfer">Expected to be credited within 24 hours to</string>
-<!--申请失败弹窗-->
+    <!--申请失败弹窗-->
     <string name="network_error_title">Network Connection Failed</string>
 
 
-
-<!--    资质不符合弹窗-->
+    <!--    资质不符合弹窗-->
     <string name="qualification_not_met_title">Qualification Not Met</string>
     <string name="qualification_not_met_message">Sorry, you are not eligible at this time!</string>
     <string name="contact_customer_service">Please contact customer service for inquiries</string>
 
-<!--    重启手机弹窗-->
+    <!--    重启手机弹窗-->
     <string name="restart_phone_prompt">Please restart your phone immediately</string>
     <string name="restart_phone_button">Restart Phone</string>
 
 
-<!--    选择钱包-->
+    <!--    选择钱包-->
     <string name="select_payment_method">Select Payment Method</string>
 
 
-
-<!--    关注弹窗-->
+    <!--    关注弹窗-->
     <string name="unfollow_confirm_message">Are you sure you want to unfollow?</string>
     <string name="agree_and_continue">Agree and continue</string>
 
 
-<!--    问题解答-->
+    <!--    问题解答-->
 
     <string name="faq_title">Frequently Asked Questions</string>
 
 
-<!--    问题建议-->
+    <!--    问题建议-->
     <string name="feedback_title">Feedback and Suggestions</string>
     <string name="feedback_hint">To resolve issues faster, please provide feedback immediately when a problem occurs.</string>
     <string name="feedback_hint_detail">Please describe your issue in detail so we can resolve it quickly...</string>
     <string name="submit">Submit</string>
 
 
-
-<!--    忘记密码页面-->
+    <!--    忘记密码页面-->
     <string name="forgot_password_title">Forgot Password?</string>
     <string name="forgot_password_hint">Enter your registered email address, we will send a verification code to your email.</string>
     <string name="email_hint">Email ID</string>
@@ -157,8 +154,7 @@
     <string name="continue_button">Continue</string>
 
 
-
-<!--    上传身份证-->
+    <!--    上传身份证-->
     <string name="upload_id_title">Upload ID Information</string>
     <string name="upload_id_hint">Upload ID information to ensure authenticity</string>
     <string name="upload_front_label">Upload ID Card Front</string>
@@ -167,7 +163,7 @@
     <string name="next_step">Next</string>
 
 
-<!--    个人资料填写-->
+    <!--    个人资料填写-->
     <string name="identity_title">Fill Identity Information</string>
     <string name="identity_warning">Please ensure the information is accurate. Incorrect information may lead to loan failure!</string>
     <string name="hint_name">Enter your name</string>
@@ -183,14 +179,14 @@
     <string name="wallet_warning">Please ensure your wallet account is Easypaisa or Jazzcash, otherwise payment will fail.</string>
 
 
-<!--    订单状态-->
+    <!--    订单状态-->
     <string name="repayment_amount_label">Repayment Amount</string>
     <string name="status_normal">Normal</string>
     <string name="repay_button">Repay</string>
     <string name="overdue_days_format">Overdue %d days</string>
     <string name="currency_pkr">PKR</string>
 
-<!--    登录页面-->
+    <!--    登录页面-->
     <string name="login_welcome">Welcome</string>
     <string name="no_account">No account?</string>
     <string name="register_now">Register now</string>
@@ -203,7 +199,7 @@
     <string name="agreement_privacy">Privacy Agreement</string>
 
 
-<!--    我的主页个人信息-->
+    <!--    我的主页个人信息-->
     <string name="profile_title">Profile</string>
     <string name="reupload_button">Re-upload</string>
     <string name="email_label">Email</string>
@@ -214,7 +210,7 @@
     <string name="not_availablea">N/A</string>
     <string name="update_button">Update</string>
 
-<!--贷款详情-->
+    <!--贷款详情-->
     <string name="current_loan_amount">Current Loan Amount</string>
     <string name="loan_term_label">Loan Term</string>
     <string name="days">Days</string>
@@ -231,21 +227,20 @@
     <string name="easypaisa">Easypaisa</string>
 
 
-<!--    注册账号-->
+    <!--    注册账号-->
     <string name="register_title">Register</string>
     <string name="have_account">Already have an account?</string>
     <string name="login_now">Login now</string>
     <string name="register_button">Register</string>
 
-<!--    还款页面-->
+    <!--    还款页面-->
     <string name="repayment_title">Repayment</string>
     <string name="pending_repayment_label">Pending Repayment</string>
 
 
-<!--    重置密码-->
+    <!--    重置密码-->
     <string name="reset_password">Reset Password</string>
     <string name="reset_new_password">Please enter your new password</string>
-
 
 
     <!--    底部导航栏-->
@@ -254,7 +249,7 @@
     <string name="tab_my">Profile</string>
 
 
-<!--    更新提示-->
+    <!--    更新提示-->
     <string name="update_found_title">New Version Found</string>
     <string name="update_now">Update Now</string>
 
