@@ -261,18 +261,17 @@
 
     <!--    注册页面js-->
 
-    <string name="hint_enter_captcha">براہ کرم کیپچا درج کریں</string>
-    <string name="hint_enter_code">براہ کرم تصدیقی کوڈ درج کریں</string>
-    <string name="error_email_format">غلط ای میل فارمیٹ</string>
-    <string name="msg_code_sent">تصدیقی کوڈ بھیج دیا گیا</string>
-    <string name="msg_send_failed">بھیجنے میں ناکام</string>
-    <string name="error_network_check">نیٹ ورک ٹائم آؤٹ، براہ کرم اپنا کنکشن چیک کریں</string>
-    <string name="error_network_retry">نیٹ ورک ٹائم آؤٹ، براہ کرم بعد میں دوبارہ کوشش کریں</string>
-    <string name="hint_enter_email">براہ کرم اپنا ای میل درج کریں</string>
-    <string name="error_email_invalid">ای میل فارمیٹ غلط ہے</string>
-
-    <string name="countdown_retry">%02d سیکنڈ میں دوبارہ کوشش کریں</string>
-    <string name="error_captcha_wrong">کیپچا غلط ہے</string>
+    <string name="hint_enter_captcha">Please enter captcha</string>
+    <string name="hint_enter_code">Please enter the verification code</string>
+    <string name="error_email_format">Invalid email format</string>
+    <string name="msg_code_sent">Verification code sent</string>
+    <string name="msg_send_failed">Send failed</string>
+    <string name="error_network_check">Network timed out, please check your connection</string>
+    <string name="error_network_retry">Network timed out, please try again later</string>
+    <string name="hint_enter_email">Please enter your email</string>
+    <string name="error_email_invalid">Email format is invalid</string>
+    <string name="countdown_retry">%02d seconds retry</string>
+    <string name="error_captcha_wrong">Captcha is incorrect</string>
 
 
 <!--    主页ja-->
