@@ -757,7 +757,7 @@
 
     <!--    注册ja-->
 
-    <string name="countdown_retry_format">%02d سیکنڈ میں دوبارہ کوشش کریں</string>
+    <string name="countdown_retry_format">%02d s</string>
 
 
     <!--    登录js-->

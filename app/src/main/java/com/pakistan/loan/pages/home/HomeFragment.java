@@ -488,6 +488,7 @@ public class HomeFragment extends Fragment {
 
     public void getIsEditUserInfo() {
         token = PrefsUtil.getToken(requireContext());
+
         if (token == null || token.isEmpty()) {
             Intent intent = new Intent(requireActivity(), LoginActivity.class);
             startActivity(intent);
