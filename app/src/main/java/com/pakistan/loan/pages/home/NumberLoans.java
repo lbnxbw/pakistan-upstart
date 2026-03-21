@@ -333,14 +333,8 @@ public class NumberLoans extends AppCompatActivity {
 
                                                         String orderNo = device + generateOrderNo();
 
-                                                        long time;
-
-                                                        // testStatus true 代表测试环境 3分钟后立马锁机
-                                                        if(testStatus){
-                                                            time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
-                                                        } else {
-                                                            time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
-                                                        }
+                                                        long time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
+//                                                        long time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
 
                                                         DeviceActivateParams deviceActivateParams = new DeviceActivateParams(
                                                                 AppConfig.MERCHANT_SN,

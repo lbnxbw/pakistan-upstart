@@ -20,3 +20,6 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 -keep public class com.skytech.devicelock.wrapper.*{*;}
+# sdk
+-keep class com.appsflyer.** { *; }
+-keep class kotlin.jvm.internal.** { *; }
