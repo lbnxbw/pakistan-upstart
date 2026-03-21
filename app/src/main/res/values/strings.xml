@@ -341,7 +341,7 @@
 
 
     <!--    重置密码ja-->
-    <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 6-20 حروف</string>
+    <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 8-20 حروف</string>
     <string name="error_password_mismatch">پاس ورڈز مماثل نہیں ہیں</string>
     <string name="msg_reset_success">ری سیٹ کامیاب</string>
 

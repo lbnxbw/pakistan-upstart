@@ -73,8 +73,6 @@ public class ChangePassword extends AppCompatActivity {
             public void afterTextChanged(Editable s) {
                 // 输入完成后实时验证
                 String password = s.toString().trim();
-                System.out.println("Validator---------------1" + !Validator.isValidPassword(password));
-                System.out.println("Validator---------------2" + password);
                 if (password != null && !password.isEmpty() && !Validator.isValidPassword(password)) {
                     binding.tvPasswordError1.setText(getString(R.string.error_password_rule));
                     binding.tvPasswordError1.setVisibility(View.VISIBLE);

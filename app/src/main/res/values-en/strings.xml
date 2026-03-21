@@ -335,7 +335,7 @@
 
     <!--注册ja-->
 
-    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 6-20 characters</string>
+    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 8-20 characters</string>
     <string name="error_password_mismatch">Passwords do not match</string>
     <string name="hint_enter_verification_code">Please enter verification code</string>
     <string name="dialog_agree_terms">Please read and agree to the User Agreement and Privacy Policy first</string>
