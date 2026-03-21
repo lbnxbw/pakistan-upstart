@@ -79,7 +79,7 @@ public class changeBank extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<List<payChannelData>>> call, Throwable t) {
-                MyToast.showCustom(changeBank.this, "网络超时");
+                MyToast.showCustom(changeBank.this, getString(R.string.error_network_timeout));
             }
         });
     }
@@ -92,7 +92,7 @@ public class changeBank extends AppCompatActivity {
             String input3 = binding.easyInput3.getText().toString().trim();
 
             if (TextUtils.isEmpty(input1)) {
-                MyToast.showCustom(this, "请先填写第一个账户");
+                MyToast.showCustom(this, getString(R.string.hint_fill_first_account));
                 return;
             }
             if (TextUtils.isEmpty(input2)) {
@@ -100,7 +100,7 @@ public class changeBank extends AppCompatActivity {
             } else if (TextUtils.isEmpty(input3)) {
                 binding.easy3.setVisibility(View.VISIBLE);
             } else {
-                MyToast.showCustom(this, "最多只能添加3个账户");
+                MyToast.showCustom(this, getString(R.string.hint_max_accounts));
             }
         });
 
@@ -131,7 +131,7 @@ public class changeBank extends AppCompatActivity {
             String input3 = binding.jazzInput3.getText().toString().trim();
 
             if (TextUtils.isEmpty(input1)) {
-                MyToast.showCustom(this, "请先填写第一个账户");
+                MyToast.showCustom(this, getString(R.string.hint_fill_first_account));
                 return;
             }
             if (TextUtils.isEmpty(input2)) {
@@ -139,7 +139,7 @@ public class changeBank extends AppCompatActivity {
             } else if (TextUtils.isEmpty(input3)) {
                 binding.jazz3.setVisibility(View.VISIBLE);
             } else {
-                MyToast.showCustom(this, "最多只能添加3个账户");
+                MyToast.showCustom(this, getString(R.string.hint_max_accounts));
             }
         });
 
@@ -216,13 +216,13 @@ public class changeBank extends AppCompatActivity {
                         }
                     }
                 } else {
-                    MyToast.showCustom(changeBank.this, response.body() != null ? response.body().getMsg() : "获取信息失败");
+                    MyToast.showCustom(changeBank.this, response.body() != null ? response.body().getMsg() : getString(R.string.error_get_info_failed));
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
-                MyToast.showCustom(changeBank.this, "网络连接失败");
+                MyToast.showCustom(changeBank.this, getString(R.string.error_network_connection));
             }
         });
     }
@@ -239,7 +239,7 @@ public class changeBank extends AppCompatActivity {
         // 检查是否至少有一个账户
         if (TextUtils.isEmpty(easyInput1) && TextUtils.isEmpty(easyInput2) && TextUtils.isEmpty(easyInput3) &&
                 TextUtils.isEmpty(jazzInput1) && TextUtils.isEmpty(jazzInput2) && TextUtils.isEmpty(jazzInput3)) {
-            MyToast.showCustom(this, "至少填写一个钱包账户");
+            MyToast.showCustom(this, getString(R.string.error_wallet_required));
             return;
         }
 
@@ -284,14 +284,14 @@ public class changeBank extends AppCompatActivity {
                     }
                     finish();
                 } else {
-                    MyToast.showCustom(changeBank.this, "更新失败");
+                    MyToast.showCustom(changeBank.this, getString(R.string.error_update_failed));
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 loadingDialog.dismiss();
-                MyToast.showCustom(changeBank.this, "网络请求失败");
+                MyToast.showCustom(changeBank.this, getString(R.string.error_network_request));
             }
         });
     }
@@ -342,7 +342,8 @@ public class changeBank extends AppCompatActivity {
                 }
                 // 验证手机号
                 if (!Validator.isValidPhone(account)) {
-                    MyToast.showCustom(this, type + "账户格式错误: " + account);
+                    String errorMsg = getString(R.string.error_account_format, type, account);
+                    MyToast.showCustom(this, errorMsg);
                     return false;
                 }
             }
