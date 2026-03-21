@@ -90,6 +90,7 @@ public class NumberLoans extends AppCompatActivity {
     boolean testStatus = false;
     private String easyText;
     private String jazzText;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

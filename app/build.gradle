@@ -24,13 +24,13 @@ android {
             dimension "channel"
             buildConfigField "String", "CHANNEL", "\"google\""
         }
-        facebook {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"facebook\""
-        }
         code {
             dimension "channel"
             buildConfigField "String", "CHANNEL", "\"code\""
+        }
+        old {
+            dimension "channel"
+            buildConfigField "String", "CHANNEL", "\"old\""
         }
     }
 
