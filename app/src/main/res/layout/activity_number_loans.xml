@@ -158,7 +158,7 @@
                                         android:layout_width="28dp"
                                         android:layout_height="28dp"
                                         android:layout_gravity="center"
-                                        android:src="@drawable/ic_achieved" />
+                                        android:src="@drawable/ic_barlock" />
                                 </FrameLayout>
 
                                 <FrameLayout
@@ -191,6 +191,24 @@
                                         android:background="@drawable/greenbar" />
                                     <ImageView
                                         android:id="@+id/green_icon3"
+                                        android:layout_width="28dp"
+                                        android:layout_height="28dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_barlock" />
+                                </FrameLayout>
+                                <FrameLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:foregroundGravity="center">
+                                    <View
+                                        android:id="@+id/green_bar4"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="6dp"
+                                        android:layout_gravity="center_vertical"
+                                        android:background="@drawable/greenbar" />
+                                    <ImageView
+                                        android:id="@+id/green_icon4"
                                         android:layout_width="28dp"
                                         android:layout_height="28dp"
                                         android:layout_gravity="center"
@@ -232,7 +250,7 @@
                                         android:layout_gravity="center"
                                         android:text=""
                                         android:textColor="#ff016839"
-                                        android:textSize="14sp" />
+                                        android:textSize="12sp" />
                                 </FrameLayout>
 
                                 <FrameLayout
@@ -247,7 +265,7 @@
                                         android:layout_gravity="center"
                                         android:text=""
                                         android:textColor="#ff016839"
-                                        android:textSize="14sp" />
+                                        android:textSize="12sp" />
 
                                 </FrameLayout>
 
@@ -263,7 +281,7 @@
                                         android:layout_gravity="center"
                                         android:text=""
                                         android:textColor="#ff016839"
-                                        android:textSize="14sp" />
+                                        android:textSize="12sp" />
 
                                 </FrameLayout>
 
@@ -279,7 +297,22 @@
                                         android:layout_gravity="center"
                                         android:text=""
                                         android:textColor="#ff016839"
-                                        android:textSize="14sp" />
+                                        android:textSize="12sp" />
+                                </FrameLayout>
+
+                                <FrameLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1">
+
+                                    <TextView
+                                        android:id="@+id/progress4"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:text=""
+                                        android:textColor="#ff016839"
+                                        android:textSize="12sp" />
                                 </FrameLayout>
                             </LinearLayout>
                         </FrameLayout>

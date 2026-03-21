@@ -81,6 +81,7 @@
     <string name="default_username">UpStart</string>
     <string name="personal_info">Personal Info</string>
     <string name="change_password">Change Password</string>
+    <string name="wallet_account">Modify wallet account</string>
     <string name="repayment">Repayment</string>
     <string name="feedback">Feedback</string>
     <string name="faq">FAQ</string>
@@ -334,7 +335,7 @@
 
     <!--注册ja-->
 
-    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 6-20 characters</string>
+    <string name="error_password_rule">Password must contain uppercase and lowercase letters and numbers, 8-20 characters</string>
     <string name="error_password_mismatch">Passwords do not match</string>
     <string name="hint_enter_verification_code">Please enter verification code</string>
     <string name="dialog_agree_terms">Please read and agree to the User Agreement and Privacy Policy first</string>
@@ -433,4 +434,14 @@
     <string name="countdown_seconds_format">%s sec</string>
     <string name="divide">minute</string>
     <string name="second">second</string>
+
+
+
+    <string name="hint_fill_first_account">Please fill in the first account first</string>
+    <string name="hint_max_accounts">You can add up to 3 accounts only</string>
+    <string name="error_network_connection">Network connection failed</string>
+    <string name="error_get_info_failed">Failed to get information</string>
+    <string name="error_update_failed">Update failed</string>
+    <string name="error_network_request">Network request failed</string>
+    <string name="error_account_format">%s account format error: %s</string>
 </resources>

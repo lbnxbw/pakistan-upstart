@@ -340,7 +340,7 @@
 
 
 <!--&lt;!&ndash;注册ja&ndash;&gt;-->
-<!--    <string name="error_password_rule">密码必须包含大小写字母和数字，长度6-20位</string>-->
+<!--    <string name="error_password_rule">密码必须包含大小写字母和数字，长度8-20位</string>-->
 <!--    <string name="error_password_mismatch">两次密码不一致</string>-->
 <!--    <string name="hint_enter_verification_code">请输入验证码</string>-->
 <!--    <string name="dialog_agree_terms">请先阅读并同意《用户协议》和《隐私政策》</string>-->
@@ -757,7 +757,7 @@
 
     <!--    注册ja-->
 
-    <string name="countdown_retry_format">%02d سیکنڈ میں دوبارہ کوشش کریں</string>
+    <string name="countdown_retry_format">%02d s</string>
 
 
     <!--    登录js-->
@@ -777,7 +777,7 @@
 
 
     <!--    重置密码ja-->
-    <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 6-20 حروف</string>
+    <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 8-20 حروف</string>
     <string name="error_password_mismatch">پاس ورڈز مماثل نہیں ہیں</string>
     <string name="msg_reset_success">ری سیٹ کامیاب</string>
 
@@ -866,4 +866,16 @@
     <string name="divide">منٹ</string>
     <string name="second">سیکنڈ</string>
 
+
+
+
+
+    <string name="hint_fill_first_account">براہ کرم پہلے پہلا اکاؤنٹ بھریں</string>
+    <string name="hint_max_accounts">آپ صرف 3 اکاؤنٹس شامل کر سکتے ہیں</string>
+    <string name="error_network_connection">نیٹ ورک کنکشن ناکام ہوگیا</string>
+    <string name="error_get_info_failed">معلومات حاصل کرنے میں ناکامی</string>
+    <string name="error_update_failed">اپ ڈیٹ ناکام ہوگیا</string>
+    <string name="error_network_request">نیٹ ورک کی درخواست ناکام ہوگئی</string>
+    <string name="error_account_format">%s اکاؤنٹ کا فارمیٹ غلط ہے: %s</string>
+    <string name="wallet_account">والیٹ اکاؤنٹ تبدیل کریں</string>
 </resources>
