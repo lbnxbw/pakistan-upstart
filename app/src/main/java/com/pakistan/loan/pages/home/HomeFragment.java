@@ -434,7 +434,7 @@ public class HomeFragment extends Fragment {
 
             @Override
             public void onFailure(Call<ResultData<OrderListQo>> call, Throwable t) {
-                System.out.println("请求失败");
+                System.out.println(getString(R.string.network_request_failed));
             }
         });
     }

@@ -79,6 +79,7 @@
     <string name="default_username">اپ اسٹارٹ</string>
     <string name="personal_info">ذاتی معلومات</string>
     <string name="change_password">پاس ورڈ تبدیل کریں</string>
+    <string name="wallet_account">والیٹ اکاؤنٹ تبدیل کریں</string>
     <string name="repayment">ادائیگی</string>
     <string name="feedback">رائے</string>
     <string name="faq">عمومی سوالات</string>
@@ -432,4 +433,11 @@
     <string name="second">سیکنڈ</string>
 
 
+    <string name="hint_fill_first_account">براہ کرم پہلے پہلا اکاؤنٹ بھریں</string>
+    <string name="hint_max_accounts">آپ صرف 3 اکاؤنٹس شامل کر سکتے ہیں</string>
+    <string name="error_network_connection">نیٹ ورک کنکشن ناکام ہوگیا</string>
+    <string name="error_get_info_failed">معلومات حاصل کرنے میں ناکامی</string>
+    <string name="error_update_failed">اپ ڈیٹ ناکام ہوگیا</string>
+    <string name="error_network_request">نیٹ ورک کی درخواست ناکام ہوگئی</string>
+    <string name="error_account_format">%s اکاؤنٹ کا فارمیٹ غلط ہے: %s</string>
 </resources>
