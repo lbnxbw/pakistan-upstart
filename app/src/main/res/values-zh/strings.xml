@@ -340,7 +340,7 @@
 
 
 <!--&lt;!&ndash;注册ja&ndash;&gt;-->
-<!--    <string name="error_password_rule">密码必须包含大小写字母和数字，长度6-20位</string>-->
+<!--    <string name="error_password_rule">密码必须包含大小写字母和数字，长度8-20位</string>-->
 <!--    <string name="error_password_mismatch">两次密码不一致</string>-->
 <!--    <string name="hint_enter_verification_code">请输入验证码</string>-->
 <!--    <string name="dialog_agree_terms">请先阅读并同意《用户协议》和《隐私政策》</string>-->
@@ -777,7 +777,7 @@
 
 
     <!--    重置密码ja-->
-    <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 6-20 حروف</string>
+    <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 8-20 حروف</string>
     <string name="error_password_mismatch">پاس ورڈز مماثل نہیں ہیں</string>
     <string name="msg_reset_success">ری سیٹ کامیاب</string>
 
