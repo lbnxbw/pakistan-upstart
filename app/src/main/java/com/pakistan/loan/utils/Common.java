@@ -10,6 +10,8 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.os.Build;
+import android.provider.Settings;
+import android.telephony.TelephonyManager;
 import android.util.Log;
 import android.view.View;
 import android.view.Window;
@@ -42,6 +44,13 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class Common {
+
+    public static String getAndroidId(Context context) {
+        return Settings.Secure.getString(
+                context.getContentResolver(),
+                Settings.Secure.ANDROID_ID
+        );
+    }
 
     public static <T> boolean isValidReq(Response<ResultData<T>> response) {
         return response.isSuccessful() && response.body() != null && response.body().getCode().equals(200);

@@ -21,6 +21,7 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url "https://developer.huawei.com/repo/" }
         maven {
             url 'https://packages.aliyun.com/694b47f2d8b34f3292b49a5b/maven/wivlink'
             credentials {

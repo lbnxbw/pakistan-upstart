@@ -1,27 +1,38 @@
 package com.pakistan.loan;
 
+
+import android.app.Dialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.Gravity;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.databinding.ActivityMainBinding;
+import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
-import com.pakistan.loan.pages.order.BillDetails;
+import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
+import com.pakistan.loan.BuildConfig;
+
 
 public class MainActivity extends AppCompatActivity {
     // 视图绑定
     ActivityMainBinding binding;
-
 
     @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
     @Override

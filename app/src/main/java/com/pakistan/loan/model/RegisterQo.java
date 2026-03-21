@@ -16,4 +16,5 @@ public class RegisterQo {
     private String phoneModel;
     private Integer appId;
     private String code;
+    private String channel;
 }

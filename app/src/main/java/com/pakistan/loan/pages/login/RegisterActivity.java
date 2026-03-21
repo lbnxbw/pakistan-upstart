@@ -30,6 +30,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ApiService;
 import com.pakistan.loan.api.ResultData;
@@ -355,6 +356,7 @@ public class RegisterActivity extends AppCompatActivity {
         DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
         String phoneModel = deviceUtils.getPhoneModel();
         Integer appId = AppConfig.APP_ID;
+        String channel = BuildConfig.CHANNEL;
 
         RegisterQo registerData = RegisterQo.builder()
                 .email(email)
@@ -363,7 +365,9 @@ public class RegisterActivity extends AppCompatActivity {
                 .phoneModel(phoneModel)
                 .appId(appId)
                 .code(code)
+                .channel(channel)
                 .build();
+
         apiService.register(registerData).enqueue(new Callback<ResultData<LoginToken>>() {
             @Override
             public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
