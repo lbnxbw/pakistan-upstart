@@ -148,7 +148,7 @@ public class Repayment extends AppCompatActivity {
                             intent.putExtra("url", data.getOrder_data());
                             startActivity(intent);
                         } else {
-                            MyToast.showCustom(Repayment.this, "系统维护，稍后再试");
+                            MyToast.showCustom(Repayment.this, getString(R.string.system_maintenance));
                         }
                     }
                     @Override
