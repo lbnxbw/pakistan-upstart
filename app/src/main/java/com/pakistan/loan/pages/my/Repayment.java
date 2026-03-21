@@ -148,7 +148,7 @@ public class Repayment extends AppCompatActivity {
                             intent.putExtra("url", data.getOrder_data());
                             startActivity(intent);
                         } else {
-                            MyToast.showCustom(Repayment.this, getString(R.string.network_connection_failed));
+                            MyToast.showCustom(Repayment.this, getString(R.string.system_maintenance));
                         }
                     }
                     @Override
