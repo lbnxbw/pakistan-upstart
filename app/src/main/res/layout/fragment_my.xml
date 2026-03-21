@@ -191,7 +191,7 @@
                             android:layout_height="match_parent"
                             android:layout_marginLeft="7dp"
                             android:gravity="center"
-                            android:text="@string/change_password"
+                            android:text="@string/wallet_account"
                             android:textColor="#ff016839"
                             android:textSize="15sp" />
                     </LinearLayout>

@@ -437,4 +437,5 @@
     <string name="error_update_failed">اپ ڈیٹ ناکام ہوگیا</string>
     <string name="error_network_request">نیٹ ورک کی درخواست ناکام ہوگئی</string>
     <string name="error_account_format">%s اکاؤنٹ کا فارمیٹ غلط ہے: %s</string>
+    <string name="wallet_account">والیٹ اکاؤنٹ تبدیل کریں</string>
 </resources>
