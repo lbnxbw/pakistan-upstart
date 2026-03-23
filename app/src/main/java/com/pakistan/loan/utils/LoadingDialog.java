@@ -17,7 +17,7 @@ public class LoadingDialog {
     private TextView tvMessage;
 
     public LoadingDialog(Context context) {
-        this(context, "加载中...");
+        this(context, "...");
     }
 
     public LoadingDialog(Context context, String message) {
