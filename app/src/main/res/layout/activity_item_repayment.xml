@@ -31,9 +31,9 @@
                     android:id="@+id/tv_duration_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:gravity="left"
                     android:text="@string/repayment_amount_label"
                     android:textColor="#1C7A4D"
-                    android:gravity="left"
 
                     android:textSize="16sp"
                     android:textStyle="bold" />

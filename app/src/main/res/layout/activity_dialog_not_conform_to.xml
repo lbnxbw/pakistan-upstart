@@ -27,6 +27,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="@string/qualification_not_met_message"
         android:textColor="#FFB40134"
         android:textSize="15sp"
@@ -34,6 +35,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="@string/contact_customer_service"
         android:textColor="#FFB40134"
         android:textSize="15sp"
