@@ -214,7 +214,7 @@ public class NumberLoans extends AppCompatActivity {
             int greenIconIds = getResources().getIdentifier("green_icon" + i, "id", getPackageName());
             TextView progressView = findViewById(progressIds);
             if (progressView instanceof TextView) {
-                progressView.setText("RS." + ProductListData.get(i).getLimitAmount());
+                progressView.setText(ProductListData.get(i).getLimitAmount() + "");
             }
             View greenBarsView = findViewById(greenBarIds);
             ImageView greenIconView = findViewById(greenIconIds);
