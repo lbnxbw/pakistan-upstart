@@ -216,6 +216,7 @@
                     android:background="@drawable/ic_my_box"
                     android:enabled="false"
                     android:gravity="left"
+                    android:maxLength="11"
                     android:hint="@string/hint_easypaisa"
                     android:inputType="text"
 
@@ -355,7 +356,7 @@
                     android:inputType="text"
                     android:enabled="false"
                     android:gravity="left"
-
+                    android:maxLength="11"
                     android:padding="15dp"
                     android:textColor="#ff016839"
                     android:textColorHint="#888888"
@@ -481,7 +482,7 @@
                     android:background="@drawable/ic_my_box"
                     android:textColor="#ff016839"
                     android:gravity="left"
-
+                    android:maxLength="13"
                     android:inputType="text"
                     android:padding="15dp"
                     android:textSize="16sp" />

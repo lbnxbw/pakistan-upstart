@@ -24,6 +24,7 @@ import com.pakistan.loan.databinding.ActivityMainBinding;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
+import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;

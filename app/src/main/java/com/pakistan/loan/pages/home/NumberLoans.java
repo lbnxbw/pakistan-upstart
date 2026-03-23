@@ -100,6 +100,9 @@ public class NumberLoans extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.toolbar.setOnClickListener(v -> {
+            Intent intent = new Intent(this, TabBar.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
             finish();
         });
 
@@ -135,7 +138,7 @@ public class NumberLoans extends AppCompatActivity {
             binding.userAccount.setText(easyText);
         });
 
-        binding.tvAgreement.setOnClickListener(view -> {
+        binding.loan.setOnClickListener(view -> {
             Intent intent = new Intent(NumberLoans.this, WebViewActivity.class);
             intent.putExtra("url", "https://download.upstart.fit/uloan.html");
             startActivity(intent);
@@ -284,6 +287,9 @@ public class NumberLoans extends AppCompatActivity {
         goReturn.setOnClickListener(v -> {
             dialog.dismiss();
             PrefsUtil.saveShow(this,"bottom");
+            Intent intent = new Intent(this, TabBar.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
             finish();
         });
     }
@@ -444,6 +450,9 @@ public class NumberLoans extends AppCompatActivity {
                                                         dialog.show();
                                                         goReturn.setOnClickListener(v -> {
                                                             dialog.dismiss();
+                                                            Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                                                            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                                                            startActivity(intent);
                                                             finish();
                                                         });
                                                     }
@@ -583,6 +592,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -607,6 +619,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -632,6 +647,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -656,6 +674,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -696,6 +717,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -745,6 +769,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -780,6 +807,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -803,6 +833,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;

@@ -100,13 +100,13 @@
 <string name="lending_title">قرض جاری ہو رہا ہے</string>
 <string name="lending_wait">براہ کرم صبر سے انتظار کریں</string>
 <string name="lending_notice">اکاؤنٹ میں رقم کی وصولی کی تصدیق کریں</string>
-<string name="lending_contact">24 گھنٹے میں رقم نہ ملنے پر کسٹمر سروس سے رابطہ کریں</string>
+<string name="lending_contact">توقع 24h اندر اندر اکاؤنٹ</string>
 
 
 <!--    申请成功弹窗-->
 <string name="lending_success_title">قرض جاری ہو گیا</string>
 <string name="lending_success_approved">آپ کا قرض منظور ہو گیا ہے</string>
-<string name="lending_success_transfer">24 گھنٹوں میں اکاؤنٹ میں جمع ہونے کی توقع ہے</string>
+<string name="lending_success_transfer">توقع 24h اندر اندر اکاؤنٹ</string>
 
 
 <!--    申请失败弹窗-->
@@ -128,7 +128,7 @@
 
 <!--    关注弹窗-->
 <string name="unfollow_confirm_message">کیا آپ واقعی فالو کرنا چھوڑنا چاہتے ہیں؟</string>
-<string name="agree_and_continue">متافق ہوں اور جاری رکھیں</string>
+<string name="agree_and_continue">ٹھیک ہے</string>
 
 
 <!--    问题解答-->
