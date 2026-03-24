@@ -64,6 +64,7 @@ import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.model.QuotaMoneyQo;
 
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -126,9 +127,10 @@ public class HomeFragment extends Fragment {
             }
             if (myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
             Intent intent = new Intent(getActivity(), WebViewActivity.class);
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=nl17633195905@163.com&code=Aa11111&chatIdx=0");
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0&time="  + new Date().getTime());
             startActivity(intent);
         });
+
         Common.transparentStatusBar(requireActivity());
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
