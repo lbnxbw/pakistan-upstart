@@ -96,7 +96,7 @@ public class RegisterActivity extends AppCompatActivity {
             } else {
                 cachedId = PrefsUtil.generateAndSaveId(this);
             }
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + cachedId + "&code=Aa11111&chatIdx=0");
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=nl17633195905@163.com&code=Aa11111&chatIdx=0");
             startActivity(intent);
         });
         binding.toolbar.setOnClickListener(view -> {
