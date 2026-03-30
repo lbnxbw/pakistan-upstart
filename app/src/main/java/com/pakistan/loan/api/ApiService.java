@@ -5,6 +5,7 @@ import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.OrderListQo;
+import com.pakistan.loan.model.PAppEvent;
 import com.pakistan.loan.model.PayResult;
 import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.model.RegisterQo;
@@ -111,5 +112,9 @@ public interface ApiService {
 
     @GET("order/getDeviceInfo")
     Call<ResultData<getDeviceInfoQo>> getDeviceInfo(@Query("deviceId") String deviceId);
+
+    @POST("info/insertEvent")
+    Call<ResultData<getDeviceInfoQo>> insertEvent(@Body PAppEvent pAppEvent);
+
 }
 

@@ -37,6 +37,7 @@ import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.OrderResult;
+import com.pakistan.loan.model.PAppEvent;
 import com.pakistan.loan.model.PUserWallet;
 import com.pakistan.loan.model.PlaceAnOrderQo;
 import com.pakistan.loan.model.ProductListQo;
@@ -50,6 +51,7 @@ import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.skytech.devicelock.wrapper.DeviceActivateParams;
@@ -411,6 +413,7 @@ public class NumberLoans extends AppCompatActivity {
                                                                 @Override
                                                                 public void onEnableFail(int i, String s) {
                                                                     loadingDialog.dismiss();
+                                                                    installLog(s,i,"initAndGetDeviceTag", "");
                                                                     handleErrors(i,s);
                                                                 }
 
@@ -469,6 +472,7 @@ public class NumberLoans extends AppCompatActivity {
                                     @Override
                                     public void onInitFail(int i, String s) {
                                         loadingDialog.dismiss();
+                                        installLog(s,i,"initAndGetDeviceTag", "");
                                         handleErrors(i,s);
                                     }
 
@@ -490,6 +494,7 @@ public class NumberLoans extends AppCompatActivity {
                     public void onInitFail(int i, String s) {
                         System.out.println("on---------initAndGetDeviceTag" + i);
                         System.out.println("on---------initAndGetDeviceTag" + s);
+                        installLog(s,i,"initAndGetDeviceTag", "");
                         loadingDialog.dismiss();
                         handleErrors(i,s);
                     }
@@ -520,6 +525,30 @@ public class NumberLoans extends AppCompatActivity {
                     }
                 }
         );
+    }
+
+    void installLog(String s,Integer i,String name,String deviceSdk){
+        DeviceAppUtils deviceUtils = new DeviceAppUtils(NumberLoans.this);
+        String phoneModel = deviceUtils.getPhoneModel();
+        apiService.insertEvent(PAppEvent
+                .builder()
+                .email(myInfo.getEmail())
+                .deviceSdk(deviceSdk)
+                .content(s)
+                .device(phoneModel)
+                .eventCode(i)
+                .eventName(name)
+                .build()).enqueue(new Callback<ResultData<getDeviceInfoQo>>() {
+            @Override
+            public void onResponse(Call<ResultData<getDeviceInfoQo>> call, Response<ResultData<getDeviceInfoQo>> response) {
+                System.out.println("response------" + response);
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
+
+            }
+        });
     }
 
     void initLoading(){
@@ -567,8 +596,6 @@ public class NumberLoans extends AppCompatActivity {
     }
 
     void handleErrors(int code,String msg){
-        System.out.println("on---------" + code);
-        System.out.println("on---------" + msg);
         Dialog dialog = new Dialog(this);
         Button goReturn;
         TextView title;

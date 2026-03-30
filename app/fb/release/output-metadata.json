@@ -5,15 +5,15 @@
     "kind": "Directory"
   },
   "applicationId": "com.pakistan.loan",
-  "variantName": "facebookRelease",
+  "variantName": "fbRelease",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 1,
-      "versionName": "1.0",
-      "outputFile": "app-facebook-release.apk"
+      "versionCode": 103,
+      "versionName": "1.0.3",
+      "outputFile": "app-fb-release.apk"
     }
   ],
   "elementType": "File",
@@ -22,14 +22,14 @@
       "minApi": 28,
       "maxApi": 30,
       "baselineProfiles": [
-        "baselineProfiles/1/app-facebook-release.dm"
+        "baselineProfiles/1/app-fb-release.dm"
       ]
     },
     {
       "minApi": 31,
       "maxApi": 2147483647,
       "baselineProfiles": [
-        "baselineProfiles/0/app-facebook-release.dm"
+        "baselineProfiles/0/app-fb-release.dm"
       ]
     }
   ],
