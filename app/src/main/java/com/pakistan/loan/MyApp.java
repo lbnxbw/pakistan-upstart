@@ -1,5 +1,7 @@
 package com.pakistan.loan;
 
+import static com.transsion.gslb.GslbSdk.context;
+
 import android.app.Application;
 //import com.engagelab.push.AppPush;
 import android.app.Dialog;
@@ -17,6 +19,10 @@ import com.android.installreferrer.api.InstallReferrerStateListener;
 import com.android.installreferrer.api.ReferrerDetails;
 import com.appsflyer.AppsFlyerConversionListener;
 import com.appsflyer.AppsFlyerLib;
+import com.engagelab.privates.common.global.MTGlobal;
+import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.engagelab.privates.push.api.MTPushPrivatesApi;
+import com.engagelab.privates.push.api.PlatformTokenMessage;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.utils.Common;
@@ -28,9 +34,17 @@ import lombok.val;
 public class MyApp extends Application {
 
     @Override
+
     public void onCreate() {
         super.onCreate();
 //        AppPush.init(this);
+        MTCorePrivatesApi.configDebugMode(this, true);
+
+        // 设置国家码 -- 正式环境请不要设置
+        MTGlobal.setCountryCode("US");
+
+        // 初始化
+        MTPushPrivatesApi.init(this);
         FirebaseMessaging.getInstance().getToken()
                 .addOnCompleteListener(task -> {
                     if (!task.isSuccessful()) {
@@ -42,6 +56,4 @@ public class MyApp extends Application {
                     Log.d("FCM", "FCM Token: " + token);
                 });
     }
-
-
 }

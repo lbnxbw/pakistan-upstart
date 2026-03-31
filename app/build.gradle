@@ -1,6 +1,6 @@
 plugins {
     id 'com.android.application'
-    id 'com.google.gms.google-services'
+//    id 'com.google.gms.google-services'
 }
 
 android {
@@ -17,9 +17,11 @@ android {
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
-                ENGAGELAB_PRIVATES_APPKEY : "your_app_key_here",
-                ENGAGELAB_PRIVATES_CHANNEL: "your_channel_here",
-                ENGAGELAB_PRIVATES_PROCESS: "your_process_here",
+                ENGAGELAB_PRIVATES_APPKEY : "e50220e08f74470bab65020f",
+                // Engagelab appChannel，用于渠道统计
+                ENGAGELAB_PRIVATES_CHANNEL: "developer",
+                // Engagelab process，Engagelabsdk工作所在的进程，注意:开头
+                ENGAGELAB_PRIVATES_PROCESS: ":remote",
                 HONOR_APPID               : "your_honor_appid",
                 XIAOMI_APPID              : "your_xiaomi_appid",
                 XIAOMI_APPKEY             : "your_xiaomi_appkey",
@@ -191,7 +193,8 @@ dependencies {
     implementation 'com.google.firebase:firebase-messaging'
 
 
-    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+    implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
 //    文字换行
 //    implementation 'com.google.android.flexbox:flexbox:3.0.0'
 }
+apply plugin: 'com.google.gms.google-services'

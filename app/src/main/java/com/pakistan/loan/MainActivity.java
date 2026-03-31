@@ -29,11 +29,15 @@ import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.BuildConfig;
+import com.engagelab.privates.core.api.Address;
+import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.engagelab.privates.push.api.MTPushPrivatesApi;
 
 
 public class MainActivity extends AppCompatActivity {
     // 视图绑定
     ActivityMainBinding binding;
+    private static final String TAG = "MainApplication";
 
     @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
     @Override
@@ -43,6 +47,11 @@ public class MainActivity extends AppCompatActivity {
         startActivity(new Intent(this, TabBar.class));
         IntentFilter filter = new IntentFilter("com.pakistan.loan");
         registerReceiver(logoutReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+
+
+        MTCorePrivatesApi.configDebugMode(this, true);
+        // 初始化推送
+        MTPushPrivatesApi.init(this);
     }
 
     private final BroadcastReceiver logoutReceiver = new BroadcastReceiver() {
@@ -55,5 +64,6 @@ public class MainActivity extends AppCompatActivity {
             startActivity(loginIntent);
         }
     };
+
 
 }
