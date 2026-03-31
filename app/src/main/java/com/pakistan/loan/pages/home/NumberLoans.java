@@ -37,6 +37,7 @@ import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.OrderResult;
+import com.pakistan.loan.model.PAppEvent;
 import com.pakistan.loan.model.PUserWallet;
 import com.pakistan.loan.model.PlaceAnOrderQo;
 import com.pakistan.loan.model.ProductListQo;
@@ -50,6 +51,7 @@ import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.skytech.devicelock.wrapper.DeviceActivateParams;
@@ -100,6 +102,9 @@ public class NumberLoans extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.toolbar.setOnClickListener(v -> {
+            Intent intent = new Intent(this, TabBar.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
             finish();
         });
 
@@ -135,7 +140,7 @@ public class NumberLoans extends AppCompatActivity {
             binding.userAccount.setText(easyText);
         });
 
-        binding.tvAgreement.setOnClickListener(view -> {
+        binding.loan.setOnClickListener(view -> {
             Intent intent = new Intent(NumberLoans.this, WebViewActivity.class);
             intent.putExtra("url", "https://download.upstart.fit/uloan.html");
             startActivity(intent);
@@ -214,7 +219,7 @@ public class NumberLoans extends AppCompatActivity {
             int greenIconIds = getResources().getIdentifier("green_icon" + i, "id", getPackageName());
             TextView progressView = findViewById(progressIds);
             if (progressView instanceof TextView) {
-                progressView.setText("RS." + ProductListData.get(i).getLimitAmount());
+                progressView.setText(ProductListData.get(i).getLimitAmount() + "");
             }
             View greenBarsView = findViewById(greenBarIds);
             ImageView greenIconView = findViewById(greenIconIds);
@@ -284,6 +289,9 @@ public class NumberLoans extends AppCompatActivity {
         goReturn.setOnClickListener(v -> {
             dialog.dismiss();
             PrefsUtil.saveShow(this,"bottom");
+            Intent intent = new Intent(this, TabBar.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
             finish();
         });
     }
@@ -405,6 +413,7 @@ public class NumberLoans extends AppCompatActivity {
                                                                 @Override
                                                                 public void onEnableFail(int i, String s) {
                                                                     loadingDialog.dismiss();
+                                                                    installLog(s,i,"initAndGetDeviceTag", "");
                                                                     handleErrors(i,s);
                                                                 }
 
@@ -444,6 +453,9 @@ public class NumberLoans extends AppCompatActivity {
                                                         dialog.show();
                                                         goReturn.setOnClickListener(v -> {
                                                             dialog.dismiss();
+                                                            Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                                                            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                                                            startActivity(intent);
                                                             finish();
                                                         });
                                                     }
@@ -460,6 +472,7 @@ public class NumberLoans extends AppCompatActivity {
                                     @Override
                                     public void onInitFail(int i, String s) {
                                         loadingDialog.dismiss();
+                                        installLog(s,i,"initAndGetDeviceTag", "");
                                         handleErrors(i,s);
                                     }
 
@@ -481,6 +494,7 @@ public class NumberLoans extends AppCompatActivity {
                     public void onInitFail(int i, String s) {
                         System.out.println("on---------initAndGetDeviceTag" + i);
                         System.out.println("on---------initAndGetDeviceTag" + s);
+                        installLog(s,i,"initAndGetDeviceTag", "");
                         loadingDialog.dismiss();
                         handleErrors(i,s);
                     }
@@ -511,6 +525,30 @@ public class NumberLoans extends AppCompatActivity {
                     }
                 }
         );
+    }
+
+    void installLog(String s,Integer i,String name,String deviceSdk){
+        DeviceAppUtils deviceUtils = new DeviceAppUtils(NumberLoans.this);
+        String phoneModel = deviceUtils.getPhoneModel();
+        apiService.insertEvent(PAppEvent
+                .builder()
+                .email(myInfo.getEmail())
+                .deviceSdk(deviceSdk)
+                .content(s)
+                .device(phoneModel)
+                .eventCode(i)
+                .eventName(name)
+                .build()).enqueue(new Callback<ResultData<getDeviceInfoQo>>() {
+            @Override
+            public void onResponse(Call<ResultData<getDeviceInfoQo>> call, Response<ResultData<getDeviceInfoQo>> response) {
+                System.out.println("response------" + response);
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
+
+            }
+        });
     }
 
     void initLoading(){
@@ -558,8 +596,6 @@ public class NumberLoans extends AppCompatActivity {
     }
 
     void handleErrors(int code,String msg){
-        System.out.println("on---------" + code);
-        System.out.println("on---------" + msg);
         Dialog dialog = new Dialog(this);
         Button goReturn;
         TextView title;
@@ -583,6 +619,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -607,6 +646,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -632,6 +674,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -656,6 +701,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -696,6 +744,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -745,6 +796,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -780,6 +834,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;
@@ -803,6 +860,9 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 });
                 break;

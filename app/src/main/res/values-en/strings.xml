@@ -104,12 +104,12 @@
     <string name="lending_title">Lending in Progress</string>
     <string name="lending_wait">Please wait patiently</string>
     <string name="lending_notice">Check your account for receipt</string>
-    <string name="lending_contact">Contact customer service if not received within 24 hours</string>
+    <string name="lending_contact">Expected to arrive within 24 hours</string>
 
     <!--    申请成功弹窗-->
     <string name="lending_success_title">Loan Disbursed</string>
     <string name="lending_success_approved">Your loan has been approved</string>
-    <string name="lending_success_transfer">Expected to be credited within 24 hours to</string>
+    <string name="lending_success_transfer">Expected to arrive within 24 hours</string>
     <!--申请失败弹窗-->
     <string name="network_error_title">Network Connection Failed</string>
 
@@ -130,7 +130,7 @@
 
     <!--    关注弹窗-->
     <string name="unfollow_confirm_message">Are you sure you want to unfollow?</string>
-    <string name="agree_and_continue">Agree and continue</string>
+    <string name="agree_and_continue">confirm</string>
 
 
     <!--    问题解答-->
@@ -432,8 +432,8 @@
     <string name="seconds_unit">sec</string>
     <string name="countdown_minutes_seconds_format">%s min %s sec</string>
     <string name="countdown_seconds_format">%s sec</string>
-    <string name="divide">minute</string>
-    <string name="second">second</string>
+    <string name="divide">m</string>
+    <string name="second">s</string>
 
 
 

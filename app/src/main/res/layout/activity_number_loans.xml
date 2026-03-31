@@ -109,8 +109,8 @@
                         <FrameLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp">
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp">
 
                             <View
                                 android:layout_width="match_parent"
@@ -228,8 +228,8 @@
                         <FrameLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp">
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -745,6 +745,7 @@
                     android:src="@drawable/ic_loan_selector" />
 
                 <TextView
+                    android:id="@+id/loan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"

@@ -5,9 +5,12 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.net.http.SslError;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.CookieManager;
 import android.webkit.SslErrorHandler;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -19,7 +22,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.pakistan.loan.R;
+import com.pakistan.loan.databinding.ActivityFeedAQBinding;
 import com.pakistan.loan.databinding.ActivityWebViewBinding; // 如果有ViewBinding
+import com.pakistan.loan.utils.Common;
 
 public class WebViewActivity extends AppCompatActivity {
 
@@ -27,11 +32,25 @@ public class WebViewActivity extends AppCompatActivity {
     private ProgressBar progressBar;
     private Toolbar toolbar;
     private String url;
+    private ValueCallback<Uri[]> filePathCallback;
+    private static final int FILE_CHOOSER_REQUEST_CODE = 100;
+    ActivityWebViewBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_web_view);
+
+        binding = ActivityWebViewBinding.inflate(getLayoutInflater());
+
+        int statusBarHeight = Common.getStatusBarHeight(this);
+
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
 
         initViews();
         setupWebView();
@@ -47,6 +66,27 @@ public class WebViewActivity extends AppCompatActivity {
         loadUrl(url);
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == FILE_CHOOSER_REQUEST_CODE) {
+            if (filePathCallback == null) return;
+
+            Uri[] results = null;
+
+            if (resultCode == RESULT_OK && data != null) {
+                Uri uri = data.getData();
+                if (uri != null) {
+                    results = new Uri[]{uri};
+                }
+            }
+
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+        }
+    }
+
     private void initViews() {
         webView = findViewById(R.id.webview);
         progressBar = findViewById(R.id.progress_bar);
@@ -54,6 +94,7 @@ public class WebViewActivity extends AppCompatActivity {
 
         // 设置返回按钮
         setSupportActionBar(toolbar);
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
@@ -73,7 +114,7 @@ public class WebViewActivity extends AppCompatActivity {
         webSettings.setDomStorageEnabled(true);
 
         // 设置缓存模式
-        webSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        webSettings.setCacheMode(WebSettings.LOAD_NO_CACHE);
 
         // 启用缩放
         webSettings.setBuiltInZoomControls(true);
@@ -115,6 +156,8 @@ public class WebViewActivity extends AppCompatActivity {
             public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
                 handler.proceed(); // 生产环境请谨慎处理
             }
+
+
         });
 
         // 设置WebChromeClient
@@ -130,6 +173,27 @@ public class WebViewActivity extends AppCompatActivity {
                     getSupportActionBar().setTitle(title);
                 }
             }
+
+            @Override
+            public boolean onShowFileChooser(WebView webView,
+                                             ValueCallback<Uri[]> filePathCallback,
+                                             FileChooserParams fileChooserParams) {
+                // 清理旧回调
+                if (WebViewActivity.this.filePathCallback != null) {
+                    WebViewActivity.this.filePathCallback.onReceiveValue(null);
+                }
+
+                WebViewActivity.this.filePathCallback = filePathCallback;
+
+                // 打开系统相册
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("image/*");
+
+                startActivityForResult(Intent.createChooser(intent, "选择图片"), FILE_CHOOSER_REQUEST_CODE);
+
+                return true;
+            }
         });
     }
 
@@ -138,6 +202,12 @@ public class WebViewActivity extends AppCompatActivity {
             url = "https://" + url;
         }
         webView.loadUrl(url);
+        webView.clearCache(true);
+        webView.clearHistory();
+        CookieManager.getInstance().setAcceptCookie(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
+        }
     }
 
     @Override
@@ -147,5 +217,18 @@ public class WebViewActivity extends AppCompatActivity {
         } else {
             super.onBackPressed();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (webView != null) {
+            webView.loadUrl("about:blank");
+            webView.stopLoading();
+            webView.setWebChromeClient(null);
+            webView.setWebViewClient(null);
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
     }
 }

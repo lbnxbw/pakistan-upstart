@@ -33,12 +33,7 @@ public class AppConfig {
      * @return 接口地址
      */
     public static String getBaseUrl(String env){
-//        return env.equals(DEV) ? "https://e0b2-185-135-77-174.ngrok-free.app/api/" : "";
-//        return env.equals(DEV) ? "http://192.168.9.110:9090/api/" : "";
-//        return env.equals(DEV) ? "http://172.29.2.1:9090/api/" : "";
-        return env.equals(DEV) ? "https://loanapi.upstart.fit/api/" : "";
-//        return env.equals(DEV) ? "https://f72d-185-135-76-78.ngrok-free.app/api/" : "";
-//        return env.equals(DEV) ? "https://f72d-185-135-76-78.ngrok-free.app/api/" : "";
+        return env.equals(DEV) ? "https://loanapi.upstart.fit/api/" : "http://192.168.10.11:9090/api/";
     }
 
 }

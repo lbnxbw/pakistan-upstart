@@ -52,6 +52,7 @@ import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
 import com.squareup.picasso.Picasso;
 
+import java.util.Date;
 import java.util.Random;
 import java.util.UUID;
 
@@ -96,7 +97,8 @@ public class RegisterActivity extends AppCompatActivity {
             } else {
                 cachedId = PrefsUtil.generateAndSaveId(this);
             }
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + cachedId + "&code=Aa11111&chatIdx=0");
+
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + cachedId + "&code=Aa11111&chatIdx=0&time="  + new Date().getTime());
             startActivity(intent);
         });
         binding.toolbar.setOnClickListener(view -> {
