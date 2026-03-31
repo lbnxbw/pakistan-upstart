@@ -33,7 +33,9 @@ public class AppConfig {
      * @return 接口地址
      */
     public static String getBaseUrl(String env){
-        return env.equals(DEV) ? "https://loanapi.upstart.fit/api/" : "http://192.168.10.11:9090/api/";
+        String url = env.equals(PRO) ? "http://192.168.10.15:9090/api/" : "https://loanapi.upstart.fit/api/";
+        System.out.println("当前环境--------" + url);
+        return url;
     }
 
 }

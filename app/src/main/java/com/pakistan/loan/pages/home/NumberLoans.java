@@ -112,18 +112,21 @@ public class NumberLoans extends AppCompatActivity {
 
         int statusBarHeight = Common.getStatusBarHeight(this);
 
-        binding.topContent.setPadding(
-                binding.topContent.getPaddingLeft(),
-                statusBarHeight,
-                binding.topContent.getPaddingRight(),
-                binding.topContent.getPaddingBottom()
-        );
+        binding.topContent.setPadding(binding.topContent.getPaddingLeft(), statusBarHeight, binding.topContent.getPaddingRight(), binding.topContent.getPaddingBottom());
 
         binding.PaymentInformation.setOnClickListener(view -> {
+
+            loadingDialog.show();
+
             if (ClickUtils.isFastClick(1000)) {
                 return;
             }
-            goApply();
+
+            if (!binding.ivAgreement.isSelected()) {
+                loadingDialog.dismiss();
+                showUnfollowDialog();
+            }
+
         });
 
         binding.ivAgreement.setOnClickListener(v -> {
@@ -136,6 +139,7 @@ public class NumberLoans extends AppCompatActivity {
         binding.rbJazz.setOnClickListener(view -> {
             binding.userAccount.setText(jazzText);
         });
+
         binding.rbEasy.setOnClickListener(view -> {
             binding.userAccount.setText(easyText);
         });
@@ -167,22 +171,32 @@ public class NumberLoans extends AppCompatActivity {
                     messageProgress();
                     //贷款期限数据
                     ProductTermsData = data.getProductTerms();
+
                     // 收款账户
                     List<PUserWallet> elist = data.getEasypaisaArr();
+
                     if (elist != null && !elist.isEmpty()) {
-                        easyText= elist.get(0).getAccount();
+                        easyText = elist.get(0).getAccount();
                     } else {
                         binding.rbEasy.setVisibility(View.GONE);
                         binding.rbJazz.setChecked(true);
                     }
+
                     List<PUserWallet> jlist = data.getJazzcashArr();
+
                     if (jlist != null && !jlist.isEmpty()) {
-                        jazzText= jlist.get(0).getAccount();
+                        jazzText = jlist.get(0).getAccount();
                     } else {
                         binding.rbJazz.setVisibility(View.GONE);
                         binding.rbEasy.setChecked(true);
                     }
-                    binding.userAccount.setText(easyText);
+
+                    if (jazzText == null || jazzText.isEmpty()) {
+                        binding.userAccount.setText(easyText);
+                    } else {
+                        binding.userAccount.setText(jazzText);
+                    }
+
                     messageDay();
                 } else {
                     MyToast.showCustom(NumberLoans.this, response.body().getMsg());
@@ -262,7 +276,7 @@ public class NumberLoans extends AppCompatActivity {
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
             dialog.dismiss();
             loadingDialog.show();
-            new Handler(Looper.getMainLooper()).postDelayed(this::goApply, 500);
+            loanApply();
         });
 
         dialog.show();
@@ -288,7 +302,7 @@ public class NumberLoans extends AppCompatActivity {
         dialog.show();
         goReturn.setOnClickListener(v -> {
             dialog.dismiss();
-            PrefsUtil.saveShow(this,"bottom");
+            PrefsUtil.saveShow(this, "bottom");
             Intent intent = new Intent(this, TabBar.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
@@ -296,212 +310,140 @@ public class NumberLoans extends AppCompatActivity {
         });
     }
 
-    private void goApply() {
+    /**
+     * 申请贷款按钮
+     */
+    public void loanApply() {
 
+        //获取选择的钱包
         int selectedId = binding.radioGroup.getCheckedRadioButtonId();
 
-        if(selectedId == R.id.rb_easy){
-            id = payChannelList.get(0).getId();
-            text = payChannelList.get(0).getName();
-        }
+        // 钱包类型
+        text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
+        // 钱包ID
+        id = selectedId == R.id.rb_easy ? payChannelList.get(0).getId() : payChannelList.get(1).getId();
 
-        if(selectedId == R.id.rb_jazz){
-            id = payChannelList.get(1).getId();
-            text = payChannelList.get(1).getName();
-        }
+        // 钱包号
+        String walletNumber = binding.userAccount.getText().toString().trim();
 
-        loadingDialog.show();
-
-        if (!binding.ivAgreement.isSelected()) {
-            showUnfollowDialog();
-            loadingDialog.dismiss();
-            return;
-        }
-
-        SkyTechDeviceLockManager.initAndGetDeviceTag(
-                this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
+        SkyTechDeviceLockManager.initAndGetDeviceTag(this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
+            @Override
+            public void onInitSuccess(String s) {
+                installLog("", 0, "first-initAndGetDeviceTag-onInitSuccess", s);
+                SkyTechDeviceLockManager.initAndGetDeviceTag(NumberLoans.this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
                     @Override
-                    public void onInitSuccess(String s) {
-                        System.out.println("on---------成功");
-                        SkyTechDeviceLockManager.initAndGetDeviceTag(
-                                NumberLoans.this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
-                                    @Override
-                                    public void onInitSuccess(String device) {
-                                        System.out.println("on---------" + device);
-                                        apiService.getDeviceInfo(device).enqueue(new Callback<ResultData<getDeviceInfoQo>>() {
+                    public void onInitSuccess(String device) {
+                        installLog("", 0, "second-initAndGetDeviceTag-onInitSuccess", device);
+                        apiService.getDeviceInfo(device).enqueue(new Callback<ResultData<getDeviceInfoQo>>() {
+                            @Override
+                            public void onResponse(Call<ResultData<getDeviceInfoQo>> call, Response<ResultData<getDeviceInfoQo>> response) {
+                                if (Common.isValidReq(response)) {
+                                    if (!response.body().getData().getIsControlled()) {
+
+                                        // 本金
+                                        double amount = data.getLimitAmount();
+
+                                        // 总还款
+                                        double rePay = (data.getLimitAmount() + data.getProductTerms().get(dataIndex).getTotalRepay());
+
+                                        String orderNo = device + generateOrderNo();
+
+                                        long time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
+
+                                        DeviceActivateParams deviceActivateParams = new DeviceActivateParams(AppConfig.MERCHANT_SN, AppConfig.MERCHANT_SECRET, orderNo, AppConfig.SING, AppConfig.COUNTRY, myInfo.getEmail(), walletNumber, myInfo.getCnic(), amount, new Date().getTime(), rePay, time);
+
+                                        installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", device);
+
+                                        SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
                                             @Override
-                                            public void onResponse(Call<ResultData<getDeviceInfoQo>> call, Response<ResultData<getDeviceInfoQo>> response) {
-                                                if (Common.isValidReq(response)) {
-                                                    System.out.println( "on---------responseresponse" + response.body());
-                                                    if (!response.body().getData().getIsControlled()) {
-                                                        // 本金
-                                                        double amount = data.getLimitAmount();
+                                            public void onEnableSuccess(String s) {
 
-                                                        // 总还款
-                                                        double rePay = (data.getLimitAmount() + data.getProductTerms().get(dataIndex).getTotalRepay());
+                                                installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-onEnableSuccess", device);
 
-                                                        String orderNo = device + generateOrderNo();
+                                                PlaceAnOrderQo data = PlaceAnOrderQo.builder().productId(ProductListData.get(progressId).getId()).channelId(id).channelText(text).deviceNo(orderNo).device(device).build();
 
-                                                        long time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
-//                                                        long time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
-
-                                                        DeviceActivateParams deviceActivateParams = new DeviceActivateParams(
-                                                                AppConfig.MERCHANT_SN,
-                                                                AppConfig.MERCHANT_SECRET,
-                                                                orderNo,
-                                                                new Date().getTime(),
-                                                                AppConfig.SING,
-                                                                AppConfig.COUNTRY,
-                                                                myInfo.getEmail(),
-                                                                binding.userAccount.getText().toString().trim(),
-                                                                myInfo.getCnic(),
-                                                                amount,
-                                                                new Date().getTime(),
-                                                                rePay,
-                                                                time
-                                                        );
-
-                                                        System.out.println("on----------------" + new Gson().toJson(deviceActivateParams));
-
-                                                        if(testStatus){
-                                                            PlaceAnOrderQo data = PlaceAnOrderQo.builder()
-                                                                    .productId(ProductListData.get(progressId).getId())
-                                                                    .channelId(id)
-                                                                    .channelText(text)
-                                                                    .deviceNo(orderNo)
-                                                                    .device(device)
-                                                                    .build();
-
-                                                            apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
-                                                                @Override
-                                                                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                                                                    loadingDialog.dismiss();
-                                                                    LoanProgressDialog();
-                                                                }
-
-                                                                @Override
-                                                                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-
-                                                                }
-                                                            });
-                                                        } else {
-                                                            SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
-                                                                @Override
-                                                                public void onEnableSuccess(String s) {
-                                                                    PlaceAnOrderQo data = PlaceAnOrderQo.builder()
-                                                                            .productId(ProductListData.get(progressId).getId())
-                                                                            .channelId(id)
-                                                                            .channelText(text)
-                                                                            .deviceNo(orderNo)
-                                                                            .device(device)
-                                                                            .build();
-
-                                                                    apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
-                                                                        @Override
-                                                                        public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                                                                            loadingDialog.dismiss();
-                                                                            LoanProgressDialog();
-                                                                        }
-
-                                                                        @Override
-                                                                        public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-
-                                                                        }
-                                                                    });
-                                                                }
-
-                                                                @Override
-                                                                public void onEnableFail(int i, String s) {
-                                                                    loadingDialog.dismiss();
-                                                                    installLog(s,i,"initAndGetDeviceTag", "");
-                                                                    handleErrors(i,s);
-                                                                }
-
-                                                                @Override
-                                                                public void onEnableNeedPermission(String[] strings) {
-                                                                    loadingDialog.dismiss();
-                                                                    ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
-                                                                }
-
-                                                                @Override
-                                                                public void onEnableProgress(String s) {
-                                                                    System.out.println("on---------onEnableProgress" + s);
-                                                                }
-                                                            });
-                                                        }
-                                                    } else {
-                                                        Dialog dialog = new Dialog(NumberLoans.this);
-                                                        Button goReturn;
-                                                        TextView title;
-                                                        dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
-                                                        goReturn = dialog.findViewById(R.id.go_return);
-                                                        title = dialog.findViewById(R.id.title);
-                                                        title.setText(getString(R.string.dialog_device_activated));
-                                                        // 设置窗口属性（圆角背景需要）
-                                                        if (dialog.getWindow() != null) {
-                                                            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-                                                            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
-                                                            params.width = dpToPx(260);  // 固定宽度 300dp
-                                                            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
-                                                            params.gravity = Gravity.CENTER;
-                                                            dialog.getWindow().setAttributes(params);
-                                                        }
-                                                        // 设置点击外部是否可取消
-                                                        dialog.setCancelable(false); // 点击外部可以取消
-                                                        dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
-                                                        // 显示弹窗
-                                                        dialog.show();
-                                                        goReturn.setOnClickListener(v -> {
-                                                            dialog.dismiss();
-                                                            Intent intent = new Intent(NumberLoans.this, TabBar.class);
-                                                            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                                                            startActivity(intent);
-                                                            finish();
-                                                        });
+                                                apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
+                                                    @Override
+                                                    public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                                                        loadingDialog.dismiss();
+                                                        LoanProgressDialog();
                                                     }
-                                                }
+
+                                                    @Override
+                                                    public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+
+                                                    }
+                                                });
                                             }
+
                                             @Override
-                                            public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
-                                                MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
+                                            public void onEnableFail(int i, String s) {
+                                                installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", device);
+                                                loadingDialog.dismiss();
+                                                handleErrors(i, s);
+                                            }
+
+                                            @Override
+                                            public void onEnableNeedPermission(String[] strings) {
+                                                loadingDialog.dismiss();
+                                                ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
+                                            }
+
+                                            @Override
+                                            public void onEnableProgress(String s) {
+                                                System.out.println("on---------onEnableProgress" + s);
                                             }
                                         });
-
-                                    }
-
-                                    @Override
-                                    public void onInitFail(int i, String s) {
-                                        loadingDialog.dismiss();
-                                        installLog(s,i,"initAndGetDeviceTag", "");
-                                        handleErrors(i,s);
-                                    }
-
-                                    @Override
-                                    public void onInitNeedPermission(String[] strings) {
-                                        loadingDialog.dismiss();
-                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
-                                    }
-
-                                    @Override
-                                    public void onInitProgress(String s) {
-
+                                    } else {
+                                        Dialog dialog = new Dialog(NumberLoans.this);
+                                        Button goReturn;
+                                        TextView title;
+                                        dialog.setContentView(R.layout.activity_dialog_no_network); // 替换为你的布局文件名
+                                        goReturn = dialog.findViewById(R.id.go_return);
+                                        title = dialog.findViewById(R.id.title);
+                                        title.setText(getString(R.string.dialog_device_activated));
+                                        // 设置窗口属性（圆角背景需要）
+                                        if (dialog.getWindow() != null) {
+                                            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                                            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                                            params.width = dpToPx(260);  // 固定宽度 300dp
+                                            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                                            params.gravity = Gravity.CENTER;
+                                            dialog.getWindow().setAttributes(params);
+                                        }
+                                        // 设置点击外部是否可取消
+                                        dialog.setCancelable(false); // 点击外部可以取消
+                                        dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+                                        // 显示弹窗
+                                        dialog.show();
+                                        goReturn.setOnClickListener(v -> {
+                                            dialog.dismiss();
+                                            Intent intent = new Intent(NumberLoans.this, TabBar.class);
+                                            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                                            startActivity(intent);
+                                            finish();
+                                        });
                                     }
                                 }
-                        );
+                            }
+
+                            @Override
+                            public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
+                                MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
+                            }
+                        });
+
                     }
 
                     @Override
                     public void onInitFail(int i, String s) {
-                        System.out.println("on---------initAndGetDeviceTag" + i);
-                        System.out.println("on---------initAndGetDeviceTag" + s);
-                        installLog(s,i,"initAndGetDeviceTag", "");
+                        installLog("", 0, "second-initAndGetDeviceTag-onInitFail", s);
                         loadingDialog.dismiss();
-                        handleErrors(i,s);
+                        handleErrors(i, s);
                     }
 
                     @Override
                     public void onInitNeedPermission(String[] strings) {
-                        System.out.println("on---------" + Arrays.toString(strings));
                         loadingDialog.dismiss();
                         ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
                     }
@@ -509,36 +451,51 @@ public class NumberLoans extends AppCompatActivity {
                     @Override
                     public void onInitProgress(String s) {
 
-                        if (dialogProgress != null && !dialogProgress.isShowing() && Integer.parseInt(s) == 0) {
-                            setLoading();
-                            dialogProgress.show();
-                            loadingDialog.dismiss();
-                        }
-
-                        progressBar.setProgress(Integer.parseInt(s));
-
-                        if(Integer.parseInt(s) == 100 && dialogProgress.isShowing()){
-                            dialogProgress.dismiss();
-                            goApply();
-                        }
-
                     }
+                });
+            }
+
+            @Override
+            public void onInitFail(int i, String s) {
+                installLog(s, i, "first-initAndGetDeviceTag-onInitFail", "");
+                loadingDialog.dismiss();
+                handleErrors(i, s);
+            }
+
+            @Override
+            public void onInitNeedPermission(String[] strings) {
+                loadingDialog.dismiss();
+                ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
+            }
+
+            @Override
+            public void onInitProgress(String s) {
+
+                int progress = Integer.parseInt(s);
+
+                if (dialogProgress != null && !dialogProgress.isShowing() && Integer.parseInt(s) == 0) {
+                    setLoading();
+                    dialogProgress.show();
                 }
-        );
+
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+
+                    progressBar.setProgress(progress);
+
+                    if (progress == 100 && dialogProgress.isShowing()) {
+                        dialogProgress.dismiss();
+                    }
+
+                }, 1000);
+
+            }
+        });
     }
 
-    void installLog(String s,Integer i,String name,String deviceSdk){
+    void installLog(String s, Integer i, String name, String deviceSdk) {
         DeviceAppUtils deviceUtils = new DeviceAppUtils(NumberLoans.this);
         String phoneModel = deviceUtils.getPhoneModel();
-        apiService.insertEvent(PAppEvent
-                .builder()
-                .email(myInfo.getEmail())
-                .deviceSdk(deviceSdk)
-                .content(s)
-                .device(phoneModel)
-                .eventCode(i)
-                .eventName(name)
-                .build()).enqueue(new Callback<ResultData<getDeviceInfoQo>>() {
+        apiService.insertEvent(PAppEvent.builder().email(myInfo.getEmail()).deviceSdk(deviceSdk).content(s).device(phoneModel).eventCode(i).eventName(name).build()).enqueue(new Callback<ResultData<getDeviceInfoQo>>() {
             @Override
             public void onResponse(Call<ResultData<getDeviceInfoQo>> call, Response<ResultData<getDeviceInfoQo>> response) {
                 System.out.println("response------" + response);
@@ -551,7 +508,7 @@ public class NumberLoans extends AppCompatActivity {
         });
     }
 
-    void initLoading(){
+    void initLoading() {
         dialogProgress = new Dialog(NumberLoans.this);
         dialogProgress.setContentView(R.layout.activity_dialog_loading);
         progressBar = dialogProgress.findViewById(R.id.progressBar);
@@ -569,23 +526,12 @@ public class NumberLoans extends AppCompatActivity {
         dialogProgress.setCanceledOnTouchOutside(false); // 点击外部可以取消
     }
 
-    void setLoading(){
-        TextView[] letters = {
-                dialogProgress.findViewById(R.id.t1),
-                dialogProgress.findViewById(R.id.t2),
-                dialogProgress.findViewById(R.id.t3),
-                dialogProgress.findViewById(R.id.t4),
-                dialogProgress.findViewById(R.id.t5),
-                dialogProgress.findViewById(R.id.t6),
-                dialogProgress.findViewById(R.id.t7)
-        };
+    void setLoading() {
+        TextView[] letters = {dialogProgress.findViewById(R.id.t1), dialogProgress.findViewById(R.id.t2), dialogProgress.findViewById(R.id.t3), dialogProgress.findViewById(R.id.t4), dialogProgress.findViewById(R.id.t5), dialogProgress.findViewById(R.id.t6), dialogProgress.findViewById(R.id.t7)};
         for (int i = 0; i < letters.length; i++) {
-            ObjectAnimator jump =
-                    ObjectAnimator.ofFloat(letters[i], "translationY", 0f, -40f, 0f);
-            ObjectAnimator scaleX =
-                    ObjectAnimator.ofFloat(letters[i], "scaleX", 1f, 1.2f, 1f);
-            ObjectAnimator scaleY =
-                    ObjectAnimator.ofFloat(letters[i], "scaleY", 1f, 1.2f, 1f);
+            ObjectAnimator jump = ObjectAnimator.ofFloat(letters[i], "translationY", 0f, -40f, 0f);
+            ObjectAnimator scaleX = ObjectAnimator.ofFloat(letters[i], "scaleX", 1f, 1.2f, 1f);
+            ObjectAnimator scaleY = ObjectAnimator.ofFloat(letters[i], "scaleY", 1f, 1.2f, 1f);
             AnimatorSet set = new AnimatorSet();
             set.playTogether(jump, scaleX, scaleY);
             set.setDuration(700);
@@ -595,11 +541,11 @@ public class NumberLoans extends AppCompatActivity {
         }
     }
 
-    void handleErrors(int code,String msg){
+    void handleErrors(int code, String msg) {
         Dialog dialog = new Dialog(this);
         Button goReturn;
         TextView title;
-        switch (code){
+        switch (code) {
             case -3:
                 dialog.setContentView(R.layout.activity_dialog_no_network);
                 goReturn = dialog.findViewById(R.id.go_return);
@@ -803,10 +749,10 @@ public class NumberLoans extends AppCompatActivity {
                 });
                 break;
             case -16:
-                MyToast.showCustom(this,getString(R.string.error_agreement_not_signed));
+                MyToast.showCustom(this, getString(R.string.error_agreement_not_signed));
                 break;
             case 1212:
-                MyToast.showCustom(this,getString(R.string.error_network_abnormal));
+                MyToast.showCustom(this, getString(R.string.error_network_abnormal));
                 break;
             case -1:
             case -2:
@@ -870,20 +816,15 @@ public class NumberLoans extends AppCompatActivity {
     }
 
     @Override
-    public void onRequestPermissionsResult(
-            int requestCode,
-            String[] permissions,
-            int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
 
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
         if (requestCode == REQUEST_PHONE) {
-            if (grantResults.length > 0
-                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                goApply();
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                loanApply();
             } else {
-                if (!ActivityCompat.shouldShowRequestPermissionRationale(
-                        this, Manifest.permission.READ_PHONE_STATE)) {
+                if (!ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_PHONE_STATE)) {
                     showPermissionDialog();
                 } else {
                     System.out.println("lock--------被拒绝");
@@ -939,6 +880,7 @@ public class NumberLoans extends AppCompatActivity {
                     myInfo = response.body().getData();
                 }
             }
+
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
 
@@ -966,6 +908,7 @@ public class NumberLoans extends AppCompatActivity {
             }
         });
     }
+
     @Override
     public void onBackPressed() {
         if (shouldInterceptBack) {
@@ -979,6 +922,7 @@ public class NumberLoans extends AppCompatActivity {
             super.onBackPressed();
         }
     }
+
     // dp 转 px 工具方法
     private int dpToPx(int dp) {
         return (int) (dp * getResources().getDisplayMetrics().density);
@@ -992,7 +936,7 @@ public class NumberLoans extends AppCompatActivity {
     }
 
     public static String generateOrderNo() {
-        return "" + System.currentTimeMillis() + (int)(Math.random() * 9000 + 1000);
+        return "" + System.currentTimeMillis() + (int) (Math.random() * 9000 + 1000);
     }
 
 }
