@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "377920630062",
+    "project_id": "loan-pakistan-app",
+    "storage_bucket": "loan-pakistan-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:377920630062:android:e44cb910111606bb6a1ebf",
+        "android_client_info": {
+          "package_name": "com.pakistan.loan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-rcrumvaaBQVUEMhAxC9di35EHKnAHlo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

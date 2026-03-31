@@ -1,5 +1,6 @@
 plugins {
     id 'com.android.application'
+    id 'com.google.gms.google-services'
 }
 
 android {
@@ -9,12 +10,27 @@ android {
 
     defaultConfig {
         applicationId "com.pakistan.loan"
-        minSdk 17
+        minSdk 23
         targetSdk 34
         versionCode 103
         versionName "1.0.3"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders = [
+                ENGAGELAB_PRIVATES_APPKEY : "your_app_key_here",
+                ENGAGELAB_PRIVATES_CHANNEL: "your_channel_here",
+                ENGAGELAB_PRIVATES_PROCESS: "your_process_here",
+                HONOR_APPID               : "your_honor_appid",
+                XIAOMI_APPID              : "your_xiaomi_appid",
+                XIAOMI_APPKEY             : "your_xiaomi_appkey",
+                MEIZU_APPID               : "your_meizu_appid",
+                MEIZU_APPKEY              : "your_meizu_appkey",
+                OPPO_APPID                : "your_oppo_appid",
+                OPPO_APPKEY               : "your_oppo_appkey",
+                OPPO_APPSECRET            : "your_oppo_appsecret",
+                VIVO_APPID                : "your_vivo_appid",
+                VIVO_APPKEY               : "your_vivo_appkey"
+        ]
     }
 
     flavorDimensions "channel"
@@ -170,7 +186,12 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:4.11.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'
 
+    implementation platform('com.google.firebase:firebase-bom:34.11.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-messaging'
 
+
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
 //    文字换行
 //    implementation 'com.google.android.flexbox:flexbox:3.0.0'
 }
