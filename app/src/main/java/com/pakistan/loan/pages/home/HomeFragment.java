@@ -96,6 +96,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+
         // 在视图布局完成后滚动到底部
         if (PrefsUtil.getsaveShow(requireContext()) != null) {
             binding.scrollView.post(() -> {
