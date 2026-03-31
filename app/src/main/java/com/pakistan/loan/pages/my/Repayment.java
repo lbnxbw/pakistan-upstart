@@ -95,6 +95,7 @@ public class Repayment extends AppCompatActivity {
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
+
         getUserInfo();
 
         binding.server.setOnClickListener(view -> {
@@ -109,6 +110,7 @@ public class Repayment extends AppCompatActivity {
             intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0");
             startActivity(intent);
         });
+
         dialog = new Dialog(this);
         dialog.setContentView(R.layout.activity_dialog_selection_method); // 替换为你的布局文件名
         goReturn = dialog.findViewById(R.id.go_return);

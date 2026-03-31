@@ -12,8 +12,8 @@ android {
         applicationId "com.pakistan.loan"
         minSdk 23
         targetSdk 34
-        versionCode 103
-        versionName "1.0.3"
+        versionCode 104
+        versionName "1.0.4"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
@@ -165,7 +165,7 @@ dependencies {
     // =====================
     // 第三方库
     // =====================
-    implementation 'com.skytech.devicelock:device-lock-wrapper:1.0.8'
+    implementation 'com.skytech.devicelock:device-lock-wrapper:1.0.9'
 
     // =====================
     // 测试
