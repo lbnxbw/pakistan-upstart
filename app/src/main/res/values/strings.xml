@@ -133,10 +133,12 @@
     <string name="unfollow_confirm_message">کیا آپ واقعی فالو کرنا چھوڑنا چاہتے ہیں؟</string>
     <string name="agree_and_continue">ٹھیک ہے</string>
 
+    <string name="verify_wallet_number">پرس کی توثیق کریں</string>
+    <string name="edit_number">نمبر درج کریں</string>
 
     <!--    问题解答-->
     <string name="faq_title">عمومی سوالات</string>
-
+    <string name="wallet_error">والیٹ نمبر غلط درج کیا گیا ہے</string>
     <!--    问题建议-->
     <string name="feedback_title">رائے اور تجاویز</string>
     <string name="feedback_hint">مسائل کو تیزی سے حل کرنے کے لیے، براہ کرم مسئلہ پیش آنے پر فوری رائے دیں۔</string>
@@ -218,7 +220,7 @@
     <string name="days">دن</string>
     <string name="total_repayment_label">کل ادائیگی</string>
     <string name="due_date_label">واجب الادا تاریخ</string>
-    <string name="receiving_account_label">وصول کنندہ اکاؤنٹ</string>
+    <string name="receiving_account_label">وصولی اکاؤنٹ</string>
     <string name="wallet_account_label">والیٹ اکاؤنٹ</string>
     <string name="reminder_title">یاد دہانی</string>
     <string name="loan_reminder_text">براہ کرم اپنی قرض کی مصنوعات کو غور سے پڑھیں۔ بروقت ادائیگی ضروری ذمہ داری اور فرض ہے، بصورت دیگر آپ کا کریڈٹ شدید متاثر ہوگا، آپ کا فون لاک ہو سکتا ہے، اور آپ کو اضافی جرمانہ سود ادا کرنا ہوگا۔</string>
@@ -440,4 +442,8 @@
     <string name="error_update_failed">اپ ڈیٹ ناکام ہوگیا</string>
     <string name="error_network_request">نیٹ ورک کی درخواست ناکام ہوگئی</string>
     <string name="error_account_format">%s اکاؤنٹ کا فارمیٹ غلط ہے: %s</string>
+
+    <string name="submit_1">معلومات اپ لوڈ کرنا جاری ہے</string>
+    <string name="submit_2">معلومات کامیابی سے اپ لوڈ کی گئی</string>
+    <string name="please_be_patient_and">براہ مہربانی صبر کریں. ..</string>
 </resources>

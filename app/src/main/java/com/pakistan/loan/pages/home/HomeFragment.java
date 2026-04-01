@@ -3,6 +3,7 @@ package com.pakistan.loan.pages.home;
 import static androidx.core.app.ActivityCompat.finishAffinity;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
@@ -62,7 +63,6 @@ import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.model.QuotaMoneyQo;
-
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
@@ -172,8 +172,6 @@ public class HomeFragment extends Fragment {
         binding.goLoanInfo.setOnClickListener(view -> {
             goLoanInfo();
         });
-        /* 检查更新 */
-        checkUpdates();
 
         // 修改这里：设置语言切换点击事件
         binding.zhBtn.setOnClickListener(view -> {
@@ -590,7 +588,7 @@ public class HomeFragment extends Fragment {
 //                    }
 //                });
 //    }
-    void checkUpdates() {
+    public void checkUpdates() {
         int code = Common.getVersionCode(requireContext());
         apiService.checkUpdates(code, AppConfig.APP_ID)
                 .enqueue(new Callback<ResultData<VersionData>>() {

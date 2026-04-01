@@ -19,6 +19,7 @@ import android.widget.TextView;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.facebook.FacebookSdk;
 import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.databinding.ActivityMainBinding;
 import com.pakistan.loan.pages.home.NumberLoans;
@@ -29,9 +30,6 @@ import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.BuildConfig;
-import com.engagelab.privates.core.api.Address;
-import com.engagelab.privates.core.api.MTCorePrivatesApi;
-import com.engagelab.privates.push.api.MTPushPrivatesApi;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -48,6 +46,14 @@ public class MainActivity extends AppCompatActivity {
         IntentFilter filter = new IntentFilter("com.pakistan.loan");
         registerReceiver(logoutReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
 
+        // 可选：开启 SDK 的详细日志，方便调试
+        FacebookSdk.setIsDebugEnabled(true);
+        // 初始化 SDK
+        FacebookSdk.sdkInitialize(getApplicationContext());
+
+//        MTCorePrivatesApi.configDebugMode(this, true);
+//        // 初始化推送
+//        MTPushPrivatesApi.init(this);
     }
 
     private final BroadcastReceiver logoutReceiver = new BroadcastReceiver() {

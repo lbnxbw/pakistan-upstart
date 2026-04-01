@@ -696,6 +696,8 @@
     <string name="faq_item_title_placeholder">سوال کا عنوان</string>
     <string name="faq_item_content_placeholder">جواب کا مواد</string>
 
+    <string name="verify_wallet_number">پرس کی توثیق کریں</string>
+    <string name="edit_number">نمبر درج کریں</string>
 
     <!--    注册页面js-->
     <string name="hint_enter_captcha">Please enter the captcha</string>
@@ -878,4 +880,9 @@
     <string name="error_network_request">نیٹ ورک کی درخواست ناکام ہوگئی</string>
     <string name="error_account_format">%s اکاؤنٹ کا فارمیٹ غلط ہے: %s</string>
     <string name="wallet_account">والیٹ اکاؤنٹ تبدیل کریں</string>
+    <string name="wallet_error">والیٹ نمبر غلط درج کیا گیا ہے</string>
+
+    <string name="submit_1">معلومات اپ لوڈ کرنا جاری ہے</string>
+    <string name="submit_2">معلومات کامیابی سے اپ لوڈ کی گئی</string>
+    <string name="please_be_patient_and">براہ مہربانی صبر کریں. ..</string>
 </resources>
