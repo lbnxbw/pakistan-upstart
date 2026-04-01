@@ -122,7 +122,8 @@ android {
 }
 
 dependencies {
-
+    // facebook
+    implementation 'com.facebook.android:facebook-android-sdk:latest.version'
     // =====================
     // 推广相关
     // =====================
