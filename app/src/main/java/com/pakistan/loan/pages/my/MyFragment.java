@@ -230,6 +230,7 @@ public class MyFragment extends Fragment {
 
         dialog.show();
     }
+
     private void sendEmailCode(String code) {
         apiService.verifyEmail(myInfo.getEmail(), code).enqueue(new Callback<ResultData<Object>>() {
             @Override
@@ -242,7 +243,6 @@ public class MyFragment extends Fragment {
                     dialog.dismiss();
                 } else {
                     MyToast.showCustom(getContext(), getString(R.string.verification_failed));
-                    dialog.dismiss();
                 }
             }
             @Override
@@ -252,6 +252,7 @@ public class MyFragment extends Fragment {
             }
         });
     }
+
     // dp 转 px 工具方法
     private int dpToPx(int dp) {
         return (int) (dp * getResources().getDisplayMetrics().density);
