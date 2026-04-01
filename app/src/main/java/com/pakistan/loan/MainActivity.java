@@ -48,9 +48,6 @@ public class MainActivity extends AppCompatActivity {
         IntentFilter filter = new IntentFilter("com.pakistan.loan");
         registerReceiver(logoutReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
 
-//        MTCorePrivatesApi.configDebugMode(this, true);
-//        // 初始化推送
-//        MTPushPrivatesApi.init(this);
     }
 
     private final BroadcastReceiver logoutReceiver = new BroadcastReceiver() {

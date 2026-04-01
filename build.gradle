@@ -8,12 +8,13 @@ buildscript {
         maven { url "https://jitpack.io" }
         maven { url 'https://developer.huawei.com/repo/' }
         maven { url "https://maven.google.com" }
+        maven { url 'https://mvn.engagelab.cc/repository/maven-public/' }
     }
 
     dependencies {
         classpath 'com.android.tools.build:gradle:9.1.0'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.google.gms:google-services:4.4.4'
+        classpath 'com.google.gms:google-services:4.4.2'
     }
 
 }
