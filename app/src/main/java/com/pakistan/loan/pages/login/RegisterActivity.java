@@ -30,6 +30,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.facebook.appevents.AppEventsConstants;
+import com.facebook.appevents.AppEventsLogger;
 import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ApiService;
@@ -359,6 +361,13 @@ public class RegisterActivity extends AppCompatActivity {
         String phoneModel = deviceUtils.getPhoneModel();
         Integer appId = AppConfig.APP_ID;
         String channel = BuildConfig.CHANNEL;
+
+        if("fb".equals(channel)){
+            AppEventsLogger logger = AppEventsLogger.newLogger(this);
+            Bundle parameters = new Bundle();
+            parameters.putString(AppEventsConstants.EVENT_PARAM_CURRENCY, "USD");
+            logger.logEvent(AppEventsConstants.EVENT_NAME_SUBSCRIBE, parameters);
+        }
 
         RegisterQo registerData = RegisterQo.builder()
                 .email(email)

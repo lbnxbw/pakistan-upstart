@@ -13,7 +13,6 @@
         android:layout_gravity="center"
         android:orientation="vertical"
         android:gravity="center"
-        android:background="@drawable/bg_loading"
         android:padding="24dp"
         android:elevation="10dp">
         <com.wang.avi.AVLoadingIndicatorView
@@ -21,6 +20,7 @@
             android:layout_gravity="center"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            app:indicatorColor="#66ffffff" />
+            app:indicatorName="CubeTransitionIndicator"
+            app:indicatorColor="#FF016839" />
     </LinearLayout>
 </FrameLayout>

@@ -22,6 +22,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -92,6 +93,7 @@ public class NumberLoans extends AppCompatActivity {
     boolean testStatus = false;
     private String easyText;
     private String jazzText;
+    Dialog loanDialogStatus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -105,7 +107,7 @@ public class NumberLoans extends AppCompatActivity {
             Intent intent = new Intent(this, TabBar.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
-            finish();
+//            finish();
         });
 
         Common.transparentStatusBar(this);
@@ -115,18 +117,18 @@ public class NumberLoans extends AppCompatActivity {
         binding.topContent.setPadding(binding.topContent.getPaddingLeft(), statusBarHeight, binding.topContent.getPaddingRight(), binding.topContent.getPaddingBottom());
 
         binding.PaymentInformation.setOnClickListener(view -> {
-
-            loadingDialog.show();
-
             if (ClickUtils.isFastClick(1000)) {
                 return;
             }
 
+            binding.contentScroll.scrollTo(0,99999);
+
             if (!binding.ivAgreement.isSelected()) {
-                loadingDialog.dismiss();
                 showUnfollowDialog();
+                return;
             }
 
+            verifyPaymentChannel();
         });
 
         binding.ivAgreement.setOnClickListener(v -> {
@@ -135,6 +137,7 @@ public class NumberLoans extends AppCompatActivity {
         });
 
         loadingDialog = new DialogOrbitLoading(this);
+        loanDialogStatus = new Dialog(this);
 
         binding.rbJazz.setOnClickListener(view -> {
             binding.userAccount.setText(jazzText);
@@ -247,6 +250,52 @@ public class NumberLoans extends AppCompatActivity {
         }
     }
 
+    // 验证收款渠道
+    private void verifyPaymentChannel() {
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.activity_dialog_verify);
+        TextView wallet = dialog.findViewById(R.id.wallet);
+
+        int selectedId = binding.radioGroup.getCheckedRadioButtonId();
+
+        text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
+
+        wallet.setText(text);
+
+        // 设置窗口属性
+        if (dialog.getWindow() != null) {
+            // 关键：设置背景透明
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            // 设置宽度
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
+        // 设置按钮点击事件
+        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+        Button btnConfirm = dialog.findViewById(R.id.btn_confirm);
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        btnConfirm.setOnClickListener(v -> {
+            EditText walletInput = dialog.findViewById(R.id.wallet_input);
+            String newNumber = walletInput.getText().toString().trim();
+            String walletNumber = binding.userAccount.getText().toString().trim();
+
+            if(newNumber.equals(walletNumber)){
+                dialog.dismiss();
+                loanApply();
+            } else {
+                MyToast.showCustom(this, getString(R.string.wallet_error));
+            }
+        });
+
+        dialog.show();
+    }
+
     //弹窗
     private void showUnfollowDialog() {
         Dialog dialog = new Dialog(this);
@@ -275,8 +324,7 @@ public class NumberLoans extends AppCompatActivity {
         btnConfirm.setOnClickListener(v -> {
             binding.ivAgreement.setSelected(!binding.ivAgreement.isSelected());
             dialog.dismiss();
-            loadingDialog.show();
-            loanApply();
+            verifyPaymentChannel();
         });
 
         dialog.show();
@@ -315,6 +363,8 @@ public class NumberLoans extends AppCompatActivity {
      */
     public void loanApply() {
 
+        loadingDialog.show();
+
         //获取选择的钱包
         int selectedId = binding.radioGroup.getCheckedRadioButtonId();
 
@@ -330,7 +380,9 @@ public class NumberLoans extends AppCompatActivity {
         SkyTechDeviceLockManager.initAndGetDeviceTag(this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
             @Override
             public void onInitSuccess(String s) {
+
                 installLog("", 0, "first-initAndGetDeviceTag-onInitSuccess", s);
+
                 SkyTechDeviceLockManager.initAndGetDeviceTag(NumberLoans.this, AppConfig.LOCK_APP_ID, AppConfig.LOCK_APP_SECRET, new SkyTechDeviceLockManager.InitDeviceCallback() {
                     @Override
                     public void onInitSuccess(String device) {
@@ -355,6 +407,18 @@ public class NumberLoans extends AppCompatActivity {
 
                                         installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", device);
 
+                                        setLoanDialog(getString(R.string.submit_2));
+
+                                        if(true){
+                                            try {
+                                                Thread.sleep(10000);
+                                                loanDialogStatus.dismiss();
+                                            } catch (InterruptedException e) {
+                                                throw new RuntimeException(e);
+                                            }
+                                            return;
+                                        }
+
                                         SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
                                             @Override
                                             public void onEnableSuccess(String s) {
@@ -363,16 +427,20 @@ public class NumberLoans extends AppCompatActivity {
 
                                                 PlaceAnOrderQo data = PlaceAnOrderQo.builder().productId(ProductListData.get(progressId).getId()).channelId(id).channelText(text).deviceNo(orderNo).device(device).build();
 
+                                                installLog(new Gson().toJson(data), 0, "second-enableSecurityAndSyncData-PlaceAnOrderQo", device);
+
                                                 apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
                                                     @Override
                                                     public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                                                        loadingDialog.dismiss();
+                                                        loanDialogStatus.dismiss();
                                                         LoanProgressDialog();
+                                                        installLog(new Gson().toJson(response), 0, "second-enableSecurityAndSyncData-onResponse", device);
                                                     }
 
                                                     @Override
                                                     public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-
+                                                        loanDialogStatus.dismiss();
+                                                        installLog(t.toString(), 0, "second-enableSecurityAndSyncData-onFailure", device);
                                                     }
                                                 });
                                             }
@@ -380,13 +448,13 @@ public class NumberLoans extends AppCompatActivity {
                                             @Override
                                             public void onEnableFail(int i, String s) {
                                                 installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", device);
-                                                loadingDialog.dismiss();
+                                                loanDialogStatus.dismiss();
                                                 handleErrors(i, s);
                                             }
 
                                             @Override
                                             public void onEnableNeedPermission(String[] strings) {
-                                                loadingDialog.dismiss();
+                                                loanDialogStatus.dismiss();
                                                 ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
                                             }
 
@@ -396,6 +464,7 @@ public class NumberLoans extends AppCompatActivity {
                                             }
                                         });
                                     } else {
+                                        loanDialogStatus.dismiss();
                                         Dialog dialog = new Dialog(NumberLoans.this);
                                         Button goReturn;
                                         TextView title;
@@ -431,6 +500,7 @@ public class NumberLoans extends AppCompatActivity {
                             @Override
                             public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
                                 MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
+                                loanDialogStatus.dismiss();
                             }
                         });
 
@@ -458,7 +528,7 @@ public class NumberLoans extends AppCompatActivity {
 
             @Override
             public void onInitFail(int i, String s) {
-                System.out.println("on----------------onInitFail");
+                System.out.println("新逻辑-------------" + s);
                 installLog(s, i, "first-initAndGetDeviceTag-onInitFail", "");
                 loadingDialog.dismiss();
                 handleErrors(i, s);
@@ -466,15 +536,12 @@ public class NumberLoans extends AppCompatActivity {
 
             @Override
             public void onInitNeedPermission(String[] strings) {
-                System.out.println("on----------------onInitNeedPermission");
                 loadingDialog.dismiss();
                 ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
             }
 
             @Override
             public void onInitProgress(String s) {
-
-                System.out.println("on----------------onInitProgress");
 
                 int progress = Integer.parseInt(s);
 
@@ -483,18 +550,41 @@ public class NumberLoans extends AppCompatActivity {
                     dialogProgress.show();
                 }
 
-                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                progressBar.setProgress(progress);
 
-                    progressBar.setProgress(progress);
-
-                    if (progress == 100 && dialogProgress.isShowing()) {
-                        dialogProgress.dismiss();
-                    }
-
-                }, 1000);
+                if (progress == 100 && dialogProgress.isShowing()) {
+                    dialogProgress.dismiss();
+                    setLoanDialog(getString(R.string.submit_1));
+                }
 
             }
         });
+    }
+
+    private void setLoanDialog(String title) {
+        loanDialogStatus.dismiss();
+        loadingDialog.dismiss();
+        loanDialogStatus.setContentView(R.layout.activity_dialog_auditng);
+        ImageView ivGif = loanDialogStatus.findViewById(R.id.iv_gif);
+        TextView titleInfo = loanDialogStatus.findViewById(R.id.title);
+        titleInfo.setText(title);
+        Glide.with(this)
+                .load(R.drawable.aduit_gif)
+                .into(ivGif);
+        // 设置窗口属性（圆角背景需要）
+        if (loanDialogStatus.getWindow() != null) {
+            loanDialogStatus.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = loanDialogStatus.getWindow().getAttributes();
+            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            loanDialogStatus.getWindow().setAttributes(params);
+        }
+        // 设置点击外部是否可取消
+        loanDialogStatus.setCancelable(false); // 点击外部可以取消
+        loanDialogStatus.setCanceledOnTouchOutside(false); // 点击外部可以取消
+        // 显示弹窗
+        loanDialogStatus.show();
     }
 
     void installLog(String s, Integer i, String name, String deviceSdk) {
@@ -827,7 +917,7 @@ public class NumberLoans extends AppCompatActivity {
 
         if (requestCode == REQUEST_PHONE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                loanApply();
+                verifyPaymentChannel();
             } else {
                 if (!ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_PHONE_STATE)) {
                     showPermissionDialog();

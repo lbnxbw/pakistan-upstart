@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 104,
-      "versionName": "1.0.4",
+      "versionCode": 111,
+      "versionName": "1.1.1",
       "outputFile": "app-fbxjdone-release.apk"
     }
   ],
@@ -33,5 +33,5 @@
       ]
     }
   ],
-  "minSdkVersionForDexing": 17
+  "minSdkVersionForDexing": 23
 }

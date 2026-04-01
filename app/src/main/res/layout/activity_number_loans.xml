@@ -490,7 +490,7 @@
                             android:text="@string/tax_label"
                             android:textColor="#ff016839"
                             android:gravity="left"
-                            android:textSize="15sp"
+                            android:textSize="12sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -502,7 +502,7 @@
                             android:layout_centerVertical="true"
                             android:text=""
                             android:textColor="#ff016839"
-                            android:textSize="15sp"
+                            android:textSize="12sp"
                             android:textStyle="bold" />
                     </RelativeLayout>
 
@@ -641,7 +641,7 @@
                                     android:checked="true"
                                     android:text="@string/jazzcash"
                                     android:textColor="#1C6B5A"
-                                    android:textSize="17sp" />
+                                    android:textSize="12sp" />
 
                                 <RadioButton
                                     android:id="@+id/rb_easy"
@@ -650,7 +650,7 @@
                                     android:buttonTint="#1C6B5A"
                                     android:text="@string/easypaisa"
                                     android:textColor="#1C6B5A"
-                                    android:textSize="17sp" />
+                                    android:textSize="12sp" />
                             </RadioGroup>
                         </LinearLayout>
                     </LinearLayout>

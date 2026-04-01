@@ -367,7 +367,8 @@
 <!--    退出-->
 <string name="press_again_to_exit">ایپ سے باہر نکلنے کے لیے دوبارہ دبائیں!</string>
 
-
+<string name="verify_wallet_number">پرس کی توثیق کریں</string>
+<string name="edit_number">نمبر درج کریں</string>
 
 <!--    修改密码-->
 <string name="error_password_no_change">نیا پاس ورڈ تبدیل نہیں ہوا</string>
@@ -395,7 +396,7 @@
 <string name="verification_failed">تصدیق ناکام ہوگئی</string>
 <string name="network_timeout_retry">نیٹ ورک ٹائم آؤٹ، براہ کرم بعد میں دوبارہ کوشش کریں</string>
 
-
+<string name="wallet_error">والیٹ نمبر غلط درج کیا گیا ہے</string>
 
 <string name="permission_storage_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
 <string name="upload_failed">اپ لوڈ ناکام ہوگیا</string>
@@ -438,4 +439,8 @@
     <string name="error_network_request">نیٹ ورک کی درخواست ناکام ہوگئی</string>
     <string name="error_account_format">%s اکاؤنٹ کا فارمیٹ غلط ہے: %s</string>
     <string name="wallet_account">والیٹ اکاؤنٹ تبدیل کریں</string>
+
+    <string name="submit_1">معلومات اپ لوڈ کرنا جاری ہے</string>
+    <string name="submit_2">معلومات کامیابی سے اپ لوڈ کی گئی</string>
+    <string name="please_be_patient_and">براہ مہربانی صبر کریں. ..</string>
 </resources>

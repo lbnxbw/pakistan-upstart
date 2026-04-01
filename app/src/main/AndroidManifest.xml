@@ -121,18 +121,5 @@
 <!--            </intent-filter>-->
 <!--        </service>-->
 
-        <service
-            android:name=".utils.UserService"
-            android:exported="false" />
-
-
-        <receiver
-            android:name=".utils.UserReceiver"
-            android:exported="true" >
-            <intent-filter>
-                <action android:name="com.engagelab.privates.push.RECEIVE" />
-            </intent-filter>
-        </receiver>
-
     </application>
 </manifest>
