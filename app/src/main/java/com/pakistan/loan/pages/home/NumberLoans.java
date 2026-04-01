@@ -409,16 +409,6 @@ public class NumberLoans extends AppCompatActivity {
 
                                         setLoanDialog(getString(R.string.submit_2));
 
-                                        if(true){
-                                            try {
-                                                Thread.sleep(10000);
-                                                loanDialogStatus.dismiss();
-                                            } catch (InterruptedException e) {
-                                                throw new RuntimeException(e);
-                                            }
-                                            return;
-                                        }
-
                                         SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
                                             @Override
                                             public void onEnableSuccess(String s) {
