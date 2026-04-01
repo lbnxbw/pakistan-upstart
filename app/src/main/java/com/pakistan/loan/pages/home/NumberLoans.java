@@ -320,6 +320,7 @@ public class NumberLoans extends AppCompatActivity {
 
         // 钱包类型
         text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
+
         // 钱包ID
         id = selectedId == R.id.rb_easy ? payChannelList.get(0).getId() : payChannelList.get(1).getId();
 
@@ -457,6 +458,7 @@ public class NumberLoans extends AppCompatActivity {
 
             @Override
             public void onInitFail(int i, String s) {
+                System.out.println("on----------------onInitFail");
                 installLog(s, i, "first-initAndGetDeviceTag-onInitFail", "");
                 loadingDialog.dismiss();
                 handleErrors(i, s);
@@ -464,12 +466,15 @@ public class NumberLoans extends AppCompatActivity {
 
             @Override
             public void onInitNeedPermission(String[] strings) {
+                System.out.println("on----------------onInitNeedPermission");
                 loadingDialog.dismiss();
                 ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
             }
 
             @Override
             public void onInitProgress(String s) {
+
+                System.out.println("on----------------onInitProgress");
 
                 int progress = Integer.parseInt(s);
 
