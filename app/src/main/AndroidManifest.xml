@@ -32,7 +32,7 @@
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules"
+        tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules,android:supportsRtl"
         android:icon="@mipmap/ic_logo"
         android:roundIcon="@mipmap/ic_logo_roun"
         android:label="@string/app_name"
@@ -41,6 +41,16 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
 
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="1908377919882958"/>
+
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="EAANLVVwjagABRECl1vMWezCkyNtlgcZChdlpvPrw1cNBCXMMJJD630BLg9jIIhmezhuiqOAG3bb4pkat8QLhZBzdrKALwiCE5TG0rxX7Qdn7IywicOjGD3kqsKPapLl4XMDOUTZCCToCV12Cs1Ob1o9aLPkz51uhmGRTu8xgLlqOegg7Mpb0BUfTwNKuyQI1QZDZD"/>
+
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/bg_loading" />
         <!-- ====================== AppsFlyer ====================== -->
         <meta-data
             android:name="com.appsflyer.AF_DEV_KEY"
@@ -102,13 +112,27 @@
         <activity android:name=".pages.home.NumberLoans" android:exported="false" tools:ignore="MissingClass"/>
         <activity android:name=".pages.home.PaymentInformation" android:exported="false" tools:ignore="MissingClass"/>
 
+<!--        <service-->
+<!--            android:name="com.google.firebase.messaging.FirebaseMessagingService"-->
+<!--            android:exported="true"-->
+<!--            tools:replace="android:exported">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="com.google.firebase.MESSAGING_EVENT"/>-->
+<!--            </intent-filter>-->
+<!--        </service>-->
+
         <service
-            android:name="com.google.firebase.messaging.FirebaseMessagingService"
-            android:exported="true"
-            tools:replace="android:exported">
+            android:name=".utils.UserService"
+            android:exported="false" />
+
+
+        <receiver
+            android:name=".utils.UserReceiver"
+            android:exported="true" >
             <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+                <action android:name="com.engagelab.privates.push.RECEIVE" />
             </intent-filter>
-        </service>
+        </receiver>
+
     </application>
 </manifest>
