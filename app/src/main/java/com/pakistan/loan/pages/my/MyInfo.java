@@ -814,6 +814,17 @@ public class MyInfo extends AppCompatActivity {
         String finalBackImageUrl = backImageUrl != null ? backImageUrl : originalBackImageUrl;
         String finalHandheldImageUrl = handheldImageUrl != null ? handheldImageUrl : originalHandheldImageUrl;
 
+        if (memberName.isEmpty()) {
+            MyToast.showCustom(this, getString(R.string.error_name_required));
+            return;
+        }
+        if (memberCnic.isEmpty()) {
+            MyToast.showCustom(this, getString(R.string.error_cnic_required));
+            return;
+        }        if (memberCnic.length() != 13) {
+            MyToast.showCustom(this, getString(R.string.error_cnic_invalid));
+            return;
+        }
         // 判断数据是否有变化
 //        if (!hasDataChanged()) {
 //            MyToast.showCustom(this, "数据未发生变化");
