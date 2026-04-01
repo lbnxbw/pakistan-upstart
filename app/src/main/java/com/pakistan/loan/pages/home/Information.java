@@ -151,7 +151,8 @@ public class Information extends AppCompatActivity {
         if (cnicInput.isEmpty()) {
             MyToast.showCustom(this, getString(R.string.error_cnic_required));
             return;
-        }        if (cnicInput.length() != 13) {
+        }
+        if (cnicInput.length() != 13) {
             MyToast.showCustom(this, getString(R.string.error_cnic_invalid));
             return;
         }
