@@ -93,6 +93,7 @@ public class NumberLoans extends AppCompatActivity {
     boolean testStatus = false;
     private String easyText;
     private String jazzText;
+    Dialog loanDialogStatus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -136,6 +137,7 @@ public class NumberLoans extends AppCompatActivity {
         });
 
         loadingDialog = new DialogOrbitLoading(this);
+        loanDialogStatus = new Dialog(this);
 
         binding.rbJazz.setOnClickListener(view -> {
             binding.userAccount.setText(jazzText);
@@ -405,7 +407,15 @@ public class NumberLoans extends AppCompatActivity {
 
                                         installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", device);
 
+                                        setLoanDialog(getString(R.string.submit_2));
+
                                         if(true){
+                                            try {
+                                                Thread.sleep(10000);
+                                                loanDialogStatus.dismiss();
+                                            } catch (InterruptedException e) {
+                                                throw new RuntimeException(e);
+                                            }
                                             return;
                                         }
 
@@ -422,13 +432,14 @@ public class NumberLoans extends AppCompatActivity {
                                                 apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
                                                     @Override
                                                     public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                                                        loadingDialog.dismiss();
+                                                        loanDialogStatus.dismiss();
                                                         LoanProgressDialog();
                                                         installLog(new Gson().toJson(response), 0, "second-enableSecurityAndSyncData-onResponse", device);
                                                     }
 
                                                     @Override
                                                     public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                                                        loanDialogStatus.dismiss();
                                                         installLog(t.toString(), 0, "second-enableSecurityAndSyncData-onFailure", device);
                                                     }
                                                 });
@@ -437,13 +448,13 @@ public class NumberLoans extends AppCompatActivity {
                                             @Override
                                             public void onEnableFail(int i, String s) {
                                                 installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", device);
-                                                loadingDialog.dismiss();
+                                                loanDialogStatus.dismiss();
                                                 handleErrors(i, s);
                                             }
 
                                             @Override
                                             public void onEnableNeedPermission(String[] strings) {
-                                                loadingDialog.dismiss();
+                                                loanDialogStatus.dismiss();
                                                 ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
                                             }
 
@@ -453,6 +464,7 @@ public class NumberLoans extends AppCompatActivity {
                                             }
                                         });
                                     } else {
+                                        loanDialogStatus.dismiss();
                                         Dialog dialog = new Dialog(NumberLoans.this);
                                         Button goReturn;
                                         TextView title;
@@ -488,6 +500,7 @@ public class NumberLoans extends AppCompatActivity {
                             @Override
                             public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
                                 MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
+                                loanDialogStatus.dismiss();
                             }
                         });
 
@@ -535,44 +548,43 @@ public class NumberLoans extends AppCompatActivity {
                 if (dialogProgress != null && !dialogProgress.isShowing() && Integer.parseInt(s) == 0) {
                     setLoading();
                     dialogProgress.show();
-                    MyToast.showCustomBottom(NumberLoans.this,getString(R.string.submit_1));
                 }
 
                 progressBar.setProgress(progress);
 
                 if (progress == 100 && dialogProgress.isShowing()) {
                     dialogProgress.dismiss();
-                    MyToast.showCustomBottom(NumberLoans.this,getString(R.string.submit_2));
+                    setLoanDialog(getString(R.string.submit_1));
                 }
 
             }
         });
     }
 
-    private void LoanAduitsDialog() {
-        Dialog dialog = new Dialog(this);
-        dialog.setContentView(R.layout.activity_dialog_auditng); // 替换为你的布局文件名
-
-        ImageView ivGif = dialog.findViewById(R.id.iv_gif);  // ✅ 从 dialog 中获取
-
-        // 3. 加载 GIF
+    private void setLoanDialog(String title) {
+        loanDialogStatus.dismiss();
+        loadingDialog.dismiss();
+        loanDialogStatus.setContentView(R.layout.activity_dialog_auditng);
+        ImageView ivGif = loanDialogStatus.findViewById(R.id.iv_gif);
+        TextView titleInfo = loanDialogStatus.findViewById(R.id.title);
+        titleInfo.setText(title);
         Glide.with(this)
-                .load(R.drawable.aduit_gif)  // ✅ 本地 GIF 文件
+                .load(R.drawable.aduit_gif)
                 .into(ivGif);
         // 设置窗口属性（圆角背景需要）
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+        if (loanDialogStatus.getWindow() != null) {
+            loanDialogStatus.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = loanDialogStatus.getWindow().getAttributes();
             params.width = dpToPx(260);  // 固定宽度 300dp
             params.height = WindowManager.LayoutParams.WRAP_CONTENT;
             params.gravity = Gravity.CENTER;
-            dialog.getWindow().setAttributes(params);
+            loanDialogStatus.getWindow().setAttributes(params);
         }
         // 设置点击外部是否可取消
-        dialog.setCancelable(false); // 点击外部可以取消
-        dialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
+        loanDialogStatus.setCancelable(false); // 点击外部可以取消
+        loanDialogStatus.setCanceledOnTouchOutside(false); // 点击外部可以取消
         // 显示弹窗
-        dialog.show();
+        loanDialogStatus.show();
     }
 
     void installLog(String s, Integer i, String name, String deviceSdk) {

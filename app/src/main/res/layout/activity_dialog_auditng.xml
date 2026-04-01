@@ -14,9 +14,10 @@
         android:layout_height="160dp"
         android:layout_gravity="center" />
     <TextView
+        android:id="@+id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="真正审核中"
+        android:text=""
         android:layout_marginBottom="15dp"
         android:textColor="#ff016839"
         android:textSize="20sp"
@@ -25,7 +26,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="请耐心等待..."
+        android:text="@string/please_be_patient_and"
         android:textColor="#ff016839"
         android:textSize="15sp"
         android:textStyle="bold" />

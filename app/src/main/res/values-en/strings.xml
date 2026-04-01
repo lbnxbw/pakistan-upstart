@@ -450,4 +450,5 @@
 
     <string name="submit_1">Information upload in progress</string>
     <string name="submit_2">Information uploaded successfully</string>
+    <string name="please_be_patient_and">Please be patient and wait...</string>
 </resources>
