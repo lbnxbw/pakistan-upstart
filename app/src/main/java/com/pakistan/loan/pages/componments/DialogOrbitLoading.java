@@ -20,8 +20,8 @@ public class DialogOrbitLoading extends Dialog {
     public DialogOrbitLoading(Context context) {
         super(context, android.R.style.Theme_Translucent_NoTitleBar);
         setContentView(R.layout.dialog_loading_orbit);
-        setCancelable(false);                // 不允许点击返回
-        setCanceledOnTouchOutside(false);    // 不允许点击外部关闭
+        setCancelable(false);
+        setCanceledOnTouchOutside(false);
     }
 
 }

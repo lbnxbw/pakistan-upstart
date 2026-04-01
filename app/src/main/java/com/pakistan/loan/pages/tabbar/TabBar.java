@@ -2,11 +2,20 @@ package com.pakistan.loan.pages.tabbar;
 
 import static androidx.core.content.ContentProviderCompat.requireContext;
 
+import static com.pakistan.loan.api.RetrofitClient.apiService;
+
 import android.annotation.SuppressLint;
+import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -18,12 +27,20 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.pakistan.loan.R;
+import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.config.AppConfig;
+import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.pages.home.HomeFragment;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.order.OrderFragment;
+import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class TabBar extends AppCompatActivity {
 
@@ -33,6 +50,12 @@ public class TabBar extends AppCompatActivity {
     private TextView textHome, textOrder, textMy;
     private Fragment activeFragment;
     private Fragment homeFragment, orderFragment, myFragment;
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        checkUpdates();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,6 +125,8 @@ public class TabBar extends AppCompatActivity {
 
         resetAllTabs();
 
+        checkUpdates();
+
         float x = 2.5f;
         float y = 2.5f;
         float top = -40f;
@@ -131,6 +156,99 @@ public class TabBar extends AppCompatActivity {
                 ((MyFragment) myFragment).onload();
             }
         }
+    }
+
+    public void checkUpdates() {
+        int code = Common.getVersionCode(this);
+        apiService.checkUpdates(code, AppConfig.APP_ID)
+                .enqueue(new Callback<ResultData<VersionData>>() {
+                    @Override
+                    public void onResponse(Call<ResultData<VersionData>> call,
+                                           Response<ResultData<VersionData>> response) {
+                        if (Common.isValidReq(response)) {
+                            VersionData versionData = response.body().getData();
+                            if (versionData == null || !versionData.getNeedUpdate()) {
+                                return;
+                            }
+
+                            boolean forceUpdate = versionData.getForceUpdate();
+                            String url = versionData.getDownloadUrl();
+                            String note = versionData.getReleaseNote();
+
+                            // 创建自定义 Dialog
+                            Dialog dialog = new Dialog(TabBar.this);
+                            dialog.setContentView(R.layout.activity_updated_version);
+
+                            // 获取控件
+                            TextView textView = dialog.findViewById(R.id.text);
+                            Button btnUpdate = dialog.findViewById(R.id.go_return);
+
+                            // 设置更新内容
+                            if (note == null || note.isEmpty()) {
+                                note = getString(R.string.update_default_message);
+                            }
+                            note = note.replace("\\n", "\n");
+                            textView.setText(note);
+
+                            // 设置 Dialog 标题（可选，如果布局中有标题控件）
+                            TextView titleView = dialog.findViewById(R.id.title);
+                            if (titleView != null) {
+                                titleView.setText(versionData.getLatestVersionName());
+                            }
+
+                            // 设置窗口属性
+                            if (dialog.getWindow() != null) {
+                                dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                                WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+                                params.width = Common.dp2px(TabBar.this,300);
+                                params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                                params.gravity = Gravity.CENTER;
+                                dialog.getWindow().setAttributes(params);
+                            }
+
+                            // 设置更新按钮点击事件
+                            btnUpdate.setOnClickListener(v -> {
+                                try {
+                                    Intent intent = new Intent(Intent.ACTION_VIEW);
+                                    intent.setData(Uri.parse(url));
+                                    startActivity(intent);
+                                    dialog.dismiss();
+                                } catch (Exception e) {
+                                    MyToast.showCustom(TabBar.this, getString(R.string.cannot_open_link));
+                                }
+                            });
+
+                            // 设置取消按钮（如果布局中有）
+                            // Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+                            // if (btnCancel != null) {
+                            //     btnCancel.setOnClickListener(v -> {
+                            //         if (!forceUpdate) {
+                            //             dialog.dismiss();
+                            //         }
+                            //     });
+                            // }
+
+                            // 设置对话框属性
+                            dialog.setCancelable(!forceUpdate);
+
+                            // 设置返回键监听
+                            dialog.setOnKeyListener((d, keyCode, event) -> {
+                                if (forceUpdate && keyCode == KeyEvent.KEYCODE_BACK) {
+                                    return true;
+                                }
+                                return false;
+                            });
+
+                            // 显示对话框
+                            dialog.show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<ResultData<VersionData>> call, Throwable t) {
+                        // 失败处理
+                    }
+                });
     }
 
     @Override

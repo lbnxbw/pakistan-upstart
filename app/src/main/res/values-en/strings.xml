@@ -132,11 +132,14 @@
     <string name="unfollow_confirm_message">Are you sure you want to unfollow?</string>
     <string name="agree_and_continue">confirm</string>
 
+    <string name="verify_wallet_number">Verify Wallet</string>
+    <string name="edit_number">Enter wallet</string>
 
     <!--    问题解答-->
 
     <string name="faq_title">FAQ</string>
 
+    <string name="wallet_error">Wallet number input error</string>
 
     <!--    问题建议-->
     <string name="feedback_title">Feedback and Suggestions</string>
@@ -444,4 +447,7 @@
     <string name="error_update_failed">Update failed</string>
     <string name="error_network_request">Network request failed</string>
     <string name="error_account_format">%s account format error: %s</string>
+
+    <string name="submit_1">Information upload in progress</string>
+    <string name="submit_2">Information uploaded successfully</string>
 </resources>
