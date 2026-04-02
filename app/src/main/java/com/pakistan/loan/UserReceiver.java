@@ -12,12 +12,12 @@ public class UserReceiver extends MTCommonReceiver {
 
     @Override
     public void onNotificationStatus(Context context, boolean enable) {
-        Toast.makeText(context, "通知开关状态:" + enable, Toast.LENGTH_SHORT).show();
+//        Toast.makeText(context, "通知开关状态:" + enable, Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void onConnectStatus(Context context, boolean enable) {
-        Toast.makeText(context, "长连接状态:" + enable, Toast.LENGTH_SHORT).show();
+//        Toast.makeText(context, "长连接状态:" + enable, Toast.LENGTH_SHORT).show();
     }
 
     @Override
