@@ -82,7 +82,6 @@ public interface ApiService {
     @GET("user/sendEmail")
     Call<ResultData<Object>> sendEmail(@Query("uuid") String uuid, @Query("captcha") String captcha, @Query("email") String email);
 
-
     @GET("info/verifyEmail")
     Call<ResultData<Object>> verifyEmail(@Query("email") String email,@Query("code") String code);
 
