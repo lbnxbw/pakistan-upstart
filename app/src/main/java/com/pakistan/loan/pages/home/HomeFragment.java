@@ -193,19 +193,18 @@ public class HomeFragment extends Fragment {
         return binding.getRoot();
     }
 
-    /***
+    /**
      * 同步id
      */
     private void updateRegistrationId() {
         String registrationId = MTCorePrivatesApi.getRegistrationId(getContext());
         if (registrationId != null && !registrationId.isEmpty()) {
-            apiService.updateRegistrationId(registrationId).enqueue(new Callback<ResultData<Object>>() {
+            LoginQo loginQo = new LoginQo();
+            loginQo.setRegistrationId(registrationId);
+            apiService.updateRegistrationId(loginQo).enqueue(new Callback<ResultData<Object>>() {
                 @Override
                 public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                    System.out.println("responseaaaaa" + response);
-                    if(Common.isValidReq(response)){
 
-                    }
                 }
                 @Override
                 public void onFailure(Call<ResultData<Object>> call, Throwable t) {
