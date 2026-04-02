@@ -264,7 +264,7 @@ public class HomeFragment extends Fragment {
 
         // 设置背景变暗
         setBackgroundAlpha(0.5f);
-
+ 
         // 设置点击外部关闭
         languagePopup.setOutsideTouchable(true);
         languagePopup.setFocusable(true);
