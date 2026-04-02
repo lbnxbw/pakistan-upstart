@@ -5,6 +5,7 @@ import static androidx.core.content.ContentProviderCompat.requireContext;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
@@ -159,6 +160,7 @@ public class TabBar extends AppCompatActivity {
     }
 
     public void checkUpdates() {
+        Activity activity = (Activity) this;
         int code = Common.getVersionCode(this);
         apiService.checkUpdates(code, AppConfig.APP_ID)
                 .enqueue(new Callback<ResultData<VersionData>>() {
@@ -218,16 +220,6 @@ public class TabBar extends AppCompatActivity {
                                 }
                             });
 
-                            // 设置取消按钮（如果布局中有）
-                            // Button btnCancel = dialog.findViewById(R.id.btn_cancel);
-                            // if (btnCancel != null) {
-                            //     btnCancel.setOnClickListener(v -> {
-                            //         if (!forceUpdate) {
-                            //             dialog.dismiss();
-                            //         }
-                            //     });
-                            // }
-
                             // 设置对话框属性
                             dialog.setCancelable(!forceUpdate);
 
@@ -239,8 +231,9 @@ public class TabBar extends AppCompatActivity {
                                 return false;
                             });
 
-                            // 显示对话框
-                            dialog.show();
+                            if (!activity.isFinishing() && !activity.isDestroyed()) {
+                                dialog.show(); // 只有页面活着才弹框
+                            }
                         }
                     }
 

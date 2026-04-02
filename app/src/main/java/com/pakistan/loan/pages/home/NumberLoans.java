@@ -94,6 +94,7 @@ public class NumberLoans extends AppCompatActivity {
     private String easyText;
     private String jazzText;
     Dialog loanDialogStatus;
+    String orderNo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -117,6 +118,7 @@ public class NumberLoans extends AppCompatActivity {
         binding.topContent.setPadding(binding.topContent.getPaddingLeft(), statusBarHeight, binding.topContent.getPaddingRight(), binding.topContent.getPaddingBottom());
 
         binding.PaymentInformation.setOnClickListener(view -> {
+
             if (ClickUtils.isFastClick(1000)) {
                 return;
             }
@@ -155,7 +157,7 @@ public class NumberLoans extends AppCompatActivity {
         // 初始化
         initLoading();
         getInfo();
-        getpayChannel();
+        getPayChannel();
         getQuotaMoney();
     }
 
@@ -258,9 +260,31 @@ public class NumberLoans extends AppCompatActivity {
 
         int selectedId = binding.radioGroup.getCheckedRadioButtonId();
 
-        text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
+        if(payChannelList == null || payChannelList.isEmpty()){
+            apiService.payChannel().enqueue(new Callback<ResultData<List<payChannelData>>>() {
+                @SuppressLint("SetTextI18n")
+                @Override
+                public void onResponse(Call<ResultData<List<payChannelData>>> call, Response<ResultData<List<payChannelData>>> response) {
+                    if (Common.isValidReq(response)) {
+                        payChannelList = response.body().getData();
+                        binding.rbEasy.setText(payChannelList.get(0).getName());
+                        binding.rbJazz.setText(payChannelList.get(1).getName());
+                        text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
+                        wallet.setText(text);
+                    } else {
+                        MyToast.showCustom(NumberLoans.this, response.body().getMsg());
+                    }
+                }
 
-        wallet.setText(text);
+                @Override
+                public void onFailure(Call<ResultData<List<payChannelData>>> call, Throwable t) {
+                    MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
+                }
+            });
+        } else {
+            text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
+            wallet.setText(text);
+        }
 
         // 设置窗口属性
         if (dialog.getWindow() != null) {
@@ -399,7 +423,7 @@ public class NumberLoans extends AppCompatActivity {
                                         // 总还款
                                         double rePay = (data.getLimitAmount() + data.getProductTerms().get(dataIndex).getTotalRepay());
 
-                                        String orderNo = device + generateOrderNo();
+                                        orderNo = device + generateOrderNo();
 
                                         long time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
 
@@ -491,6 +515,7 @@ public class NumberLoans extends AppCompatActivity {
                             public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
                                 MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
                                 loanDialogStatus.dismiss();
+                                loadingDialog.dismiss();
                             }
                         });
 
@@ -499,12 +524,14 @@ public class NumberLoans extends AppCompatActivity {
                     @Override
                     public void onInitFail(int i, String s) {
                         installLog("", 0, "second-initAndGetDeviceTag-onInitFail", s);
+                        loanDialogStatus.dismiss();
                         loadingDialog.dismiss();
                         handleErrors(i, s);
                     }
 
                     @Override
                     public void onInitNeedPermission(String[] strings) {
+                        loanDialogStatus.dismiss();
                         loadingDialog.dismiss();
                         ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
                     }
@@ -520,12 +547,14 @@ public class NumberLoans extends AppCompatActivity {
             public void onInitFail(int i, String s) {
                 System.out.println("新逻辑-------------" + s);
                 installLog(s, i, "first-initAndGetDeviceTag-onInitFail", "");
+                loanDialogStatus.dismiss();
                 loadingDialog.dismiss();
                 handleErrors(i, s);
             }
 
             @Override
             public void onInitNeedPermission(String[] strings) {
+                loanDialogStatus.dismiss();
                 loadingDialog.dismiss();
                 ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
             }
@@ -907,7 +936,7 @@ public class NumberLoans extends AppCompatActivity {
 
         if (requestCode == REQUEST_PHONE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                verifyPaymentChannel();
+                loanApply();
             } else {
                 if (!ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_PHONE_STATE)) {
                     showPermissionDialog();
@@ -973,7 +1002,7 @@ public class NumberLoans extends AppCompatActivity {
         });
     }
 
-    private void getpayChannel() {
+    private void getPayChannel() {
         apiService.payChannel().enqueue(new Callback<ResultData<List<payChannelData>>>() {
             @SuppressLint("SetTextI18n")
             @Override
