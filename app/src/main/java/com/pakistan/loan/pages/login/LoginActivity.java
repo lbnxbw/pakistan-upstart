@@ -20,6 +20,8 @@ import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+
+import com.engagelab.privates.core.api.MTCorePrivatesApi;
 import com.pakistan.loan.pages.home.HomeFragment;
 import android.view.MotionEvent;
 import android.view.View;
@@ -227,6 +229,9 @@ public class LoginActivity extends AppCompatActivity {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
                     if(Common.isValidReq(response)){
+                        System.out.println( "hello");
+
+
                         LoginToken loginToken = response.body().getData();
                         PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
                         // 掉一下 首页的 钱数

@@ -38,6 +38,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
+import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.engagelab.privates.push.api.MTPushPrivatesApi;
 import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
@@ -185,11 +187,32 @@ public class HomeFragment extends Fragment {
         if (PrefsUtil.getToken(requireContext()) != null && !PrefsUtil.getToken(requireContext()).isEmpty()) {
             getUserInfo();
             getRePayMoney();
+            updateRegistrationId();
         }
 
         return binding.getRoot();
     }
 
+    /***
+     * 同步id
+     */
+    private void updateRegistrationId() {
+        String registrationId = MTCorePrivatesApi.getRegistrationId(getContext());
+        if (registrationId != null && !registrationId.isEmpty()) {
+            apiService.updateRegistrationId(registrationId).enqueue(new Callback<ResultData<Object>>() {
+                @Override
+                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                    System.out.println("responseaaaaa" + response);
+                    if(Common.isValidReq(response)){
+
+                    }
+                }
+                @Override
+                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                }
+            });
+        }
+    }
     /**
      * 加载保存的语言设置
      */
@@ -279,6 +302,7 @@ public class HomeFragment extends Fragment {
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
+                    MTPushPrivatesApi.setAlias(requireContext(), 1, myInfo.getId());
                     PrefsUtil.saveUserInfo(requireContext(), myInfo);
                 }
             }

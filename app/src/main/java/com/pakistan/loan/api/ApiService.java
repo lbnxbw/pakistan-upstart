@@ -116,5 +116,8 @@ public interface ApiService {
     @POST("info/insertEvent")
     Call<ResultData<getDeviceInfoQo>> insertEvent(@Body PAppEvent pAppEvent);
 
+    @POST("info/updateRegistrationId")
+    Call<ResultData<Object>> updateRegistrationId(@Query("registrationId") String registrationId);
+
 }
 

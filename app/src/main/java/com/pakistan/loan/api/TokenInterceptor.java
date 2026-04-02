@@ -3,8 +3,9 @@ package com.pakistan.loan.api;
 import android.content.Context;
 import android.content.Intent;
 
+import com.pakistan.loan.BuildConfig;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.utils.PrefsUtil;
-
 import org.json.JSONObject;
 import java.io.IOException;
 import okhttp3.Interceptor;
@@ -28,6 +29,8 @@ public class TokenInterceptor implements Interceptor {
         if (token != null && !token.isEmpty()) {
             builder.header("Authorization", token);
             builder.header("X-Client-Type", "APP");
+            builder.header("appVersion", String.valueOf(BuildConfig.VERSION_CODE));
+            builder.header("appId", String.valueOf(AppConfig.APP_ID));
         }
 
         Request request = builder.build();
