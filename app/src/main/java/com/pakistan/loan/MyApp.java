@@ -1,27 +1,12 @@
 package com.pakistan.loan;
 
 import android.app.Application;
-import android.app.Dialog;
+import android.app.ActivityManager;
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.util.Log;
-import android.view.Gravity;
-import android.view.WindowManager;
-import android.widget.Button;
-import android.widget.TextView;
 
-import com.android.installreferrer.api.InstallReferrerClient;
-import com.android.installreferrer.api.InstallReferrerStateListener;
-import com.android.installreferrer.api.ReferrerDetails;
-import com.appsflyer.AppsFlyerConversionListener;
-import com.appsflyer.AppsFlyerLib;
-import com.pakistan.loan.pages.home.NumberLoans;
-import com.pakistan.loan.utils.Common;
-
-import java.util.Map;
-
-import lombok.val;
+import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.engagelab.privates.push.api.MTPushPrivatesApi;
 
 public class MyApp extends Application {
 
@@ -29,7 +14,35 @@ public class MyApp extends Application {
     public void onCreate() {
         super.onCreate();
 
+        // 只在主进程初始化 SDK
+        if (isMainProcess(this)) {
+            // 开启 SDK 调试模式
+            MTCorePrivatesApi.configDebugMode(this, true);
+
+            // 初始化推送 SDK
+            MTPushPrivatesApi.init(this);
+
+            // 如果 SDK 版本要求设置 appKey（可选）
+            // MTCorePrivatesApi.setAppKey("e50220e08f74470bab65020f");
+        }
     }
 
+    // 判断是否为主进程
+    private boolean isMainProcess(Context context) {
+        String processName = getProcessName(context);
+        return context.getPackageName().equals(processName);
+    }
 
+    private String getProcessName(Context context) {
+        int pid = android.os.Process.myPid();
+        ActivityManager am = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        if (am != null) {
+            for (ActivityManager.RunningAppProcessInfo info : am.getRunningAppProcesses()) {
+                if (info.pid == pid) {
+                    return info.processName;
+                }
+            }
+        }
+        return null;
+    }
 }

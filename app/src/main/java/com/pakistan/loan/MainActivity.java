@@ -19,6 +19,8 @@ import android.widget.TextView;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.engagelab.privates.push.api.MTPushPrivatesApi;
 import com.facebook.FacebookSdk;
 import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.databinding.ActivityMainBinding;
@@ -50,10 +52,17 @@ public class MainActivity extends AppCompatActivity {
         FacebookSdk.setIsDebugEnabled(true);
         // 初始化 SDK
         FacebookSdk.sdkInitialize(getApplicationContext());
+        com.engagelab.privates.common.api.MTCommonPrivatesApi.init(this, true);
 
-//        MTCorePrivatesApi.configDebugMode(this, true);
-//        // 初始化推送
-//        MTPushPrivatesApi.init(this);
+        if (Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(new String[]{
+                    android.Manifest.permission.POST_NOTIFICATIONS
+            }, 1001);
+        }
+
+        String registrationId = MTCorePrivatesApi.getRegistrationId(this);
+
+
     }
 
     private final BroadcastReceiver logoutReceiver = new BroadcastReceiver() {
