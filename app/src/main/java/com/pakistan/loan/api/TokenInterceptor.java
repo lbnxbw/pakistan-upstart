@@ -3,8 +3,9 @@ package com.pakistan.loan.api;
 import android.content.Context;
 import android.content.Intent;
 
+import com.pakistan.loan.BuildConfig;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.utils.PrefsUtil;
-
 import org.json.JSONObject;
 import java.io.IOException;
 import okhttp3.Interceptor;
@@ -28,6 +29,8 @@ public class TokenInterceptor implements Interceptor {
         if (token != null && !token.isEmpty()) {
             builder.header("Authorization", token);
             builder.header("X-Client-Type", "APP");
+            builder.header("appVersion", String.valueOf(BuildConfig.VERSION_CODE));
+            builder.header("appId", String.valueOf(AppConfig.APP_ID));
         }
 
         Request request = builder.build();
@@ -35,18 +38,26 @@ public class TokenInterceptor implements Interceptor {
         Response response = chain.proceed(request);
 
         // 打印日志
-//        System.out.println("loan-> 请求接口：" + response);
         System.out.println("loan-> 请求接口：" + request.url());
+
         ResponseBody body = response.body();
 
         if (body != null) {
             String json = body.string(); // body 只能读一次
             try {
                 JSONObject obj = new JSONObject(json);
+
                 int code = obj.optInt("code", 200);
-                System.out.println("voice-> code码："+code);
+
+                System.out.println("loan-> 请求接口：" + code);
+
                 if (code == 401) {
                     Intent intent = new Intent("com.pakistan.loan");
+                    intent.setPackage(context.getPackageName());
+                    context.getApplicationContext().sendBroadcast(intent);
+                }
+                if (code == 801) {
+                    Intent intent = new Intent("com.pakistan.loan.update");
                     intent.setPackage(context.getPackageName());
                     context.getApplicationContext().sendBroadcast(intent);
                 }

@@ -38,6 +38,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
+import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.engagelab.privates.push.api.MTPushPrivatesApi;
 import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
@@ -185,11 +187,31 @@ public class HomeFragment extends Fragment {
         if (PrefsUtil.getToken(requireContext()) != null && !PrefsUtil.getToken(requireContext()).isEmpty()) {
             getUserInfo();
             getRePayMoney();
+            updateRegistrationId();
         }
 
         return binding.getRoot();
     }
 
+    /**
+     * 同步id
+     */
+    private void updateRegistrationId() {
+        String registrationId = MTCorePrivatesApi.getRegistrationId(getContext());
+        if (registrationId != null && !registrationId.isEmpty()) {
+            LoginQo loginQo = new LoginQo();
+            loginQo.setRegistrationId(registrationId);
+            apiService.updateRegistrationId(loginQo).enqueue(new Callback<ResultData<Object>>() {
+                @Override
+                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+
+                }
+                @Override
+                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                }
+            });
+        }
+    }
     /**
      * 加载保存的语言设置
      */
@@ -241,7 +263,7 @@ public class HomeFragment extends Fragment {
 
         // 设置背景变暗
         setBackgroundAlpha(0.5f);
-
+ 
         // 设置点击外部关闭
         languagePopup.setOutsideTouchable(true);
         languagePopup.setFocusable(true);
@@ -279,6 +301,7 @@ public class HomeFragment extends Fragment {
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
+                    MTPushPrivatesApi.setAlias(requireContext(), 1, myInfo.getId());
                     PrefsUtil.saveUserInfo(requireContext(), myInfo);
                 }
             }

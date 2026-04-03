@@ -3,7 +3,6 @@ package com.pakistan.loan;
 import android.app.Application;
 import android.app.ActivityManager;
 import android.content.Context;
-import android.util.Log;
 
 import com.engagelab.privates.core.api.MTCorePrivatesApi;
 import com.engagelab.privates.push.api.MTPushPrivatesApi;
