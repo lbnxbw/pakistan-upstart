@@ -306,7 +306,7 @@
 <string name="error_network_abnormal">نیٹ ورک کی خرابی، براہ کرم دوبارہ کوشش کریں!</string>
 <string name="error_agreement_not_signed">پرائیویسی معاہدہ پر دستخط نہیں کیے گئے!</string>
 <string name="dialog_agree_loan_agreement">کیا آپ قرض کے معاہدے سے متفق ہیں؟</string>
-<string name="dialog_device_activated">آپ کا آلہ ایکٹیویٹ ہو چکا ہے!</string>
+<string name="dialog_device_activated">آپ کی اہلیت قرض کے لیے کافی نہیں ہے۔</string>
 <string name="dialog_network_fluctuation">نیٹ ورک میں اتار چڑھاؤ، براہ کرم دوبارہ کوشش کریں!</string>
 <string name="dialog_system_error">سسٹم کی خرابی، براہ کرم بعد میں دوبارہ کوشش کریں!</string>
 <string name="dialog_unknown_error">نامعلوم خرابی، براہ کرم کسٹمر سروس سے رابطہ کریں!</string>

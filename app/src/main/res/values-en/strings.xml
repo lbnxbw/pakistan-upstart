@@ -313,7 +313,7 @@
     <string name="error_network_abnormal">Network error, please try again!</string>
     <string name="error_agreement_not_signed">Privacy agreement not signed!</string>
     <string name="dialog_agree_loan_agreement">Do you agree to the Loan Agreement?</string>
-    <string name="dialog_device_activated">Your device has been activated!</string>
+    <string name="dialog_device_activated">Your current qualifications do not meet the loan requirements!</string>
     <string name="dialog_network_fluctuation">Network fluctuation, please try again!</string>
     <string name="dialog_system_error">System error, please try again later!</string>
     <string name="dialog_unknown_error">Unknown error, please contact customer service!</string>

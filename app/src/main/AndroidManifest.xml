@@ -47,7 +47,7 @@
 
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
-            android:value="EAANLVVwjagABRECl1vMWezCkyNtlgcZChdlpvPrw1cNBCXMMJJD630BLg9jIIhmezhuiqOAG3bb4pkat8QLhZBzdrKALwiCE5TG0rxX7Qdn7IywicOjGD3kqsKPapLl4XMDOUTZCCToCV12Cs1Ob1o9aLPkz51uhmGRTu8xgLlqOegg7Mpb0BUfTwNKuyQI1QZDZD"/>
+            android:value=""/>
 
         <meta-data android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/bg_loading" />

@@ -162,6 +162,7 @@ public class TabBar extends AppCompatActivity {
     public void checkUpdates() {
         Activity activity = (Activity) this;
         int code = Common.getVersionCode(this);
+
         apiService.checkUpdates(code, AppConfig.APP_ID)
                 .enqueue(new Callback<ResultData<VersionData>>() {
                     @Override

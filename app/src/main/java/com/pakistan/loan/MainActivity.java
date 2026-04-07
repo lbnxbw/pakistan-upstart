@@ -27,6 +27,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.engagelab.privates.core.api.MTCorePrivatesApi;
 import com.engagelab.privates.push.api.MTPushPrivatesApi;
 import com.facebook.FacebookSdk;
+import com.facebook.LoggingBehavior;
+import com.facebook.appevents.AppEventsLogger;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.config.AppConfig;
@@ -64,10 +66,11 @@ public class MainActivity extends AppCompatActivity {
         IntentFilter updateApp = new IntentFilter("com.pakistan.loan.update");
         registerReceiver(updateAppReceiver, updateApp, Context.RECEIVER_NOT_EXPORTED);
 
-        // 可选：开启 SDK 的详细日志，方便调试
-        FacebookSdk.setIsDebugEnabled(true);
-        // 初始化 SDK
-        FacebookSdk.sdkInitialize(getApplicationContext());
+        // 新版 SDK 会自动初始化，只需设置调试模式
+        FacebookSdk.setIsDebugEnabled(true);  // 开启调试
+        FacebookSdk.setAutoInitEnabled(true); // 自动初始化
+        FacebookSdk.addLoggingBehavior(LoggingBehavior.REQUESTS);
+
         com.engagelab.privates.common.api.MTCommonPrivatesApi.init(this, true);
 
         if (Build.VERSION.SDK_INT >= 33) {

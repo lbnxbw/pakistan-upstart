@@ -4,6 +4,7 @@ import static androidx.core.content.ContextCompat.getSystemService;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -259,36 +260,22 @@ public class MyFragment extends Fragment {
     }
     private void getInfo() {
         myInfo = PrefsUtil.getUserInfo(requireContext());
+
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
+                    if (!isAdded() || getContext() == null) {
+                        return;
+                    }
+
                     GetUserInfoData myInfos = response.body().getData();
-                    Glide.with(MyFragment.this)
+
+                    Glide.with(requireContext())
                             .load(myInfos.getAvatar())
                             .placeholder(R.drawable.ic_default_photo)
-//                            .listener(new RequestListener<Drawable>() {
-//                                @Override
-//                                public boolean onLoadFailed(@Nullable GlideException e, Object model,
-//                                                            Target<Drawable> target, boolean isFirstResource) {
-//                                    Log.e("Glide", "图片加载失败", e);
-//                                    if (e != null) {
-//                                        for (Throwable t : e.getRootCauses()) {
-//                                            Log.e("Glide", "原因: " + t.getMessage());
-//                                        }
-//                                    }
-//                                    return false;
-//                                }
-//
-//                                @Override
-//                                public boolean onResourceReady(Drawable resource, Object model,
-//                                                               Target<Drawable> target, DataSource dataSource,
-//                                                               boolean isFirstResource) {
-//                                    Log.d("Glide", "图片加载成功");
-//                                    return false;
-//                                }
-//                            })
                             .into(binding.memberImg);
+
                     binding.memberName.setText(myInfos.getRealName() != null ? myInfos.getRealName() : "UpStart");
                     binding.memberEmail.setText(myInfos.getEmail());
                 }
