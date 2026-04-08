@@ -190,6 +190,7 @@ public class Repayment extends AppCompatActivity {
                         binding.repaymentAmount.setText(String.valueOf(orderData.getLoanAmount()));
                         binding.repaymentInterest.setText(getString(R.string.currency_rs) + " " + orderData.getInterest());
                         binding.repaymentTax.setText(getString(R.string.currency_rs) + " " + orderData.getTax());
+                        binding.repaymentReview.setText(getString(R.string.currency_rs) + " " + orderData.getAudit());
                         binding.repaymentDate.setText(String.valueOf(orderData.getRepayTime()));
                         binding.layoutEmptyNone.setVisibility(View.GONE);
                         if (orderData.getStatus() == 7) {

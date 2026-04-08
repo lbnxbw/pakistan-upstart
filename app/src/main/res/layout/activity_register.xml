@@ -191,6 +191,7 @@
                     android:padding="15dp"
                     android:text=""
                     android:textColor="#ff016839"
+                    android:textColorHint="#888888"
                     android:textSize="16sp" />
 
                 <LinearLayout
@@ -239,6 +240,7 @@
                     android:padding="15dp"
                     android:text=""
                     android:textColor="#ff016839"
+                    android:textColorHint="#888888"
                     android:textSize="16sp" />
 
                 <LinearLayout

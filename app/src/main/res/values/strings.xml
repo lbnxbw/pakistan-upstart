@@ -1,8 +1,6 @@
-
-
 <resources>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="app_name">قرض ایپ</string>
+    <string name="app_name">Up Start</string>
     <string name="online_loan">٪100 آن لائن قرض</string>
     <string name="two_steps">دو مراحل میں قرض کی درخواست مکمل کریں</string>
     <string name="flexible_quota">لچکدار کوٹہ، فوری منظوری!</string>
@@ -340,15 +338,10 @@
     <string name="msg_captcha_fetch_failed">کیپچا حاصل کرنے میں ناکام</string>
 
 
-
-
     <!--    重置密码ja-->
     <string name="error_password_rule">پاس ورڈ میں بڑے اور چھوٹے حروف اور نمبرز شامل ہونے چاہئیں، 8-20 حروف</string>
     <string name="error_password_mismatch">پاس ورڈز مماثل نہیں ہیں</string>
     <string name="msg_reset_success">ری سیٹ کامیاب</string>
-
-
-
 
 
     <!--    订单列表ja-->
@@ -368,18 +361,14 @@
     <string name="wallet_type_label">والیٹ کی قسم: %s</string>
 
 
-
     <!--    退出-->
     <string name="press_again_to_exit">ایپ سے باہر نکلنے کے لیے دوبارہ دبائیں!</string>
-
 
 
     <!--    修改密码-->
     <string name="error_password_no_change">نیا پاس ورڈ تبدیل نہیں ہوا</string>
     <string name="msg_change_password_success">پاس ورڈ کامیابی سے تبدیل ہوگیا</string>
     <string name="error_network_failed">نیٹ ورک کی درخواست ناکام ہوگئی</string>
-
-
 
 
     <string name="feedback_max_images">آپ زیادہ سے زیادہ %d تصاویر اپ لوڈ کر سکتے ہیں</string>
@@ -393,13 +382,10 @@
     <string name="feedback_network_timeout">نیٹ ورک ٹائم آؤٹ</string>
 
 
-
-
     <string name="login">لاگ ان کریں</string>
     <string name="logout_success">لاگ آؤٹ کامیاب</string>
     <string name="verification_failed">تصدیق ناکام ہوگئی</string>
     <string name="network_timeout_retry">نیٹ ورک ٹائم آؤٹ، براہ کرم بعد میں دوبارہ کوشش کریں</string>
-
 
 
     <string name="permission_storage_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
@@ -446,4 +432,17 @@
     <string name="submit_1">معلومات اپ لوڈ کرنا جاری ہے</string>
     <string name="submit_2">معلومات کامیابی سے اپ لوڈ کی گئی</string>
     <string name="please_be_patient_and">براہ مہربانی صبر کریں. ..</string>
+
+    <string name="are_downloadings">ڈاؤن لوڈ ہو رہا ہے</string>
+    <string name="please_wait">براہ کرم انتظار کریں</string>
+    <string name="download_failed">ڈاؤن لوڈ ناکام</string>
+    <string name="file_not_found">فائل موجود نہیں</string>
+    <string name="cannot_install_app">ایپ انسٹال نہیں کر سکتے:</string>
+    <string name="installation_permission_app">ایپ کو اپ ڈیٹ کرنے کے لیے انسٹالیشن کی اجازت درکار ہے</string>
+    <string name="app_user">صارف</string>
+    <string name="platform_reply">پلیٹ فارم کا جواب</string>
+    <string name="feedback_record">فیڈ بیک ریکارڈ</string>
+    <string name="user_picture">صارف کی تصویر</string>
+    <string name="review_fee">جائزہ فیس</string>
+
 </resources>

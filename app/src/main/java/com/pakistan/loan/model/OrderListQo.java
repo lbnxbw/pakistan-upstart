@@ -20,6 +20,7 @@ import lombok.NoArgsConstructor;
         private double paymentAmount;
         private double interest;
         private double tax;
+        private double audit;
         private double settlementAmount;
         private double amountDue;
         private double overdueInterest;

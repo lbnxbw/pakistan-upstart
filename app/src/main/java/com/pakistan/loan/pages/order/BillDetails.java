@@ -238,6 +238,7 @@ public class BillDetails extends AppCompatActivity {
 
                     binding.tvInterest.setText(getString(R.string.currency_rs) + detail.getInterest());
                     binding.disbursement.setText(getString(R.string.currency_rs) + detail.getTax());
+                    binding.audit.setText(getString(R.string.currency_rs) + detail.getAudit());
 
                     //贷款金额
 //                    binding.repayment.setText("Rs." + detail.getLoanAmount());

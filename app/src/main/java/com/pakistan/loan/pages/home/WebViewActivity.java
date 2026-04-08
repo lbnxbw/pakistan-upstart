@@ -17,14 +17,17 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.pakistan.loan.R;
-import com.pakistan.loan.databinding.ActivityFeedAQBinding;
-import com.pakistan.loan.databinding.ActivityWebViewBinding; // 如果有ViewBinding
+import com.pakistan.loan.databinding.ActivityWebViewBinding;
 import com.pakistan.loan.utils.Common;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class WebViewActivity extends AppCompatActivity {
 
@@ -58,7 +61,6 @@ public class WebViewActivity extends AppCompatActivity {
         // 获取传递的URL
         url = getIntent().getStringExtra("url");
         if (url == null || url.isEmpty()) {
-            // 如果没有URL，可以关闭页面或显示错误
             finish();
             return;
         }
@@ -92,7 +94,6 @@ public class WebViewActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progress_bar);
         toolbar = findViewById(R.id.toolbar);
 
-        // 设置返回按钮
         setSupportActionBar(toolbar);
 
         if (getSupportActionBar() != null) {
@@ -106,21 +107,13 @@ public class WebViewActivity extends AppCompatActivity {
     @SuppressLint("SetJavaScriptEnabled")
     private void setupWebView() {
         WebSettings webSettings = webView.getSettings();
-
-        // 启用JavaScript
         webSettings.setJavaScriptEnabled(true);
-
-        // 启用DOM存储
         webSettings.setDomStorageEnabled(true);
-
-        // 设置缓存模式
         webSettings.setCacheMode(WebSettings.LOAD_NO_CACHE);
-
-        // 启用缩放
         webSettings.setBuiltInZoomControls(true);
         webSettings.setDisplayZoomControls(false);
 
-        // 设置WebViewClient
+        // 设置 WebViewClient
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
@@ -138,29 +131,36 @@ public class WebViewActivity extends AppCompatActivity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
 
-                // 处理特殊链接
+                // ✅ 处理 intent:// 协议（Deep Link）
+                if (url.startsWith("intent://")) {
+                    return handleIntentUrl(url);
+                }
+
+                // 处理电话链接
                 if (url.startsWith("tel:")) {
                     Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse(url));
                     startActivity(intent);
                     return true;
-                } else if (url.startsWith("mailto:")) {
+                }
+
+                // 处理邮件链接
+                if (url.startsWith("mailto:")) {
                     Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse(url));
                     startActivity(intent);
                     return true;
                 }
 
+                // 普通 URL 继续在 WebView 中加载
                 return false;
             }
 
             @Override
             public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                handler.proceed(); // 生产环境请谨慎处理
+                handler.proceed();
             }
-
-
         });
 
-        // 设置WebChromeClient
+        // 设置 WebChromeClient
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
@@ -178,23 +178,79 @@ public class WebViewActivity extends AppCompatActivity {
             public boolean onShowFileChooser(WebView webView,
                                              ValueCallback<Uri[]> filePathCallback,
                                              FileChooserParams fileChooserParams) {
-                // 清理旧回调
                 if (WebViewActivity.this.filePathCallback != null) {
                     WebViewActivity.this.filePathCallback.onReceiveValue(null);
                 }
 
                 WebViewActivity.this.filePathCallback = filePathCallback;
 
-                // 打开系统相册
                 Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("image/*");
 
                 startActivityForResult(Intent.createChooser(intent, "选择图片"), FILE_CHOOSER_REQUEST_CODE);
-
                 return true;
             }
         });
+    }
+
+    /**
+     * 处理 intent:// 协议链接
+     */
+    private boolean handleIntentUrl(String intentUrl) {
+        try {
+            // 解析 Intent
+            Intent intent = Intent.parseUri(intentUrl, Intent.URI_INTENT_SCHEME);
+
+            // 检查是否有应用能处理这个 Intent
+            if (intent.resolveActivity(getPackageManager()) != null) {
+                startActivity(intent);
+            } else {
+                // 没有应用能处理，尝试打开应用商店
+                String packageName = extractPackageName(intentUrl);
+                if (!packageName.isEmpty()) {
+                    openAppStore(packageName);
+                } else {
+                    Toast.makeText(this, "无法打开链接，请安装相关应用", Toast.LENGTH_SHORT).show();
+                }
+            }
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "无法打开链接: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            return true;
+        }
+    }
+
+    /**
+     * 从 intent:// URL 中提取包名
+     */
+    private String extractPackageName(String intentUrl) {
+        Pattern pattern = Pattern.compile("package=(.*?)(;|$)");
+        Matcher matcher = pattern.matcher(intentUrl);
+        if (matcher.find()) {
+            return matcher.group(1);
+        }
+        return "";
+    }
+
+    /**
+     * 打开应用商店
+     */
+    private void openAppStore(String packageName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("market://details?id=" + packageName));
+            startActivity(intent);
+        } catch (Exception e) {
+            try {
+                Intent intent = new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
+                startActivity(intent);
+            } catch (Exception ex) {
+                Toast.makeText(this, "无法打开应用商店", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private void loadUrl(String url) {

@@ -300,6 +300,18 @@
                         android:layout_alignParentRight="true"
                         android:layout_marginRight="20dp"
                         android:src="@drawable/ic_my_go" />
+
+
+                    <TextView
+                        android:visibility="gone"
+                        android:id="@+id/feed_red"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginLeft="38dp"
+                        android:background="@drawable/radius_red"
+                        />
                 </RelativeLayout>
 
                 <LinearLayout

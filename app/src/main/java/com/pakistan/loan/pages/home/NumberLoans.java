@@ -222,7 +222,9 @@ public class NumberLoans extends AppCompatActivity {
         double interest = ProductTermsData.get(dayId).getInterest();
         binding.interestText.setText((int) (interest * 100) + "%");
         double totalRepay = ProductTermsData.get(dayId).getTotalRepay();
-        binding.totalRepayText.setText("RS." + (int) (totalRepay + loanAmount));
+        binding.totalRepayText.setText("RS." + (int) (loanAmount));
+        double audit = ProductTermsData.get(dayId).getAudit();
+        binding.auditText.setText((int) (audit * 100) + "%");
         String expire = ProductTermsData.get(dayId).getExpire();
         binding.createTimeText.setText(expire);
     }
@@ -379,6 +381,7 @@ public class NumberLoans extends AppCompatActivity {
             Intent intent = new Intent(NumberLoans.this, TabBar.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
+            SkyTechDeviceLockManager.releaseSDK();
             finish();
         });
     }
@@ -420,7 +423,7 @@ public class NumberLoans extends AppCompatActivity {
 
                                 orderNo = s + generateOrderNo();
 
-                                long time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
+                                long time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay() - 1).getTime();
 
                                 DeviceActivateParams deviceActivateParams = new DeviceActivateParams(AppConfig.MERCHANT_SN, AppConfig.MERCHANT_SECRET, orderNo, AppConfig.SING, AppConfig.COUNTRY, myInfo.getEmail(), walletNumber, myInfo.getCnic(), amount, new Date().getTime(), rePay, time);
 
@@ -501,6 +504,7 @@ public class NumberLoans extends AppCompatActivity {
                                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                                     startActivity(intent);
+                                    SkyTechDeviceLockManager.releaseSDK();
                                     finish();
                                 });
                             }
@@ -655,6 +659,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -682,6 +687,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -710,6 +716,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -737,6 +744,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -778,6 +786,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -803,6 +812,7 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -830,6 +840,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -868,6 +879,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -895,6 +907,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -1002,6 +1015,7 @@ public class NumberLoans extends AppCompatActivity {
             Intent intent = new Intent(this, TabBar.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
+            SkyTechDeviceLockManager.releaseSDK();
             finish();
         } else {
             // 其他情况交给系统处理

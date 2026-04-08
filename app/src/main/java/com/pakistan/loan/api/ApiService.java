@@ -1,5 +1,7 @@
 package com.pakistan.loan.api;
 
+import com.pakistan.loan.model.FeedbackListQo;
+import com.pakistan.loan.model.FeedbackReadNumQo;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
@@ -118,5 +120,11 @@ public interface ApiService {
     @POST("info/updateRegistrationId")
     Call<ResultData<Object>> updateRegistrationId(@Body LoginQo loginQo);
 
+    @GET("feedback/getFeedbackReadNum")
+    Call<ResultData<FeedbackReadNumQo>> getFeedbackReadNum();
+
+
+    @GET("feedback/getFeedbackList")
+    Call<ResultData<List<FeedbackListQo>>> getFeedbackList();
 }
 

@@ -1,7 +1,7 @@
 <resources>
 
     <!--    首页-->
-    <string name="app_name">UpStart</string>
+    <string name="app_name">Up Start</string>
     <!-- TODO: Remove or change this placeholder text -->
 
     <string name="online_loan">100% Online Loan</string>
@@ -142,7 +142,7 @@
     <string name="wallet_error">Wallet number input error</string>
 
     <!--    问题建议-->
-    <string name="feedback_title">Feedback and Suggestions</string>
+    <string name="feedback_title">Feedback</string>
     <string name="feedback_hint">To resolve issues faster, please provide feedback immediately when a problem occurs.</string>
     <string name="feedback_hint_detail">Please describe your issue in detail so we can resolve it quickly...</string>
     <string name="submit">Submit</string>
@@ -451,4 +451,16 @@
     <string name="submit_1">Information upload in progress</string>
     <string name="submit_2">Information uploaded successfully</string>
     <string name="please_be_patient_and">Please be patient and wait...</string>
+
+    <string name="are_downloadings">Downloading</string>
+    <string name="please_wait">Please wait...</string>
+    <string name="download_failed">Download failed</string>
+    <string name="file_not_found">File not found</string>
+    <string name="cannot_install_app">Cannot install the app:</string>
+    <string name="installation_permission_app">Installation permission is required to update the app	</string>
+    <string name="app_user">User</string>
+    <string name="platform_reply">Platform reply</string>
+    <string name="feedback_record">Feedback record</string>
+    <string name="user_picture">User picture</string>
+    <string name="review_fee">Review fee</string>
 </resources>

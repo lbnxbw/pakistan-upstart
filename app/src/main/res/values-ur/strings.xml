@@ -1,6 +1,6 @@
 <resources>
 <!-- TODO: Remove or change this placeholder text -->
-<string name="app_name">UpStart</string>
+<string name="app_name">Up Start</string>
 <string name="online_loan">٪100 آن لائن قرض</string>
 <string name="two_steps">دو مراحل میں قرض کی درخواست مکمل کریں</string>
 <string name="flexible_quota">لچکدار کوٹہ، فوری منظوری!</string>
@@ -443,4 +443,16 @@
     <string name="submit_1">معلومات اپ لوڈ کرنا جاری ہے</string>
     <string name="submit_2">معلومات کامیابی سے اپ لوڈ کی گئی</string>
     <string name="please_be_patient_and">براہ مہربانی صبر کریں. ..</string>
+
+    <string name="are_downloadings">ڈاؤن لوڈ ہو رہا ہے</string>
+    <string name="please_wait">براہ کرم انتظار کریں</string>
+    <string name="download_failed">ڈاؤن لوڈ ناکام</string>
+    <string name="file_not_found">فائل موجود نہیں</string>
+    <string name="cannot_install_app">ایپ انسٹال نہیں کر سکتے:</string>
+    <string name="installation_permission_app">ایپ کو اپ ڈیٹ کرنے کے لیے انسٹالیشن کی اجازت درکار ہے</string>
+    <string name="app_user">صارف</string>
+    <string name="platform_reply">پلیٹ فارم کا جواب</string>
+    <string name="feedback_record">فیڈ بیک ریکارڈ</string>
+    <string name="user_picture">صارف کی تصویر</string>
+    <string name="review_fee">جائزہ فیس</string>
 </resources>

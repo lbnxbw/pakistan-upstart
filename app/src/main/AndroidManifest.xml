@@ -1,123 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-   >
-<!--    package="com.pakistan.loan"-->
-
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- package="com.pakistan.loan" -->
     <!-- ====================== 权限 ====================== -->
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.VIBRATE"/>
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
-    <uses-permission android:name="android.permission.CAMERA"/>
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:ignore="UnusedAttribute"/>
-    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
-    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
-    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission
+        android:name="android.permission.READ_MEDIA_IMAGES"
+        tools:ignore="UnusedAttribute" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.BLUETOOTH" /> <!-- Android 8.0+ 安装未知应用权限 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" /> <!-- ====================== 特性 ====================== -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
 
-    <!-- ====================== 特性 ====================== -->
-    <uses-feature android:name="android.hardware.camera" android:required="false"/>
-    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
-
-    <!-- ====================== 应用 ====================== -->
     <application
         android:name=".MyApp"
         android:allowBackup="true"
-        android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules,android:supportsRtl"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_logo"
-        android:roundIcon="@mipmap/ic_logo_roun"
         android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_logo_roun"
         android:supportsRtl="false"
         android:theme="@style/Theme.LoanPakistanApp"
         android:usesCleartextTraffic="true"
+        tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules,android:supportsRtl"
         tools:targetApi="31">
+        <activity
+            android:name=".pages.my.FeedList"
+            android:exported="false" />
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="1908377919882958"/>
-
+            android:value="1908377919882958" />
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
-            android:value=""/>
-
-        <meta-data android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@drawable/bg_loading" />
-        <!-- ====================== AppsFlyer ====================== -->
+            android:value="" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/bg_loading" /> <!-- ====================== AppsFlyer ====================== -->
         <meta-data
             android:name="com.appsflyer.AF_DEV_KEY"
             android:value="rRMgAKz7TUkbYdyoxFWvhV"
-            tools:replace="android:value"/>
-
-        <!-- ====================== MIITMdid SDK ====================== -->
+            tools:replace="android:value" /> <!-- ====================== MIITMdid SDK ====================== -->
         <meta-data
             android:name="com.bun.miitmdid.MdidSdk"
             android:value="true"
-            tools:replace="android:value"/>
-
-        <!-- ====================== 华为 HMS ====================== -->
+            tools:replace="android:value" /> <!-- ====================== 华为 HMS ====================== -->
         <meta-data
             android:name="com.huawei.hms.client.appid"
             android:value="appid=123456789"
-            tools:replace="android:value"/>
-
-        <!-- ====================== Activity ====================== -->
+            tools:replace="android:value" /> <!-- ====================== Activity ====================== -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".pages.my.Repayment"
             android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:host="repayment" android:scheme="loanapp"/>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="repayment"
+                    android:scheme="loanapp" />
             </intent-filter>
         </activity>
 
-        <!-- 其他 activity 只要加 exported=false 并且去掉重复属性即可 -->
-        <activity android:name=".pages.login.LoginActivity" android:exported="false"/>
-        <activity android:name=".pages.login.RegisterActivity" android:exported="false"/>
-        <activity android:name=".pages.login.ForgotActivity" android:exported="false"/>
-        <activity android:name=".pages.my.ChangePassword" android:exported="false"/>
-        <activity android:name=".pages.my.MyInfo" android:exported="false"/>
-        <activity android:name=".pages.my.FeedAQ" android:exported="false"/>
-        <activity android:name=".pages.my.FeedbackSuggestions" android:exported="false"/>
-        <activity android:name=".pages.my.RepaymentStatus" android:exported="false"/>
-        <activity android:name=".pages.order.BillDetails" android:exported="false"/>
-        <activity android:name=".pages.my.changeBank" android:exported="false"/>
-        <activity android:name=".pages.home.WebViewActivity" android:exported="false"/>
-        <activity android:name=".pages.login.Agreement" android:exported="false"/>
-        <activity android:name=".pages.login.ResetActivity" android:exported="false"/>
-        <activity android:name=".pages.componments.DialogUnfollow" android:exported="false"/>
-        <!-- 如果缺少的类或者 library 会用 tools:ignore -->
-        <activity android:name=".pages.tabbar.TabBar" android:exported="false" tools:ignore="MissingClass"/>
-        <activity android:name=".pages.home.HomeIdentity" android:exported="false" tools:ignore="MissingClass"/>
-        <activity android:name=".pages.home.Information" android:exported="false" tools:ignore="MissingClass"/>
-        <activity android:name=".pages.home.NumberLoans" android:exported="false" tools:ignore="MissingClass"/>
-        <activity android:name=".pages.home.PaymentInformation" android:exported="false" tools:ignore="MissingClass"/>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider> <!-- 其他 activity 只要加 exported=false 并且去掉重复属性即可 -->
+        <activity
+            android:name=".pages.login.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pages.login.RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pages.login.ForgotActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pages.my.ChangePassword"
+            android:exported="false" />
+        <activity
+            android:name=".pages.my.MyInfo"
+            android:exported="false" />
+        <activity
+            android:name=".pages.my.FeedAQ"
+            android:exported="false" />
+        <activity
+            android:name=".pages.my.FeedbackSuggestions"
+            android:exported="false" />
+        <activity
+            android:name=".pages.my.RepaymentStatus"
+            android:exported="false" />
+        <activity
+            android:name=".pages.order.BillDetails"
+            android:exported="false" />
+        <activity
+            android:name=".pages.my.changeBank"
+            android:exported="false" />
+        <activity
+            android:name=".pages.home.WebViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pages.login.Agreement"
+            android:exported="false" />
+        <activity
+            android:name=".pages.login.ResetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".pages.componments.DialogUnfollow"
+            android:exported="false" /> <!-- 如果缺少的类或者 library 会用 tools:ignore -->
+        <activity
+            android:name=".pages.tabbar.TabBar"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.HomeIdentity"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.Information"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.NumberLoans"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name=".pages.home.PaymentInformation"
+            android:exported="false"
+            tools:ignore="MissingClass" />
 
         <service
             android:name="com.google.firebase.messaging.FirebaseMessagingService"
             android:exported="true"
             tools:replace="android:exported">
             <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
         <service
@@ -128,6 +178,7 @@
                 <action android:name="com.engagelab.privates.intent.USER_SERVICE" />
             </intent-filter>
         </service>
+
         <receiver
             android:name=".UserReceiver"
             android:exported="false">
@@ -135,9 +186,6 @@
                 <action android:name="com.engagelab.privates.intent.USER_RECEIVER" />
             </intent-filter>
         </receiver>
-<!--        <service-->
-<!--            android:name=".MTCommonService"-->
-<!--            android:exported="false"-->
-<!--            android:process=":remote" />-->
     </application>
+
 </manifest>

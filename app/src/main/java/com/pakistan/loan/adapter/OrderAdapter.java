@@ -124,6 +124,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         private TextView tvLoanAmount, tvDurationTitle;        // 贷款金额
         private TextView tvInterest;           // 利息
         private TextView tvTax;                // 税费
+        private TextView tvReview;                // 审核费
         private TextView tvRepaymentAmount;    // 还款金额
         private TextView tvLoanDate;           // 放款日期
         private TextView tvRepaymentDate;      // 还款日期
@@ -151,6 +152,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             tvLoanAmount = itemView.findViewById(R.id.tv_duration);
             tvInterest = itemView.findViewById(R.id.tv_interest);
             tvTax = itemView.findViewById(R.id.tv_value);
+            tvReview = itemView.findViewById(R.id.tv_review);
             tvRepaymentAmount = itemView.findViewById(R.id.iv_selected);
             tvLoanDate = itemView.findViewById(R.id.tv_loan_date);
             tvRepaymentDate = itemView.findViewById(R.id.tv_paymentTime);
@@ -174,6 +176,10 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             // 3. 设置税费
             String taxStr = String.format(Locale.getDefault(), "Rs.%.2f", order.getTax());
             tvTax.setText(taxStr);
+
+            // 4. 设置审核费
+            String reviewStr = String.format(Locale.getDefault(), "Rs.%.2f", order.getAudit());
+            tvReview.setText(reviewStr);
 
             // 逾期利息
             if (order.getStatus() == 4 || order.getStatus() == 5 || order.getStatus() == 6 || order.getStatus() == 7) {

@@ -17,6 +17,7 @@ public class ProductTermsQo {
     private int day;
     private double tax;
     private double interest;
+    private double audit;
     private int status;
     private double totalRepay;
     private String expire;

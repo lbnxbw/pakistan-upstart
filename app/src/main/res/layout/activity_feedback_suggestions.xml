@@ -27,7 +27,17 @@
             app:contentInsetStartWithNavigation="0dp"
             app:titleTextAppearance="@style/ToolbarTitleStyle"
             app:title="@string/feedback_title"
-            app:titleTextColor="@color/white" />
+            app:titleTextColor="@color/white">
+            <TextView
+                android:id="@+id/tv_right_action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginEnd="16dp"
+                android:text="@string/feedback_record"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+        </com.google.android.material.appbar.MaterialToolbar>
         <LinearLayout
             android:visibility="gone"
             android:layout_width="match_parent"

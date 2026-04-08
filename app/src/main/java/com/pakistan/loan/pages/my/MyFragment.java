@@ -41,6 +41,7 @@ import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.CaptchaData;
+import com.pakistan.loan.model.FeedbackReadNumQo;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.LoginToken;
@@ -90,6 +91,7 @@ public class MyFragment extends Fragment {
             binding.loginOut.setText(R.string.login);
         } else {
             getInfo();
+            getFeedbackReadNum();
             binding.loginOut.setText(R.string.logout);
         }
     }
@@ -282,6 +284,28 @@ public class MyFragment extends Fragment {
             }
             @Override
             public void onFailure(Call<ResultData<GetUserInfoData>> call, Throwable t) {
+                MyToast.showCustom(getContext(), getString(R.string.network_timeout));
+            }
+        });
+    }
+    private void getFeedbackReadNum() {
+        apiService.getFeedbackReadNum().enqueue(new Callback<ResultData<FeedbackReadNumQo>>() {
+            @Override
+            public void onResponse(Call<ResultData<FeedbackReadNumQo>> call, Response<ResultData<FeedbackReadNumQo>> response) {
+                if (Common.isValidReq(response)) {
+                    if (!isAdded() || getContext() == null) {
+                        return;
+                    }
+                    Integer num = response.body().getData().getNum();
+                    if (num > 0) {
+                        binding.feedRed.setVisibility(View.VISIBLE);
+                    } else  {
+                        binding.feedRed.setVisibility(View.GONE);
+                    }
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<FeedbackReadNumQo>> call, Throwable t) {
                 MyToast.showCustom(getContext(), getString(R.string.network_timeout));
             }
         });

@@ -1,7 +1,7 @@
 <!--<resources>-->
 
 <!--    &lt;!&ndash;    首页&ndash;&gt;-->
-<!--    <string name="app_name">UpStart</string>-->
+<!--    <string name="app_name">Up Start</string>-->
 <!--    &lt;!&ndash; TODO: Remove or change this placeholder text &ndash;&gt;-->
 
 <!--    <string name="online_loan">100%%在线贷款</string>-->
@@ -432,14 +432,22 @@
 <!--<string name=“countdown_minutes_seconds_format”>%s 分钟 %s 秒</string>-->
 <!--<string name=“countdown_seconds_format”>%s 秒</string>-->
 
-
-
-<!--    <string name="system_maintenance_try_again">系统维护，稍后再试</string>-->
-
+<!--<string name="are_downloadings">正在下载</string>-->
+<!--<string name="please_wait">请稍候</string>-->
+<!--<string name="download_failed">下载失败</string>-->
+<!--<string name="file_not_found">文件不存在</string>-->
+<!--<string name="installation_permission_app">需要安装权限才能更新应用</string>-->
+<!--<string name="cannot_install_app">Cannot install the app:</string>-->
+<!--<string name="app_user">用户</string>-->
+<!--<string name="platform_reply">平台回复</string>-->
+<!--<string name="feedback_record">反馈记录</string>-->
+    <!--    <string name="system_maintenance_try_again">系统维护，稍后再试</string>-->
+<!--<string name="user_picture">用户图片</string>-->
+<!--<string name="review_fee">审核费</string>-->
 <!--</resources>-->
 <resources>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="app_name">قرض ایپ</string>
+    <string name="app_name">Up Start</string>
     <string name="online_loan">٪100 آن لائن قرض</string>
     <string name="two_steps">دو مراحل میں قرض کی درخواست مکمل کریں</string>
     <string name="flexible_quota">لچکدار کوٹہ، فوری منظوری!</string>
@@ -885,4 +893,17 @@
     <string name="submit_1">معلومات اپ لوڈ کرنا جاری ہے</string>
     <string name="submit_2">معلومات کامیابی سے اپ لوڈ کی گئی</string>
     <string name="please_be_patient_and">براہ مہربانی صبر کریں. ..</string>
+
+    <!-- 更新 -->
+    <string name="are_downloadings">ڈاؤن لوڈ ہو رہا ہے</string>
+    <string name="please_wait">براہ کرم انتظار کریں</string>
+    <string name="download_failed">ڈاؤن لوڈ ناکام</string>
+    <string name="file_not_found">فائل موجود نہیں</string>
+    <string name="cannot_install_app">ایپ انسٹال نہیں کر سکتے:</string>
+    <string name="installation_permission_app">ایپ کو اپ ڈیٹ کرنے کے لیے انسٹالیشن کی اجازت درکار ہے</string>
+    <string name="app_user">صارف</string>
+    <string name="platform_reply">پلیٹ فارم کا جواب</string>
+    <string name="feedback_record">فیڈ بیک ریکارڈ</string>
+    <string name="user_picture">صارف کی تصویر</string>
+    <string name="review_fee">جائزہ فیس</string>
 </resources>
