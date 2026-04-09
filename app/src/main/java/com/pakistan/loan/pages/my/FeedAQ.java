@@ -74,6 +74,19 @@ public class FeedAQ extends AppCompatActivity {
                     if (data instanceof ArrayList) {
                         ArrayList<?> arrayList = (ArrayList<?>) data;
 
+                        // 判断长度是否为0
+                        if (arrayList.size() == 0) {
+                            runOnUiThread(() -> {
+                                if (adapter != null) {
+                                    adapter.updateData(new ArrayList<>()); // 清空适配器数据
+                                }
+                                binding.liveDurationList.setVisibility(View.GONE);
+                                 binding.liveDurationNone.setVisibility(View.VISIBLE);
+                            });
+                            return; // 提前返回，不再执行后续逻辑
+                        }
+
+                        binding.liveDurationList.setVisibility(View.VISIBLE);
                         for (Object item : arrayList) {
                             if (item instanceof Map) {
                                 Map<?, ?> map = (Map<?, ?>) item;
@@ -98,7 +111,6 @@ public class FeedAQ extends AppCompatActivity {
                         // 根据数据量显示不同视图
                         if (finalDataList.isEmpty()) {
                             binding.liveDurationList.setVisibility(View.GONE);
-                            // 如果有空视图就显示
                             // binding.emptyView.setVisibility(View.VISIBLE);
                         } else {
                             binding.liveDurationList.setVisibility(View.VISIBLE);

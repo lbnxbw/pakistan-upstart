@@ -52,10 +52,30 @@
 
         </LinearLayout>
         <androidx.recyclerview.widget.RecyclerView
+            android:visibility="gone"
             android:id="@+id/live_duration_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginTop="30dp"
             android:layout_margin="15dp" />
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/live_duration_none"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+            <ImageView
+                android:layout_marginTop="140dp"
+                android:layout_width="200dp"
+                android:layout_height="130dp"
+                android:src="@drawable/ic_unpaid_figure2" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/no_repayment_bill"
+                android:textColor="#ff016839"
+                android:textSize="16sp"/>
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

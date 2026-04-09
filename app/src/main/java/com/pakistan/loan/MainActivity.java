@@ -66,11 +66,6 @@ public class MainActivity extends AppCompatActivity {
         IntentFilter updateApp = new IntentFilter("com.pakistan.loan.update");
         registerReceiver(updateAppReceiver, updateApp, Context.RECEIVER_NOT_EXPORTED);
 
-        // 新版 SDK 会自动初始化，只需设置调试模式
-        FacebookSdk.setIsDebugEnabled(true);  // 开启调试
-        FacebookSdk.setAutoInitEnabled(true); // 自动初始化
-        FacebookSdk.addLoggingBehavior(LoggingBehavior.REQUESTS);
-
         com.engagelab.privates.common.api.MTCommonPrivatesApi.init(this, true);
 
         if (Build.VERSION.SDK_INT >= 33) {

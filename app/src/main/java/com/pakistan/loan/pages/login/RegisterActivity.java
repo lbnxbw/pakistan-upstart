@@ -236,15 +236,6 @@ public class RegisterActivity extends AppCompatActivity {
         // 注册按钮
         binding.register.setOnClickListener(v -> {
 
-            AppEventsLogger logger = AppEventsLogger.newLogger(this);
-            Bundle params = new Bundle();
-            params.putString(AppEventsConstants.EVENT_PARAM_CURRENCY, "USD");
-            params.putDouble(AppEventsConstants.EVENT_PARAM_VALUE_TO_SUM, 1.0);
-            logger.logEvent(AppEventsConstants.EVENT_NAME_SUBSCRIBE, params);
-            // 可选立即上传
-            logger.flush();
-            System.out.println("acebookSdk--------");
-
             if (!ClickUtils.isFastClick(1000)) {
                 performRegistration();
             }
@@ -372,12 +363,6 @@ public class RegisterActivity extends AppCompatActivity {
         Integer appId = AppConfig.APP_ID;
         String channel = BuildConfig.CHANNEL;
 
-        if("fb".equals(channel)){
-            AppEventsLogger logger = AppEventsLogger.newLogger(this);
-            Bundle parameters = new Bundle();
-            parameters.putString(AppEventsConstants.EVENT_PARAM_CURRENCY, "USD");
-            logger.logEvent(AppEventsConstants.EVENT_NAME_SUBSCRIBE, parameters);
-        }
 
         RegisterQo registerData = RegisterQo.builder()
                 .email(email)

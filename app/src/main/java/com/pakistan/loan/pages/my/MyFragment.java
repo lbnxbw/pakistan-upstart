@@ -156,6 +156,14 @@ public class MyFragment extends Fragment {
             startActivity(intent);
         });
 
+//        binding.inviteFriend.setOnClickListener(view -> {
+//            if(token == null || token.isEmpty()){
+//                goLogin();
+//                return;
+//            }
+//            openInvite();
+//        });
+
         binding.loginOut.setOnClickListener(view -> {
             if(token != null && !token.isEmpty()){
                 PrefsUtil.clearLoginInfo(requireContext());
@@ -232,6 +240,11 @@ public class MyFragment extends Fragment {
         });
 
         dialog.show();
+    }
+
+    private void openInvite() {
+        Intent intent = new Intent(requireActivity(), InviteFriend.class);
+        startActivity(intent);
     }
 
     private void sendEmailCode(String code) {

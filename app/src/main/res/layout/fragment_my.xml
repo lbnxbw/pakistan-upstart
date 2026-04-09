@@ -194,7 +194,7 @@
                             android:layout_width="19dp"
                             android:layout_height="match_parent"
                             android:layout_marginLeft="22dp"
-                            android:src="@drawable/ic_my_icon3" />
+                            android:src="@drawable/ic_my_icon7" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -313,6 +313,47 @@
                         android:background="@drawable/radius_red"
                         />
                 </RelativeLayout>
+
+<!--                <LinearLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="1dp"-->
+<!--                    android:layout_marginLeft="22dp"-->
+<!--                    android:layout_marginRight="22dp"-->
+<!--                    android:background="#f0f0f0" />-->
+
+<!--                <RelativeLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="51dp">-->
+
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/invite_friend"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="51dp">-->
+
+<!--                        <ImageView-->
+<!--                            android:layout_width="19dp"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_marginLeft="22dp"-->
+<!--                            android:src="@drawable/ic_my_icon6" />-->
+
+<!--                        <TextView-->
+<!--                            android:layout_width="wrap_content"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_marginLeft="7dp"-->
+<!--                            android:gravity="center"-->
+<!--                            android:text="邀请好友"-->
+<!--                            android:textColor="#ff016839"-->
+<!--                            android:textSize="15sp" />-->
+<!--                    </LinearLayout>-->
+
+<!--                    <ImageView-->
+<!--                        android:layout_width="9dp"-->
+<!--                        android:layout_height="match_parent"-->
+<!--                        android:layout_alignParentTop="true"-->
+<!--                        android:layout_alignParentRight="true"-->
+<!--                        android:layout_marginRight="20dp"-->
+<!--                        android:src="@drawable/ic_my_go" />-->
+<!--                </RelativeLayout>-->
 
                 <LinearLayout
                     android:layout_width="match_parent"
