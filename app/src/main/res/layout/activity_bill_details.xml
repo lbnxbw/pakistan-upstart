@@ -63,7 +63,6 @@
             android:text="@string/loan_prompt_text"
             android:textStyle="bold"
             android:textColor="#ffffff"
-
             android:textSize="16sp" />
 
         <TextView
@@ -103,9 +102,65 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
             <LinearLayout
+                android:id="@+id/order_top_no"
                 android:layout_width="match_parent"
                 android:layout_height="109dp"
                 android:orientation="vertical"
+                android:visibility="gone"
+                android:gravity="center"
+                android:background="@drawable/ic_bill_details_top">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:textColor="@color/red"
+                    android:textSize="24dp"
+                    android:gravity="center"
+                    android:text="@string/application_faileds" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/red"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:gravity="center"
+                    android:text="@string/loan_not_approved" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/order_bottom_no"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:visibility="gone"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:background="@drawable/ic_bill_details_bottom"
+                android:paddingTop="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/red"
+                    android:textSize="18dp"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:gravity="center"
+                    android:text="@string/reject_reason_score" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/red"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:gravity="center"
+                    android:text="@string/reject_reason_credit" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/order_top"
+                android:layout_width="match_parent"
+                android:layout_height="109dp"
+                android:orientation="vertical"
+                android:visibility="gone"
                 android:gravity="center_vertical"
                 android:background="@drawable/ic_bill_details_top">
                 <LinearLayout
@@ -164,7 +219,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
                         android:gravity="right"
-                        android:text="Rs.1000.00"
+                        android:text=""
                         android:textColor="#016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -194,18 +249,19 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
                         android:gravity="right"
-                        android:text="Rs.700.00"
+                        android:text=""
                         android:textColor="#016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
-
             <LinearLayout
+                android:id="@+id/order_bottom"
                 android:layout_width="match_parent"
                 android:layout_height="370dp"
                 android:background="@drawable/ic_bill_details_bottom"
                 android:orientation="vertical"
+                android:visibility="gone"
                 android:paddingTop="12dp">
 
                 <LinearLayout
@@ -221,9 +277,9 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
+                        android:gravity="left"
                         android:text="@string/interest_label"
                         android:textColor="#016839"
-                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -233,7 +289,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
                         android:gravity="right"
-                        android:text="Rs.0.00"
+                        android:text=""
                         android:textColor="#016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -252,9 +308,9 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
+                        android:gravity="left"
                         android:text="@string/tax_label"
                         android:textColor="#016839"
-                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -264,7 +320,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
                         android:gravity="right"
-                        android:text="Rs.300.00"
+                        android:text=""
                         android:textColor="#016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -283,9 +339,9 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
+                        android:gravity="left"
                         android:text="@string/review_fee"
                         android:textColor="#016839"
-                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -295,7 +351,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
                         android:gravity="right"
-                        android:text="Rs.300.00"
+                        android:text=""
                         android:textColor="#016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -344,9 +400,9 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
+                        android:gravity="left"
                         android:text="@string/loan_account_label"
                         android:textColor="#016839"
-                        android:gravity="left"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -375,10 +431,10 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
+                        android:gravity="left"
                         android:text="@string/disbursement_date_label"
                         android:textColor="#016839"
                         android:textSize="15sp"
-                        android:gravity="left"
                         android:textStyle="bold" />
 
                     <TextView
@@ -580,6 +636,22 @@
                         android:textColor="#B40134"
                         android:textSize="14sp"
                         android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="15dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginRight="15dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/repay_on_time_increase_format"
+                        android:textColor="#B40134"
+                        android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

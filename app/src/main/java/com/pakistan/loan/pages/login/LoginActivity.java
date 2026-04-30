@@ -22,6 +22,7 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 
 import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.pages.home.HomeFragment;
 import android.view.MotionEvent;
 import android.view.View;
@@ -50,6 +51,7 @@ import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.DeviceInfoHelper;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
@@ -219,12 +221,14 @@ public class LoginActivity extends AppCompatActivity {
             showUnfollowDialog();
             return;
         }
-        if (!Validator.isValidEmail(account)) {
-            MyToast.showCustom(this, getString(R.string.error_email_format));
+        if (!Validator.isValidEmail(account) && !Validator.isValidPhone(account)) {
+            MyToast.showCustom(this, getString(R.string.incorrect_account));
         } else if (!Validator.isValidPassword(password)) {
             MyToast.showCustom(this, getString(R.string.error_password_invalid));
         } else {
-            LoginQo data = LoginQo.builder().email(account).password(password).build();
+            String model = DeviceInfoHelper.getModel();
+            System.out.println("====手机型号" + model);
+            LoginQo data = LoginQo.builder().email(account).password(password).appId(AppConfig.APP_ID).phoneModel(model).build();
             apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {

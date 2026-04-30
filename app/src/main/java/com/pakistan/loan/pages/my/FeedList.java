@@ -3,6 +3,7 @@ package com.pakistan.loan.pages.my;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -77,6 +78,9 @@ public class FeedList extends AppCompatActivity {
                         dataList.clear();
                         dataList.addAll(list);
                         adapter.notifyDataSetChanged();
+                    } else {
+                        System.out.println("9999xxxxzzz");
+                        binding.liveDurationNone.setVisibility(View.VISIBLE);
                     }
                 } else {
                     MyToast.showCustom(FeedList.this, getString(R.string.network_timeout));

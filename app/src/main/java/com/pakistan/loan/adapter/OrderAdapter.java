@@ -15,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.pakistan.loan.R;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.model.OrderListQo;
 
 import java.text.SimpleDateFormat;
@@ -121,6 +122,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         private final Context context;
         private TextView tvDueInterest, tvDueDay, tvDueNext;       // 逾期
         private View  dueInterest, dueDay, dueNext;  // 逾期
+        private TextView tvLoanAmountUnit; // 货币符号
         private TextView tvLoanAmount, tvDurationTitle;        // 贷款金额
         private TextView tvInterest;           // 利息
         private TextView tvTax;                // 税费
@@ -164,21 +166,23 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
 
         void bind(final OrderListQo order, final OnItemClickListener listener) {
             this.currentOrder = order;
-
+            // 货币后缀
+            tvLoanAmountUnit = itemView.findViewById(R.id.tv_loan_amount_unit);
+            tvLoanAmountUnit.setText(AppConfig.CURRENCY_CODE);
             // 1. 设置贷款金额
             String loanAmountStr = String.format(Locale.getDefault(), "%.2f", order.getAmountDue());
             tvLoanAmount.setText(loanAmountStr);
 
             // 2. 设置利息
-            String interestStr = String.format(Locale.getDefault(), "Rs.%.2f", order.getInterest());
+            String interestStr = String.format(Locale.getDefault(), AppConfig.CURRENCY_SYMBOL + "%.2f", order.getInterest());
             tvInterest.setText(interestStr);
 
             // 3. 设置税费
-            String taxStr = String.format(Locale.getDefault(), "Rs.%.2f", order.getTax());
+            String taxStr = String.format(Locale.getDefault(), AppConfig.CURRENCY_SYMBOL + "%.2f", order.getTax());
             tvTax.setText(taxStr);
 
             // 4. 设置审核费
-            String reviewStr = String.format(Locale.getDefault(), "Rs.%.2f", order.getAudit());
+            String reviewStr = String.format(Locale.getDefault(), AppConfig.CURRENCY_SYMBOL + "%.2f", order.getAudit());
             tvReview.setText(reviewStr);
 
             // 逾期利息
@@ -196,7 +200,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             }
 
             // 4. 设置还款金额
-            String paymentStr = String.format(Locale.getDefault(), "Rs. %.2f", order.getLoanAmount());
+            String paymentStr = String.format(Locale.getDefault(), AppConfig.CURRENCY_SYMBOL + "%.2f", order.getLoanAmount());
             tvRepaymentAmount.setText(paymentStr);
 
             // 5. 设置日期
@@ -265,7 +269,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                 countDownTimer.cancel();
                 countDownTimer = null;
             }
-
+            System.out.println("ssszzzz" + order.getStatus());
             switch (order.getStatus()) {
                 case 0:
                 case 1:
@@ -342,7 +346,18 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                     btnText.setBackgroundResource(R.drawable.repayment_btn0);
                     btnText.setTextColor(0xFF016839);
                     break;
-
+                case 9:
+                    // 逾期状态
+                    btnText.setText(R.string.order_cancelled);
+                    btnText.setBackgroundResource(R.drawable.repayment_btn2);
+                    btnText.setTextColor(0xFFB40134);
+                    break;
+                case 10:
+                    // 逾期状态
+                    btnText.setText(R.string.order_rejected);
+                    btnText.setBackgroundResource(R.drawable.repayment_btn2);
+                    btnText.setTextColor(0xFFB40134);
+                    break;
                 default:
                     repayButton.setVisibility(View.GONE);
                     break;

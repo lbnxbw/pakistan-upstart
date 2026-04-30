@@ -140,10 +140,10 @@ public class ForgotActivity extends AppCompatActivity {
         String email = binding.textInput.getText().toString().trim();
         String code = binding.codeInput.getText().toString().trim();
 
-        if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, getString(R.string.error_email_format));
+        if (!Validator.isValidPhone(email)) {
+            MyToast.showCustom(this, getString(R.string.invalid_phone_format));
         } else if (code.isEmpty()) {
-            MyToast.showCustom(this, getString(R.string.hint_enter_code));
+            MyToast.showCustom(this, getString(R.string.please_enter_phone_number));
         } else {
             Intent intent = new Intent(this, ResetActivity.class);
             intent.putExtra("email", email);
@@ -157,7 +157,7 @@ public class ForgotActivity extends AppCompatActivity {
      */
     private void startCountDown() {
         binding.btnSendCode.setEnabled(false);
-        binding.btnSendCode.setAlpha(0.3f);
+        binding.btnSendCode.setBackgroundResource(R.drawable.code_but_p);
 
         countDownTimer = new CountDownTimer(COUNT_DOWN_TOTAL, COUNT_DOWN_INTERVAL) {
             @Override
@@ -178,7 +178,7 @@ public class ForgotActivity extends AppCompatActivity {
      */
     private void resetCountDownButton() {
         binding.btnSendCode.setEnabled(true);
-        binding.btnSendCode.setAlpha(1.0f);
+        binding.btnSendCode.setBackgroundResource(R.drawable.code_but);
         binding.btnSendCode.setText(getString(R.string.send_code));
     }
 
@@ -228,12 +228,12 @@ public class ForgotActivity extends AppCompatActivity {
         String email = binding.textInput.getText().toString().trim();
 
         if (email.isEmpty()) {
-            MyToast.showCustom(this, getString(R.string.hint_enter_email));
+            MyToast.showCustom(this, getString(R.string.please_enter_phone_number));
             return;
         }
 
-        if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, getString(R.string.error_email_invalid));
+        if (!Validator.isValidPhone(email)) {
+            MyToast.showCustom(this, getString(R.string.invalid_phone_format));
             return;
         }
 

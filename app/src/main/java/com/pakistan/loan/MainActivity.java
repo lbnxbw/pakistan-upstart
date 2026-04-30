@@ -42,6 +42,7 @@ import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.BuildConfig;
+import com.tencent.bugly.crashreport.CrashReport;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -73,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
                     android.Manifest.permission.POST_NOTIFICATIONS
             }, 1001);
         }
-
+        CrashReport.initCrashReport(getApplicationContext(), "0f462b0f1b", false);
     }
 
     private final BroadcastReceiver logoutReceiver = new BroadcastReceiver() {

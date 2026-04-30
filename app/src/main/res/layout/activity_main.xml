@@ -7,17 +7,14 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+    <!-- 全局通知栏 - 只需要在这里添加一次 -->
+    <include layout="@layout/global_notification" />
+
     <LinearLayout
         android:orientation="horizontal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         tools:ignore="MissingConstraints">
-        <TextView
-            android:id="@+id/text"
-            android:textColor="@color/black"
-            android:text="测试接口"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
     </LinearLayout>
 
 

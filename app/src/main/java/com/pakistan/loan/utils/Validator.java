@@ -2,6 +2,8 @@ package com.pakistan.loan.utils;
 
 import android.text.TextUtils;
 
+import com.pakistan.loan.config.AppConfig;
+
 import java.util.regex.Pattern;
 
 public class Validator {
@@ -13,7 +15,7 @@ public class Validator {
     private static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$";
 
     // 巴基斯坦手机号正则
-    private static final String PHONE_BJST = "^03\\d{9}$";
+    private static final String PHONE_BJST = "^" + AppConfig.MOBILE_PHONE + "\\d{9}$";
     /**
      * 校验邮箱
      */
@@ -30,14 +32,14 @@ public class Validator {
         return Pattern.matches(PASSWORD_REGEX, password);
     }
     /**
-     * 校验巴基斯坦手机号
+     * 校验手机号
      */
     public static boolean isValidPhone(String phone) {
         if (phone == null) return false;
-        return Pattern.matches(PHONE_BJST, phone);
+        String phones = phone;
+        phones = phones.replaceAll("\\s", "");
+        return Pattern.matches(PHONE_BJST, phones);
     }
-
-
 
     public static class PakistaniCNICValidator {
 

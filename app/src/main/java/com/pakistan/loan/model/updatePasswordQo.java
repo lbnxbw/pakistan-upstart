@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class updatePasswordQo {
+public class UpdatePasswordQo {
     private String password;
     private String passwordConfirm;
     private String newPassword;

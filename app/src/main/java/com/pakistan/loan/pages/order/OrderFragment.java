@@ -32,6 +32,7 @@ import com.pakistan.loan.databinding.FragmentOrderBinding;
 import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.login.RegisterActivity;
+import com.pakistan.loan.pages.my.ChangePassword;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
@@ -79,40 +80,44 @@ public class OrderFragment extends Fragment {
         apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
             @Override
             public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
-                if (response.body() != null) {
-                    List<OrderListQo> list = response.body().getData();
-                    if (list == null || list.isEmpty()) {
-                        binding.NoOrders.setVisibility(View.VISIBLE);
-                    } else {
-                        binding.NoOrders.setVisibility(View.GONE);
-
-                        // 检查是否有状态为 0,1,8 的订单
-                        boolean hasSpecialStatus = false;
-
-                        for (OrderListQo order : list) {
-                            int status = order.getStatus();
-                            if (status == 0 || status == 1 || status == 8) {
-                                hasSpecialStatus = true;
-                                break;
-                            }
-                        }
-
-                        // 如果有特殊状态，启动轮询
-                        if (hasSpecialStatus) {
-                            startPolling();
+                if (Common.isValidReq(response)) {
+                    if (response.body() != null) {
+                        List<OrderListQo> list = response.body().getData();
+                        if (list == null || list.isEmpty()) {
+                            binding.NoOrders.setVisibility(View.VISIBLE);
                         } else {
-                            stopPolling(); // 停止轮询
+                            binding.NoOrders.setVisibility(View.GONE);
+
+                            // 检查是否有状态为 0,1,8 的订单
+                            boolean hasSpecialStatus = false;
+
+                            for (OrderListQo order : list) {
+                                int status = order.getStatus();
+                                if (status == 0 || status == 1 || status == 8) {
+                                    hasSpecialStatus = true;
+                                    break;
+                                }
+                            }
+
+                            // 如果有特殊状态，启动轮询
+                            if (hasSpecialStatus) {
+                                startPolling();
+                            } else {
+                                stopPolling(); // 停止轮询
+                            }
+
+                            // 更新列表数据
+                            indexRoomAdapter.clearData();
+                            indexRoomAdapter.addData(list);
+
+                            // 设置布局管理器和点击事件
+                            setupRecyclerView();
                         }
-
-                        // 更新列表数据
-                        indexRoomAdapter.clearData();
-                        indexRoomAdapter.addData(list);
-
-                        // 设置布局管理器和点击事件
-                        setupRecyclerView();
+                    } else {
+                        binding.NoOrders.setVisibility(View.VISIBLE);
                     }
                 } else {
-                    binding.NoOrders.setVisibility(View.VISIBLE);
+                    MyToast.showCustom(getContext(), response.body().getMsg());
                 }
             }
 

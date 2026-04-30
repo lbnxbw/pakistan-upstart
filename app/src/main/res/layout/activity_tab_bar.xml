@@ -108,4 +108,7 @@
         </LinearLayout>
 
     </LinearLayout>
+
+    <!-- 全局通知栏 - 只需要在这里添加一次 -->
+    <include layout="@layout/global_notification" />
 </FrameLayout>

@@ -39,7 +39,7 @@
                 android:text="@string/faq_item_title_placeholder"
                 android:textColor="#ff016839"
                 android:textStyle="bold"
-                android:textSize="15sp" />
+                android:textSize="13sp" />
         </LinearLayout>
 
         <ImageView
@@ -59,8 +59,8 @@
         android:background="@drawable/ic_feed_back"
         android:orientation="vertical"
         android:padding="14dp"
-        android:paddingTop="23dp"
-        android:visibility="gone">
+        android:visibility="gone"
+        android:paddingTop="23dp">
         <TextView
             android:id="@+id/tv_content"
             android:layout_width="match_parent"
@@ -69,5 +69,52 @@
             android:text="@string/faq_item_content_placeholder"
             android:textColor="#ff016839"
             android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/tv_content5"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:text="Answer：First, tap Tap to Pay on the lock screen to enter the repayment interface."
+                android:textColor="#ff016839"
+                android:textSize="14sp"></TextView>
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="450dp"
+                android:src="@drawable/aq_1" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:text="Then enter your wallet account on the payment order page."
+                android:textColor="#ff016839"
+                android:textSize="14sp"></TextView>
+
+            <ImageView
+                android:layout_width="240dp"
+                android:layout_height="420dp"
+                android:src="@drawable/aq_2" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:text="Make your repayment according to the instructions on the order page."
+                android:textColor="#ff016839"
+                android:textSize="14sp"></TextView>
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:src="@drawable/aq_3" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

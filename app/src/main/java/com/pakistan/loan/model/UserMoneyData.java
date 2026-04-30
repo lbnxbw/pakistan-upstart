@@ -16,4 +16,5 @@ public class UserMoneyData {
     private String productTerms;
     private String createTime;
     private int status;
+    private Integer lockInFee;
 }

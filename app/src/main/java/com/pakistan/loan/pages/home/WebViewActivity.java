@@ -31,23 +31,30 @@ import java.util.regex.Pattern;
 
 public class WebViewActivity extends AppCompatActivity {
 
-    private WebView webView;
-    private ProgressBar progressBar;
-    private Toolbar toolbar;
+    private ActivityWebViewBinding binding;
     private String url;
     private ValueCallback<Uri[]> filePathCallback;
     private static final int FILE_CHOOSER_REQUEST_CODE = 100;
-    ActivityWebViewBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_web_view);
 
+        // 设置状态栏透明
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+            getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+                            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            );
+        }
+
+        // 使用 ViewBinding 设置内容视图
         binding = ActivityWebViewBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
+        // 设置状态栏内边距
         int statusBarHeight = Common.getStatusBarHeight(this);
-
         binding.topContent.setPadding(
                 binding.topContent.getPaddingLeft(),
                 statusBarHeight,
@@ -90,23 +97,20 @@ public class WebViewActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        webView = findViewById(R.id.webview);
-        progressBar = findViewById(R.id.progress_bar);
-        toolbar = findViewById(R.id.toolbar);
-
-        setSupportActionBar(toolbar);
-
+        // 设置 Toolbar
+        setSupportActionBar(binding.toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        toolbar.setNavigationOnClickListener(v -> finish());
+        // 返回按钮点击事件
+        binding.toolbar.setNavigationOnClickListener(v -> finish());
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     private void setupWebView() {
-        WebSettings webSettings = webView.getSettings();
+        WebSettings webSettings = binding.webview.getSettings();
         webSettings.setJavaScriptEnabled(true);
         webSettings.setDomStorageEnabled(true);
         webSettings.setCacheMode(WebSettings.LOAD_NO_CACHE);
@@ -114,24 +118,24 @@ public class WebViewActivity extends AppCompatActivity {
         webSettings.setDisplayZoomControls(false);
 
         // 设置 WebViewClient
-        webView.setWebViewClient(new WebViewClient() {
+        binding.webview.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
-                progressBar.setVisibility(View.VISIBLE);
+                binding.progressBar.setVisibility(View.VISIBLE);
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                progressBar.setVisibility(View.GONE);
+                binding.progressBar.setVisibility(View.GONE);
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
 
-                // ✅ 处理 intent:// 协议（Deep Link）
+                // 处理 intent:// 协议（Deep Link）
                 if (url.startsWith("intent://")) {
                     return handleIntentUrl(url);
                 }
@@ -161,10 +165,10 @@ public class WebViewActivity extends AppCompatActivity {
         });
 
         // 设置 WebChromeClient
-        webView.setWebChromeClient(new WebChromeClient() {
+        binding.webview.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
-                progressBar.setProgress(newProgress);
+                binding.progressBar.setProgress(newProgress);
             }
 
             @Override
@@ -257,19 +261,19 @@ public class WebViewActivity extends AppCompatActivity {
         if (!url.startsWith("http://") && !url.startsWith("https://")) {
             url = "https://" + url;
         }
-        webView.loadUrl(url);
-        webView.clearCache(true);
-        webView.clearHistory();
+        binding.webview.loadUrl(url);
+        binding.webview.clearCache(true);
+        binding.webview.clearHistory();
         CookieManager.getInstance().setAcceptCookie(true);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
+            CookieManager.getInstance().setAcceptThirdPartyCookies(binding.webview, true);
         }
     }
 
     @Override
     public void onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack();
+        if (binding.webview.canGoBack()) {
+            binding.webview.goBack();
         } else {
             super.onBackPressed();
         }
@@ -277,13 +281,12 @@ public class WebViewActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        if (webView != null) {
-            webView.loadUrl("about:blank");
-            webView.stopLoading();
-            webView.setWebChromeClient(null);
-            webView.setWebViewClient(null);
-            webView.destroy();
-            webView = null;
+        if (binding.webview != null) {
+            binding.webview.loadUrl("about:blank");
+            binding.webview.stopLoading();
+            binding.webview.setWebChromeClient(null);
+            binding.webview.setWebViewClient(null);
+            binding.webview.destroy();
         }
         super.onDestroy();
     }

@@ -13,4 +13,6 @@ public class LoginQo {
     private String email;
     private String password;
     private String registrationId;
+    private Integer appId;
+    private String phoneModel;
 }

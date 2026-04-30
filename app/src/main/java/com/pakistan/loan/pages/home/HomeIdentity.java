@@ -3,7 +3,6 @@ package com.pakistan.loan.pages.home;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.Manifest;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
@@ -12,12 +11,17 @@ import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,18 +34,23 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityHomeIdentityBinding;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.liveDetection.LivenessActivity;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.OcrResponse;
+import com.pakistan.loan.utils.OcrService;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -68,6 +77,12 @@ public class HomeIdentity extends AppCompatActivity {
     private String backImageUrl;
     private String handheldImageUrl;
 
+    // OCR识别结果
+    private OcrResponse.CardInfo ocrCardInfo;
+    private String cardType;
+    private String cardSide;
+    private boolean ocrCompleted = false;
+
     // 视图控件
     private LinearLayout idCardFront;
     private LinearLayout idCardReverse;
@@ -80,8 +95,16 @@ public class HomeIdentity extends AppCompatActivity {
     private ImageView cardHandheldImg;
     private ImageView cardHandheldIcon;
 
+    // OCR 结果显示
+    private TextView tvOcrStatus;
+    private TextView tvOcrResult;
+
     private DialogOrbitLoading loadingDialog;
     private int currentUploadType = 0; // 0:正面, 1:反面, 2:手持
+
+    private OcrService ocrService;
+    private ExecutorService executorService;
+    private Handler mainHandler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,8 +113,12 @@ public class HomeIdentity extends AppCompatActivity {
         binding = ActivityHomeIdentityBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        // 初始化服务
+        ocrService = new OcrService();
+        executorService = Executors.newSingleThreadExecutor();
+        mainHandler = new Handler(Looper.getMainLooper());
+
         // 初始化加载对话框
-//        loadingDialog = new LoadingDialog(this, "上传中...");
         loadingDialog = new DialogOrbitLoading(this);
 
         // 设置状态栏
@@ -142,6 +169,10 @@ public class HomeIdentity extends AppCompatActivity {
         // 获取手持身份证的图片和图标
         cardHandheldImg = findViewById(R.id.card_handheld_img);
         cardHandheldIcon = findViewById(R.id.card_handheld_icon);
+
+        // 初始化 OCR 结果显示控件（需要在布局中添加，如果没有可以先注释）
+        // tvOcrStatus = findViewById(R.id.tv_ocr_status);
+        // tvOcrResult = findViewById(R.id.tv_ocr_result);
     }
 
     /**
@@ -166,7 +197,7 @@ public class HomeIdentity extends AppCompatActivity {
             checkPermissionAndSelectImage(PICK_HANDHELD_IMAGE_REQUEST);
         });
 
-        // 下一步按钮 - 三张图片一起上传
+        // 下一步按钮 - 三张图片一起上传，然后进行OCR识别
         binding.information.setOnClickListener(v -> {
             if (ClickUtils.isFastClick(1000)) {
                 return;
@@ -328,14 +359,18 @@ public class HomeIdentity extends AppCompatActivity {
             MyToast.showCustom(this, getString(R.string.toast_upload_all_images_first));
             return;
         }
+
         loadingDialog.show();
+
         try {
             // 创建 MultipartBody.Part 列表
             List<MultipartBody.Part> imageParts = new ArrayList<>();
+
             // 添加三张图片到列表
             addImagePart(imageParts, frontImageUri);
             addImagePart(imageParts, backImageUri);
             addImagePart(imageParts, handheldImageUri);
+
             // 调用上传接口（一次上传所有图片）
             apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
                 @Override
@@ -348,19 +383,16 @@ public class HomeIdentity extends AppCompatActivity {
                             frontImageUrl = uploadedImages.getUrls().get(0);
                             backImageUrl = uploadedImages.getUrls().get(1);
                             handheldImageUrl = uploadedImages.getUrls().get(2);
-                            MyToast.showCustom(HomeIdentity.this, getString(R.string.toast_all_images_upload_success));
-                            // 跳转到下一个页面
-                            loadingDialog.dismiss();
-                            Intent intent = new Intent(HomeIdentity.this, Information.class);
-                            intent.putExtra("front_image_url", frontImageUrl);
-                            intent.putExtra("back_image_url", backImageUrl);
-                            intent.putExtra("handheld_image_url", handheldImageUrl);
-                            startActivity(intent);
+                            // 图片上传成功，正在识别身份证...
+                            MyToast.showCustom(HomeIdentity.this, getString(R.string.uploading_and_recognizing));
+
+                            // 先识别 背面
+                            // 上传成功后，对正面图片进行 OCR 识别
+                            performOcrOnFrontImage(frontImageUrl);
                         }
                     } else {
                         String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.toast_upload_failed);
                         loadingDialog.dismiss();
-//                        String errorMsg = response.body() != null ? response.body().getMsg() : "上传失败";
                         MyToast.showCustom(HomeIdentity.this, errorMsg);
                     }
                 }
@@ -375,10 +407,233 @@ public class HomeIdentity extends AppCompatActivity {
         } catch (Exception e) {
             e.printStackTrace();
             loadingDialog.dismiss();
-            MyToast.showCustom(this, getString(R.string.toast_image_processing_failed, e.getMessage()));
+            MyToast.showCustom(this, getString(R.string.toast_image_processing_failed));
         }
     }
 
+    /**
+     * 对正面身份证图片进行 OCR 识别
+     * @param imageUrl 图片的网络URL
+     */
+    private void performOcrOnFrontImage(String imageUrl) {
+        executorService.execute(() -> {
+            try {
+                // 从网络URL下载图片到本地
+                String localImagePath = downloadImageToFile(imageUrl);
+
+                if (localImagePath != null) {
+                    // 调用 OCR 识别
+                    ocrService.recognizeByFile(localImagePath, new OcrService.OcrCallback() {
+                        @Override
+                        public void onSuccess(OcrResponse response) {
+                            if (response.getResults() != null && !response.getResults().isEmpty()) {
+                                OcrResponse.Result result = response.getResults().get(0);
+                                ocrCardInfo = result.getCardInfo();
+                                cardType = result.getCardType();
+                                cardSide = result.getCardSide();
+                                ocrCompleted = true;
+
+                                runOnUiThread(() -> {
+                                    loadingDialog.dismiss();
+                                    displayOcrResult(ocrCardInfo);
+                                    // 跳转到下一个页面
+                                    goToNextPage();
+                                });
+                            } else {
+                                runOnUiThread(() -> {
+                                    loadingDialog.dismiss();
+                                    // 未识别到身份证信息，请重新上传身份证正面
+                                    MyToast.showCustom(HomeIdentity.this, getString(R.string.id_card_front_not_recognized));
+                                    // 即使识别失败也可以继续
+                                    goToNextPage();
+                                });
+                            }
+                        }
+
+                        @Override
+                        public void onError(String error) {
+                            runOnUiThread(() -> {
+                                loadingDialog.dismiss();
+                                // 身份证识别失败
+                                MyToast.showCustom(HomeIdentity.this, getString(R.string.id_card_recognition_failed) + error);
+                                // 即使识别失败也可以继续
+                                goToNextPage();
+                            });
+                        }
+                    });
+                } else {
+                    runOnUiThread(() -> {
+                        loadingDialog.dismiss();
+                        // 图片下载失败
+                        MyToast.showCustom(HomeIdentity.this, getString(R.string.image_download_failed));
+                        goToNextPage();
+                    });
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    loadingDialog.dismiss();
+                    // 识别异常
+                    MyToast.showCustom(HomeIdentity.this, getString(R.string.recognition_error) + e.getMessage());
+                    goToNextPage();
+                });
+            }
+        });
+    }
+    /**
+     * 对反面身份证图片进行 OCR 识别
+     * @param imageUrl 图片的网络URL
+     */
+    private void performOcrOnbackImage(String imageUrl) {
+        loadingDialog.show();
+        executorService.execute(() -> {
+            try {
+                // 从网络URL下载图片到本地
+                String localImagePath = downloadImageToFile(imageUrl);
+
+                if (localImagePath != null) {
+                    // 调用 OCR 识别
+                    ocrService.recognizeByFile(localImagePath, new OcrService.OcrCallback() {
+                        @Override
+                        public void onSuccess(OcrResponse response) {
+                            if (response.getResults() != null && !response.getResults().isEmpty()) {
+                                OcrResponse.Result result = response.getResults().get(0);
+                                String cardSides = result.getCardSide();
+                                System.out.println("==反面" + cardSides);
+                                if (cardSides.equals("back")) {
+                                    Intent intent = new Intent(HomeIdentity.this, LivenessActivity.class);
+                                    // 传递OCR识别结果
+                                    intent.putExtra("id_card_image_url", frontImageUrl);
+                                    intent.putExtra("front_image_url", frontImageUrl);
+                                    intent.putExtra("back_image_url", backImageUrl);
+                                    intent.putExtra("handheld_image_url", handheldImageUrl);
+
+                                    intent.putExtra("ocr_type", cardType);
+                                    intent.putExtra("ocr_id_number", nullToEmpty(ocrCardInfo.getIdNumber()));
+                                    intent.putExtra("ocr_name", nullToEmpty(ocrCardInfo.getName()));
+                                    intent.putExtra("ocr_name_ur", nullToEmpty(ocrCardInfo.getNameUrdu()));
+                                    intent.putExtra("ocr_father_name", nullToEmpty(ocrCardInfo.getFatherName()));
+                                    intent.putExtra("ocr_birthday", nullToEmpty(ocrCardInfo.getBirthday()));
+                                    intent.putExtra("ocr_gender", nullToEmpty(ocrCardInfo.getGender()));
+                                    intent.putExtra("ocr_issue_date", nullToEmpty(ocrCardInfo.getIssueDate()));
+                                    intent.putExtra("ocr_expiry_date", nullToEmpty(ocrCardInfo.getExpiryDate()));
+                                    intent.putExtra("ocr_country_of_stay", nullToEmpty(ocrCardInfo.getCountryOfStay()));
+                                    startActivity(intent);
+                                }
+                            } else {
+                                runOnUiThread(() -> {
+                                    loadingDialog.dismiss();
+                                    // 未识别到身份证信息，请重新上传身份证正面
+                                    MyToast.showCustom(HomeIdentity.this, getString(R.string.id_card_back_not_recognized));
+                                });
+                            }
+                        }
+
+                        @Override
+                        public void onError(String error) {
+                            runOnUiThread(() -> {
+                                loadingDialog.dismiss();
+                                // 身份证识别失败
+                                MyToast.showCustom(HomeIdentity.this, getString(R.string.id_card_back_not_recognized));
+                            });
+                        }
+                    });
+                } else {
+                    runOnUiThread(() -> {
+                        loadingDialog.dismiss();
+                        // 图片下载失败
+                        MyToast.showCustom(HomeIdentity.this, getString(R.string.image_download_failed));
+                    });
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    loadingDialog.dismiss();
+                    // 识别异常
+                    MyToast.showCustom(HomeIdentity.this, getString(R.string.recognition_error) + e.getMessage());
+                });
+            }
+        });
+    }
+    /**
+     * 从网络URL下载图片到本地
+     */
+    private String downloadImageToFile(String imageUrl) throws Exception {
+        URL url = new URL(imageUrl);
+        InputStream inputStream = url.openStream();
+
+        String fileName = "ocr_image_" + System.currentTimeMillis() + ".jpg";
+        File tempFile = new File(getCacheDir(), fileName);
+
+        FileOutputStream fos = new FileOutputStream(tempFile);
+        byte[] buffer = new byte[4096];
+        int len;
+        while ((len = inputStream.read(buffer)) != -1) {
+            fos.write(buffer, 0, len);
+        }
+        fos.close();
+        inputStream.close();
+
+        return tempFile.getAbsolutePath();
+    }
+
+    /**
+     * 显示OCR识别结果
+     */
+    private void displayOcrResult(OcrResponse.CardInfo info) {
+        if (info == null) return;
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("sucess：\n");
+        sb.append(nullToEmpty(info.getName())).append("\n");
+        sb.append(nullToEmpty(info.getIdNumber())).append("\n");
+        sb.append(nullToEmpty(info.getGender())).append("\n");
+        sb.append(nullToEmpty(info.getBirthday())).append("\n");
+
+        if (!TextUtils.isEmpty(info.getFatherName())) {
+            sb.append(info.getFatherName()).append("\n");
+        }
+
+        Log.d("HomeIdentity", sb.toString());
+
+        // 保存识别结果到 SharedPreferences
+        saveOcrResult(info);
+    }
+
+    /**
+     * 保存OCR识别结果
+     */
+    private void saveOcrResult(OcrResponse.CardInfo info) {
+        getSharedPreferences("loan_app", MODE_PRIVATE)
+                .edit()
+                .putString("ocr_name", nullToEmpty(info.getName()))
+                .putString("ocr_id_number", nullToEmpty(info.getIdNumber()))
+                .putString("ocr_gender", nullToEmpty(info.getGender()))
+                .putString("ocr_birthday", nullToEmpty(info.getBirthday()))
+                .putString("ocr_father_name", nullToEmpty(info.getFatherName()))
+                .putBoolean("ocr_completed", true)
+                .apply();
+    }
+
+    /**
+     * 跳转到下一个页面
+     */
+    private void goToNextPage() {
+        if (cardType == null || ocrCardInfo.getIdNumber() == null || ocrCardInfo.getNameUrdu() == null || ocrCardInfo.getBirthday() == null || ocrCardInfo.getGender() == null) {
+            MyToast.showCustom(HomeIdentity.this, getString(R.string.ocr_front_failed));
+            return;
+        }
+          performOcrOnbackImage(backImageUrl);
+//        System.out.println("=>>> 卡片类型" + cardType);
+//        System.out.println("=>>> 卡片面" + cardSide);
+//        System.out.println("=>>> 身份证号" + nullToEmpty(ocrCardInfo.getIdNumber()));
+//        System.out.println("=>>> 姓名" + nullToEmpty(ocrCardInfo.getName()));
+//        System.out.println("=>>> 姓名(乌尔都)" + nullToEmpty(ocrCardInfo.getNameUrdu()));
+//        System.out.println("=>>> 父亲姓名" + nullToEmpty(ocrCardInfo.getFatherName()));
+//        System.out.println("=>>> 出生日期" + nullToEmpty(ocrCardInfo.getBirthday()));
+//        System.out.println("=>>> 性别" + nullToEmpty(ocrCardInfo.getGender()));
+//        System.out.println("=>>> 签发日期" + nullToEmpty(ocrCardInfo.getIssueDate()));
+//        System.out.println("=>>> 有效期至" + nullToEmpty(ocrCardInfo.getExpiryDate()));
+//        System.out.println("=>>> 居住国家" + nullToEmpty(ocrCardInfo.getCountryOfStay()));
+    }
     /**
      * 辅助方法：添加图片到列表
      */
@@ -428,11 +683,18 @@ public class HomeIdentity extends AppCompatActivity {
         }
     }
 
+    private String nullToEmpty(String str) {
+        return TextUtils.isEmpty(str) ? "" : str;
+    }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();
         if (loadingDialog != null && loadingDialog.isShowing()) {
             loadingDialog.dismiss();
+        }
+        if (executorService != null) {
+            executorService.shutdown();
         }
     }
 }

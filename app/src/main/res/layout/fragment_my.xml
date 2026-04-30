@@ -12,7 +12,12 @@
         android:layout_gravity="end"
         android:scaleType="centerCrop"
         android:src="@drawable/ic_my_back" />
-
+    <ScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="vertical">
     <LinearLayout
         android:id="@+id/top_content"
         android:layout_width="match_parent"
@@ -62,14 +67,14 @@
                 android:layout_height="100dp"
                 android:padding="2dp"
                 android:scaleType="centerCrop"
-                android:src="@drawable/ic_default_photo"
+                android:src="@drawable/logos"
                 app:shapeAppearanceOverlay="@style/CircleImageView" />
 
             <TextView
                 android:id="@+id/member_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="5dp"
                 android:text="UpStart"
                 android:textColor="#ff016839"
                 android:textSize="22sp"
@@ -89,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginLeft="16dp"
-                android:layout_marginTop="27dp"
+                android:layout_marginTop="15dp"
                 android:layout_marginRight="16dp"
                 android:background="@drawable/ic_my_box"
                 android:gravity="center_vertical"
@@ -259,7 +264,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="110dp"
+                android:layout_height="220dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginLeft="16dp"
                 android:layout_marginTop="14dp"
@@ -395,14 +400,100 @@
                         android:layout_marginRight="20dp"
                         android:src="@drawable/ic_my_go" />
                 </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginLeft="22dp"
+                    android:layout_marginRight="22dp"
+                    android:background="#f0f0f0" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="51dp">
+
+                    <LinearLayout
+                        android:id="@+id/contact_us"
+                        android:layout_width="match_parent"
+                        android:layout_height="51dp">
+
+                        <ImageView
+                            android:layout_width="19dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="22dp"
+                            android:src="@drawable/ic_my_icon8" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="7dp"
+                            android:gravity="center"
+                            android:text="@string/contact_us"
+                            android:textColor="#ff016839"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="9dp"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginRight="20dp"
+                        android:src="@drawable/ic_my_go" />
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginLeft="22dp"
+                    android:layout_marginRight="22dp"
+                    android:background="#f0f0f0" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="51dp">
+
+                    <LinearLayout
+                        android:id="@+id/loan"
+                        android:layout_width="match_parent"
+                        android:layout_height="51dp">
+
+                        <ImageView
+                            android:layout_width="19dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="22dp"
+                            android:src="@drawable/ic_my_icon9" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="7dp"
+                            android:gravity="center"
+                            android:text="@string/loan_agreement"
+                            android:textColor="#ff016839"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="9dp"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginRight="20dp"
+                        android:src="@drawable/ic_my_go" />
+                </RelativeLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
+<!--        <View-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_height="0dp"-->
+<!--            android:layout_weight="1" />-->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="">
+        </TextView>
         <Button
             android:id="@+id/login_out"
             android:layout_width="200dp"
@@ -417,6 +508,15 @@
             android:textSize="14sp"
             android:textStyle="bold"
             app:backgroundTint="@null" />
-
+        <TextView
+            android:id="@+id/version_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:layout_marginBottom="3dp"
+            android:textSize="12dp"
+            android:text="1.17."/>
     </LinearLayout>
+    </ScrollView>
 </FrameLayout>

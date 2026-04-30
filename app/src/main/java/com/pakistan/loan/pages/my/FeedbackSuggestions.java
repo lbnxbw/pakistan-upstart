@@ -36,6 +36,7 @@ import androidx.core.content.ContextCompat;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.base.BaseActivity;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
 import com.pakistan.loan.model.HomeUploadData;
@@ -61,7 +62,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class FeedbackSuggestions extends AppCompatActivity {
+public class FeedbackSuggestions extends BaseActivity {
 
     private ActivityFeedbackSuggestionsBinding binding;
     private static final int PICK_IMAGE_REQUEST = 1;

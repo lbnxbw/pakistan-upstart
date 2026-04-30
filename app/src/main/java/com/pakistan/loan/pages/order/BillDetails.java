@@ -26,6 +26,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.gson.Gson;
 import com.pakistan.loan.R;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityBillDetailsBinding;
 import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
 import com.pakistan.loan.model.OrderListQo;
@@ -184,6 +185,21 @@ public class BillDetails extends AppCompatActivity {
                 if (Common.isValidReq(response)) {
                     detail = response.body().getData();
 
+                    if (detail.getStatus() == 10) {
+                        binding.loanType.setText(getString(R.string.application_failed));
+                        binding.loanType.setTextColor(getResources().getColor(R.color.red));
+                        binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
+                        binding.loanTitle.setText(AppConfig.CURRENCY_SYMBOL + detail.getAmountDue());
+                        binding.orderTopNo.setVisibility(View.VISIBLE);
+                        binding.orderBottomNo.setVisibility(View.VISIBLE);
+                        binding.orderTop.setVisibility(View.GONE);
+                        binding.orderBottom.setVisibility(View.GONE);
+                    } else {
+                        binding.orderTopNo.setVisibility(View.GONE);
+                        binding.orderBottomNo.setVisibility(View.GONE);
+                        binding.orderTop.setVisibility(View.VISIBLE);
+                        binding.orderBottom.setVisibility(View.VISIBLE);
+                    }
                     if (detail.getStatus() == 0 || detail.getStatus() == 1 || detail.getStatus() == 8) {
                         binding.loanPrompt.setText(getString(R.string.loan_prompt_wait));
                         binding.loanTitle.setText(getString(R.string.loan_title_placeholder));
@@ -193,7 +209,7 @@ public class BillDetails extends AppCompatActivity {
                         binding.btnNextstep.setVisibility(View.GONE);
                     } else if (detail.getStatus() == 2) {
                         binding.loanPrompt.setText(getString(R.string.loan_prompt_repayment));
-                        binding.loanTitle.setText(getString(R.string.currency_rs) + detail.getAmountDue());
+                        binding.loanTitle.setText(AppConfig.CURRENCY_SYMBOL + detail.getAmountDue());
                         long daysRemaining = calculateDaysRemaining(detail.getRepayTime());
                         if (daysRemaining == 0) {
                             binding.loanType.setText(getString(R.string.loan_status_due_today));
@@ -210,21 +226,25 @@ public class BillDetails extends AppCompatActivity {
                         }
                     } else if (detail.getStatus() == 3 || detail.getStatus() == 4 || detail.getStatus() == 5 || detail.getStatus() == 6) {
                         binding.loanPrompt.setText(getString(R.string.loan_prompt_repayment));
-                        binding.loanTitle.setText(getString(R.string.currency_rs) + detail.getAmountDue());
+                        binding.loanTitle.setText(AppConfig.CURRENCY_SYMBOL + detail.getAmountDue());
                         binding.loanType.setText(getString(R.string.loan_status_settled));
                         binding.loanType.setTextColor(getResources().getColor(R.color.white));
                         binding.loanType.setBackgroundResource(R.drawable.bill_btn0);
                         binding.btnNextstep.setVisibility(View.GONE);
                     } else if (detail.getStatus() == 7) {
                         binding.loanPrompt.setText(getString(R.string.loan_prompt_repayment));
-                        binding.loanTitle.setText(getString(R.string.currency_rs) + + detail.getAmountDue());
+                        binding.loanTitle.setText(AppConfig.CURRENCY_SYMBOL + + detail.getAmountDue());
                         binding.loanType.setText(getString(R.string.loan_status_overdue));
                         binding.loanType.setTextColor(getResources().getColor(R.color.red));
                         binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
                         binding.btnNextstep.setVisibility(View.VISIBLE);
                         binding.loanWarning.setVisibility(View.VISIBLE);
                         binding.loanWarning.setText(getString(R.string.warning_overdue));
-
+                    } else if (detail.getStatus() == 9) {
+                        binding.loanType.setText(getString(R.string.order_cancelled));
+                        binding.loanType.setTextColor(getResources().getColor(R.color.red));
+                        binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
+                        binding.loanTitle.setText(AppConfig.CURRENCY_SYMBOL + + detail.getAmountDue());
                     }
 //                    if (detail.getSettlementAccount() == null) {
 //                        binding.settlementAccount.setText("--");
@@ -233,15 +253,14 @@ public class BillDetails extends AppCompatActivity {
 //                    }
 
                     binding.overdueTime.setText(detail.getRepayTime());
-                    binding.tvAmount.setText(getString(R.string.currency_rs) + detail.getLoanAmount());
-                    binding.paymentOrderNo.setText(getString(R.string.currency_rs) + detail.getPaymentAmount());
+                    binding.tvAmount.setText(AppConfig.CURRENCY_SYMBOL + detail.getLoanAmount());
+                    binding.paymentOrderNo.setText(AppConfig.CURRENCY_SYMBOL + detail.getPaymentAmount());
 
-                    binding.tvInterest.setText(getString(R.string.currency_rs) + detail.getInterest());
-                    binding.disbursement.setText(getString(R.string.currency_rs) + detail.getTax());
-                    binding.audit.setText(getString(R.string.currency_rs) + detail.getAudit());
+                    binding.tvInterest.setText(AppConfig.CURRENCY_SYMBOL + detail.getInterest());
+                    binding.disbursement.setText(AppConfig.CURRENCY_SYMBOL + detail.getTax());
+                    binding.audit.setText(AppConfig.CURRENCY_SYMBOL + detail.getAudit());
 
                     //贷款金额
-//                    binding.repayment.setText("Rs." + detail.getLoanAmount());
                     binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));
 
                     binding.createTime.setText(String.valueOf( detail.getCreateTime()));
@@ -259,7 +278,7 @@ public class BillDetails extends AppCompatActivity {
                             binding.tvDueNext.setText(addTwoDaysToRepayTime(detail.getRepayTime(),Integer.parseInt(detail.getOverdueDay()) + 1));
                         }
                         String dueMoneyStr = String.format(Locale.getDefault(), "%.2f", (detail.getAmountDue() - detail.getSettlementAmount()) * 10000 / 10000);
-                        binding.tvDueMoney.setText(getString(R.string.currency_rs) + dueMoneyStr);
+                        binding.tvDueMoney.setText(AppConfig.CURRENCY_SYMBOL + dueMoneyStr);
                         binding.tvDueDayTime.setText(detail.getOverdueTime());
                     }
                 }

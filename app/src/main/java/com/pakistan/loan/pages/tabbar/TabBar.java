@@ -8,7 +8,9 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -29,12 +31,16 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.base.BaseActivity;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.pages.home.HomeFragment;
@@ -57,7 +63,7 @@ import okhttp3.Response;
 import retrofit2.Callback;
 import retrofit2.Retrofit;
 
-public class TabBar extends AppCompatActivity {
+public class TabBar extends BaseActivity {
 
     private long lastBackTime = 0;
     private LinearLayout tabHome, tabOrder, tabMy;
@@ -77,8 +83,11 @@ public class TabBar extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setDefaultLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tab_bar);
+
+        initGlobalNotification();
 
         initViews();
         initFragments();
@@ -430,6 +439,49 @@ public class TabBar extends AppCompatActivity {
         }
     }
 
+
+    private void setDefaultLanguage(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE);
+        String savedLanguage = prefs.getString("language", null);
+
+        if (savedLanguage == null) {
+            if (AppConfig.APP_ID == 1000001) {
+                // 用户第一次打开应用，默认设置为乌尔都语
+                String defaultLanguageCode = "ur";
+                AppCompatDelegate.setApplicationLocales(
+                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
+                );
+                // 保存默认设置
+                prefs.edit().putString("language", "اردو").apply();
+            } else if (AppConfig.APP_ID == 1000002) {
+                // 默认设置为英语
+                String defaultLanguageCode = "en";
+                AppCompatDelegate.setApplicationLocales(
+                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
+                );
+                // 保存默认设置
+                prefs.edit().putString("language", "English").apply();
+            } else {
+                // 默认设置为英语
+                String defaultLanguageCode = "en";
+                AppCompatDelegate.setApplicationLocales(
+                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
+                );
+                // 保存默认设置
+                prefs.edit().putString("language", "English").apply();
+            }
+        } else {
+            // 用户之前选择过语言，恢复该语言
+            String languageCode = "ur";
+            if (savedLanguage.equals("中文")) languageCode = "zh";
+            else if (savedLanguage.equals("English")) languageCode = "en";
+            else languageCode = "ur";
+
+            AppCompatDelegate.setApplicationLocales(
+                    LocaleListCompat.forLanguageTags(languageCode)
+            );
+        }
+    }
     @Override
     public void onBackPressed() {
         if (activeFragment != homeFragment) {
@@ -452,9 +504,9 @@ public class TabBar extends AppCompatActivity {
 
     @SuppressLint("ResourceAsColor")
     private void resetAllTabs() {
-        textHome.setTextColor(R.color.gray);
-        textOrder.setTextColor(R.color.gray);
-        textMy.setTextColor(R.color.gray);
+        textHome.setTextColor(ContextCompat.getColor(this, R.color.gray));
+        textOrder.setTextColor(ContextCompat.getColor(this, R.color.gray));
+        textMy.setTextColor(ContextCompat.getColor(this, R.color.gray));
 
         textHome.setTypeface(Typeface.DEFAULT);
         textOrder.setTypeface(Typeface.DEFAULT);
