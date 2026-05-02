@@ -17,6 +17,7 @@ public class  GetUserInfoData {
     private String avatar; // 头像
     private String password; // 密码
     private String phoneModel; // 手机类型
+    private String phone; // 手机
     private Integer appId;
     private Integer status;
     private String ip;
@@ -32,4 +33,8 @@ public class  GetUserInfoData {
     private List<PUserWallet> easypaisaArr;
     private List<PUserWallet> jazzcashArr;
     private String whatsApp;
+    private String contactName;
+    private String contactPhone;
+    private String contactName2;
+    private String contactPhone2;
 }

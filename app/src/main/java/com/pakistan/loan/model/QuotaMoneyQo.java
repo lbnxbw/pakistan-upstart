@@ -19,6 +19,8 @@ public class QuotaMoneyQo {
     private List<ProductTermsQo> productTerms;
     private List<ProductListQo> productList;
     private String createTime;
+    private int phoneAmount;
+    private Integer lockInFee;
     private List<PUserWallet> easypaisaArr;
     private List<PUserWallet> jazzcashArr;
 }

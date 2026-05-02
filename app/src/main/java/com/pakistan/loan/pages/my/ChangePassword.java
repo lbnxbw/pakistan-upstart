@@ -3,7 +3,6 @@ package com.pakistan.loan.pages.my;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
@@ -19,7 +18,7 @@ import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityChangePasswordBinding;
 import com.pakistan.loan.model.LoginToken;
-import com.pakistan.loan.model.updatePasswordQo;
+import com.pakistan.loan.model.UpdatePasswordQo;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.Validator;
@@ -38,16 +37,8 @@ public class ChangePassword extends AppCompatActivity {
 
         binding = ActivityChangePasswordBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
-        Common.transparentStatusBar(this);
-        int statusBarHeight = Common.getStatusBarHeight(this);
-
-        binding.topContent.setPadding(
-                binding.topContent.getPaddingLeft(),
-                statusBarHeight,
-                binding.topContent.getPaddingRight(),
-                binding.topContent.getPaddingBottom()
-        );
+        // 设置工具栏返回按钮
+        binding.toolbar.setNavigationOnClickListener(v -> finish());
 
         binding.btnFinish.setOnClickListener(view -> {
             finish();
@@ -79,6 +70,10 @@ public class ChangePassword extends AppCompatActivity {
                 }
                 if (password != null && !password.isEmpty() && Validator.isValidPassword(password)) {
                     binding.tvPasswordError1.setVisibility(View.GONE);
+                }
+
+                if (password != null && binding.passtrueInput.getText().toString().trim() != null && !password.isEmpty() && password.equals(binding.passtrueInput.getText().toString().trim())) {
+                    binding.tvPasswordError2.setVisibility(View.GONE);
                 }
             }
         });
@@ -135,21 +130,37 @@ public class ChangePassword extends AppCompatActivity {
                 binding.passtrueInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
             }
         });
-
+        setupStatusBar();
     }
-
+    private void setupStatusBar() {
+        Common.transparentStatusBar(this);
+        int statusBarHeight = Common.getStatusBarHeight(this);
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
+    }
     private void goChangePassword() {
         String oldppassword = binding.oldpassInput.getText().toString().trim();
         String password = binding.passInput.getText().toString().trim();
         String truepassword = binding.passtrueInput.getText().toString().trim();
+        System.out.println("==修改密码" + password);
+        System.out.println("==修改密码" + truepassword);
+        System.out.println("==修改密码" + !password.equals(truepassword));
+
         if (!Validator.isValidPassword(password)) {
             MyToast.showCustom(this, getString(R.string.error_password_invalid));
+            System.out.println("==修改密码44444444" + password);
         } else if (!password.equals(truepassword)) {
             MyToast.showCustom(this, getString(R.string.error_password_mismatch));
+            System.out.println("==修改密码55555555" + password);
         }  else if (password.equals(oldppassword)) {
             MyToast.showCustom(this, getString(R.string.error_password_no_change));
+            System.out.println("==修改密码66666666" + password);
         } else {
-            updatePasswordQo data = updatePasswordQo
+            UpdatePasswordQo data = UpdatePasswordQo
                     .builder()
                     .password(oldppassword)
                     .newPassword(password)
@@ -162,6 +173,7 @@ public class ChangePassword extends AppCompatActivity {
                         MyToast.showCustom(ChangePassword.this,getString(R.string.msg_change_password_success));
                         finish();
                     } else {
+                        System.out.println("==修改密码" + 55555);
                         MyToast.showCustom(ChangePassword.this, response.body().getMsg());
                     }
                 }

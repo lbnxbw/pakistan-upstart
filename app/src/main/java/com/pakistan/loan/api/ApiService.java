@@ -1,8 +1,11 @@
 package com.pakistan.loan.api;
 
+import com.pakistan.loan.model.FeedbackListQo;
+import com.pakistan.loan.model.FeedbackReadNumQo;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
+import com.pakistan.loan.model.IsPhoneQo;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.model.PAppEvent;
@@ -12,22 +15,25 @@ import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.RepayData;
+import com.pakistan.loan.model.SetPhoneQo;
 import com.pakistan.loan.model.UpdateAvatarQo;
 import com.pakistan.loan.model.VersionData;
 import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.model.PlaceAnOrderQo;
+import com.pakistan.loan.model.getATickerQo;
+import com.pakistan.loan.model.getContactUsQo;
 import com.pakistan.loan.model.getDeviceInfoQo;
-import com.pakistan.loan.model.getRePayMoneyQo;
+import com.pakistan.loan.model.IsAppAuthQo;
 import com.pakistan.loan.model.payChannelData;
-import com.pakistan.loan.model.retrievePasswordQo;
-import com.pakistan.loan.model.saveIDCardInfoQo;
-import com.pakistan.loan.model.updateGiaoGiaoQo;
-import com.pakistan.loan.model.updatePasswordQo;
+import com.pakistan.loan.model.ReportPermissionQo;
+import com.pakistan.loan.model.RetrievePasswordQo;
+import com.pakistan.loan.model.SaveIDCardInfoQo;
+import com.pakistan.loan.model.UpdateGiaoGiaoQo;
+import com.pakistan.loan.model.UpdatePasswordQo;
 import com.pakistan.loan.model.UserMoneyData;
 
 import java.util.List;
 
-import lombok.Getter;
 import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -45,10 +51,10 @@ public interface ApiService {
     Call<ResultData<LoginToken>> register(@Body RegisterQo RegisterQo);
 
     @POST("user/retrievePassword")
-    Call<ResultData<LoginToken>> retrievePassword(@Body retrievePasswordQo retrievePasswordQo);
+    Call<ResultData<LoginToken>> retrievePassword(@Body RetrievePasswordQo retrievePasswordQo);
 
     @POST("info/updatePassword")
-    Call<ResultData<LoginToken>> updatePassword(@Body updatePasswordQo updatePasswordQo);
+    Call<ResultData<LoginToken>> updatePassword(@Body UpdatePasswordQo updatePasswordQo);
 
     @POST("feedback/submit")
     Call<ResultData<Object>> feedbackSubmit(@Body feedbackSubmitQo feedbackSubmitQo);
@@ -57,15 +63,15 @@ public interface ApiService {
     Call<ResultData<HomeUploadData>> homeUpload(@Part List<MultipartBody.Part> file);
 
     @POST("info/saveIDCardInfo")
-    Call<ResultData<Object>> saveIDCardInfo(@Body saveIDCardInfoQo saveIDCardInfoQo);
+    Call<ResultData<Object>> saveIDCardInfo(@Body SaveIDCardInfoQo saveIDCardInfoQo);
     @POST("order/placeAnOrder")
     Call<ResultData<Object>> placeAnOrder(@Body PlaceAnOrderQo placeAnOrder);
 
     @POST("info/updateInfo")
-    Call<ResultData<Object>> updateInfo(@Body saveIDCardInfoQo saveIDCardInfoQo);
+    Call<ResultData<Object>> updateInfo(@Body SaveIDCardInfoQo saveIDCardInfoQo);
 
     @POST("info/updateGiaoGiao")
-    Call<ResultData<Object>> updateGiaoGiao(@Body updateGiaoGiaoQo updateGiaoGiaoQo);
+    Call<ResultData<Object>> updateGiaoGiao(@Body UpdateGiaoGiaoQo updateGiaoGiaoQo);
     @POST("info/updateAvatar")
     Call<ResultData<Object>> updateAvatar(@Body UpdateAvatarQo UpdateAvatarQo);
 
@@ -80,16 +86,16 @@ public interface ApiService {
     Call<ResultData<VersionData>> checkUpdates(@Query("versionNum") Integer versionNum, @Query("appId") Integer appId);
 
     @GET("user/sendEmail")
-    Call<ResultData<Object>> sendEmail(@Query("uuid") String uuid, @Query("captcha") String captcha, @Query("email") String email);
+    Call<ResultData<Object>> sendEmail(@Query("uuid") String uuid, @Query("captcha") String captcha, @Query("phone") String phone);
 
     @GET("info/verifyEmail")
-    Call<ResultData<Object>> verifyEmail(@Query("email") String email,@Query("code") String code);
+    Call<ResultData<Object>> verifyEmail(@Query("phone") String phone,@Query("code") String code);
 
     @GET("home/getQuotaMoney")
     Call<ResultData<QuotaMoneyQo>> getQuotaMoney();
 
     @GET("home/money")
-    Call<ResultData<UserMoneyData>> userMoney();
+    Call<ResultData<UserMoneyData>> userMoney(@Query("appId") Integer appId);
 
     @GET("home/payChannel")
     Call<ResultData<List<payChannelData>>> payChannel();
@@ -118,5 +124,27 @@ public interface ApiService {
     @POST("info/updateRegistrationId")
     Call<ResultData<Object>> updateRegistrationId(@Body LoginQo loginQo);
 
+    @POST("info/setPhone")
+    Call<ResultData<Object>> setPhone(@Body SetPhoneQo setPhoneQo);
+    @GET("info/isPhone")
+    Call<ResultData<IsPhoneQo>> isPhone();
+
+    @GET("feedback/getFeedbackReadNum")
+    Call<ResultData<FeedbackReadNumQo>> getFeedbackReadNum();
+
+    @GET("feedback/getFeedbackList")
+    Call<ResultData<List<FeedbackListQo>>> getFeedbackList();
+
+    @GET("info/isAppAuth")
+    Call<ResultData<IsAppAuthQo>> isAppAuth();
+
+    @POST("info/reportPermission")
+    Call<ResultData<Object>> reportPermission(@Body ReportPermissionQo reportPermissionQo);
+
+    @GET("info/getContactUs")
+    Call<ResultData<getContactUsQo>> getContactUs();
+
+    @GET("home/getATicker")
+    Call<ResultData<getATickerQo>> getATicker();
 }
 

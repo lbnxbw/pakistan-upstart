@@ -6,7 +6,6 @@ import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -16,8 +15,7 @@ import com.pakistan.loan.databinding.ActivityChangeBankBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.PUserWallet;
 import com.pakistan.loan.model.payChannelData;
-import com.pakistan.loan.model.saveIDCardInfoQo;
-import com.pakistan.loan.model.updateGiaoGiaoQo;
+import com.pakistan.loan.model.UpdateGiaoGiaoQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
@@ -56,6 +54,10 @@ public class changeBank extends AppCompatActivity {
         getInfo();
         setupClickListeners();
 
+        binding.toolbar.setOnClickListener(view -> {
+            finish();
+        });
+
         // 保存按钮
         binding.btnSave.setOnClickListener(v -> {
             if (ClickUtils.isFastClick(1000)) {
@@ -63,8 +65,19 @@ public class changeBank extends AppCompatActivity {
             }
             updateInfo();
         });
+        setupStatusBar();
     }
 
+    private void setupStatusBar() {
+        Common.transparentStatusBar(this);
+        int statusBarHeight = Common.getStatusBarHeight(this);
+        binding.topContent.setPadding(
+                binding.topContent.getPaddingLeft(),
+                statusBarHeight,
+                binding.topContent.getPaddingRight(),
+                binding.topContent.getPaddingBottom()
+        );
+    }
     private void getpayChannel() {
         apiService.payChannel().enqueue(new Callback<ResultData<List<payChannelData>>>() {
             @SuppressLint("SetTextI18n")
@@ -142,7 +155,6 @@ public class changeBank extends AppCompatActivity {
                 MyToast.showCustom(this, getString(R.string.hint_max_accounts));
             }
         });
-
         // Jazzcash 删除第二个账户
         binding.jazzBtn1.setOnClickListener(view -> {
             binding.jazz2.setVisibility(View.GONE);
@@ -260,7 +272,7 @@ public class changeBank extends AppCompatActivity {
         if (!validateWalletList(newJazzList, "Jazzcash")) return;
 
         // 构建请求数据
-        updateGiaoGiaoQo data = updateGiaoGiaoQo.builder()
+        UpdateGiaoGiaoQo data = UpdateGiaoGiaoQo.builder()
                 .easypaisaArr(newEasyList)
                 .jazzcashArr(newJazzList)
                 .build();
@@ -270,6 +282,7 @@ public class changeBank extends AppCompatActivity {
         System.out.println("本机IP: " + ip);
         // 提交更新
         loadingDialog.show();
+        System.out.println("datadatadata" + data);
         apiService.updateGiaoGiao(data).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {

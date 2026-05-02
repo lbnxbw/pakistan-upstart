@@ -1,7 +1,5 @@
 package com.pakistan.loan.pages.login;
 
-import static androidx.core.content.ContentProviderCompat.requireContext;
-
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.content.Context;
@@ -15,19 +13,13 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityResetBinding;
 import com.pakistan.loan.model.LoginToken;
-import com.pakistan.loan.model.RegisterQo;
-import com.pakistan.loan.model.retrievePasswordQo;
-import com.pakistan.loan.pages.tabbar.TabBar;
+import com.pakistan.loan.model.RetrievePasswordQo;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.Validator;
@@ -161,8 +153,8 @@ public class ResetActivity extends AppCompatActivity {
         String password = binding.passInput.getText().toString().trim();
         String truepassword = binding.passtrueInput.getText().toString().trim();
 
-        if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, getString(R.string.error_email_format));
+        if (!Validator.isValidPhone(email)) {
+            MyToast.showCustom(this, getString(R.string.invalid_phone_format));
         } else if (!Validator.isValidPassword(password)) {
             MyToast.showCustom(this, getString(R.string.error_password_rule));
         } else if (!password.equals(truepassword)) {
@@ -170,9 +162,9 @@ public class ResetActivity extends AppCompatActivity {
         }  else if (code.isEmpty()) {
             MyToast.showCustom(this, getString(R.string.hint_enter_code));
         } else {
-            retrievePasswordQo data = retrievePasswordQo
+            RetrievePasswordQo data = RetrievePasswordQo
                     .builder()
-                    .email(email)
+                    .phone(email)
                     .password(password)
                     .passwordConfirm(truepassword)
                     .code(code)

@@ -17,34 +17,44 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.pakistan.loan.R;
-import com.pakistan.loan.databinding.ActivityFeedAQBinding;
-import com.pakistan.loan.databinding.ActivityWebViewBinding; // 如果有ViewBinding
+import com.pakistan.loan.databinding.ActivityWebViewBinding;
 import com.pakistan.loan.utils.Common;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class WebViewActivity extends AppCompatActivity {
 
-    private WebView webView;
-    private ProgressBar progressBar;
-    private Toolbar toolbar;
+    private ActivityWebViewBinding binding;
     private String url;
     private ValueCallback<Uri[]> filePathCallback;
     private static final int FILE_CHOOSER_REQUEST_CODE = 100;
-    ActivityWebViewBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_web_view);
 
+        // 设置状态栏透明
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+            getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+                            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            );
+        }
+
+        // 使用 ViewBinding 设置内容视图
         binding = ActivityWebViewBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
+        // 设置状态栏内边距
         int statusBarHeight = Common.getStatusBarHeight(this);
-
         binding.topContent.setPadding(
                 binding.topContent.getPaddingLeft(),
                 statusBarHeight,
@@ -58,7 +68,6 @@ public class WebViewActivity extends AppCompatActivity {
         // 获取传递的URL
         url = getIntent().getStringExtra("url");
         if (url == null || url.isEmpty()) {
-            // 如果没有URL，可以关闭页面或显示错误
             finish();
             return;
         }
@@ -88,83 +97,78 @@ public class WebViewActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        webView = findViewById(R.id.webview);
-        progressBar = findViewById(R.id.progress_bar);
-        toolbar = findViewById(R.id.toolbar);
-
-        // 设置返回按钮
-        setSupportActionBar(toolbar);
-
+        // 设置 Toolbar
+        setSupportActionBar(binding.toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        toolbar.setNavigationOnClickListener(v -> finish());
+        // 返回按钮点击事件
+        binding.toolbar.setNavigationOnClickListener(v -> finish());
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     private void setupWebView() {
-        WebSettings webSettings = webView.getSettings();
-
-        // 启用JavaScript
+        WebSettings webSettings = binding.webview.getSettings();
         webSettings.setJavaScriptEnabled(true);
-
-        // 启用DOM存储
         webSettings.setDomStorageEnabled(true);
-
-        // 设置缓存模式
         webSettings.setCacheMode(WebSettings.LOAD_NO_CACHE);
-
-        // 启用缩放
         webSettings.setBuiltInZoomControls(true);
         webSettings.setDisplayZoomControls(false);
 
-        // 设置WebViewClient
-        webView.setWebViewClient(new WebViewClient() {
+        // 设置 WebViewClient
+        binding.webview.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
-                progressBar.setVisibility(View.VISIBLE);
+                binding.progressBar.setVisibility(View.VISIBLE);
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                progressBar.setVisibility(View.GONE);
+                binding.progressBar.setVisibility(View.GONE);
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
 
-                // 处理特殊链接
+                // 处理 intent:// 协议（Deep Link）
+                if (url.startsWith("intent://")) {
+                    return handleIntentUrl(url);
+                }
+
+                // 处理电话链接
                 if (url.startsWith("tel:")) {
                     Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse(url));
                     startActivity(intent);
                     return true;
-                } else if (url.startsWith("mailto:")) {
+                }
+
+                // 处理邮件链接
+                if (url.startsWith("mailto:")) {
                     Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse(url));
                     startActivity(intent);
                     return true;
                 }
 
+                // 普通 URL 继续在 WebView 中加载
                 return false;
             }
 
             @Override
             public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                handler.proceed(); // 生产环境请谨慎处理
+                handler.proceed();
             }
-
-
         });
 
-        // 设置WebChromeClient
-        webView.setWebChromeClient(new WebChromeClient() {
+        // 设置 WebChromeClient
+        binding.webview.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
-                progressBar.setProgress(newProgress);
+                binding.progressBar.setProgress(newProgress);
             }
 
             @Override
@@ -178,42 +182,98 @@ public class WebViewActivity extends AppCompatActivity {
             public boolean onShowFileChooser(WebView webView,
                                              ValueCallback<Uri[]> filePathCallback,
                                              FileChooserParams fileChooserParams) {
-                // 清理旧回调
                 if (WebViewActivity.this.filePathCallback != null) {
                     WebViewActivity.this.filePathCallback.onReceiveValue(null);
                 }
 
                 WebViewActivity.this.filePathCallback = filePathCallback;
 
-                // 打开系统相册
                 Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("image/*");
 
                 startActivityForResult(Intent.createChooser(intent, "选择图片"), FILE_CHOOSER_REQUEST_CODE);
-
                 return true;
             }
         });
+    }
+
+    /**
+     * 处理 intent:// 协议链接
+     */
+    private boolean handleIntentUrl(String intentUrl) {
+        try {
+            // 解析 Intent
+            Intent intent = Intent.parseUri(intentUrl, Intent.URI_INTENT_SCHEME);
+
+            // 检查是否有应用能处理这个 Intent
+            if (intent.resolveActivity(getPackageManager()) != null) {
+                startActivity(intent);
+            } else {
+                // 没有应用能处理，尝试打开应用商店
+                String packageName = extractPackageName(intentUrl);
+                if (!packageName.isEmpty()) {
+                    openAppStore(packageName);
+                } else {
+                    Toast.makeText(this, "无法打开链接，请安装相关应用", Toast.LENGTH_SHORT).show();
+                }
+            }
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "无法打开链接: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            return true;
+        }
+    }
+
+    /**
+     * 从 intent:// URL 中提取包名
+     */
+    private String extractPackageName(String intentUrl) {
+        Pattern pattern = Pattern.compile("package=(.*?)(;|$)");
+        Matcher matcher = pattern.matcher(intentUrl);
+        if (matcher.find()) {
+            return matcher.group(1);
+        }
+        return "";
+    }
+
+    /**
+     * 打开应用商店
+     */
+    private void openAppStore(String packageName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("market://details?id=" + packageName));
+            startActivity(intent);
+        } catch (Exception e) {
+            try {
+                Intent intent = new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
+                startActivity(intent);
+            } catch (Exception ex) {
+                Toast.makeText(this, "无法打开应用商店", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private void loadUrl(String url) {
         if (!url.startsWith("http://") && !url.startsWith("https://")) {
             url = "https://" + url;
         }
-        webView.loadUrl(url);
-        webView.clearCache(true);
-        webView.clearHistory();
+        binding.webview.loadUrl(url);
+        binding.webview.clearCache(true);
+        binding.webview.clearHistory();
         CookieManager.getInstance().setAcceptCookie(true);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
+            CookieManager.getInstance().setAcceptThirdPartyCookies(binding.webview, true);
         }
     }
 
     @Override
     public void onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack();
+        if (binding.webview.canGoBack()) {
+            binding.webview.goBack();
         } else {
             super.onBackPressed();
         }
@@ -221,13 +281,12 @@ public class WebViewActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        if (webView != null) {
-            webView.loadUrl("about:blank");
-            webView.stopLoading();
-            webView.setWebChromeClient(null);
-            webView.setWebViewClient(null);
-            webView.destroy();
-            webView = null;
+        if (binding.webview != null) {
+            binding.webview.loadUrl("about:blank");
+            binding.webview.stopLoading();
+            binding.webview.setWebChromeClient(null);
+            binding.webview.setWebViewClient(null);
+            binding.webview.destroy();
         }
         super.onDestroy();
     }

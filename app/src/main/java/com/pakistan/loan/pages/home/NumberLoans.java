@@ -26,13 +26,17 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.pakistan.loan.R;
+import com.pakistan.loan.adapter.ProgressAdapter;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
@@ -53,6 +57,7 @@ import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.DeviceAppUtils;
+import com.pakistan.loan.utils.DeviceInfoHelper;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.skytech.devicelock.wrapper.DeviceActivateParams;
@@ -61,6 +66,7 @@ import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
@@ -95,6 +101,9 @@ public class NumberLoans extends AppCompatActivity {
     private String jazzText;
     Dialog loanDialogStatus;
     String orderNo;
+    private RecyclerView recyclerView;
+    private ProgressAdapter adapter;
+    private Integer phoneAmount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -161,7 +170,55 @@ public class NumberLoans extends AppCompatActivity {
         getPayChannel();
         getQuotaMoney();
     }
+    private void initRecyclerView() {
+        recyclerView = findViewById(R.id.recycler_view);
 
+        // 设置水平布局
+        LinearLayoutManager layoutManager = new LinearLayoutManager(this);
+        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
+        recyclerView.setLayoutManager(layoutManager);
+
+        // 创建适配器
+        adapter = new ProgressAdapter(this);
+        recyclerView.setAdapter(adapter);
+
+        // 设置点击事件
+        adapter.setOnItemClickListener(new ProgressAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(int position, ProgressAdapter.ProgressItem item) {
+                Toast.makeText(NumberLoans.this,
+                        "点击了：" + item.getProgressText(),
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void loadData() {
+        // 创建数据列表
+        List<ProgressAdapter.ProgressItem> list = new ArrayList<>();
+        Integer id = 0;
+        for (int i = 0; i < ProductListData.toArray().length; i++) {
+            Boolean show = loanAmount >= ProductListData.get(i).getLimitAmount();
+            if (loanAmount == ProductListData.get(i).getLimitAmount()) {
+                id = i + 3;
+            }
+            list.add(new ProgressAdapter.ProgressItem(String.valueOf(ProductListData.get(i).getLimitAmount()), show));
+        }
+        // 设置数据
+        adapter.updateData(list);
+
+        scrollToPosition(id);
+    }
+    // 滚动到指定位置
+    private void scrollToPosition(int position) {
+        if (recyclerView != null && adapter != null && adapter.getItemCount() > position) {
+            // 方法1：平滑滚动
+            recyclerView.smoothScrollToPosition(position);
+
+            // 或者方法2：立即滚动（无动画）
+            // recyclerView.scrollToPosition(position);
+        }
+    }
     private void getQuotaMoney() {
         apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
             @SuppressLint("SetTextI18n")
@@ -169,12 +226,23 @@ public class NumberLoans extends AppCompatActivity {
             public void onResponse(Call<ResultData<QuotaMoneyQo>> call, Response<ResultData<QuotaMoneyQo>> response) {
                 if (Common.isValidReq(response)) {
                     data = response.body().getData();
+                    //符号
+                    binding.currencyCode.setText(AppConfig.CURRENCY_CODE);
                     //贷款金额
                     loanAmount = data.getLimitAmount();
                     binding.loanAmount.setText(String.valueOf(loanAmount));
                     // 进度条
                     ProductListData = data.getProductList();
-                    messageProgress();
+                    phoneAmount = data.getPhoneAmount();
+
+                    System.out.println("========进度条" + data.getProductList());
+
+                    binding.overdueLock.setText(getString(R.string.overdue_lock_warning, data.getLockInFee()));
+
+                    initRecyclerView();
+                    loadData();
+
+//                    messageProgress();
                     //贷款期限数据
                     ProductTermsData = data.getProductTerms();
 
@@ -222,7 +290,9 @@ public class NumberLoans extends AppCompatActivity {
         double interest = ProductTermsData.get(dayId).getInterest();
         binding.interestText.setText((int) (interest * 100) + "%");
         double totalRepay = ProductTermsData.get(dayId).getTotalRepay();
-        binding.totalRepayText.setText("RS." + (int) (totalRepay + loanAmount));
+        binding.totalRepayText.setText(AppConfig.CURRENCY_SYMBOL + (int) (loanAmount));
+        double audit = ProductTermsData.get(dayId).getAudit();
+        binding.auditText.setText((int) (audit * 100) + "%");
         String expire = ProductTermsData.get(dayId).getExpire();
         binding.createTimeText.setText(expire);
     }
@@ -379,6 +449,7 @@ public class NumberLoans extends AppCompatActivity {
             Intent intent = new Intent(NumberLoans.this, TabBar.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
+            SkyTechDeviceLockManager.releaseSDK();
             finish();
         });
     }
@@ -420,22 +491,23 @@ public class NumberLoans extends AppCompatActivity {
 
                                 orderNo = s + generateOrderNo();
 
-                                long time = addDays(new Date(), data.getProductTerms().get(dataIndex).getDay()).getTime();
-
+                                long time = addDays(new Date(), 6).getTime();
+//                                long time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
                                 DeviceActivateParams deviceActivateParams = new DeviceActivateParams(AppConfig.MERCHANT_SN, AppConfig.MERCHANT_SECRET, orderNo, AppConfig.SING, AppConfig.COUNTRY, myInfo.getEmail(), walletNumber, myInfo.getCnic(), amount, new Date().getTime(), rePay, time);
 
                                 installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", s);
 
                                 setLoanDialog(getString(R.string.submit_2));
 
-                                SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
-                                    @Override
-                                    public void onEnableSuccess(String time) {
-
+                                  // 激活！！！！！！！！！！！
+//                                SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
+//                                    @Override
+//                                    public void onEnableSuccess(String time) {
                                         installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-onEnableSuccess", s);
 
-                                        PlaceAnOrderQo data = PlaceAnOrderQo.builder().productId(ProductListData.get(progressId).getId()).channelId(id).channelText(text).deviceNo(orderNo).device(s).build();
+                                        String model = DeviceInfoHelper.getModel();
 
+                                        PlaceAnOrderQo data = PlaceAnOrderQo.builder().phoneModel(model).phoneAmount(phoneAmount).limitAmount(loanAmount).channelId(id).channelText(text).deviceNo(orderNo).device(s).appId(AppConfig.APP_ID).build();
                                         installLog(new Gson().toJson(data), 0, "second-enableSecurityAndSyncData-PlaceAnOrderQo", s);
 
                                         apiService.placeAnOrder(data).enqueue(new Callback<ResultData<Object>>() {
@@ -453,26 +525,26 @@ public class NumberLoans extends AppCompatActivity {
                                                 installLog(t.toString(), 0, "second-enableSecurityAndSyncData-onFailure", s);
                                             }
                                         });
-                                    }
-
-                                    @Override
-                                    public void onEnableFail(int i, String s) {
-                                        installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", s);
-                                        loanDialogStatus.dismiss();
-                                        handleErrors(i, s);
-                                    }
-
-                                    @Override
-                                    public void onEnableNeedPermission(String[] strings) {
-                                        loanDialogStatus.dismiss();
-                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
-                                    }
-
-                                    @Override
-                                    public void onEnableProgress(String s) {
-                                        System.out.println("on---------onEnableProgress" + s);
-                                    }
-                                });
+//                                    }
+//
+//                                    @Override
+//                                    public void onEnableFail(int i, String s) {
+//                                        installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", s);
+//                                        loanDialogStatus.dismiss();
+//                                        handleErrors(i, s);
+//                                    }
+//
+//                                    @Override
+//                                    public void onEnableNeedPermission(String[] strings) {
+//                                        loanDialogStatus.dismiss();
+//                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
+//                                    }
+//
+//                                    @Override
+//                                    public void onEnableProgress(String s) {
+//                                        System.out.println("on---------onEnableProgress" + s);
+//                                    }
+//                                });
                             } else {
                                 loanDialogStatus.dismiss();
                                 Dialog dialog = new Dialog(NumberLoans.this);
@@ -501,6 +573,7 @@ public class NumberLoans extends AppCompatActivity {
                                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                                     startActivity(intent);
+                                    SkyTechDeviceLockManager.releaseSDK();
                                     finish();
                                 });
                             }
@@ -655,6 +728,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -682,6 +756,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -710,6 +785,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -737,6 +813,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -778,6 +855,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -803,6 +881,7 @@ public class NumberLoans extends AppCompatActivity {
                 dialog.show();
                 goReturn.setOnClickListener(v -> {
                     dialog.dismiss();
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -830,6 +909,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -868,6 +948,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -895,6 +976,7 @@ public class NumberLoans extends AppCompatActivity {
                     Intent intent = new Intent(NumberLoans.this, TabBar.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    SkyTechDeviceLockManager.releaseSDK();
                     finish();
                 });
                 break;
@@ -1002,6 +1084,7 @@ public class NumberLoans extends AppCompatActivity {
             Intent intent = new Intent(this, TabBar.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
+            SkyTechDeviceLockManager.releaseSDK();
             finish();
         } else {
             // 其他情况交给系统处理

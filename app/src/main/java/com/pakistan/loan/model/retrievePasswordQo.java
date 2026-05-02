@@ -9,8 +9,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class retrievePasswordQo {
-    private String email;
+public class RetrievePasswordQo {
+    private String phone;
     private String password;
     private String passwordConfirm;
     private String code;

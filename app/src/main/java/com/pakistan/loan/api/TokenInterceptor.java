@@ -52,9 +52,9 @@ public class TokenInterceptor implements Interceptor {
                 System.out.println("loan-> 请求接口：" + code);
 
                 if (code == 401) {
-                    Intent intent = new Intent("com.pakistan.loan");
-                    intent.setPackage(context.getPackageName());
-                    context.getApplicationContext().sendBroadcast(intent);
+//                    Intent intent = new Intent("com.pakistan.loan");
+//                    intent.setPackage(context.getPackageName());
+//                    context.getApplicationContext().sendBroadcast(intent);
                 }
                 if (code == 801) {
                     Intent intent = new Intent("com.pakistan.loan.update");

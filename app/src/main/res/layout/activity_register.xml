@@ -51,6 +51,11 @@
                 app:tabTextColor="#80FFFFFF" />
 
         </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true">
     <RelativeLayout
         android:layout_marginTop="50dp"
         android:layout_width="match_parent"
@@ -120,7 +125,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentTop="true"
-                    android:layout_marginTop="40dp"
+                    android:layout_marginTop="30dp"
                     android:layout_alignParentRight="true"
                     android:gravity="center_horizontal"
                     android:orientation="vertical">
@@ -145,10 +150,24 @@
             </RelativeLayout>
             <EditText
                 android:text=""
-                android:id="@+id/text_input"
+                android:id="@+id/phone_input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
+                android:background="@drawable/ic_logininput"
+                android:hint="@string/phone_number"
+                android:gravity="left"
+                android:textColorHint="#888888"
+                android:inputType="text"
+                android:padding="15dp"
+                android:textColor="#ff016839"
+                android:textSize="16sp" />
+            <EditText
+                android:text=""
+                android:id="@+id/text_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/ic_logininput"
                 android:hint="@string/email_hint"
                 android:gravity="left"
@@ -158,19 +177,6 @@
                 android:textColor="#ff016839"
                 android:textSize="16sp" />
 
-<!--            <EditText-->
-<!--                android:text=""-->
-<!--                android:id="@+id/pass_input"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:background="@drawable/ic_logininput"-->
-<!--                android:hint="密码"-->
-<!--                android:textColor="#ff016839"-->
-<!--                android:inputType="textPassword"-->
-<!--                android:minEms="8"-->
-<!--                android:textColorHint="#888888"-->
-<!--                android:padding="15dp"-->
-<!--                android:textSize="16sp" />-->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_marginTop="16dp"
@@ -191,6 +197,7 @@
                     android:padding="15dp"
                     android:text=""
                     android:textColor="#ff016839"
+                    android:textColorHint="#888888"
                     android:textSize="16sp" />
 
                 <LinearLayout
@@ -239,6 +246,7 @@
                     android:padding="15dp"
                     android:text=""
                     android:textColor="#ff016839"
+                    android:textColorHint="#888888"
                     android:textSize="16sp" />
 
                 <LinearLayout
@@ -302,7 +310,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="49dp"
                 android:layout_marginTop="16dp"
-                android:layout_marginBottom="30dp"
+                android:layout_marginBottom="25dp"
                 android:background="@drawable/ic_logininput">
 
                 <EditText
@@ -310,13 +318,13 @@
                     android:layout_width="220dp"
                     android:layout_height="match_parent"
                     android:background="@drawable/ic_logininput"
-                    android:maxLength="4"
-                    android:hint="@string/email_code_hint"
                     android:gravity="left"
-                    android:textColorHint="#888888"
-                    android:textColor="#ff016839"
+                    android:hint="@string/phone_verification_code"
                     android:inputType="text"
+                    android:maxLength="4"
                     android:padding="15dp"
+                    android:textColor="#ff016839"
+                    android:textColorHint="#888888"
                     android:textSize="16sp" />
 
                 <Button
@@ -343,7 +351,7 @@
                 android:id="@+id/register"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="25dp"
+                android:layout_marginTop="0dp"
                 android:background="@drawable/detailsbutton"
                 android:backgroundTint="@null"
                 android:text="@string/register_button"
@@ -400,5 +408,6 @@
             </LinearLayout>
         </LinearLayout>
     </RelativeLayout>
+        </androidx.core.widget.NestedScrollView>
     </LinearLayout>
 </FrameLayout>

@@ -13,9 +13,7 @@ import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.provider.OpenableColumns;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -28,25 +26,19 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-import com.bumptech.glide.Glide;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityMyInfoBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
-import com.pakistan.loan.model.LoginQo;
-import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.PUserWallet;
 import com.pakistan.loan.model.UpdateAvatarQo;
 import com.pakistan.loan.model.payChannelData;
-import com.pakistan.loan.model.saveIDCardInfoQo;
+import com.pakistan.loan.model.SaveIDCardInfoQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
-import com.pakistan.loan.pages.home.NumberLoans;
-import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
@@ -59,7 +51,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -157,28 +148,28 @@ public class MyInfo extends AppCompatActivity {
      */
     private void setupButtonClickListeners() {
         // 上传正面按钮 - 点击后替换 positive_identity
-        binding.uploadPositive.setOnClickListener(v -> {
-            currentUploadType = 0;
-            checkPermissionAndSelectImage(PICK_POSITIVE_IMAGE_REQUEST);
-        });
+//        binding.uploadPositive.setOnClickListener(v -> {
+//            currentUploadType = 0;
+//            checkPermissionAndSelectImage(PICK_POSITIVE_IMAGE_REQUEST);
+//        });
 
         // 上传反面按钮 - 点击后替换 reverse_side
-        binding.uploadBack.setOnClickListener(v -> {
-            currentUploadType = 1;
-            checkPermissionAndSelectImage(PICK_BACK_IMAGE_REQUEST);
-        });
+//        binding.uploadBack.setOnClickListener(v -> {
+//            currentUploadType = 1;
+//            checkPermissionAndSelectImage(PICK_BACK_IMAGE_REQUEST);
+//        });
 
         // 上传手持按钮 - 点击后替换 handheld
-        binding.uploadHandheld.setOnClickListener(v -> {
-            currentUploadType = 2;
-            checkPermissionAndSelectImage(PICK_HANDHELD_IMAGE_REQUEST);
-        });
+//        binding.uploadHandheld.setOnClickListener(v -> {
+//            currentUploadType = 2;
+//            checkPermissionAndSelectImage(PICK_HANDHELD_IMAGE_REQUEST);
+//        });
 
         // 上传头像按钮
-        binding.upheaderImg.setOnClickListener(v -> {
-            currentUploadType = 3;
-            checkPermissionAndSelectImage(PICK_AVATAR_IMAGE_REQUEST);
-        });
+//        binding.upheaderImg.setOnClickListener(v -> {
+//            currentUploadType = 3;
+//            checkPermissionAndSelectImage(PICK_AVATAR_IMAGE_REQUEST);
+//        });
 
         // 保存按钮
         binding.btnSave.setOnClickListener(v -> {
@@ -214,10 +205,10 @@ public class MyInfo extends AppCompatActivity {
                 }
                 break;
             case 3: // 头像
-                if (binding.memberImg != null) {
-                    binding.memberImg.setImageURI(imageUri);
-                    binding.memberImg.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                }
+//                if (binding.memberImg != null) {
+//                    binding.memberImg.setImageURI(imageUri);
+//                    binding.memberImg.setScaleType(ImageView.ScaleType.CENTER_CROP);
+//                }
                 break;
         }
     }
@@ -321,7 +312,7 @@ public class MyInfo extends AppCompatActivity {
                         avatarImageUri = selectedImageUri;
                         updateCardImage(3, selectedImageUri);
                         // 选择后立即上传头像
-                        goUpheaderImg();
+//                        goUpheaderImg();
                         break;
                 }
             }
@@ -574,12 +565,12 @@ public class MyInfo extends AppCompatActivity {
                     originalInfo = myInfo;
                     if (myInfo != null) {
                         // 加载头像 - 保存原始头像URL
-                        if (myInfo.getAvatar() != null && !myInfo.getAvatar().isEmpty()) {
-                            originalAvatarUrl = myInfo.getAvatar();
-                            picasso.load(myInfo.getAvatar())
-                                    .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
-                                    .into(binding.memberImg);
-                        }
+//                        if (myInfo.getAvatar() != null && !myInfo.getAvatar().isEmpty()) {
+//                            originalAvatarUrl = myInfo.getAvatar();
+//                            picasso.load(myInfo.getAvatar())
+//                                    .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
+//                                    .into(binding.memberImg);
+//                        }
 
                         // 设置姓名
                         if (myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
@@ -833,7 +824,7 @@ public class MyInfo extends AppCompatActivity {
 //        }
 
         loadingDialog.show();
-        saveIDCardInfoQo data = saveIDCardInfoQo.builder()
+        SaveIDCardInfoQo data = SaveIDCardInfoQo.builder()
                 .realName(memberName)
                 .idCardFront(finalFrontImageUrl)
                 .idCardReverse(finalBackImageUrl)

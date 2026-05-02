@@ -68,12 +68,27 @@ public class FeedAQ extends AppCompatActivity {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {
+                    System.out.println("wdswdwdww" + response.body().getData());
                     Object data = response.body().getData();
                     List<FeedAqItem> newDataList = new ArrayList<>();
 
                     if (data instanceof ArrayList) {
                         ArrayList<?> arrayList = (ArrayList<?>) data;
 
+                        // 判断长度是否为0
+                        if (arrayList.size() == 0) {
+                            runOnUiThread(() -> {
+                                if (adapter != null) {
+                                    adapter.updateData(new ArrayList<>()); // 清空适配器数据
+                                }
+                                binding.liveDurationList.setVisibility(View.GONE);
+                                 binding.liveDurationNone.setVisibility(View.VISIBLE);
+                            });
+                            return; // 提前返回，不再执行后续逻辑
+                        }
+
+                        binding.liveDurationList.setVisibility(View.VISIBLE);
+                        Integer index = 0;
                         for (Object item : arrayList) {
                             if (item instanceof Map) {
                                 Map<?, ?> map = (Map<?, ?>) item;
@@ -83,7 +98,8 @@ public class FeedAQ extends AppCompatActivity {
                                 String message = map.containsKey("message") && map.get("message") != null ?
                                         map.get("message").toString() : "";
 
-                                newDataList.add(new FeedAqItem(title, message));
+                                newDataList.add(new FeedAqItem(index,title, message));
+                                index++;
                             }
                         }
                     }
@@ -98,7 +114,6 @@ public class FeedAQ extends AppCompatActivity {
                         // 根据数据量显示不同视图
                         if (finalDataList.isEmpty()) {
                             binding.liveDurationList.setVisibility(View.GONE);
-                            // 如果有空视图就显示
                             // binding.emptyView.setVisibility(View.VISIBLE);
                         } else {
                             binding.liveDurationList.setVisibility(View.VISIBLE);
@@ -119,30 +134,4 @@ public class FeedAQ extends AppCompatActivity {
     /**
      * 初始化数据 - 在这里传入你的标题和内容
      */
-//    private void initData() {
-//        dataList.add(new FeedAqItem(
-//                "如何注册账号？",
-//                "1. 打开APP点击注册按钮\n2. 输入手机号\n3. 获取验证码\n4. 设置密码\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册\n5. 完成注册"
-//        ));
-//
-//        dataList.add(new FeedAqItem(
-//                "忘记密码怎么办？",
-//                "点击登录页的'忘记密码'，通过手机号验证码重置密码。"
-//        ));
-//
-//        dataList.add(new FeedAqItem(
-//                "如何充值？",
-//                "进入'我的'页面，点击'充值'，选择充值金额和支付方式完成支付。"
-//        ));
-//
-//        dataList.add(new FeedAqItem(
-//                "提现多久到账？",
-//                "提现申请提交后，我们会在24小时内处理，一般1-3个工作日到账，具体以银行处理时间为准。"
-//        ));
-//
-//        dataList.add(new FeedAqItem(
-//                "客服联系方式？",
-//                "在线客服：APP内点击'联系客服'\n客服电话：400-123-4567\n服务时间：9:00-21:00"
-//        ));
-//    }
 }

@@ -5,11 +5,13 @@ import static com.pakistan.loan.api.RetrofitClient.apiService;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.CountDownTimer;
-import android.support.annotation.NonNull;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.SpannableString;
@@ -27,14 +29,16 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
-import com.facebook.appevents.AppEventsConstants;
 import com.facebook.appevents.AppEventsLogger;
 import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.R;
-import com.pakistan.loan.api.ApiService;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityRegisterBinding;
@@ -48,15 +52,20 @@ import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.DeviceAppUtils;
-import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
 import com.squareup.picasso.Picasso;
 
+import android.Manifest;
+
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
+
+import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Objects;
 import java.util.Random;
-import java.util.UUID;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -76,6 +85,7 @@ public class RegisterActivity extends AppCompatActivity {
     private static final int CAPTCHA_IMAGE_WIDTH = 99;
     private static final int CAPTCHA_IMAGE_HEIGHT = 33;
     private String cachedId;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -100,7 +110,7 @@ public class RegisterActivity extends AppCompatActivity {
                 cachedId = PrefsUtil.generateAndSaveId(this);
             }
 
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + cachedId + "&code=Aa11111&chatIdx=0&time="  + new Date().getTime());
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + cachedId + "&code=Aa11111&chatIdx=0&time=" + new Date().getTime());
             startActivity(intent);
         });
         binding.toolbar.setOnClickListener(view -> {
@@ -109,12 +119,10 @@ public class RegisterActivity extends AppCompatActivity {
         initComponents();
         initListeners();
         fetchCaptchaImage();
-
         setupAgreementText();
     }
-
     private void setupAgreementText() {
-        String text = getString(R.string.agreement_prefix) + getString(R.string.agreement_user) + " " +getString(R.string.agreement_and) + " " + getString(R.string.agreement_privacy);
+        String text = getString(R.string.agreement_prefix) + getString(R.string.agreement_user) + " " + getString(R.string.agreement_and) + " " + getString(R.string.agreement_privacy);
         SpannableString spannableString = new SpannableString(text);
 
         // 设置所有文字为灰色
@@ -141,6 +149,7 @@ public class RegisterActivity extends AppCompatActivity {
                 intent.putExtra("url", "https://download.upstart.fit/uuser.html");
                 startActivity(intent);
             }
+
             @Override
             public void updateDrawState(@NonNull TextPaint ds) {
                 ds.setUnderlineText(false);
@@ -155,6 +164,7 @@ public class RegisterActivity extends AppCompatActivity {
                 intent.putExtra("url", "https://download.upstart.fit/uysxy.html");
                 startActivity(intent);
             }
+
             @Override
             public void updateDrawState(@NonNull TextPaint ds) {
                 ds.setUnderlineText(false);
@@ -165,6 +175,7 @@ public class RegisterActivity extends AppCompatActivity {
         binding.tvAgreement.setText(spannableString);
         binding.tvAgreement.setMovementMethod(LinkMovementMethod.getInstance());
     }
+
     public static String generateRandomString(int length) {
         String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
         StringBuilder result = new StringBuilder(length);
@@ -177,6 +188,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         return result.toString();
     }
+
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         if (ev.getAction() == MotionEvent.ACTION_DOWN) {
@@ -196,16 +208,15 @@ public class RegisterActivity extends AppCompatActivity {
         }
         return super.dispatchTouchEvent(ev);
     }
+
     /**
      * 初始化组件
      */
     private void initComponents() {
         loadingDialog = new DialogOrbitLoading(this);
-//        loadingDialog = new LoadingDialog(this, "");
         picasso = new Picasso.Builder(this)
                 .addRequestHandler(new Base64RequestHandler())
                 .build();
-//        loadingDialog.show();
     }
 
     /**
@@ -235,16 +246,6 @@ public class RegisterActivity extends AppCompatActivity {
 
         // 注册按钮
         binding.register.setOnClickListener(v -> {
-
-            AppEventsLogger logger = AppEventsLogger.newLogger(this);
-            Bundle params = new Bundle();
-            params.putString(AppEventsConstants.EVENT_PARAM_CURRENCY, "USD");
-            params.putDouble(AppEventsConstants.EVENT_PARAM_VALUE_TO_SUM, 1.0);
-            logger.logEvent(AppEventsConstants.EVENT_NAME_SUBSCRIBE, params);
-            // 可选立即上传
-            logger.flush();
-            System.out.println("acebookSdk--------");
-
             if (!ClickUtils.isFastClick(1000)) {
                 performRegistration();
             }
@@ -264,6 +265,7 @@ public class RegisterActivity extends AppCompatActivity {
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 // 输入中
             }
+
             @Override
             public void afterTextChanged(Editable s) {
                 // 输入完成后实时验证
@@ -288,6 +290,7 @@ public class RegisterActivity extends AppCompatActivity {
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 // 输入中
             }
+
             @Override
             public void afterTextChanged(Editable s) {
                 // 输入完成后实时验证
@@ -330,11 +333,17 @@ public class RegisterActivity extends AppCompatActivity {
         String email = binding.textInput.getText().toString().trim();
         String password = binding.passInput.getText().toString().trim();
         String confirmPassword = binding.passtrueInput.getText().toString().trim();
-        String code = binding.codeInput.getText().toString().trim();
+        String code = binding.codeInput.getText().toString().trim();;
+        String phone = binding.phoneInput.getText().toString().trim();
 
         // 表单验证
         if (!Validator.isValidEmail(email)) {
             MyToast.showCustom(this, getString(R.string.error_email_format));
+            return;
+        }
+
+        if (!Validator.isValidPhone(phone)) {
+            MyToast.showCustom(this, getString(R.string.invalid_phone_format));
             return;
         }
 
@@ -352,34 +361,32 @@ public class RegisterActivity extends AppCompatActivity {
             MyToast.showCustom(this, getString(R.string.hint_enter_verification_code));
             return;
         }
+
         // 检查用户协议是否勾选
         if (binding.ivAgreement.isSelected()) {
             showAgreementDialog();
-            return;
         }
-
-        // 执行注册API调用
-        callRegisterApi(email, password, confirmPassword, code);
+        callRegisterApi(email,password,confirmPassword,code,phone);
     }
 
     /**
      * 调用注册接口
      */
     private void callRegisterApi(String email, String password,
-                                 String confirmPassword, String code) {
+                                 String confirmPassword, String code,String phone) {
+        // 显示加载弹窗
+        if (loadingDialog != null && !loadingDialog.isShowing()) {
+            loadingDialog.show();
+        }
+
         DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
         String phoneModel = deviceUtils.getPhoneModel();
         Integer appId = AppConfig.APP_ID;
-        String channel = BuildConfig.CHANNEL;
+        String channel = AppConfig.CHANNEL;
 
-        if("fb".equals(channel)){
-            AppEventsLogger logger = AppEventsLogger.newLogger(this);
-            Bundle parameters = new Bundle();
-            parameters.putString(AppEventsConstants.EVENT_PARAM_CURRENCY, "USD");
-            logger.logEvent(AppEventsConstants.EVENT_NAME_SUBSCRIBE, parameters);
-        }
-
+        System.out.println("phonephonephonephone"  + phone);
         RegisterQo registerData = RegisterQo.builder()
+                .phone(phone)
                 .email(email)
                 .password(password)
                 .passwordConfirm(confirmPassword)
@@ -388,13 +395,15 @@ public class RegisterActivity extends AppCompatActivity {
                 .code(code)
                 .channel(channel)
                 .build();
-
         apiService.register(registerData).enqueue(new Callback<ResultData<LoginToken>>() {
             @Override
             public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
+                if (loadingDialog != null && loadingDialog.isShowing()) {
+                    loadingDialog.dismiss();
+                }
                 if (Common.isValidReq(response) && response.body() != null) {
                     LoginToken loginToken = response.body().getData();
-                    PrefsUtil.saveLoginInfo(RegisterActivity.this,loginToken.getToken());
+                    PrefsUtil.saveLoginInfo(RegisterActivity.this, loginToken.getToken());
                     handleRegisterSuccess();
                 } else {
                     String errorMsg = response.body() != null ?
@@ -405,6 +414,9 @@ public class RegisterActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
+                if (loadingDialog != null && loadingDialog.isShowing()) {
+                    loadingDialog.dismiss();
+                }
                 MyToast.showCustom(RegisterActivity.this, getString(R.string.error_network_check));
             }
         });
@@ -415,7 +427,6 @@ public class RegisterActivity extends AppCompatActivity {
      */
     private void handleRegisterSuccess() {
         MyToast.showCustom(this, getString(R.string.msg_register_success));
-
         Intent intent = new Intent(this, TabBar.class);
         intent.putExtra("selected_tab", R.id.tab_home);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -432,7 +443,6 @@ public class RegisterActivity extends AppCompatActivity {
 
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-
             WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
             params.width = dpToPx(260);
             params.height = WindowManager.LayoutParams.WRAP_CONTENT;
@@ -448,7 +458,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         btnCancel.setOnClickListener(v -> dialog.dismiss());
         btnConfirm.setOnClickListener(v -> {
-            binding.ivAgreement.setSelected(true);
+            binding.ivAgreement.setSelected(false);
             dialog.dismiss();
             performRegistration(); // 重新执行注册（现在已勾选协议）
         });
@@ -461,7 +471,7 @@ public class RegisterActivity extends AppCompatActivity {
      */
     private void startCountDown() {
         binding.btnSendCode.setEnabled(false);
-        binding.btnSendCode.setAlpha(0.3f);
+        binding.btnSendCode.setBackgroundResource(R.drawable.code_but_p);
 
         countDownTimer = new CountDownTimer(COUNT_DOWN_TOTAL, COUNT_DOWN_INTERVAL) {
             @Override
@@ -482,7 +492,7 @@ public class RegisterActivity extends AppCompatActivity {
      */
     private void resetCountDownButton() {
         binding.btnSendCode.setEnabled(true);
-        binding.btnSendCode.setAlpha(1.0f);
+        binding.btnSendCode.setBackgroundResource(R.drawable.code_but);
         binding.btnSendCode.setText(getString(R.string.send_code));
     }
 
@@ -510,7 +520,7 @@ public class RegisterActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<CaptchaData>> call, Throwable t) {
-                MyToast.showCustom(RegisterActivity.this,  getString(R.string.error_network_check));
+                MyToast.showCustom(RegisterActivity.this, getString(R.string.error_network_check));
             }
         });
     }
@@ -519,19 +529,19 @@ public class RegisterActivity extends AppCompatActivity {
      * 发送邮箱验证码
      */
     private void sendEmailCode() {
-        String email = binding.textInput.getText().toString().trim();
+        String phone = binding.phoneInput.getText().toString().trim();
 
-        if (email.isEmpty()) {
-            MyToast.showCustom(this, getString(R.string.hint_enter_email));
+        if (phone.isEmpty()) {
+            MyToast.showCustom(this, getString(R.string.please_enter_phone_number));
             return;
         }
 
-        if (!Validator.isValidEmail(email)) {
-            MyToast.showCustom(this, getString(R.string.error_email_invalid));
+        if (!Validator.isValidPhone(phone)) {
+            MyToast.showCustom(this, getString(R.string.invalid_phone_format));
             return;
         }
         loadingDialog.show();
-        apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
+        apiService.sendEmail(captchaUuid, captchaCode, phone).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 loadingDialog.dismiss();

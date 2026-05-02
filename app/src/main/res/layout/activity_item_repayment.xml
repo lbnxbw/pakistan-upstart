@@ -75,7 +75,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="6dp"
                     android:layout_marginBottom="4dp"
-                    android:text="@string/currency_pkr"
+                    android:text=""
                     android:textColor="#1C7A4D"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -90,6 +90,7 @@
             android:layout_height="27dp"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
+            android:layout_marginTop="55dp"
             android:background="@drawable/greenbar"
             android:gravity="center"
             android:text="@string/repay_button"
@@ -117,8 +118,7 @@
     <!-- 利息 -->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp">
+        android:layout_height="wrap_content">
 
         <TextView
             android:layout_width="wrap_content"
@@ -161,6 +161,35 @@
 
         <TextView
             android:id="@+id/tv_value"
+            android:gravity="right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:text="0.00"
+            android:textColor="#1C7A4D"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+
+    <!-- 审核费 -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/review_fee"
+            android:textColor="#1C7A4D"
+            android:gravity="left"
+
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_review"
             android:gravity="right"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

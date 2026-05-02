@@ -95,6 +95,15 @@
                         android:textColor="#ffffffff"
                         android:textSize="15sp"
                         android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/texttext"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="5dp"
+                        android:text="@string/flexible_quota"
+                        android:textColor="#ff016839"
+                        android:textSize="15sp" />
                 </LinearLayout>
             </RelativeLayout>
 
@@ -128,7 +137,6 @@
                         android:text="@string/flexible_quota"
                         android:textColor="#ff016839"
                         android:textSize="15sp" />
-
                     <TextView
                         android:id="@+id/tvQuotaMoney"
                         android:layout_width="wrap_content"
@@ -203,10 +211,32 @@
             </RelativeLayout>
 
             <LinearLayout
+                android:id="@+id/warning_box"
+                android:layout_marginTop="-30px"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp">
+                <ImageView
+                    android:layout_marginTop="4dp"
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/warning"/>
+                <TextView
+                    android:id="@+id/overdue_lock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="5dp"
+                    android:gravity="left"
+                    android:text="@string/overdue_lock_warning"
+                    android:textColor="#FFB40134"
+                    android:textSize="15sp" />
+            </LinearLayout>
+            <LinearLayout
                 android:id="@+id/main"
+                android:layout_marginTop="-30px"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="-40px"
                 android:orientation="vertical"
                 tools:context=".MainActivity">
 
@@ -292,6 +322,8 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/order_box"
+                    android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="230dp"
                     android:layout_marginTop="-10dp"
@@ -368,6 +400,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text=""
+                                android:gravity="center"
+                                android:layout_gravity="center"
                                 android:textColor="#ff016839"
                                 android:textSize="25sp"
                                 android:textStyle="bold" />
@@ -377,7 +411,9 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="5dp"
-                                android:text="@string/pkr_currency"
+                                android:text=""
+                                android:gravity="center"
+                                android:layout_gravity="center"
                                 android:textColor="#ff016839"
                                 android:textSize="25sp"
                                 android:textStyle="bold" />
@@ -396,6 +432,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/repayment_date"
+                                android:gravity="center"
+                                android:layout_gravity="center"
                                 android:textColor="#ff016839"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
@@ -405,6 +443,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="5dp"
+                                android:gravity="center"
+                                android:layout_gravity="center"
                                 android:text="00.00.0000"
                                 android:textColor="#ff016839"
                                 android:textSize="17sp"

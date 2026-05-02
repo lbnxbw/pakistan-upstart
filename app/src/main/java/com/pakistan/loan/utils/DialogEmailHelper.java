@@ -6,17 +6,11 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.Toast;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
-import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.MyToast;
-import com.pakistan.loan.utils.Validator;
 import com.squareup.picasso.Picasso;
 
 import retrofit2.Call;
@@ -51,7 +45,7 @@ public class DialogEmailHelper {
     private OnNextListener onNextListener;
 
     public interface OnNextListener {
-        void onNext(String code);
+        void onNext(String phone,String code);
     }
 
     public DialogEmailHelper(Context context, View view) {
@@ -112,16 +106,17 @@ public class DialogEmailHelper {
             if (captchaCode.isEmpty()) {
                 MyToast.showCustom(context, context.getString(R.string.hint_enter_captcha));
             } else {
-                sendEmailCode(Objects.requireNonNull(PrefsUtil.getUserInfo(context)).getEmail());
+                sendEmailCode(Objects.requireNonNull(PrefsUtil.getUserInfo(context)).getPhone());
             }
         });
 
         // 下一步按钮
         btnNext.setOnClickListener(v -> {
+            String phone = Objects.requireNonNull(PrefsUtil.getUserInfo(context)).getPhone();
             String code = etEmailCode.getText().toString().trim();
 
             if (onNextListener != null) {
-                onNextListener.onNext(code);
+                onNextListener.onNext(phone, code);
             }
         });
     }
@@ -130,7 +125,7 @@ public class DialogEmailHelper {
 
         loadingDialog = new DialogOrbitLoading(context);
         btnSendCode.setEnabled(false);
-        btnSendCode.setAlpha(0.3f);
+        btnSendCode.setBackgroundResource(R.drawable.code_but_p);
         loadingDialog.show();
         apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
             @Override
@@ -141,7 +136,7 @@ public class DialogEmailHelper {
                     MyToast.showCustom(context, context.getString(R.string.msg_code_sent));
                 } else {
                     btnSendCode.setEnabled(true);
-                    btnSendCode.setAlpha(1.0f);
+                    btnSendCode.setBackgroundResource(R.drawable.code_but);
                     String errorMsg = response.body() != null ? response.body().getMsg() : context.getString(R.string.msg_send_failed);
                     MyToast.showCustom(context, errorMsg);
                     loadingDialog.dismiss();
@@ -154,7 +149,7 @@ public class DialogEmailHelper {
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
                 btnSendCode.setEnabled(true);
-                btnSendCode.setAlpha(1.0f);
+                btnSendCode.setBackgroundResource(R.drawable.code_but);
                 loadingDialog.dismiss();
                 MyToast.showCustom(context, context.getString(R.string.network_timeout_retry));
             }
@@ -179,7 +174,7 @@ public class DialogEmailHelper {
 
     private void resetCountDownButton() {
         btnSendCode.setEnabled(true);
-        btnSendCode.setAlpha(1.0f);
+        btnSendCode.setBackgroundResource(R.drawable.code_but);
         btnSendCode.setText(context.getString(R.string.send_code));
     }
 

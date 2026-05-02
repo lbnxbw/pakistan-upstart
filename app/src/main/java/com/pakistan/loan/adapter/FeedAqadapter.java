@@ -52,7 +52,12 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
         }
 
         FeedAqItem item = dataList.get(position);
-
+        if (item.getIndex() == 4) {
+            holder.tvContent.setVisibility(View.GONE);
+            holder.tvContent5.setVisibility(View.VISIBLE);
+        } else {
+            holder.tvContent.setVisibility(View.VISIBLE);
+        }
         holder.tvTitle.setText(item.getTitle());
         holder.tvContent.setText(item.getContent());
 
@@ -306,7 +311,7 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         RelativeLayout titleContainer;
-        LinearLayout contentLayout;
+        LinearLayout contentLayout, tvContent5;
         TextView tvTitle, tvContent;
         ImageView ivArrow;
         boolean isLocked;
@@ -318,6 +323,7 @@ public class FeedAqadapter extends RecyclerView.Adapter<FeedAqadapter.ViewHolder
             contentLayout = itemView.findViewById(R.id.contentLayout);
             tvTitle = itemView.findViewById(R.id.tv_title);
             tvContent = itemView.findViewById(R.id.tv_content);
+            tvContent5 = itemView.findViewById(R.id.tv_content5);
             ivArrow = itemView.findViewById(R.id.iv_arrow);
             isLocked = false;
             currentAnimator = null;

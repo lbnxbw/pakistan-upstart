@@ -14,17 +14,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
-import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityHomeInformationBinding;
 import com.pakistan.loan.model.GetUserInfoData;
-import com.pakistan.loan.model.LoginToken;
-import com.pakistan.loan.model.RegisterQo;
-import com.pakistan.loan.model.saveIDCardInfoQo;
-import com.pakistan.loan.pages.login.RegisterActivity;
-import com.pakistan.loan.pages.my.MyInfo;
+import com.pakistan.loan.model.SaveIDCardInfoQo;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
@@ -43,6 +37,10 @@ public class Information extends AppCompatActivity {
     private String frontUrl;
     private String backUrl;
     private String handheldUrl;
+    private String contactName;
+    private String contactPhone;
+    private String contactName2;
+    private String contactPhone2;
     private List<String> easyList = new ArrayList<>();
     private List<String> jazzList = new ArrayList<>();
     private GetUserInfoData myInfo = new GetUserInfoData();
@@ -63,6 +61,7 @@ public class Information extends AppCompatActivity {
         binding = ActivityHomeInformationBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
 
         binding.topContent.setPadding(
@@ -80,6 +79,11 @@ public class Information extends AppCompatActivity {
         frontUrl = intent.getStringExtra("front_image_url");
         backUrl = intent.getStringExtra("back_image_url");
         handheldUrl = intent.getStringExtra("handheld_image_url");
+
+        contactName = intent.getStringExtra("contact_name");
+        contactPhone = intent.getStringExtra("contact_phone");
+        contactName2 = intent.getStringExtra("contact_name2");
+        contactPhone2 = intent.getStringExtra("contact_phone2");
 
         binding.GoLoan.setOnClickListener(v -> {
             if (ClickUtils.isFastClick(1000)) {
@@ -192,15 +196,50 @@ public class Information extends AppCompatActivity {
                 jazzList.add(input);
             }
         }
-        saveIDCardInfoQo CardInfo = saveIDCardInfoQo.builder()
+        String cardType = getIntent().getStringExtra("ocr_type");
+        String idNumber = getIntent().getStringExtra("ocr_id_number");
+        String name = getIntent().getStringExtra("ocr_name");
+        String nameUr = getIntent().getStringExtra("ocr_name_ur");
+        String fatherName = getIntent().getStringExtra("ocr_father_name");
+        String birthday = getIntent().getStringExtra("ocr_birthday");
+        String gender = getIntent().getStringExtra("ocr_gender");
+        String issueDate = getIntent().getStringExtra("ocr_issue_date");
+        String expiryDate = getIntent().getStringExtra("ocr_expiry_date");
+        String countryOfStay = getIntent().getStringExtra("ocr_country_of_stay");
+        float score = getIntent().getFloatExtra("live_score", 0.0f);
+        System.out.println("xxxx==xxxx4" + cardType);
+        System.out.println("xxxx==xxxx4" + idNumber);
+        System.out.println("xxxx==xxxx4" + name);
+        System.out.println("xxxx==xxxx4" + nameUr);
+        System.out.println("xxxx==xxxx4" + birthday);
+        System.out.println("xxxx==xxxx4" + score);
+        System.out.println("xxxx==xxxx4" + frontUrl);
+        System.out.println("xxxx==xxxx4" + backUrl);
+        System.out.println("xxxx==xxxx4" + handheldUrl);
+        SaveIDCardInfoQo CardInfo = SaveIDCardInfoQo.builder()
                 .realName(nameInput)
+                .ocrCardType(cardType)
+                .ocrCnic(idNumber)
+                .ocrName(name)
+                .ocrNameUrdu(nameUr)
+                .ocrFatherName(fatherName)
+                .ocrBirthday(birthday)
+                .ocrGerder(gender)
+                .ocrActivationDate(issueDate)
+                .ocrExpiryDate(expiryDate)
+                .ocrCountry(countryOfStay)
                 .idCardFront(frontUrl)
                 .idCardReverse(backUrl)
                 .idCardHandheld(handheldUrl)
+                .ocrScore(score)
                 .cnic(cnicInput)
                 .whatsApp(whatInput)
                 .easypaisa(easyList)
                 .jazzcash(jazzList)
+                .contactName(contactName)
+                .contactPhone(contactPhone)
+                .contactName2(contactName2)
+                .contactPhone2(contactPhone2)
                 .build();
         apiService.saveIDCardInfo(CardInfo).enqueue(new Callback<ResultData<Object>>() {
             @Override
@@ -217,11 +256,14 @@ public class Information extends AppCompatActivity {
                     myInfo.setCnic(cnicInput);
                     myInfo.setEasypaisa(easyList);
                     myInfo.setJazzcash(jazzList);
+                    myInfo.setContactName(contactName);
+                    myInfo.setContactPhone(contactPhone);
+                    myInfo.setContactName2(contactName2);
+                    myInfo.setContactPhone2(contactPhone2);
                     // 修改完成后，重新保存回 SharedPreferences
-                    System.out.println("SSSSZZZ" + myInfo);
                     PrefsUtil.saveUserInfo(Information.this, myInfo);
                     startActivity(intents);
-
+                    System.out.println("intentsintentsintentsintents" + intents);
                 } else {
                     String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.msg_submit_failed);
                     MyToast.showCustom(Information.this, errorMsg);

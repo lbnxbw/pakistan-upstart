@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class updateGiaoGiaoQo {
+public class UpdateGiaoGiaoQo {
     private List<PUserWallet> easypaisaArr;
     private List<PUserWallet> jazzcashArr;
 }

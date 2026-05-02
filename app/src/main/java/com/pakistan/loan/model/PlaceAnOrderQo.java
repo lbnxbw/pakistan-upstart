@@ -16,4 +16,9 @@ public class PlaceAnOrderQo {
     private String device;
     private String deviceNo;
     private String orderNo;
+    private Integer appId;
+    private String phoneModel;
+    private Integer payType;
+    private Integer limitAmount;
+    private Integer phoneAmount;
 }

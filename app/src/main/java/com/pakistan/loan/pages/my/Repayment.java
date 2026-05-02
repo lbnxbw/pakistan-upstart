@@ -25,6 +25,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityRepaymentBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.OrderListQo;
@@ -42,6 +43,7 @@ import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Collections;
@@ -63,6 +65,7 @@ public class Repayment extends AppCompatActivity {
     Button goReturn;
     RadioGroup radioGroup;
     String token = null;
+    private Integer type = 0;
     GetUserInfoData myInfo = new GetUserInfoData();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -125,6 +128,61 @@ public class Repayment extends AppCompatActivity {
             dialog.getWindow().setAttributes(params);
         }
 
+        binding.type1.setBackgroundResource(R.drawable.repayment_type1);
+        binding.type2.setBackgroundResource(R.drawable.repayment_type2);
+        binding.type1.setTextColor(Color.parseColor("#FF016839"));
+        binding.type2.setTextColor(Color.parseColor("#ffffff"));
+
+        binding.type1.setOnClickListener(view -> {
+            binding.type1.setBackgroundResource(R.drawable.repayment_type1);
+            binding.type2.setBackgroundResource(R.drawable.repayment_type2);
+            binding.repaymentAmount.setText(String.valueOf(orderData.getLoanAmount()));
+            binding.repaymentDate.setText(String.valueOf(orderData.getRepayTime()));
+            binding.btnNextstep.setText(R.string.pay_now_button);
+            binding.type1.setTextColor(Color.parseColor("#FF016839"));
+            binding.type2.setTextColor(Color.parseColor("#ffffff"));
+            if (orderData.getStatus() == 7) {
+                binding.dueMoney.setVisibility(View.VISIBLE);
+                binding.dueInterest.setVisibility(View.VISIBLE);
+                binding.dueDay.setVisibility(View.VISIBLE);
+                binding.dueDayTime.setVisibility(View.VISIBLE);
+                binding.dueNext.setVisibility(View.VISIBLE);
+            }
+//            binding.btnNextstep.setVisibility(View.VISIBLE);
+            type = 0;
+        });
+
+        binding.type2.setOnClickListener(view -> {
+            binding.type1.setBackgroundResource(R.drawable.repayment_type2);
+            binding.type2.setBackgroundResource(R.drawable.repayment_type1);
+            System.out.println("===展期" + orderData.getTax() + "||" + orderData.getInterest() + "||" + orderData.getAudit() + "||" + orderData.getAmountDue() + "||" + orderData.getSettlementAmount());
+            binding.repaymentAmount.setText(String.valueOf(orderData.getTax() + orderData.getInterest() + orderData.getAudit() + orderData.getAmountDue() - orderData.getSettlementAmount()));
+            String repayTimeStr = orderData.getRepayTime();
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            Date repayTime = null;
+            try {
+                repayTime = sdf.parse(repayTimeStr);
+            } catch (ParseException e) {
+                throw new RuntimeException(e);
+            }
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(repayTime);
+            calendar.add(Calendar.DAY_OF_MONTH, 7);
+            Date newDate = calendar.getTime();
+            binding.repaymentDate.setText(sdf.format(newDate));
+            binding.btnNextstep.setText(R.string.deferred_repayment);
+            binding.type1.setTextColor(Color.parseColor("#ffffff"));
+            binding.type2.setTextColor(Color.parseColor("#FF016839"));
+            binding.dueMoney.setVisibility(View.GONE);
+            binding.dueInterest.setVisibility(View.GONE);
+            binding.dueDay.setVisibility(View.GONE);
+            binding.dueDayTime.setVisibility(View.GONE);
+            binding.dueNext.setVisibility(View.GONE);
+//            if (orderData.getTax() + orderData.getInterest() + orderData.getAudit() + orderData.getAmountDue() - orderData.getSettlementAmount() == 0) {
+//                binding.btnNextstep.setVisibility(View.GONE);
+//            }
+            type = 2;
+        });
         binding.btnNextstep.setOnClickListener(view -> {
             if (ClickUtils.isFastClick(1000)) {
                 return;
@@ -140,6 +198,7 @@ public class Repayment extends AppCompatActivity {
                 PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
                 placeAnOrderQo.setOrderNo(orderData.getId());
                 placeAnOrderQo.setChannelText(text);
+                placeAnOrderQo.setPayType(type);
                 apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
                     @Override
                     public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
@@ -160,7 +219,6 @@ public class Repayment extends AppCompatActivity {
                 });
             });
         });
-
         getRePayMoney();
     }
     public void getUserInfo() {
@@ -178,35 +236,42 @@ public class Repayment extends AppCompatActivity {
         });
     }
     public void getRePayMoney() {
+        loadingDialog.show();
         apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
             @Override
             public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
                 if (Common.isValidReq(response)) {
-                    System.out.println("responxxx" + response.body().getData());
                     if (response.body().getData() != null) {
+                        loadingDialog.dismiss();
                         orderData = response.body().getData();
                         binding.layoutEmpty.setVisibility(View.VISIBLE);
+                        binding.currencyCode.setText(AppConfig.CURRENCY_CODE);
+                        binding.currencyCode1.setText(AppConfig.CURRENCY_CODE);
                         binding.repaymentSettlement.setText(String.valueOf(orderData.getAmountDue()));
-                        binding.repaymentAmount.setText(String.valueOf(orderData.getLoanAmount()));
-                        binding.repaymentInterest.setText(getString(R.string.currency_rs) + " " + orderData.getInterest());
-                        binding.repaymentTax.setText(getString(R.string.currency_rs) + " " + orderData.getTax());
+                        binding.repaymentInterest.setText(AppConfig.CURRENCY_SYMBOL + " " + orderData.getInterest());
+                        binding.repaymentTax.setText(AppConfig.CURRENCY_SYMBOL + " " + orderData.getTax());
+                        binding.repaymentReview.setText(AppConfig.CURRENCY_SYMBOL + " " + orderData.getAudit());
                         binding.repaymentDate.setText(String.valueOf(orderData.getRepayTime()));
+                        binding.repaymentAmount.setText(String.valueOf(orderData.getLoanAmount()));
                         binding.layoutEmptyNone.setVisibility(View.GONE);
                         if (orderData.getStatus() == 7) {
                             binding.dueMoney.setVisibility(View.VISIBLE);
                             binding.dueInterest.setVisibility(View.VISIBLE);
                             binding.dueDay.setVisibility(View.VISIBLE);
                             binding.dueDayTime.setVisibility(View.VISIBLE);
+                            binding.dueNext.setVisibility(View.VISIBLE);
                             String dueInterestStr = String.format(Locale.getDefault(), "%.2f%%", orderData.getOverdueInterest() * 10000 / 100);
                             binding.tvDueInterest.setText(dueInterestStr);
                             binding.tvDueDay.setText(getString(R.string.overdue_days_format, Integer.parseInt(orderData.getOverdueDay())));
-                            binding.dueNext.setVisibility(View.VISIBLE);
                             binding.tvDueNext.setText(addTwoDaysToRepayTime(orderData.getRepayTime(), Integer.parseInt(orderData.getOverdueDay()) + 1));
                             String dueMoneyStr = String.format(Locale.getDefault(), "%.2f", (orderData.getAmountDue() - orderData.getSettlementAmount()) * 10000 / 10000);
-                            binding.tvDueMoney.setText(getString(R.string.currency_rs) + dueMoneyStr);
+                            binding.tvDueMoney.setText(AppConfig.CURRENCY_SYMBOL + dueMoneyStr);
                             binding.tvDueDayTime.setText(orderData.getOverdueTime());
                         }
+
+
                     } else {
+                        loadingDialog.dismiss();
                         binding.layoutEmpty.setVisibility(View.GONE);
                         binding.layoutEmptyNone.setVisibility(View.VISIBLE);
                     }
@@ -215,6 +280,7 @@ public class Repayment extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ResultData<OrderListQo>> call, Throwable t) {
+                loadingDialog.dismiss();
                 System.out.println(getString(R.string.network_request_failed));
             }
         });
@@ -242,5 +308,4 @@ public class Repayment extends AppCompatActivity {
             return repayTime;
         }
     }
-
 }

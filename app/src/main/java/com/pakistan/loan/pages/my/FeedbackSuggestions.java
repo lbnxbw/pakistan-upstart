@@ -36,11 +36,13 @@ import androidx.core.content.ContextCompat;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.base.BaseActivity;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
 import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.feedbackSubmitQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.home.HomeIdentity;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
@@ -60,7 +62,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class FeedbackSuggestions extends AppCompatActivity {
+public class FeedbackSuggestions extends BaseActivity {
 
     private ActivityFeedbackSuggestionsBinding binding;
     private static final int PICK_IMAGE_REQUEST = 1;
@@ -100,6 +102,12 @@ public class FeedbackSuggestions extends AppCompatActivity {
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
+
+        binding.tvRightAction.setOnClickListener(view -> {
+            Intent intent = new Intent(this, FeedList.class);
+            startActivity(intent);
+        });
+
         // 初始化图片槽位
         initImageSlots();
     }
@@ -109,7 +117,6 @@ public class FeedbackSuggestions extends AppCompatActivity {
         btnSubmit = findViewById(R.id.btn_submit);
         previewContainer = findViewById(R.id.preview_container);
     }
-
     private void initImageSlots() {
         // 获取三个图片槽位
         imageSlots[0] = findViewById(R.id.image_slot_1);

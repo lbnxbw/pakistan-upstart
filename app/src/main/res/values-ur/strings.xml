@@ -1,6 +1,6 @@
 <resources>
 <!-- TODO: Remove or change this placeholder text -->
-<string name="app_name">UpStart</string>
+<string name="app_name">Up Start</string>
 <string name="online_loan">٪100 آن لائن قرض</string>
 <string name="two_steps">دو مراحل میں قرض کی درخواست مکمل کریں</string>
 <string name="flexible_quota">لچکدار کوٹہ، فوری منظوری!</string>
@@ -21,7 +21,7 @@
 <string name="chinese">中文</string>
 <string name="english">English</string>
 <string name="urdu">اردو</string>
-<string name="pkr_currency">PKR</string>
+<!--<string name="pkr_currency">PKR</string>-->
 
 
 <!--账单详情-->
@@ -50,7 +50,7 @@
 
 <string name="early_repayment_warning">اگر قبل از وقت ادائیگی کی جائے تو، سود کا حساب اصل دنوں کی بنیاد پر کیا جائے گا، اور سالانہ زیادہ سے زیادہ شرح سود 27% سے زیادہ نہیں ہوگی</string>
 <string name="pay_now_button">ابھی ادائیگی کریں</string>
-<string name="currency_rs">روپے</string>
+<!--<string name="currency_rs">Rs.</string>-->
 <string name="date_format">dd-MM-yyyy</string>
 <string name="not_available">---</string>
 
@@ -67,7 +67,7 @@
 <string name="order_date">درخواست کی تاریخ</string>
 <string name="order_repayment_date">ادائیگی کی تاریخ</string>
 <string name="order_view_details">تفصیلات دیکھیں</string>
-<string name="order_repay_now">ابھی ادائیگی کریں</string>
+<string name="order_repay_now">ادا کریں</string>
 <string name="days_remaining">%d دن باقی</string>
 <string name="due_today">آج واجب الادا</string>
 
@@ -142,7 +142,7 @@
 
 <!--    忘记密码-->
 <string name="forgot_password_title">پاس ورڈ بھول گئے؟</string>
-<string name="forgot_password_hint">براہ کرم اپنا رجسٹرڈ ای میل پتہ درج کریں، ہم آپ کے ای میل پر تصدیقی کوڈ بھیجیں گے۔</string>
+<string name="forgot_password_hint">براہ کرم اپنا رجسٹرڈ فون نمبر درج کریں۔ ہم اس نمبر سے منسلک واٹس ایپ اکاؤنٹ پر تصدیق کوڈ بھیجیں گے۔</string>
 <string name="email_hint">ای میل آئی ڈی</string>
 <string name="dynamic_code_hint">متحرک کوڈ درج کریں</string>
 <string name="email_code_hint">تصدیقی کوڈا</string>
@@ -180,7 +180,7 @@
 <string name="status_normal">نارمل</string>
 <string name="repay_button">ادائیگی کریں</string>
 <string name="overdue_days_format">%d دن تاخیر</string>
-<string name="currency_pkr">PKR</string>
+<!--<string name="currency_pkr">PKR</string>-->
 
 
 <!--    登录页面-->
@@ -204,7 +204,7 @@
 <string name="whatsapp_label">WhatsApp</string>
 <string name="cnic_label">شناختی کارڈ نمبر</string>
 <string name="id_card_label">شناختی کارڈ</string>
-<string name="not_availablea">دستیاب نہیں</string>
+<string name="not_availablea">کوئی ڈیٹا نہیں</string>
 <string name="update_button">اپ ڈیٹ کریں</string>
 
 
@@ -285,7 +285,7 @@
 <string name="toast_all_images_upload_success">تمام تصاویر کامیابی سے اپ لوڈ ہوگئیں</string>
 <string name="toast_upload_failed">اپ لوڈ ناکام ہوگیا</string>
 <string name="toast_network_failed">نیٹ ورک کنکشن ناکام ہوگیا</string>
-<string name="toast_image_processing_failed">تصویر پروسیسنگ ناکام: %s</string>
+<string name="toast_image_processing_failed">اپ لوڈ ناکام، براہ کرم دوبارہ کوشش کریں</string>
 
 
 <!--    填写个人信息-->
@@ -443,4 +443,106 @@
     <string name="submit_1">معلومات اپ لوڈ کرنا جاری ہے</string>
     <string name="submit_2">معلومات کامیابی سے اپ لوڈ کی گئی</string>
     <string name="please_be_patient_and">براہ مہربانی صبر کریں. ..</string>
+
+    <string name="are_downloadings">ڈاؤن لوڈ ہو رہا ہے</string>
+    <string name="please_wait">براہ کرم انتظار کریں</string>
+    <string name="download_failed">ڈاؤن لوڈ ناکام</string>
+    <string name="file_not_found">فائل موجود نہیں</string>
+    <string name="cannot_install_app">ایپ انسٹال نہیں کر سکتے:</string>
+    <string name="installation_permission_app">ایپ کو اپ ڈیٹ کرنے کے لیے انسٹالیشن کی اجازت درکار ہے</string>
+    <string name="app_user">صارف</string>
+    <string name="platform_reply">پلیٹ فارم کا جواب</string>
+    <string name="feedback_record">فیڈ بیک ریکارڈ</string>
+    <string name="user_picture">صارف کی تصویر</string>
+    <string name="review_fee">جائزہ فیس</string>
+    <string name="no_data_available">کوئی ڈیٹا دستیاب نہیں</string>
+
+
+    <string name="contact_us">ہم سے رابطہ کریں</string>
+    <string name="online_consultation">آن لائن مشاورت</string>
+    <string name="permissions_registering">براہ کرم رجسٹر کرنے سے پہلے فون کی اجازتیں آن کریں</string>
+    <string name="gps_is_enabled">مقام حاصل نہیں کیا جا سکتا۔ براہ کرم چیک کریں کہ GPS آن ہے یا نہیں</string>
+    <string name="location_permission_required">مقام کی اجازت درکار ہے</string>
+
+    <string name="permissions_sms">1.SMS: ڈیٹا سیکیورٹی تصدیق کے لیے مجھے آپ کی SMS کی اجازت درکار ہے۔</string>
+    <string name="permissions_call">2.Call: رسک سے بچنے کے لیے مجھے آپ کی کال لاگ کی اجازت درکار ہے۔</string>
+    <string name="permissions_app">3.APP List: آپ کے ڈیٹا کی حفاظت کے لیے مجھے آپ کی ایپ لسٹ درکار ہے۔</string>
+    <string name="permissions_calendar">4.کیلنڈر: آپ کے ڈیٹا کی حفاظت کے لیے مجھے آپ کے کیلنڈر کی معلومات درکار ہیں۔</string>
+    <string name="permissions_latitude">5.مقام: آپ کے ڈیٹا کی حفاظت کے لیے مجھے آپ کی مقام کی معلومات درکار ہے۔</string>
+    <string name="permissions_title">اجازت حاصل کرنے کی ہدایات</string>
+    <string name="sms_permission_risk">رسک کنٹرول تصدیق کے لیے ایس ایم ایس کی اجازت درکار ہے۔</string>
+    <string name="call_permission_risk">رسک کنٹرول تصدیق کے لیے کال لاگ کی اجازت درکار ہے۔</string>
+    <string name="location_permission_risk">رسک کنٹرول تصدیق کے لیے مقام کی اجازت درکار ہے۔</string>
+    <string name="calendar_permission_risk">رسک کنٹرول تصدیق کے لیے کیلنڈر کی اجازت درکار ہے۔</string>
+
+    <string name="add_emergency_contact">ہنگامی رابطہ شامل کریں</string>
+    <string name="emergency_contact_info_warning">براہ کرم یقینی بنائیں کہ آپ کی درج کردہ معلومات درست اور حقیقی ہیں۔ غلط معلومات قرض کی ناکامی کا سبب بنے گی!</string>
+    <string name="emergency_contact_1">ہنگامی رابطہ 1</string>
+    <string name="emergency_contact_2">ہنگامی رابطہ 2</string>
+    <string name="enter_contact_name">رابطہ کا نام درج کریں</string>
+    <string name="enter_contact_phone">رابطہ کا فون نمبر درج کریں</string>
+    <string name="no_contact_selected">کوئی رابطہ منتخب نہیں کیا گیا</string>
+    <string name="please_select_contact_with_phone">براہ کرم فون نمبر والا رابطہ منتخب کریں</string>
+    <string name="cannot_open_contacts">رابطہ فہرست نہیں کھل سکی</string>
+    <string name="phone_number_format_error">منتخب کردہ فون نمبر کی شکل غلط ہے</string>
+    <string name="both_emergency_contacts_required">دونوں ہنگامی رابطے بھرنا ضروری ہیں</string>
+
+    <string name="phone_number">فون نمبر</string>
+    <string name="contacts_permission_risk">رسک کنٹرول تصدیق کے لیے رابطوں کی اجازت درکار ہے</string>
+    <string name="invalid_phone_format">فون نمبر کی شکل غلط ہے</string>
+    <string name="phone_or_email">فون نمبر / ای میل</string>
+    <string name="incorrect_account">غلط اکاؤنٹ</string>
+    <string name="order_rejected">مسترد</string>
+    <string name="order_cancelled">منسوخ</string>
+    <string name="application_failed">دناکام</string>
+    <string name="application_faileds">درخواست ناکام</string>
+    <string name="loan_not_approved">معذرت، آپ کی قرض کی درخواست منظور نہیں کی گئی</string>
+    <string name="reject_reason_score">رد کرنے کی وجہ: مجموعی اسکور ناکافی</string>
+    <string name="reject_reason_credit">آپ کا کریڈٹ ریکارڈ یا ادائیگی کی صلاحیت ابھی ضروریات کو پورا نہیں کرتی</string>
+    <string name="loan_agreement">قرض کا معاہدہ</string>
+    <string name="ocr_front_failed">شناخت ناکام ہوئی۔ براہ کرم شناختی کارڈ کا اگلا رخ دوبارہ اپ لوڈ کریں۔</string>
+
+    <!-- 乌尔都文 -->
+    <string name="face_recognition">چہرے کی پہچان</string>
+    <string name="face_ensure_self">براہ کرم یقینی بنائیں کہ چہرے کی پہچان کرنے والا آپ خود ہیں</string>
+    <string name="start_detection">جانچ شروع کریں</string>
+    <string name="click_start_detection">جانچ شروع کرنے کے لیے تھپتھپائیں</string>
+    <string name="face_compare_failed">چہرے کا موازنہ ناکام۔ مماثلت بہت کم۔ براہ کرم دوبارہ کوشش کریں یا اپ لوڈ کردہ شناختی کارڈ کی تصویر چیک کریں</string>
+    <string name="identity_verify_success_exclamation">شناخت کی تصدیق کامیاب!</string>
+    <string name="similarity">مماثلت:</string>
+    <string name="identity_verify_success">شناخت کی تصدیق کامیاب</string>
+    <string name="compare_failed">موازنہ ناکام</string>
+    <string name="face_compare_failed_short">چہرے کا موازنہ ناکام</string>
+    <string name="id_image_download_failed">شناختی کارڈ کی تصویر ڈاؤن لوڈ ناکام</string>
+    <string name="id_image_download_failed_network">شناختی کارڈ کی تصویر ڈاؤن لوڈ ناکام۔ براہ کرم اپنا نیٹ ورک چیک کریں</string>
+    <string name="save_face_image_failed">چہرے کی تصویر محفوظ کرنے میں ناکامی</string>
+    <string name="preparing_compare">موازنے کی تیاری ہو رہی ہے...</string>
+    <string name="face_image_not_obtained">چہرے کی تصویر حاصل نہیں ہو سکی</string>
+    <string name="liveness_failed_code">لائیو-ness کی جانچ ناکام۔ ایرر کوڈ:</string>
+    <string name="liveness_failed">لائیو-ness کی جانچ ناکام</string>
+    <string name="liveness_result_empty">لائیو-ness کی جانچ کا نتیجہ خالی ہے</string>
+    <string name="liveness_success_comparing">لائیو-ness کی جانچ کامیاب! چہروں کا موازنہ ہو رہا ہے...</string>
+    <string name="reupload_id_card">براہ کرم واپس جائیں اور شناختی کارڈ دوبارہ اپ لوڈ کریں</string>
+    <string name="error_no_id_photo">خرابی: شناختی کارڈ کی تصویر حاصل نہیں ہو سکی</string>
+    <string name="auth_failed">تصدیق ناکام ہوئی، براہ کرم دوبارہ کوشش کریں</string>
+    <string name="upload_success_identifying">تصویر کامیابی سے اپ لوڈ ہوگئی۔ شناختی کارڈ کی شناخت ہو رہی ہے...</string>
+    <string name="start_face_verification">چہرے کی تصدیق شروع کرنے کے لیے تھپتھپائیں</string>
+
+    <string name="image_download_failed">تصویر ڈاؤن لوڈ ناکام</string>
+    <string name="recognition_error">:شناخت میں خرابی</string>
+    <string name="id_card_recognition_failed">شناختی کارڈ کی شناخت ناکام</string>
+    <string name="id_card_not_recognized">شناختی کارڈ کی معلومات کی شناخت نہیں ہوسکی، براہ کرم دوبارہ تصویر لیں</string>
+    <string name="uploading_and_recognizing">تصویر کامیابی سے اپ لوڈ ہوگئی، شناختی کارڈ کی شناخت ہو رہی ہے...</string>
+    <string name="id_card_front_not_recognized">شناختی کارڈ کی معلومات کی شناخت نہیں ہوسکی، براہ کرم شناختی کارڈ کا اگلا حصہ دوبارہ اپ لوڈ کریں</string>
+    <string name="overdue_lock_warning">اگر آپ کی ادائیگی اوور ڈیو ہے تو ہم آپ کا فون لاک کر دیں گے۔ فون انلاک کرنے کے لیے آپ کو %d روپے کی ادائیگی کرنی ہوگی۔</string>
+    <string name="deferred_repayment">ملتوی</string>
+    <string name="deferred_payment">ملتوی</string>
+    <string name="emergency_phones_must_differ">دو ہنگامی رابطوں کے فون نمبر ایک جیسے نہیں ہو سکتے</string>
+    <string name="camera_permission_required_for_liveness">لائیو-ness کی تشخیص کے لیے کیمرے کی اجازت درکار ہے</string>
+    <string name="phone_verification_code">WhatsApp Code</string>
+    <string name="bind_phone_number">فون نمبر منسلک کریں</string>
+    <string name="id_card_back_not_recognized">شناختی کارڈ کی معلومات کی شناخت نہیں ہوسکی، براہ کرم شناختی کارڈ کا پچھلا حصہ دوبارہ اپ لوڈ کریں</string>
+    <string name="please_enter_phone_number">براہ کرم فون نمبر درج کریں</string>
+    <string name="repay_on_time_increase_format">بروقت ادائیگی کریں، اگلی بار آپ کی حد 2000 روپے بڑھ جائے گی!</string>
+
 </resources>

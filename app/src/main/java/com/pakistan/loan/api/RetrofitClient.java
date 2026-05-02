@@ -28,9 +28,9 @@ public class RetrofitClient {
                             .addInterceptor(new TokenInterceptor(context.getApplicationContext()))
                             .addInterceptor(logging)
                             .retryOnConnectionFailure(true)
-                            .connectTimeout(120, TimeUnit.SECONDS)
-                            .readTimeout(120, TimeUnit.SECONDS)
-                            .writeTimeout(120, TimeUnit.SECONDS)
+                            .connectTimeout(360, TimeUnit.SECONDS)
+                            .readTimeout(360, TimeUnit.SECONDS)
+                            .writeTimeout(360, TimeUnit.SECONDS)
                             .connectionPool(new ConnectionPool(5, 5, TimeUnit.MINUTES))
                             .build();
                 }

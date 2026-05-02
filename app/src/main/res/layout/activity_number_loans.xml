@@ -73,9 +73,10 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/currency_code"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/currency_pkr"
+                            android:text=""
                             android:layout_marginLeft="10dp"
                             android:textColor="#ff016839"
                             android:textSize="20sp" />
@@ -115,213 +116,228 @@
                             <View
                                 android:layout_width="match_parent"
                                 android:layout_height="6dp"
-                                android:layout_gravity="center_vertical"
+                                android:layout_marginTop="15dp"
                                 android:background="@drawable/strip" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="51dp"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
 
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1"
-                                    android:foregroundGravity="center">
-                                    <View
-                                        android:id="@+id/green_bar0"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="6dp"
-                                        android:layout_gravity="center_vertical"
-                                        android:background="@drawable/greenbar" />
-                                    <ImageView
-                                        android:id="@+id/green_icon0"
-                                        android:layout_width="28dp"
-                                        android:layout_height="28dp"
-                                        android:layout_gravity="center"
-                                        android:src="@drawable/ic_achieved" />
-                                </FrameLayout>
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/recycler_view"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="51dp"/>
 
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-                                    <View
-                                        android:id="@+id/green_bar1"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="6dp"
-                                        android:layout_gravity="center_vertical"
-                                        android:background="@drawable/greenbar" />
-                                    <ImageView
-                                        android:id="@+id/green_icon1"
-                                        android:layout_width="28dp"
-                                        android:layout_height="28dp"
-                                        android:layout_gravity="center"
-                                        android:src="@drawable/ic_barlock" />
-                                </FrameLayout>
+<!--                            <LinearLayout-->
+<!--                                android:layout_width="0dp"-->
+<!--                                android:layout_height="51dp"-->
+<!--                                android:orientation="vertical"-->
+<!--                                android:layout_weight="1">-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="36dp"-->
+<!--                                        android:foregroundGravity="center">-->
+<!--                                        <View-->
+<!--                                            android:id="@+id/green_bar0"-->
+<!--                                            android:layout_width="match_parent"-->
+<!--                                            android:layout_height="6dp"-->
+<!--                                            android:layout_gravity="center_vertical"-->
+<!--                                            android:background="@drawable/greenbar" />-->
+<!--                                        <ImageView-->
+<!--                                            android:id="@+id/green_icon0"-->
+<!--                                            android:layout_width="28dp"-->
+<!--                                            android:layout_height="28dp"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:src="@drawable/ic_achieved" />-->
+<!--                                    </FrameLayout>-->
 
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-                                    <View
-                                        android:id="@+id/green_bar2"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="6dp"
-                                        android:layout_gravity="center_vertical"
-                                        android:background="@drawable/greenbar" />
-                                    <ImageView
-                                        android:id="@+id/green_icon2"
-                                        android:layout_width="28dp"
-                                        android:layout_height="28dp"
-                                        android:layout_gravity="center"
-                                        android:src="@drawable/ic_barlock" />
-                                </FrameLayout>
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="15dp"-->
+<!--                                        android:foregroundGravity="center">-->
 
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-                                    <View
-                                        android:id="@+id/green_bar3"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="6dp"
-                                        android:layout_gravity="center_vertical"
-                                        android:background="@drawable/greenbar" />
-                                    <ImageView
-                                        android:id="@+id/green_icon3"
-                                        android:layout_width="28dp"
-                                        android:layout_height="28dp"
-                                        android:layout_gravity="center"
-                                        android:src="@drawable/ic_barlock" />
-                                </FrameLayout>
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1"
-                                    android:foregroundGravity="center">
-                                    <View
-                                        android:id="@+id/green_bar4"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="6dp"
-                                        android:layout_gravity="center_vertical"
-                                        android:background="@drawable/greenbar" />
-                                    <ImageView
-                                        android:id="@+id/green_icon4"
-                                        android:layout_width="28dp"
-                                        android:layout_height="28dp"
-                                        android:layout_gravity="center"
-                                        android:src="@drawable/ic_barlock" />
-                                </FrameLayout>
+<!--                                        <TextView-->
+<!--                                            android:id="@+id/progress0"-->
+<!--                                            android:layout_width="wrap_content"-->
+<!--                                            android:layout_height="wrap_content"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:text="1111"-->
+<!--                                            android:textColor="#ff016839"-->
+<!--                                            android:textSize="12sp" />-->
+<!--                                    </FrameLayout>-->
+<!--                                </LinearLayout>-->
+
+<!--                                <LinearLayout-->
+<!--                                    android:layout_width="0dp"-->
+<!--                                    android:layout_height="51dp"-->
+<!--                                    android:orientation="vertical"-->
+<!--                                    android:layout_weight="1">-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="36dp"-->
+<!--                                        android:foregroundGravity="center">-->
+<!--                                        <View-->
+<!--                                            android:id="@+id/green_bar1"-->
+<!--                                            android:layout_width="match_parent"-->
+<!--                                            android:layout_height="6dp"-->
+<!--                                            android:layout_gravity="center_vertical"-->
+<!--                                            android:background="@drawable/greenbar" />-->
+<!--                                        <ImageView-->
+<!--                                            android:id="@+id/green_icon1"-->
+<!--                                            android:layout_width="28dp"-->
+<!--                                            android:layout_height="28dp"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:src="@drawable/ic_barlock" />-->
+<!--                                    </FrameLayout>-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="15dp"-->
+<!--                                        android:foregroundGravity="center">-->
+
+<!--                                        <TextView-->
+<!--                                            android:id="@+id/progress1"-->
+<!--                                            android:layout_width="wrap_content"-->
+<!--                                            android:layout_height="wrap_content"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:text=""-->
+<!--                                            android:textColor="#ff016839"-->
+<!--                                            android:textSize="12sp" />-->
+<!--                                    </FrameLayout>-->
+<!--                                </LinearLayout>-->
+
+<!--                                <LinearLayout-->
+<!--                                    android:layout_width="0dp"-->
+<!--                                    android:layout_height="51dp"-->
+<!--                                    android:orientation="vertical"-->
+<!--                                    android:layout_weight="1">-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="36dp"-->
+<!--                                        android:foregroundGravity="center">-->
+<!--                                        <View-->
+<!--                                            android:id="@+id/green_bar2"-->
+<!--                                            android:layout_width="match_parent"-->
+<!--                                            android:layout_height="6dp"-->
+<!--                                            android:layout_gravity="center_vertical"-->
+<!--                                            android:background="@drawable/greenbar" />-->
+<!--                                        <ImageView-->
+<!--                                            android:id="@+id/green_icon2"-->
+<!--                                            android:layout_width="28dp"-->
+<!--                                            android:layout_height="28dp"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:src="@drawable/ic_barlock" />-->
+<!--                                    </FrameLayout>-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="15dp"-->
+<!--                                        android:foregroundGravity="center">-->
+<!--                                        <TextView-->
+<!--                                            android:id="@+id/progress2"-->
+<!--                                            android:layout_width="wrap_content"-->
+<!--                                            android:layout_height="wrap_content"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:text=""-->
+<!--                                            android:textColor="#ff016839"-->
+<!--                                            android:textSize="12sp" />-->
+<!--                                    </FrameLayout>-->
+<!--                                </LinearLayout>-->
+
+<!--                                <LinearLayout-->
+<!--                                    android:layout_width="0dp"-->
+<!--                                    android:layout_height="51dp"-->
+<!--                                    android:orientation="vertical"-->
+<!--                                    android:layout_weight="1">-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="36dp"-->
+<!--                                        android:foregroundGravity="center">-->
+<!--                                        <View-->
+<!--                                            android:id="@+id/green_bar3"-->
+<!--                                            android:layout_width="match_parent"-->
+<!--                                            android:layout_height="6dp"-->
+<!--                                            android:layout_gravity="center_vertical"-->
+<!--                                            android:background="@drawable/greenbar" />-->
+<!--                                        <ImageView-->
+<!--                                            android:id="@+id/green_icon3"-->
+<!--                                            android:layout_width="28dp"-->
+<!--                                            android:layout_height="28dp"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:src="@drawable/ic_barlock" />-->
+<!--                                    </FrameLayout>-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="15dp"-->
+<!--                                        android:foregroundGravity="center">-->
+<!--                                        <TextView-->
+<!--                                            android:id="@+id/progress3"-->
+<!--                                            android:layout_width="wrap_content"-->
+<!--                                            android:layout_height="wrap_content"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:text=""-->
+<!--                                            android:textColor="#ff016839"-->
+<!--                                            android:textSize="12sp" />-->
+<!--                                    </FrameLayout>-->
+<!--                                </LinearLayout>-->
+
+<!--                                <LinearLayout-->
+<!--                                    android:layout_width="0dp"-->
+<!--                                    android:layout_height="51dp"-->
+<!--                                    android:orientation="vertical"-->
+<!--                                    android:layout_weight="1">-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="36dp"-->
+<!--                                        android:foregroundGravity="center">-->
+<!--                                        <View-->
+<!--                                            android:id="@+id/green_bar4"-->
+<!--                                            android:layout_width="match_parent"-->
+<!--                                            android:layout_height="6dp"-->
+<!--                                            android:layout_gravity="center_vertical"-->
+<!--                                            android:background="@drawable/greenbar" />-->
+<!--                                        <ImageView-->
+<!--                                            android:id="@+id/green_icon4"-->
+<!--                                            android:layout_width="28dp"-->
+<!--                                            android:layout_height="28dp"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:src="@drawable/ic_barlock" />-->
+<!--                                    </FrameLayout>-->
+<!--                                    <FrameLayout-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="15dp">-->
+<!--                                        <TextView-->
+<!--                                            android:id="@+id/progress4"-->
+<!--                                            android:layout_width="wrap_content"-->
+<!--                                            android:layout_height="wrap_content"-->
+<!--                                            android:layout_gravity="center"-->
+<!--                                            android:text=""-->
+<!--                                            android:textColor="#ff016839"-->
+<!--                                            android:textSize="12sp" />-->
+<!--                                    </FrameLayout>-->
+<!--                                </LinearLayout>-->
                             </LinearLayout>
                         </FrameLayout>
 
                     </LinearLayout>
-
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center">
-
-                        <FrameLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1"
-                                    android:foregroundGravity="center">
-
-                                    <TextView
-                                        android:id="@+id/progress0"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_gravity="center"
-                                        android:text=""
-                                        android:textColor="#ff016839"
-                                        android:textSize="12sp" />
-                                </FrameLayout>
-
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                    <TextView
-                                        android:id="@+id/progress1"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_gravity="center"
-                                        android:text=""
-                                        android:textColor="#ff016839"
-                                        android:textSize="12sp" />
-
-                                </FrameLayout>
-
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                    <TextView
-                                        android:id="@+id/progress2"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_gravity="center"
-                                        android:text=""
-                                        android:textColor="#ff016839"
-                                        android:textSize="12sp" />
-
-                                </FrameLayout>
-
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                    <TextView
-                                        android:id="@+id/progress3"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_gravity="center"
-                                        android:text=""
-                                        android:textColor="#ff016839"
-                                        android:textSize="12sp" />
-                                </FrameLayout>
-
-                                <FrameLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                    <TextView
-                                        android:id="@+id/progress4"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_gravity="center"
-                                        android:text=""
-                                        android:textColor="#ff016839"
-                                        android:textSize="12sp" />
-                                </FrameLayout>
-                            </LinearLayout>
-                        </FrameLayout>
-
-                    </LinearLayout>
-
-
                 </LinearLayout>
-
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/ic_apply"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="5dp"
+                        android:gravity="left"
+                        android:text="@string/repay_on_time_increase_format"
+                        android:textColor="#FFB40134"
+                        android:textSize="15sp" />
+                </LinearLayout>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -490,7 +506,6 @@
                             android:text="@string/tax_label"
                             android:textColor="#ff016839"
                             android:gravity="left"
-                            android:textSize="12sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -502,7 +517,7 @@
                             android:layout_centerVertical="true"
                             android:text=""
                             android:textColor="#ff016839"
-                            android:textSize="12sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
                     </RelativeLayout>
 
@@ -535,7 +550,35 @@
                             android:textSize="15sp"
                             android:textStyle="bold" />
                     </RelativeLayout>
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
 
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentLeft="true"
+                            android:layout_centerVertical="true"
+                            android:text="@string/review_fee"
+                            android:textColor="#ff016839"
+                            android:gravity="left"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/audit_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
+                            android:layout_centerVertical="true"
+                            android:text=""
+                            android:textColor="#ff016839"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -565,7 +608,6 @@
                             android:textSize="15sp"
                             android:textStyle="bold" />
                     </RelativeLayout>
-
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -683,6 +725,31 @@
                             android:textSize="18sp"
                             />
                     </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="20dp"
+                    android:background="@drawable/ic_apply"
+                    android:orientation="horizontal"
+                    android:padding="20dp">
+                    <ImageView
+                        android:layout_marginTop="4dp"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:src="@drawable/warning"/>
+                    <TextView
+                        android:id="@+id/overdue_lock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="5dp"
+                        android:gravity="left"
+                        android:text="@string/overdue_lock_warning"
+                        android:textColor="#FFB40134"
+                        android:textSize="15sp" />
                 </LinearLayout>
 
 
