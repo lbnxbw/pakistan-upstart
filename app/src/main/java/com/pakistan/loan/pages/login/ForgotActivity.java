@@ -238,7 +238,7 @@ public class ForgotActivity extends AppCompatActivity {
         }
 
         loadingDialog.show();
-        System.out.println("emailemail" + email);
+        System.out.println("===验证码数据" + captchaUuid + "||" + captchaCode + "||" + email);
         apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {

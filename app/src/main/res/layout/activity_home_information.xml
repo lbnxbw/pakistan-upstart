@@ -117,6 +117,7 @@
                             android:gravity="left"
                             android:background="@drawable/ic_logininput"
                             android:hint="@string/hint_name"
+                            android:text=""
                             android:inputType="text"
                             android:padding="15dp"
                             android:textColor="#ff016839"
@@ -132,6 +133,7 @@
                             android:background="@drawable/ic_logininput"
                             android:hint="@string/hint_cnic"
                             android:inputType="number"
+                            android:text=""
                             android:maxLength="13"
                             android:padding="15dp"
                             android:textColor="#ff016839"
@@ -145,6 +147,7 @@
                             android:layout_marginBottom="16dp"
                             android:gravity="left"
                             android:background="@drawable/ic_logininput"
+                            android:text=""
                             android:hint="@string/hint_whatsapp"
                             android:inputType="text"
                             android:padding="15dp"
@@ -216,6 +219,7 @@
                             android:inputType="text"
                             android:padding="15dp"
                             android:maxLength="11"
+                            android:text=""
                             android:gravity="left"
                             android:textColor="#ff016839"
                             android:textColorHint="#888888"
@@ -239,6 +243,7 @@
                                 android:hint="@string/hint_easypaisa"
                                 android:inputType="text"
                                 android:minEms="8"
+                                android:maxLength="11"
                                 android:padding="15dp"
                                 android:textColor="#ff016839"
                                 android:textSize="16sp" />
@@ -278,6 +283,7 @@
                                 android:hint="@string/hint_easypaisa"
                                 android:inputType="text"
                                 android:minEms="8"
+                                android:maxLength="11"
                                 android:padding="15dp"
                                 android:textColor="#ff016839"
                                 android:textSize="16sp" />
@@ -375,6 +381,7 @@
                                 android:hint="@string/hint_jazzcash"
                                 android:inputType="text"
                                 android:minEms="8"
+                                android:maxLength="11"
                                 android:padding="15dp"
                                 android:textColor="#ff016839"
                                 android:textSize="16sp" />
@@ -413,6 +420,7 @@
                                 android:hint="@string/hint_jazzcash"
                                 android:inputType="text"
                                 android:minEms="8"
+                                android:maxLength="11"
                                 android:padding="15dp"
                                 android:textColor="#ff016839"
                                 android:textSize="16sp" />
@@ -450,9 +458,45 @@
                             android:layout_marginTop="10dp"
                             android:gravity="left"
                             android:text="@string/wallet_warning"
+                            android:layout_marginBottom="16dp"
                             android:textColor="#ff016839"
                             android:textSize="15sp" />
 
+                        <EditText
+                            android:id="@+id/address_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:gravity="left"
+                            android:background="@drawable/ic_logininput"
+                            android:hint="@string/residential_address"
+                            android:text=""
+                            android:inputType="text"
+                            android:padding="15dp"
+                            android:textColor="#ff016839"
+                            android:textColorHint="#888888"
+                            android:textSize="16sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="left"
+                            android:text="@string/fill_may_increase_amount"
+                            android:layout_marginBottom="6dp"
+                            android:textColor="#ff016839"
+                            android:textSize="15sp" />
+                        <EditText
+                            android:id="@+id/work_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="left"
+                            android:background="@drawable/ic_logininput"
+                            android:hint="@string/work_address"
+                            android:text=""
+                            android:inputType="text"
+                            android:padding="15dp"
+                            android:textColor="#ff016839"
+                            android:textColorHint="#888888"
+                            android:textSize="16sp" />
                         <Button
                             android:id="@+id/GoLoan"
                             android:layout_width="match_parent"
@@ -466,7 +510,6 @@
                             android:textSize="16sp"
                             android:textStyle="bold"
                             app:backgroundTint="@null" />
-
                     </LinearLayout>
                 </RelativeLayout>
             </LinearLayout>

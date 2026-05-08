@@ -146,7 +146,7 @@
 <string name="email_hint">ای میل آئی ڈی</string>
 <string name="dynamic_code_hint">متحرک کوڈ درج کریں</string>
 <string name="email_code_hint">تصدیقی کوڈا</string>
-<string name="send_code">کوڈ بھیجیں</string>
+<string name="send_code">GET OTP</string>
 <string name="continue_button">جاری رکھیں</string>
 
 
@@ -539,10 +539,23 @@
     <string name="deferred_payment">ملتوی</string>
     <string name="emergency_phones_must_differ">دو ہنگامی رابطوں کے فون نمبر ایک جیسے نہیں ہو سکتے</string>
     <string name="camera_permission_required_for_liveness">لائیو-ness کی تشخیص کے لیے کیمرے کی اجازت درکار ہے</string>
-    <string name="phone_verification_code">WhatsApp Code</string>
+    <string name="phone_verification_code">Please enter 4 digit OTP</string>
     <string name="bind_phone_number">فون نمبر منسلک کریں</string>
     <string name="id_card_back_not_recognized">شناختی کارڈ کی معلومات کی شناخت نہیں ہوسکی، براہ کرم شناختی کارڈ کا پچھلا حصہ دوبارہ اپ لوڈ کریں</string>
     <string name="please_enter_phone_number">براہ کرم فون نمبر درج کریں</string>
     <string name="repay_on_time_increase_format">بروقت ادائیگی کریں، اگلی بار آپ کی حد 2000 روپے بڑھ جائے گی!</string>
-
+    <string name="email_password_login">ای میل پاس ورڈ لاگ ان</string>
+    <string name="phone_code_login">فون تصدیق کوڈ لاگ ان</string>
+    <string name="phone_type">03XX XXXXXXX</string>
+    <string name="apply_for_up_to">زیادہ سے زیادہ درخواست دیں</string>
+    <string name="please_enable_sms_permission">براہ کرم ایس ایم ایس کی اجازت کو آن کریں</string>
+    <string name="please_enable_location_permission">براہ کرم مقام کی اجازت کو آن کریں</string>
+    <string name="please_enable_contacts_permission">براہ کرم رابطوں کی اجازت کو آن کریں</string>
+    <string name="please_enable_call_log_permission">براہ کرم کال لاگ کی اجازت کو آن کریں</string>
+    <string name="please_enable_calendar_permission">براہ کرم کیلنڈر کی اجازت کو آن کریں</string>
+    <string name="residential_address">رہائشی پتہ</string>
+    <string name="work_address">کام کا پتہ</string>
+    <string name="fill_may_increase_amount">(پُر کرنے سے قرض کی رقم بڑھنے کا امکان ہے)</string>
+    <string name="please_enter_residential_address">براہ کرم رہائشی پتہ درج کریں</string>
+    <string name="work_id_upload_may_increase">ورک آئی ڈی (اپ لوڈ کرنے سے حد بڑھنے کا امکان ہے)</string>
 </resources>

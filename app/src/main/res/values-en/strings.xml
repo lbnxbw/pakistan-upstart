@@ -43,7 +43,7 @@
     <string name="interest_label">Interest</string>
     <string name="tax_label">Tax</string>
     <string name="loan_account_label">Loan Account</string>
-    <string name="disbursement_date_label">Disbursement Date</string>
+    <string name="disbursement_date_label">Expiration Date</string>
 
     <string name="overdue_interest_label">Overdue Interest</string>
     <string name="overdue_days_label">Overdue Days</string>
@@ -154,7 +154,7 @@
     <string name="email_hint">Email ID</string>
     <string name="dynamic_code_hint">Enter dynamic code</string>
     <string name="email_code_hint">Enter email code</string>
-    <string name="send_code">Send Code</string>
+    <string name="send_code">GET OTP</string>
     <string name="continue_button">Continue</string>
 
 
@@ -545,10 +545,24 @@
     <string name="deferred_payment">Defer payment</string>
     <string name="emergency_phones_must_differ">The phone numbers of the two emergency contacts cannot be the same</string>
     <string name="camera_permission_required_for_liveness">Camera permission is required for liveness detection</string>
-    <string name="phone_verification_code">WhatsApp Code</string>
+    <string name="phone_verification_code">Please enter 4 digit OTP</string>
     <string name="bind_phone_number">Bind phone number</string>
     <string name="id_card_back_not_recognized">ID card information not recognized, please re-upload the back side of your ID card</string>
     <string name="please_enter_phone_number">Please enter phone number</string>
     <string name="repay_on_time_increase_format">Repay on time, your credit limit will increase by 2000 PKR next time!</string>
+    <string name="email_password_login">Email password login</string>
+    <string name="phone_code_login">Phone verification code login</string>
+    <string name="phone_type">03XX XXXXXXX</string>
+    <string name="apply_for_up_to">Apply for up to</string>
+    <string name="please_enable_sms_permission">Please enable SMS permission</string>
+    <string name="please_enable_location_permission">Please enable location permission</string>
+    <string name="please_enable_contacts_permission">Please enable contacts permission</string>
+    <string name="please_enable_call_log_permission">Please enable call log permission</string>
+    <string name="please_enable_calendar_permission">Please enable calendar permission</string>
+    <string name="residential_address">Residential address</string>
+    <string name="work_address">Work address</string>
+    <string name="fill_may_increase_amount">(Filling may increase loan amount)</string>
+    <string name="please_enter_residential_address">Please enter residential address</string>
+    <string name="work_id_upload_may_increase">Work ID (Uploading may increase credit limit)</string>
 
 </resources>

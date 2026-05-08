@@ -30,6 +30,9 @@ public class SaveIDCardInfoQo {
     private String contactPhone;
     private String contactName2;
     private String contactPhone2;
+    private String residentialAddress;
+    private String workAddress;
+    private String workProof;
     // 身份证信息
     private String ocrCardType; //'卡类型',
     private String ocrCnic; // '身份证号',

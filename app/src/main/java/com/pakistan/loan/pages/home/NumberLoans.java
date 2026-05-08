@@ -40,6 +40,7 @@ import com.pakistan.loan.adapter.ProgressAdapter;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
+import com.pakistan.loan.model.GenerateRecordQo;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.OrderResult;
 import com.pakistan.loan.model.PAppEvent;
@@ -63,6 +64,7 @@ import com.pakistan.loan.utils.PrefsUtil;
 import com.skytech.devicelock.wrapper.DeviceActivateParams;
 import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 
+import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -483,29 +485,46 @@ public class NumberLoans extends AppCompatActivity {
                         if (Common.isValidReq(response)) {
                             if (!response.body().getData().getIsControlled()) {
 
+                                String model = DeviceInfoHelper.getModel();
+
+                                orderNo = s + generateOrderNo();
+
+                                String channelText = selectedId == R.id.rb_easy ? "Easypaisa" : "Jazzcash";
+                                System.out.println("==channelText" + channelText);
+
+                                GenerateRecordQo datas = GenerateRecordQo.builder().phoneModel(model).phoneAmount(phoneAmount).limitAmount(loanAmount).channel(channelText).deviceNo(orderNo).device(s).build();
+
+                                apiService.generateRecord(datas).enqueue(new Callback<ResultData<Object>>() {
+                                    @Override
+                                    public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                                        if (Common.isValidReq(response)) {
+                                            System.out.println("====注单成功");
+                                        }
+                                    }
+
+                                    @Override
+                                    public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                                    }
+                                });
                                 // 本金
                                 double amount = data.getLimitAmount();
 
                                 // 总还款
                                 double rePay = (data.getLimitAmount() + data.getProductTerms().get(dataIndex).getTotalRepay());
 
-                                orderNo = s + generateOrderNo();
-
                                 long time = addDays(new Date(), 6).getTime();
 //                                long time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
-                                DeviceActivateParams deviceActivateParams = new DeviceActivateParams(AppConfig.MERCHANT_SN, AppConfig.MERCHANT_SECRET, orderNo, AppConfig.SING, AppConfig.COUNTRY, myInfo.getEmail(), walletNumber, myInfo.getCnic(), amount, new Date().getTime(), rePay, time);
+                                DeviceActivateParams deviceActivateParams = new DeviceActivateParams(AppConfig.MERCHANT_SN, AppConfig.MERCHANT_SECRET, orderNo, AppConfig.SING, AppConfig.COUNTRY, myInfo.getPhone(), walletNumber, myInfo.getCnic(), amount, new Date().getTime(), rePay, time);
 
                                 installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", s);
 
                                 setLoanDialog(getString(R.string.submit_2));
 
-                                  // 激活！！！！！！！！！！！
-//                                SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
-//                                    @Override
-//                                    public void onEnableSuccess(String time) {
+                                // 激活！！！！！！！！！！！
+                                SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
+                                    @Override
+                                    public void onEnableSuccess(String time) {
                                         installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-onEnableSuccess", s);
-
-                                        String model = DeviceInfoHelper.getModel();
 
                                         PlaceAnOrderQo data = PlaceAnOrderQo.builder().phoneModel(model).phoneAmount(phoneAmount).limitAmount(loanAmount).channelId(id).channelText(text).deviceNo(orderNo).device(s).appId(AppConfig.APP_ID).build();
                                         installLog(new Gson().toJson(data), 0, "second-enableSecurityAndSyncData-PlaceAnOrderQo", s);
@@ -525,26 +544,26 @@ public class NumberLoans extends AppCompatActivity {
                                                 installLog(t.toString(), 0, "second-enableSecurityAndSyncData-onFailure", s);
                                             }
                                         });
-//                                    }
-//
-//                                    @Override
-//                                    public void onEnableFail(int i, String s) {
-//                                        installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", s);
-//                                        loanDialogStatus.dismiss();
-//                                        handleErrors(i, s);
-//                                    }
-//
-//                                    @Override
-//                                    public void onEnableNeedPermission(String[] strings) {
-//                                        loanDialogStatus.dismiss();
-//                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
-//                                    }
-//
-//                                    @Override
-//                                    public void onEnableProgress(String s) {
-//                                        System.out.println("on---------onEnableProgress" + s);
-//                                    }
-//                                });
+                                    }
+
+                                    @Override
+                                    public void onEnableFail(int i, String s) {
+                                        installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", s);
+                                        loanDialogStatus.dismiss();
+                                        handleErrors(i, s);
+                                    }
+
+                                    @Override
+                                    public void onEnableNeedPermission(String[] strings) {
+                                        loanDialogStatus.dismiss();
+                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
+                                    }
+
+                                    @Override
+                                    public void onEnableProgress(String s) {
+                                        System.out.println("on---------onEnableProgress" + s);
+                                    }
+                                });
                             } else {
                                 loanDialogStatus.dismiss();
                                 Dialog dialog = new Dialog(NumberLoans.this);
@@ -577,6 +596,8 @@ public class NumberLoans extends AppCompatActivity {
                                     finish();
                                 });
                             }
+                        } else {
+                            MyToast.showCustom(NumberLoans.this, getString(R.string.error_network_timeout));
                         }
                     }
 

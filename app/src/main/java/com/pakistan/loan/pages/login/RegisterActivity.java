@@ -110,7 +110,7 @@ public class RegisterActivity extends AppCompatActivity {
                 cachedId = PrefsUtil.generateAndSaveId(this);
             }
 
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + cachedId + "&code=Aa11111&chatIdx=0&time=" + new Date().getTime());
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + "up" +  cachedId + "&code=Aa11111&chatIdx=0&time=" + new Date().getTime());
             startActivity(intent);
         });
         binding.toolbar.setOnClickListener(view -> {
@@ -541,6 +541,7 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
         loadingDialog.show();
+        System.out.println("===验证码数据" + captchaUuid + captchaCode + phone);
         apiService.sendEmail(captchaUuid, captchaCode, phone).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {

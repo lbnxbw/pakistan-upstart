@@ -66,7 +66,9 @@ public class OrderFragment extends Fragment {
                 binding.topContent.getPaddingBottom()
         );
         initRecycler();
-        getOrderList();
+        if(PrefsUtil.getToken(requireContext()) != null && !PrefsUtil.getToken(requireContext()).isEmpty()){
+            getOrderList();
+        }
         return binding.getRoot();
     }
     public void getOrderList() {
@@ -116,8 +118,6 @@ public class OrderFragment extends Fragment {
                     } else {
                         binding.NoOrders.setVisibility(View.VISIBLE);
                     }
-                } else {
-                    MyToast.showCustom(getContext(), response.body().getMsg());
                 }
             }
 

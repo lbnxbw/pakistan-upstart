@@ -39,13 +39,14 @@ public class AppConfig {
     public final static String MOBILE_PHONE = BuildConfig.MOBILE_PHONE;
     public final static String CHANNEL = BuildConfig.CHANNEL;
     public final static String COUNTRY_PHONE = BuildConfig.COUNTRY_PHONE;
+    public final static String COUNTRY_MONEY = BuildConfig.COUNTRY_MONEY;
     /**
      * 获取接口URL
      * @param env PRO（正式） ｜ DEV (测试) http://192.168.10.14:9090/api/ /  打包测试 https://testloanapi.upstart.fit/api/
      * @return 接口地址
      */
     public static String getBaseUrl(String env){
-        String url = env.equals(DEV) ? "https://testloanapi.upstart.fit/api/" : "https://loanapi.upstart.fit/api/";
+        String url = env.equals(DEV) ? "http://192.168.10.20:9090/api/" : "https://loanapi.upstart.fit/api/";
         System.out.println("当前环境--------" + url);
         return url;
     }

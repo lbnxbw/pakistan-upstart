@@ -2,9 +2,12 @@ package com.pakistan.loan.api;
 
 import android.content.Context;
 import android.content.Intent;
+import android.os.Handler;
+import android.os.Looper;
 
 import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.config.AppConfig;
+import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.PrefsUtil;
 import org.json.JSONObject;
 import java.io.IOException;
@@ -16,6 +19,7 @@ import okhttp3.ResponseBody;
 public class TokenInterceptor implements Interceptor {
     private Context context;
 
+    private Boolean loginType = true;
     public TokenInterceptor(Context context) {
         this.context = context.getApplicationContext();
     }
@@ -51,10 +55,26 @@ public class TokenInterceptor implements Interceptor {
 
                 System.out.println("loan-> 请求接口：" + code);
 
+
                 if (code == 401) {
-//                    Intent intent = new Intent("com.pakistan.loan");
-//                    intent.setPackage(context.getPackageName());
-//                    context.getApplicationContext().sendBroadcast(intent);
+                    if (loginType) {
+                        loginType = false;
+                        Intent intent = new Intent("com.pakistan.loan");
+                        intent.setPackage(context.getPackageName());
+                        context.getApplicationContext().sendBroadcast(intent);
+
+//                        new Handler(Looper.getMainLooper()).post(() -> {
+//                            // 清空 token
+//                            PrefsUtil.clearLoginInfo(context);
+//
+//                            // 创建跳转 Intent
+//                            Intent intent = new Intent(context, LoginActivity.class);
+//                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+//                            context.startActivity(intent);
+//                        }); 917959
+
+                    }
+
                 }
                 if (code == 801) {
                     Intent intent = new Intent("com.pakistan.loan.update");

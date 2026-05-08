@@ -175,7 +175,9 @@ public class TabBar extends BaseActivity {
             textOrder.setTextColor(Color.parseColor("#FF016839"));
             textOrder.setTypeface(Typeface.DEFAULT_BOLD);
             iconOrder.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
-            ((OrderFragment) orderFragment).getOrderList();
+            if(PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()){
+                ((OrderFragment) orderFragment).getOrderList();
+            }
         } else if (tabId == R.id.tab_my) {
             iconMy.setImageResource(R.drawable.ic_wd1);
             textMy.setTextColor(Color.parseColor("#FF016839"));

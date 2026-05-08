@@ -122,11 +122,20 @@ public class DialogEmailHelper {
     }
 
     private void sendEmailCode(String email) {
+        if (email.isEmpty()) {
+            MyToast.showCustom(context, context.getString(R.string.please_enter_phone_number));
+            return;
+        }
 
+        if (!Validator.isValidPhone(email)) {
+            MyToast.showCustom(context, context.getString(R.string.invalid_phone_format));
+            return;
+        }
         loadingDialog = new DialogOrbitLoading(context);
         btnSendCode.setEnabled(false);
         btnSendCode.setBackgroundResource(R.drawable.code_but_p);
         loadingDialog.show();
+        System.out.println("===验证码数据" + captchaUuid + "||" + captchaCode + "||" + email);
         apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {

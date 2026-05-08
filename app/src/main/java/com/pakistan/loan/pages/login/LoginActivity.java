@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.support.annotation.NonNull;
 import android.text.InputType;
 import android.text.SpannableString;
@@ -23,6 +24,9 @@ import android.view.LayoutInflater;
 
 import com.engagelab.privates.core.api.MTCorePrivatesApi;
 import com.pakistan.loan.config.AppConfig;
+import com.pakistan.loan.model.CaptchaData;
+import com.pakistan.loan.model.phoneLoginQo;
+import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.HomeFragment;
 import android.view.MotionEvent;
 import android.view.View;
@@ -49,14 +53,18 @@ import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
+import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
+import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.DeviceInfoHelper;
 import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
+import com.squareup.picasso.Picasso;
 
+import java.util.Date;
 import java.util.regex.Pattern;
 
 import retrofit2.Call;
@@ -67,7 +75,12 @@ public class LoginActivity extends AppCompatActivity {
 
     ActivityLoginBinding binding;
     private Fragment homeFragment;
-
+    DialogOrbitLoading loadingDialog;
+    private CountDownTimer countDownTimer;
+    private static final long COUNT_DOWN_TOTAL = 60000; // 60秒
+    private static final long COUNT_DOWN_INTERVAL = 1000; // 1秒间隔
+    private Boolean type = true;
+    private String cachedId;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -86,17 +99,51 @@ public class LoginActivity extends AppCompatActivity {
 
         homeFragment = new HomeFragment();
         //去注册
-        binding.btnRegister.setOnClickListener(view -> {
-            Intent intent = new Intent(binding.btnRegister.getContext(), RegisterActivity.class);
+//        binding.btnRegister.setOnClickListener(view -> {
+//            Intent intent = new Intent(binding.btnRegister.getContext(), RegisterActivity.class);
+//            startActivity(intent);
+//        });
+//
+//        //忘记密码
+//        binding.btnForgot.setOnClickListener(view -> {
+//            Intent intent = new Intent(binding.btnForgot.getContext(), ForgotActivity.class);
+//            startActivity(intent);
+//        });;
+
+        binding.server.setOnClickListener(view -> {
+            Intent intent = new Intent(this, WebViewActivity.class);
+
+            if (PrefsUtil.getCachedId(this) != null) {
+                cachedId = PrefsUtil.getCachedId(this);
+            } else {
+                cachedId = PrefsUtil.generateAndSaveId(this);
+            }
+
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + "up" + cachedId + "&code=Aa11111&chatIdx=0&time=" + new Date().getTime());
             startActivity(intent);
         });
+        binding.phoneInput.setVisibility(View.VISIBLE);
+        binding.codeBox.setVisibility(View.VISIBLE);
+        binding.emailInput.setVisibility(View.GONE);
+        binding.emailPassword.setVisibility(View.GONE);
 
-        //忘记密码
-        binding.btnForgot.setOnClickListener(view -> {
-            Intent intent = new Intent(binding.btnForgot.getContext(), ForgotActivity.class);
-            startActivity(intent);
+        binding.switchText.setOnClickListener(v -> {
+            if (type) {
+                type = false;
+                binding.switchText.setText(getString(R.string.phone_code_login));
+                binding.emailInput.setVisibility(View.VISIBLE);
+                binding.emailPassword.setVisibility(View.VISIBLE);
+                binding.phoneInput.setVisibility(View.GONE);
+                binding.codeBox.setVisibility(View.GONE);
+            } else {
+                type = true;
+                binding.switchText.setText(getString(R.string.email_password_login));
+                binding.emailInput.setVisibility(View.GONE);
+                binding.emailPassword.setVisibility(View.GONE);
+                binding.phoneInput.setVisibility(View.VISIBLE);
+                binding.codeBox.setVisibility(View.VISIBLE);
+            }
         });
-
         // 用户协议
         binding.ivAgreement.setOnClickListener(v -> {
             // 切换选中状态，图片会自动改变
@@ -124,7 +171,87 @@ public class LoginActivity extends AppCompatActivity {
             }
             goLogin();
         });
+
+        // 发送邮箱验证码
+        binding.btnSendCode.setOnClickListener(v -> {
+            sendEmailCode();
+        });
+
+        loadingDialog = new DialogOrbitLoading(this);
         setupAgreementText();
+
+        binding.moneyText.setText(AppConfig.CURRENCY_SYMBOL + AppConfig.COUNTRY_MONEY);
+    }
+    /**
+     * 发送邮箱验证码
+     */
+    private void sendEmailCode() {
+        String phone = binding.phoneInput.getText().toString().trim();
+
+        if (phone.isEmpty()) {
+            MyToast.showCustom(this, getString(R.string.please_enter_phone_number));
+            return;
+        }
+
+        // 补0
+        if (phone.charAt(0) != '0') {
+            phone = "0" + phone;
+        }
+
+        if (!Validator.isValidPhone(phone)) {
+            MyToast.showCustom(this, getString(R.string.invalid_phone_format));
+            return;
+        }
+
+        phone = AppConfig.COUNTRY_PHONE + phone;
+
+        loadingDialog.show();
+        apiService.sendEmail("","",phone).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                loadingDialog.dismiss();
+                if (Common.isValidReq(response)) {
+                    startCountDown();
+                    MyToast.showCustom(LoginActivity.this, getString(R.string.msg_code_sent));
+                } else {
+                    String errorMsg = response.body() != null ?
+                            response.body().getMsg() : getString(R.string.msg_send_failed);
+                    MyToast.showCustom(LoginActivity.this, errorMsg);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                loadingDialog.dismiss();
+                MyToast.showCustom(LoginActivity.this, getString(R.string.error_network_retry));
+            }
+        });
+    }
+    /**
+     * 开始60秒倒计时
+     */
+    private void startCountDown() {
+        binding.btnSendCode.setEnabled(false);
+        countDownTimer = new CountDownTimer(COUNT_DOWN_TOTAL, COUNT_DOWN_INTERVAL) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                int seconds = (int) (millisUntilFinished / 1000);
+                binding.btnSendCode.setText(String.format(getString(R.string.countdown_retry_format), seconds));
+            }
+
+            @Override
+            public void onFinish() {
+                resetCountDownButton();
+            }
+        }.start();
+    }
+
+    /**
+     * 重置倒计时按钮
+     */
+    private void resetCountDownButton() {
+        binding.btnSendCode.setEnabled(true);
+        binding.btnSendCode.setText(getString(R.string.send_code));
     }
     private void setupAgreementText() {
         String text = getString(R.string.agreement_prefix) + getString(R.string.agreement_user) + " " +getString(R.string.agreement_and) + " " + getString(R.string.agreement_privacy);
@@ -214,34 +341,34 @@ public class LoginActivity extends AppCompatActivity {
     }
     //登录
     private void goLogin() {
-        String account = binding.textInput.getText().toString().trim();
-        String password = binding.passInput.getText().toString().trim();
+        if (type) {
+            String phone = binding.phoneInput.getText().toString().trim();
+            String code = binding.codeInput.getText().toString().trim();
 
-        if (binding.ivAgreement.isSelected()) {
-            showUnfollowDialog();
-            return;
-        }
-        if (!Validator.isValidEmail(account) && !Validator.isValidPhone(account)) {
-            MyToast.showCustom(this, getString(R.string.incorrect_account));
-        } else if (!Validator.isValidPassword(password)) {
-            MyToast.showCustom(this, getString(R.string.error_password_invalid));
-        } else {
-            String model = DeviceInfoHelper.getModel();
-            System.out.println("====手机型号" + model);
-            LoginQo data = LoginQo.builder().email(account).password(password).appId(AppConfig.APP_ID).phoneModel(model).build();
-            apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
+            if (phone.isEmpty()|| code.isEmpty()) {
+                return;
+            }
+
+            // 补0
+            if (phone.charAt(0) != '0') {
+                phone = "0" + phone;
+            }
+
+            // 验证手机号
+            if (!Validator.isValidPhone(phone)) {
+                MyToast.showCustom(this, getString(R.string.invalid_phone_format));
+                return;
+            }
+            DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
+            String phoneModel = deviceUtils.getPhoneModel();
+
+            phoneLoginQo data = phoneLoginQo.builder().phone(phone).code(code).appId(AppConfig.APP_ID).phoneModel(phoneModel).channel(AppConfig.CHANNEL).build();
+            apiService.reportPermission(data).enqueue(new Callback<ResultData<LoginToken>>() {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
                     if(Common.isValidReq(response)){
-                        System.out.println( "hello");
-
-
                         LoginToken loginToken = response.body().getData();
                         PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
-                        // 掉一下 首页的 钱数
-//                        ((HomeFragment) homeFragment).getUserMoney();
-                        // 掉一下 首页的 个人数据
-//                        ((HomeFragment) homeFragment).getUserInfo();
                         MyToast.showCustom(LoginActivity.this, getString(R.string.msg_login_success));
                         Intent intent = new Intent(LoginActivity.this, TabBar.class);
                         intent.putExtra("selected_tab", R.id.tab_home);
@@ -257,6 +384,43 @@ public class LoginActivity extends AppCompatActivity {
                     MyToast.showCustom(getBaseContext(), getString(R.string.error_network_timeout));
                 }
             });
+        } else {
+            String account = binding.emailInput.getText().toString().trim();
+            String password = binding.passInput.getText().toString().trim();
+
+            if (binding.ivAgreement.isSelected()) {
+                showUnfollowDialog();
+                return;
+            }
+            if (!Validator.isValidEmail(account) && !Validator.isValidPhone(account)) {
+                MyToast.showCustom(this, getString(R.string.incorrect_account));
+            } else if (!Validator.isValidPassword(password)) {
+                MyToast.showCustom(this, getString(R.string.error_password_invalid));
+            } else {
+                String model = DeviceInfoHelper.getModel();
+                LoginQo data = LoginQo.builder().email(account).password(password).appId(AppConfig.APP_ID).phoneModel(model).build();
+                apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
+                    @Override
+                    public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
+                        if(Common.isValidReq(response)){
+                            LoginToken loginToken = response.body().getData();
+                            PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
+                            MyToast.showCustom(LoginActivity.this, getString(R.string.msg_login_success));
+                            Intent intent = new Intent(LoginActivity.this, TabBar.class);
+                            intent.putExtra("selected_tab", R.id.tab_home);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
+                        } else {
+                            MyToast.showCustom(getBaseContext(), response.body().getMsg());
+                        }
+                    }
+                    @Override
+                    public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
+                        MyToast.showCustom(getBaseContext(), getString(R.string.error_network_timeout));
+                    }
+                });
+            }
         }
     }
 
@@ -279,5 +443,12 @@ public class LoginActivity extends AppCompatActivity {
         }
         return super.dispatchTouchEvent(ev);
     }
-
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+            countDownTimer = null;
+        }
+    }
 }

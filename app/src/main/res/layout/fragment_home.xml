@@ -210,28 +210,28 @@
                 </LinearLayout>
             </RelativeLayout>
 
-            <LinearLayout
-                android:id="@+id/warning_box"
-                android:layout_marginTop="-30px"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp">
-                <ImageView
-                    android:layout_marginTop="4dp"
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:src="@drawable/warning"/>
-                <TextView
-                    android:id="@+id/overdue_lock"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingLeft="5dp"
-                    android:gravity="left"
-                    android:text="@string/overdue_lock_warning"
-                    android:textColor="#FFB40134"
-                    android:textSize="15sp" />
-            </LinearLayout>
+<!--            <LinearLayout-->
+<!--                android:id="@+id/warning_box"-->
+<!--                android:layout_marginTop="-30px"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:paddingLeft="20dp"-->
+<!--                android:paddingRight="20dp">-->
+<!--                <ImageView-->
+<!--                    android:layout_marginTop="4dp"-->
+<!--                    android:layout_width="15dp"-->
+<!--                    android:layout_height="15dp"-->
+<!--                    android:src="@drawable/warning"/>-->
+<!--                <TextView-->
+<!--                    android:id="@+id/overdue_lock"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:paddingLeft="5dp"-->
+<!--                    android:gravity="left"-->
+<!--                    android:text="@string/overdue_lock_warning"-->
+<!--                    android:textColor="#FFB40134"-->
+<!--                    android:textSize="15sp" />-->
+<!--            </LinearLayout>-->
             <LinearLayout
                 android:id="@+id/main"
                 android:layout_marginTop="-30px"

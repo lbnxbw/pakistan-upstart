@@ -580,6 +580,15 @@ public class MyInfo extends AppCompatActivity {
                         // 设置邮箱
                         if (myInfo.getEmail() != null) {
                             binding.memberEmail.setText(myInfo.getEmail());
+                            binding.memberEmail.setVisibility(View.VISIBLE);
+                            binding.textEmail.setVisibility(View.VISIBLE);
+                        }
+
+                        // 设置手机号
+                        if (myInfo.getPhone() != null) {
+                            binding.memberPhone.setText(myInfo.getPhone());
+                            binding.memberPhone.setVisibility(View.VISIBLE);
+                            binding.textPhone.setVisibility(View.VISIBLE);
                         }
 
                         // 设置银行账户

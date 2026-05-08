@@ -239,7 +239,9 @@ public class BillDetails extends AppCompatActivity {
                         binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
                         binding.btnNextstep.setVisibility(View.VISIBLE);
                         binding.loanWarning.setVisibility(View.VISIBLE);
-                        binding.loanWarning.setText(getString(R.string.warning_overdue));
+                        binding.rewardText.setVisibility(View.GONE);
+//                    binding.overdueLock.setText(getString(R.string.overdue_lock_warning, response.body().getData().getLockInFee()));
+                        binding.loanWarning.setText(getString(R.string.overdue_lock_warning, 1100));
                     } else if (detail.getStatus() == 9) {
                         binding.loanType.setText(getString(R.string.order_cancelled));
                         binding.loanType.setTextColor(getResources().getColor(R.color.red));

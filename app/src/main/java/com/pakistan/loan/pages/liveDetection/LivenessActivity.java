@@ -1,5 +1,7 @@
 package com.pakistan.loan.pages.liveDetection;
 
+import static com.pakistan.loan.api.RetrofitClient.apiService;
+
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -12,6 +14,7 @@ import android.os.Looper;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,23 +23,36 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.dfsdk.liveness.DFLivenessSDK;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.liveness.dflivenesslibrary.DFProductResult;
 import com.liveness.dflivenesslibrary.liveness.DFActionLivenessActivity;
 import com.pakistan.loan.MyApp;
 import com.pakistan.loan.R;
+import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.model.GetUserInfoData;
+import com.pakistan.loan.model.SaveIDCardInfoQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.FillEmergencyActivity;
 import com.pakistan.loan.pages.home.HomeIdentity;
+import com.pakistan.loan.pages.home.Information;
+import com.pakistan.loan.pages.home.NumberLoans;
+import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.FaceVerifyResponse;
 import com.pakistan.loan.utils.FaceVerifyService;
 import com.pakistan.loan.utils.MyToast;
+import com.pakistan.loan.utils.PrefsUtil;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class LivenessActivity extends AppCompatActivity {
 
@@ -55,6 +71,7 @@ public class LivenessActivity extends AppCompatActivity {
     private ExecutorService executorService;
     private Handler mainHandler;
     private float score;
+    private GetUserInfoData myInfo = new GetUserInfoData();
     private static final int REQUEST_CAMERA_PERMISSION = 223;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,6 +114,10 @@ public class LivenessActivity extends AppCompatActivity {
                 requestCameraPermission();
             }
         });
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        // 返回按钮
+        toolbar.setOnClickListener(v -> finish());
     }
     // 检查相机权限
     private boolean checkCameraPermission() {
@@ -341,10 +362,10 @@ public class LivenessActivity extends AppCompatActivity {
      * 跳转到下一个页面
      */
     private void goToNextPage() {
-        Intent intent = new Intent(LivenessActivity.this, FillEmergencyActivity.class);
         String frontUrl = getIntent().getStringExtra("front_image_url");
         String backUrl = getIntent().getStringExtra("back_image_url");
         String handheldUrl = getIntent().getStringExtra("handheld_image_url");
+        String workUrl = getIntent().getStringExtra("work_image_url");
 
         String cardType = getIntent().getStringExtra("ocr_type");
         String idNumber = getIntent().getStringExtra("ocr_id_number");
@@ -356,35 +377,103 @@ public class LivenessActivity extends AppCompatActivity {
         String issueDate = getIntent().getStringExtra("ocr_issue_date");
         String expiryDate = getIntent().getStringExtra("ocr_expiry_date");
         String countryOfStay = getIntent().getStringExtra("ocr_country_of_stay");
+        String contactName = getIntent().getStringExtra("contact_name");
+        String contactPhone = getIntent().getStringExtra("contact_phone");
+        String contactName2 = getIntent().getStringExtra("contact_name2");
+        String contactPhone2 = getIntent().getStringExtra("contact_phone2");
+        String nameInput = getIntent().getStringExtra("real_name");
+        String cnicInput = getIntent().getStringExtra("cnic");
+        String whatInput = getIntent().getStringExtra("whats_app");
+        String addressInput = getIntent().getStringExtra("address");
+        String workInput = getIntent().getStringExtra("work");
 
-        System.out.println("xxxx==xxxx2" + cardType);
-        System.out.println("xxxx==xxxx2" + idNumber);
-        System.out.println("xxxx==xxxx2" + name);
-        System.out.println("xxxx==xxxx2" + nameUr);
-        System.out.println("xxxx==xxxx2" + birthday);
-        System.out.println("xxxx==xxxx2" + frontUrl);
-        System.out.println("xxxx==xxxx2" + backUrl);
-        System.out.println("xxxx==xxxx2" + handheldUrl);
-        System.out.println("xxxx==xxxx2" + score);
+        ArrayList<String> easyList = getIntent().getStringArrayListExtra("easypaisa");
+        ArrayList<String> jazzList = getIntent().getStringArrayListExtra("jazzcash");
 
-        // 传递OCR识别结果
-        intent.putExtra("front_image_url", frontUrl);
-        intent.putExtra("back_image_url", backUrl);
-        intent.putExtra("handheld_image_url", handheldUrl);
-        intent.putExtra("live_score", score);
+        System.out.println("==提交个人信息" + frontUrl);
+        System.out.println("==提交个人信息" + backUrl);
+        System.out.println("==提交个人信息" + handheldUrl);
+        System.out.println("==提交个人信息" + cardType);
+        System.out.println("==提交个人信息" + idNumber);
+        System.out.println("==提交个人信息" + name);
+        System.out.println("==提交个人信息" + nameUr);
+        System.out.println("==提交个人信息" + fatherName);
+        System.out.println("==提交个人信息" + birthday);
+        System.out.println("==提交个人信息" + gender);
+        System.out.println("==提交个人信息" + issueDate);
+        System.out.println("==提交个人信息" + expiryDate);
+        System.out.println("==提交个人信息" + countryOfStay);
+        System.out.println("==提交个人信息" + contactName);
+        System.out.println("==提交个人信息" + contactPhone);
+        System.out.println("==提交个人信息" + contactName2);
+        System.out.println("==提交个人信息" + contactPhone2);
+        System.out.println("==提交个人信息" + nameInput);
+        System.out.println("==提交个人信息" + cnicInput);
+        System.out.println("==提交个人信息" + whatInput);
+        System.out.println("==提交个人信息" + easyList);
+        System.out.println("==提交个人信息" + jazzList);
 
-        intent.putExtra("ocr_type", cardType);
-        intent.putExtra("ocr_id_number", idNumber);
-        intent.putExtra("ocr_name", name);
-        intent.putExtra("ocr_name_ur", nameUr);
-        intent.putExtra("ocr_father_name", fatherName);
-        intent.putExtra("ocr_birthday", birthday);
-        intent.putExtra("ocr_gender", gender);
-        intent.putExtra("ocr_issue_date", issueDate);
-        intent.putExtra("ocr_expiry_date", expiryDate);
-        intent.putExtra("ocr_country_of_stay", countryOfStay);
-        startActivity(intent);
-        finish();
+        SaveIDCardInfoQo CardInfo = SaveIDCardInfoQo.builder()
+                .realName(nameInput)
+                .ocrCardType(cardType)
+                .ocrCnic(idNumber)
+                .ocrName(name)
+                .ocrNameUrdu(nameUr)
+                .ocrFatherName(fatherName)
+                .ocrBirthday(birthday)
+                .ocrGerder(gender)
+                .ocrActivationDate(issueDate)
+                .ocrExpiryDate(expiryDate)
+                .ocrCountry(countryOfStay)
+                .idCardFront(frontUrl)
+                .idCardReverse(backUrl)
+                .idCardHandheld(handheldUrl)
+                .residentialAddress(addressInput)
+                .workAddress(workInput)
+                .workProof(workUrl)
+                .ocrScore(score)
+                .cnic(cnicInput)
+                .whatsApp(whatInput)
+                .easypaisa(easyList)
+                .jazzcash(jazzList)
+                .contactName(contactName)
+                .contactPhone(contactPhone)
+                .contactName2(contactName2)
+                .contactPhone2(contactPhone2)
+                .build();
+        apiService.saveIDCardInfo(CardInfo).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response) && response.body() != null) {
+                    Intent intents = new Intent(LivenessActivity.this, NumberLoans.class);
+                    MyToast.showCustom(LivenessActivity.this, getString(R.string.msg_submit_success));
+                    // 修改字段值
+                    myInfo.setRealName(nameInput);
+                    myInfo.setIdCardFront(frontUrl);
+                    myInfo.setIdCardReverse(backUrl);
+                    myInfo.setIdCardHandheld(handheldUrl);
+                    myInfo.setWhatsApp(whatInput);
+                    myInfo.setCnic(cnicInput);
+                    myInfo.setEasypaisa(easyList);
+                    myInfo.setJazzcash(jazzList);
+                    myInfo.setContactName(contactName);
+                    myInfo.setContactPhone(contactPhone);
+                    myInfo.setContactName2(contactName2);
+                    myInfo.setContactPhone2(contactPhone2);
+                    // 修改完成后，重新保存回 SharedPreferences
+                    PrefsUtil.saveUserInfo(LivenessActivity.this, myInfo);
+                    startActivity(intents);
+                    finish();
+                } else {
+                    String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.msg_submit_failed);
+                    MyToast.showCustom(LivenessActivity.this, errorMsg);
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                MyToast.showCustom(LivenessActivity.this, getString(R.string.error_network_timeout));
+            }
+        });
     }
 
     @Override

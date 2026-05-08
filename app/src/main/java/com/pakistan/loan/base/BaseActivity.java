@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.model.getATickerQo;
+import com.pakistan.loan.utils.PrefsUtil;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -28,12 +29,12 @@ public abstract class BaseActivity extends AppCompatActivity {
     private Handler handler = new Handler(Looper.getMainLooper());
     private Runnable timerRunnable;
     private Call<ResultData<getATickerQo>> currentCall; // 用于取消正在进行的请求
-
+    private Integer numShow = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getATicker();
-        startTimer(); // 启动定时器
+            startTimer(); // 启动定时器
     }
 
     @Override
@@ -60,8 +61,22 @@ public abstract class BaseActivity extends AppCompatActivity {
             timerRunnable = new Runnable() {
                 @Override
                 public void run() {
-                    getATicker(); // 重新调用接口
-                    handler.postDelayed(this, 15000); // 15秒后再次执行
+
+                    if (numShow > 1) {
+                        System.out.println("========走马灯停止" + numShow);
+                        stopTimer();
+                        tvGlobalMessage.setText("");
+                        globalNotificationBar.setVisibility(View.GONE);
+                        return;
+                    }
+                    if (PrefsUtil.getToken(BaseActivity.this) != null && !PrefsUtil.getToken(BaseActivity.this).isEmpty() && numShow < 2) {
+                        System.out.println("========走马灯开始" + numShow);
+                        getATicker(); // 重新调用接口
+                        handler.postDelayed(this, 15000); // 15秒后再次执行
+                        numShow ++;
+                    } else {
+                        stopTimer();
+                    }
                 }
             };
             handler.postDelayed(timerRunnable, 15000); // 15秒后开始第一次轮询
@@ -95,7 +110,7 @@ public abstract class BaseActivity extends AppCompatActivity {
 
                 if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
                     tip = response.body().getData().getTip();
-                    System.out.println("xxxxxxlllllllllllll" + tip);
+                    System.out.println("========走马灯" + tip);
                     // 网络请求成功后自动显示
                     if (tip != null && !tip.isEmpty()) {
                         runOnUiThread(() -> {
@@ -113,7 +128,6 @@ public abstract class BaseActivity extends AppCompatActivity {
                     }
                 }
             }
-
             @Override
             public void onFailure(Call<ResultData<getATickerQo>> call, Throwable t) {
                 if (!call.isCanceled()) {

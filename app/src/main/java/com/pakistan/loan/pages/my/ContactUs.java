@@ -57,10 +57,16 @@ public class ContactUs extends BaseActivity {
                 return;
             }
             System.out.println("==客服2");
-            if (myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
+            if((myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) && (myInfo.getPhone() == null || myInfo.getPhone().isEmpty())) return;
             Intent intent = new Intent(ContactUs.this, WebViewActivity.class);
             System.out.println("==客服3");
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0&time="  + new Date().getTime());
+            String emails = "";
+            if (myInfo.getPhone() == null) {
+                emails = myInfo.getEmail();
+            } else {
+                emails = myInfo.getPhone();
+            }
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + emails + "&code=Aa11111&chatIdx=0&time="  + new Date().getTime());
             startActivity(intent);
         });
 

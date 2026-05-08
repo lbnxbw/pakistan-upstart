@@ -14,8 +14,8 @@ android {
 
         minSdk 23
         targetSdk 34
-        versionCode 201
-        versionName "2.0.1"
+        versionCode 208
+        versionName "2.0.8"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
@@ -55,6 +55,7 @@ android {
             buildConfigField "String", "PAYMENT_TWO", "\"PAYMAYA\"" // paymaya电子钱包渠道
             buildConfigField "String", "MOBILE_PHONE", "\"09\"" // 手机号开头
             buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"500\"" // 登录提示钱数
         }
 //    巴基斯坦    ================================
         bjst_google {
@@ -67,6 +68,19 @@ android {
             buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
             buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
             buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+        }
+        bjst_tk {
+            dimension "channel"
+            buildConfigField "String", "CHANNEL", "\"tk\""
+            buildConfigField "String", "APP_ID", "\"1000001\""
+            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
+            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
+            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
         }
         bjst_code {
             dimension "channel"
@@ -78,6 +92,7 @@ android {
             buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
             buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
             buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
         }
         bjst_old {
             dimension "channel"
@@ -89,6 +104,7 @@ android {
             buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
             buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
             buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
         }
         bjst_fb {
             dimension "channel"
@@ -100,6 +116,7 @@ android {
             buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
             buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
             buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
         }
         bjst_phone {
             dimension "channel"
@@ -111,6 +128,7 @@ android {
             buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
             buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
             buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
         }
         bjst_new_google {
             dimension "channel"
@@ -122,6 +140,7 @@ android {
             buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
             buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
             buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
         }
     }
 
@@ -221,7 +240,7 @@ dependencies {
     // =====================
     // 第三方库
     // =====================
-    implementation 'com.skytech.devicelock:device-lock-wrapper:1.1.0'
+    implementation 'com.skytech.devicelock:device-lock-wrapper:1.1.1'
 
     // =====================
     // 测试

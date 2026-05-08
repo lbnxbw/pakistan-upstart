@@ -88,17 +88,19 @@
 <!--                    app:backgroundTint="@null" />-->
 
                 <TextView
+                    android:visibility="gone"
+                    android:id="@+id/text_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:text="@string/email_label"
                     android:gravity="left"
-
                     android:textStyle="bold"
                     android:textColor="#ff016839"
                     android:textSize="16sp" />
 
                 <EditText
+                    android:visibility="gone"
                     android:id="@+id/member_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -111,7 +113,31 @@
                     android:text="@string/not_availablea"
                     android:textColor="#ff016839"
                     android:textSize="16sp" />
-
+                <TextView
+                    android:visibility="gone"
+                    android:id="@+id/text_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/phone_number"
+                    android:textStyle="bold"
+                    android:gravity="left"
+                    android:textColor="#ff016839"
+                    android:textSize="16sp" />
+                <EditText
+                    android:visibility="gone"
+                    android:id="@+id/member_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/ic_my_box"
+                    android:enabled="false"
+                    android:gravity="left"
+                    android:inputType="text"
+                    android:padding="15dp"
+                    android:text="@string/not_availablea"
+                    android:textColor="#ff016839"
+                    android:textSize="16sp" />
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -119,7 +145,6 @@
                     android:text="@string/name_label"
                     android:textStyle="bold"
                     android:gravity="left"
-
                     android:textColor="#ff016839"
                     android:textSize="16sp" />
 

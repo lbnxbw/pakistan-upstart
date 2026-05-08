@@ -2,6 +2,7 @@ package com.pakistan.loan.api;
 
 import com.pakistan.loan.model.FeedbackListQo;
 import com.pakistan.loan.model.FeedbackReadNumQo;
+import com.pakistan.loan.model.GenerateRecordQo;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.HomeUploadData;
@@ -31,6 +32,7 @@ import com.pakistan.loan.model.SaveIDCardInfoQo;
 import com.pakistan.loan.model.UpdateGiaoGiaoQo;
 import com.pakistan.loan.model.UpdatePasswordQo;
 import com.pakistan.loan.model.UserMoneyData;
+import com.pakistan.loan.model.phoneLoginQo;
 
 import java.util.List;
 
@@ -141,10 +143,15 @@ public interface ApiService {
     @POST("info/reportPermission")
     Call<ResultData<Object>> reportPermission(@Body ReportPermissionQo reportPermissionQo);
 
+    @POST("order/generateRecord")
+    Call<ResultData<Object>> generateRecord(@Body GenerateRecordQo generateRecordQo);
     @GET("info/getContactUs")
     Call<ResultData<getContactUsQo>> getContactUs();
 
     @GET("home/getATicker")
     Call<ResultData<getATickerQo>> getATicker();
+
+    @POST("user/phoneLogin")
+    Call<ResultData<LoginToken>> reportPermission(@Body phoneLoginQo phoneLoginQo);
 }
 

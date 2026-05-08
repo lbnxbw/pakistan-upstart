@@ -547,8 +547,22 @@
     <string name="overdue_lock_warning">逾期未还款，我们将锁定您的手机。锁定手机需要您承担 %d 卢比的费用。</string>
     <string name="emergency_phones_must_differ">两名紧急联系人手机号不能相同</string>
     <string name="camera_permission_required_for_liveness">需要相机权限才能进行活体检测</string>
-    <string name="phone_verification_code">WhatsApp Code</string>
+    <string name="phone_verification_code">Please enter 4 digit OTP</string>
     <string name="bind_phone_number">绑定手机号</string>
     <string name="please_enter_phone_number">请输入手机号</string>
     <string name="repay_on_time_increase_format">按时还款，下次额度将上涨 2000 PKR！</string>
+    <string name="email_password_login">邮箱密码登录</string>
+    <string name="phone_code_login">手机验证码登录</string>
+    <string name="phone_type">03XX XXXXXXX</string>
+    <string name="apply_for_up_to">最高可申请</string>
+    <string name="please_enable_sms_permission">请打开获取短信权限</string>
+    <string name="please_enable_location_permission">请打开获取经纬度权限</string>
+    <string name="please_enable_contacts_permission">请打开获取通讯录权限</string>
+    <string name="please_enable_call_log_permission">请打开获取通话记录权限</string>
+    <string name="please_enable_calendar_permission">请打开获取日历权限</string>
+    <string name="residential_address">居住地址</string>
+    <string name="work_address">工作地址</string>
+    <string name="fill_may_increase_amount">（填写有概率增加贷款额度）</string>
+    <string name="please_enter_residential_address">请输入居住地址</string>
+    <string name="work_id_upload_may_increase">工作证（上传有概率增加额度）</string>
 </resources>

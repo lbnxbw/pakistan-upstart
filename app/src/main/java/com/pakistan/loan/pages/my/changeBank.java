@@ -1,5 +1,6 @@
 package com.pakistan.loan.pages.my;
 
+
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.annotation.SuppressLint;
@@ -50,6 +51,7 @@ public class changeBank extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         loadingDialog = new DialogOrbitLoading(this);
+
         getpayChannel();
         getInfo();
         setupClickListeners();

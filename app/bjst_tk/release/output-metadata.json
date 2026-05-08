@@ -5,15 +5,15 @@
     "kind": "Directory"
   },
   "applicationId": "com.pakistan.loan",
-  "variantName": "flb_googleRelease",
+  "variantName": "bjst_tkRelease",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 117,
-      "versionName": "1.1.7",
-      "outputFile": "app-flb_google-release.apk"
+      "versionCode": 208,
+      "versionName": "2.0.8",
+      "outputFile": "app-bjst_tk-release.apk"
     }
   ],
   "elementType": "File",
@@ -22,14 +22,14 @@
       "minApi": 28,
       "maxApi": 30,
       "baselineProfiles": [
-        "baselineProfiles/1/app-flb_google-release.dm"
+        "baselineProfiles/1/app-bjst_tk-release.dm"
       ]
     },
     {
       "minApi": 31,
       "maxApi": 2147483647,
       "baselineProfiles": [
-        "baselineProfiles/0/app-flb_google-release.dm"
+        "baselineProfiles/0/app-bjst_tk-release.dm"
       ]
     }
   ],

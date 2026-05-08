@@ -108,9 +108,16 @@ public class Repayment extends AppCompatActivity {
                 startActivity(intent);
                 return;
             }
-            if(myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
+            if((myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) && (myInfo.getPhone() == null || myInfo.getPhone().isEmpty())) return;
             Intent intent = new Intent(this, WebViewActivity.class);
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0");
+
+            String emails = "";
+            if (myInfo.getPhone() == null) {
+                emails = myInfo.getEmail();
+            } else {
+                emails = myInfo.getPhone();
+            }
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + emails + "&code=Aa11111&chatIdx=0");
             startActivity(intent);
         });
 

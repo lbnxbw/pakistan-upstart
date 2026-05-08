@@ -53,7 +53,9 @@ import com.pakistan.loan.model.IsPhoneQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.SetPhoneQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.home.FillEmergencyActivity;
 import com.pakistan.loan.pages.home.HomeIdentity;
+import com.pakistan.loan.pages.home.Information;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.login.ForgotActivity;
@@ -174,16 +176,30 @@ public class MyFragment extends BaseFragment {
                 goLogin();
                 return;
             }
-            isPhone();
-        });
-        binding.changePassword.setOnClickListener(view -> {
-            if(token == null || token.isEmpty()){
-                goLogin();
-                return;
-            }
-            Intent intent = new Intent(requireActivity(), ChangePassword.class);
+
+            Intent intent = new Intent(getContext(), changeBank.class);
             startActivity(intent);
+//            有验证的方式
+//            isPhone();
         });
+//        binding.changePassword.setOnClickListener(view -> {
+//            if(token == null || token.isEmpty()){
+//                goLogin();
+//                return;
+//            }
+//            Intent intent = new Intent(requireActivity(), ChangePassword.class);
+//            startActivity(intent);
+//        });
+
+//        binding.emergencyContact.setOnClickListener(view -> {
+//            if(token == null || token.isEmpty()){
+//                goLogin();
+//                return;
+//            }
+//            Intent intent = new Intent(requireActivity(), FillEmergencyActivity.class);
+//            startActivity(intent);
+//        });
+
         binding.loan.setOnClickListener(view -> {
             Intent intent = new Intent(getContext(), WebViewActivity.class);
             intent.putExtra("url", "https://download.upstart.fit/uloan.html");
@@ -253,6 +269,10 @@ public class MyFragment extends BaseFragment {
     }
     @SuppressLint("SetTextI18n")
     private void openPhone() {
+        // 检查 Fragment 是否存活
+        if (!isAdded() || getActivity() == null) {
+            return;
+        }
         // 创建 Dialog
         phoneDialog = new Dialog(requireActivity());
         phoneDialog.setContentView(R.layout.activity_dialog_phone);
@@ -408,7 +428,6 @@ public class MyFragment extends BaseFragment {
         return (int) (dp * getResources().getDisplayMetrics().density);
     }
     private void getInfo() {
-
         myInfo = PrefsUtil.getUserInfo(requireContext());
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
@@ -469,11 +488,11 @@ public class MyFragment extends BaseFragment {
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
                 if(Common.isValidReq(response)){
                     goinfo = true;
-                    if (response.body().getData().getStatus() == 1) {
+                    if (response.body().getData().getStatus() == 2 || response.body().getData().getStatus() == 3) {
                         Intent intent = new Intent(requireActivity(), MyInfo.class);
                         startActivity(intent);
                     } else {
-                        Intent intent = new Intent(requireActivity(), HomeIdentity.class);
+                        Intent intent = new Intent(requireActivity(), Information.class);
                         startActivity(intent);
                     }
                 } else {

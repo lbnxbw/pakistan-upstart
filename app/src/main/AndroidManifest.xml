@@ -26,8 +26,8 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 定位权限 -->
     <!-- <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /> -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 短信列表 -->
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+<!--    <uses-permission android:name="android.permission.READ_SMS" />-->
+<!--    <uses-permission android:name="android.permission.RECEIVE_SMS" />-->
     <uses-permission android:name="android.permission.SEND_SMS" /> <!-- 对于 Android 4.4+，可能需要这个 -->
     <uses-permission android:name="android.permission.WRITE_SMS" /> <!-- 获取通话记录 -->
     <uses-permission android:name="android.permission.READ_CALL_LOG" /> <!-- 获取用户的日历备注 -->

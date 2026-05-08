@@ -4,6 +4,7 @@ import static com.pakistan.loan.api.RetrofitClient.apiService;
 import static com.pakistan.loan.utils.Common.getAndroidId;
 
 import android.Manifest;
+import android.animation.Animator;
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -50,6 +51,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.animation.Animation;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.PopupWindow;
@@ -142,22 +144,22 @@ public class HomeFragment extends Fragment {
     private int status = -1;
     private String orderId = null;
     // 权限回调
-    private final ActivityResultLauncher<String> requestPermissionLauncher =
-    registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-        if (isGranted) {
-            System.out.println("==================xx 同意了 短信");
-            checkPermissionAndReadSms(2);
-        } else {
-            System.out.println("==================xx 不同意了 短信");
-            MyToast.showCustom(getContext(), getString(R.string.sms_permission_risk));
-            new Handler().postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    goToSettings(2);
-                }
-            }, 1000);
-        }
-    });
+//    private final ActivityResultLauncher<String> requestPermissionLauncher =
+//    registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+//        if (isGranted) {
+//            System.out.println("==================xx 同意了 短信");
+////            checkPermissionAndReadSms(2);
+//        } else {
+//            System.out.println("==================xx 不同意了 短信");
+//            MyToast.showCustom(getContext(), getString(R.string.sms_permission_risk));
+//            new Handler().postDelayed(new Runnable() {
+//                @Override
+//                public void run() {
+//                    goToSettings(2);
+//                }
+//            }, 1000);
+//        }
+//    });
 //private final ActivityResultLauncher<Intent> roleRequestLauncher = registerForActivityResult(
 //        new ActivityResultContracts.StartActivityForResult(),
 //        result -> {
@@ -288,9 +290,15 @@ public class HomeFragment extends Fragment {
                 startActivity(intent);
                 return;
             }
-            if (myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) return;
+            if((myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) && (myInfo.getPhone() == null || myInfo.getPhone().isEmpty())) return;
             Intent intent = new Intent(getActivity(), WebViewActivity.class);
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + myInfo.getEmail() + "&code=Aa11111&chatIdx=0&time="  + new Date().getTime());
+            String emails = "";
+            if (myInfo.getPhone() == null) {
+                emails = myInfo.getEmail();
+            } else {
+                emails = myInfo.getPhone();
+            }
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + emails + "&code=Aa11111&chatIdx=0&time="  + new Date().getTime());
             startActivity(intent);
         });
 
@@ -347,6 +355,7 @@ public class HomeFragment extends Fragment {
         });
         // 加载保存的语言设置
         loadLanguageSetting();
+        System.out.println("====out");
         getUserMoney();
 
         if (PrefsUtil.getToken(requireContext()) != null && !PrefsUtil.getToken(requireContext()).isEmpty()) {
@@ -354,18 +363,20 @@ public class HomeFragment extends Fragment {
             getRePayMoney();
             updateRegistrationId();
         }
-
         return binding.getRoot();
     }
     private void isAppAuth() {
         apiService.isAppAuth().enqueue(new Callback<ResultData<IsAppAuthQo>>() {
             @Override
             public void onResponse(Call<ResultData<IsAppAuthQo>> call, Response<ResultData<IsAppAuthQo>> response) {
-                isAppAuthData = response.body().getData();
-                System.out.println("scsccss" +  isAppAuthData);
-                if (isAppAuthData.getIsPopup()) {
-                    showCustomDialog();
+                if (Common.isValidReq(response)) {
+                    isAppAuthData = response.body().getData();
+                    System.out.println("====是否有权限" +  isAppAuthData);
+                    permissionsProgress();
                 }
+//                if (isAppAuthData.getIsPopup()) {
+//                    showCustomDialog();
+//                }
             }
             @Override
             public void onFailure(Call<ResultData<IsAppAuthQo>> call, Throwable t) {
@@ -376,12 +387,14 @@ public class HomeFragment extends Fragment {
         apiService.isPhone().enqueue(new Callback<ResultData<IsPhoneQo>>() {
             @Override
             public void onResponse(Call<ResultData<IsPhoneQo>> call, Response<ResultData<IsPhoneQo>> response) {
-                isPhone = response.body().getData().getIsPhone();
-                if (isPhone == 0) {
-                    System.out.println("isPhone: " + isPhone);
-                    openPhone();
-                } else {
-                    getIsEditUserInfo();
+                if (Common.isValidReq(response)) {
+                    isPhone = response.body().getData().getIsPhone();
+                    if (response.body().getData().getIsPhone() == null || response.body().getData().getIsPhone() == 0) {
+                        System.out.println("==isPhone: " + isPhone);
+                        openPhone();
+                    } else {
+                        getIsEditUserInfo();
+                    }
                 }
             }
             @Override
@@ -432,7 +445,7 @@ public class HomeFragment extends Fragment {
         loanDialogStatus.show();
     }
     private void permissionsProgress() {
-        loadingDialog.show();
+//        loadingDialog.show();
         if (isAppAuthData.getIsReportApp() == 0) {
             // app 获取用户安装的应用
             new Thread(() -> {
@@ -443,32 +456,36 @@ public class HomeFragment extends Fragment {
                 reportPermission(data);
             }).start();
             return;
-        } else if (isAppAuthData.getIsReportLocation() == 0) {
-            // 位置
-            // 初始化定位客户端
-            fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext());
-            checkPermissionAndGetLocation();
-            return;
-        } else if (isAppAuthData.getIsReportSms() == 0) {
-            // 短信
-            checkPermissionAndReadSms(1);
-            return;
-        } else if (isAppAuthData.getIsReportCall() == 0) {
-            // 通话记录
-            checkPermissionAndReadCallLogs();
-            return;
-        } else if (isAppAuthData.getIsReportCalendar() == 0) {
-            // 日历
-            requestCalendarPermission();
-            return;
-        } else if (isAppAuthData.getIsReportAppInfo() == 0) {
+        }
+//        else if (isAppAuthData.getIsReportLocation() == 0) {
+//            // 位置
+//            // 初始化定位客户端
+//            fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext());
+//            checkPermissionAndGetLocation();
+//            return;
+//        } else if (isAppAuthData.getIsReportSms() == 0) {
+//            // 短信
+//            checkPermissionAndReadSms(1);
+//            return;
+//        } else if (isAppAuthData.getIsReportCall() == 0) {
+//            // 通话记录
+//            checkPermissionAndReadCallLogs();
+//            return;
+//        } else if (isAppAuthData.getIsReportCalendar() == 0) {
+//            // 日历
+//            requestCalendarPermission();
+//            return;
+//        }
+        else if (isAppAuthData.getIsReportAppInfo() == 0) {
             //其它信息
             OtherMobilePhone();
             return;
-        } else if(isAppAuthData.getIsReportAddressBook() == 0) {
-            requestContactsPermission();
-            return;
         }
+//        else if(isAppAuthData.getIsReportAddressBook() == 0) {
+//            //通讯录
+//            requestContactsPermission();
+//            return;
+//        }
         loadingDialog.dismiss();
     }
     // 踢出到登录
@@ -485,34 +502,37 @@ public class HomeFragment extends Fragment {
         apiService.reportPermission(data).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                if (data.getType() == 5) {
-                    // 经纬度
-                    System.out.println("==================xx 经纬度 6666666666666666666666");
-                    isAppAuthData.setIsReportLocation(1);
-                } else if (data.getType() == 1) {
-                    // app
-                    isAppAuthData.setIsReportApp(1);
-                    System.out.println("==================xx app 6666666666666666666666");
-                } else if (data.getType() == 2) {
-                    // 短信
-                    isAppAuthData.setIsReportSms(1);
-                    System.out.println("==================xx 短信 6666666666666666666666" + new Gson().toJson(data.getSmsList()));
-                } else if (data.getType() == 3) {
-                    // 通话记录
-                    isAppAuthData.setIsReportCall(1);
-                    System.out.println("==================xx 通话记录 6666666666666666666666");
-                } else if (data.getType() == 4) {
-                    // 日历
-                    isAppAuthData.setIsReportCalendar(1);
-                    System.out.println("==================xx 日历 6666666666666666666666");
-                }else if (data.getType() == 6) {
-                    // 其它
-                    isAppAuthData.setIsReportAppInfo(1);
-                    System.out.println("==================xx 其它 6666666666666666666666");
-                } else if (data.getType() == 7) {
-                    isAppAuthData.setIsReportAddressBook(1);
+                if (Common.isValidReq(response)) {
+                    if (data.getType() == 5) {
+                        // 经纬度
+                        System.out.println("==================xx 经纬度 6666666666666666666666");
+                        isAppAuthData.setIsReportLocation(1);
+                    } else if (data.getType() == 1) {
+                        // app
+                        isAppAuthData.setIsReportApp(1);
+                        System.out.println("==================xx app 6666666666666666666666");
+                    } else if (data.getType() == 2) {
+                        // 短信
+                        isAppAuthData.setIsReportSms(1);
+                        System.out.println("==================xx 短信 6666666666666666666666" + new Gson().toJson(data.getSmsList()));
+                    } else if (data.getType() == 3) {
+                        // 通话记录
+                        isAppAuthData.setIsReportCall(1);
+                        System.out.println("==================xx 通话记录 6666666666666666666666");
+                    } else if (data.getType() == 4) {
+                        // 日历
+                        isAppAuthData.setIsReportCalendar(1);
+                        System.out.println("==================xx 日历 6s666666666666666666666");
+                    }else if (data.getType() == 6) {
+                        // 其它
+                        isAppAuthData.setIsReportAppInfo(1);
+                        System.out.println("==================xx 其它 6666666666666666666666");
+                    } else if (data.getType() == 7) {
+                        System.out.println("==================xx 通讯录 6666666666666666666666");
+                        isAppAuthData.setIsReportAddressBook(1);
+                    }
+                    permissionsProgress();
                 }
-                permissionsProgress();
             }
             @Override
             public void onFailure(Call<ResultData<Object>> call, Throwable t) {
@@ -520,6 +540,7 @@ public class HomeFragment extends Fragment {
         });
     }
     // 获取其他信息 =============================================================================
+
     private void OtherMobilePhone () {
         long timestamp = getSettingsFirstInstallTime(getContext());
         // 格式化
@@ -556,7 +577,7 @@ public class HomeFragment extends Fragment {
 
         ReportPermissionQo data = new ReportPermissionQo();
         data.setType(6);
-        System.out.println("zzzzzzzasasasa" + new Gson().toJson(appInfo));
+        System.out.println("===不需要权限拿的数据" + new Gson().toJson(appInfo));
         data.setAppInfo(appInfo);
         reportPermission(data);
 //        System.out.println("===x imei " + getImei(getContext()));
@@ -573,79 +594,37 @@ public class HomeFragment extends Fragment {
 //        System.out.println("===x 完整信息: " + fullModel);
     }
     // 短信 ======================================================================================================================
-    private void checkPermissionAndReadSms(Integer type) {
-        Context context = getContext();
-        if (context == null) return;
-
-//        // Android 11+ 特殊处理
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-//            String defaultSmsPackage = Telephony.Sms.getDefaultSmsPackage(context);
-//            boolean isDefaultSmsApp = context.getPackageName().equals(defaultSmsPackage);
-//
-//            if (!isDefaultSmsApp) {
-//                System.out.println("==================xx 不是默认短信应用，引导用户设置");
-//                // 弹窗引导用户设置
-//                showMakeDefaultSmsDialog();
-//                return;
-//            }
-//        }
-        // 正常权限检查
-        int permissionStatus = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_SMS);
-        if (permissionStatus == PackageManager.PERMISSION_GRANTED) {
-            readSms();
-        } else {
-            if (type == 1) {
-                requestPermissionLauncher.launch(Manifest.permission.READ_SMS);
-            } else {
-                MyToast.showCustom(context, getString(R.string.sms_permission_risk));
-                new Handler().postDelayed(() -> goToSettings(2), 1000);
-            }
-        }
-    }
-    private void readSms() {
-        new Thread(() -> {
-            if (getContext() != null) {
-                List<SmsInfo> smsList = SmsHelper.getAllSms(getContext());
-                System.out.println("====短信" + new Gson().toJson(smsList));
-                if (getActivity() != null) {
-                    getActivity().runOnUiThread(() -> {
-                        ReportPermissionQo data = new ReportPermissionQo();
-                        data.setType(2);
-                        data.setSmsList(smsList);
-                        reportPermission(data);
-                    });
-                }
-            }
-        }).start();
-    }
-//    private void showMakeDefaultSmsDialog() {
-//        new AlertDialog.Builder(requireContext())
-//                .setTitle("需要设置为默认短信应用")
-//                .setMessage("由于 Android 11 及以上系统的安全限制，只有默认短信应用才能读取短信验证码。\n\n" +
-//                        "点击确定后，请将本应用设置为默认短信应用。\n\n" +
-//                        "温馨提示：您可以随时在系统设置中改回原来的短信应用。")
-//                .setPositiveButton("去设置", (dialog, which) -> {
-//                    requestSetDefaultSmsApp();
-//                })
-//                .setNegativeButton("取消", null)
-//                .show();
-//    }
-//    private void requestSetDefaultSmsApp() {
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-//            // Android 10 及以上：使用 RoleManager
-//            RoleManager roleManager = (RoleManager) requireContext().getSystemService(Context.ROLE_SERVICE);
-//            if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_SMS)) {
-//                Intent intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_SMS);
-//                roleRequestLauncher.launch(intent);
-//            } else {
-//                MyToast.showCustom(getContext(), "当前系统不支持修改默认短信应用");
-//            }
+//    private void checkPermissionAndReadSms(Integer type) {
+//        Context context = getContext();
+//        if (context == null) return;
+//        // 正常权限检查
+//        int permissionStatus = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_SMS);
+//        if (permissionStatus == PackageManager.PERMISSION_GRANTED) {
+//            readSms();
 //        } else {
-//            // Android 9 及以下：使用旧的 Intent
-//            Intent intent = new Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT);
-//            intent.putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, requireContext().getPackageName());
-//            roleRequestLauncher.launch(intent);
+//            if (type == 1) {
+//                requestPermissionLauncher.launch(Manifest.permission.READ_SMS);
+//            } else {
+//                MyToast.showCustom(context, getString(R.string.sms_permission_risk));
+//                new Handler().postDelayed(() -> goToSettings(2), 1000);
+//            }
 //        }
+//    }
+//    private void readSms() {
+//        new Thread(() -> {
+//            if (getContext() != null) {
+//                List<SmsInfo> smsList = SmsHelper.getAllSms(getContext());
+//                System.out.println("====短信" + new Gson().toJson(smsList));
+//                if (getActivity() != null) {
+//                    getActivity().runOnUiThread(() -> {
+//                        ReportPermissionQo data = new ReportPermissionQo();
+//                        data.setType(2);
+//                        data.setSmsList(smsList);
+//                        reportPermission(data);
+//                    });
+//                }
+//            }
+//        }).start();
 //    }
     // 通过记录 =================================================================================================================
     private void checkPermissionAndReadCallLogs() {
@@ -663,7 +642,6 @@ public class HomeFragment extends Fragment {
     private void readCallLogs() {
         if (getContext() == null) return;
         List<CallLogInfo> callLogs = CallLogHelper.getAllCallLogs(getContext());
-//            CallLogHelper.CallLogStatistics stats = CallLogHelper.getCallLogStatistics(getContext());
         ReportPermissionQo data = new ReportPermissionQo();
         data.setType(3);
         data.setCallLogList(callLogs);
@@ -864,11 +842,11 @@ public class HomeFragment extends Fragment {
         }
         if (requestCode == REQUEST_SMS_CODE) {
             System.out.println("==================xx 从系统界面返回 短信");
-            if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED) {
-                readSms();
-            } else {
-                outLogin();
-            }
+//            if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED) {
+//                readSms();
+//            } else {
+//                outLogin();
+//            }
         }
         if (requestCode == READ_CONTACTS_PERMISSION_CODE) {
             System.out.println("==================xx 从系统界面返回 通讯录");
@@ -1083,21 +1061,22 @@ public class HomeFragment extends Fragment {
 
         // 设置下一步回调
         forgotHelper.setOnNextListener((code, phone) -> {
+            System.out.println("==验证" + 11);
             // 验证通过后的逻辑
             // 例如：跳转到重置密码页面
             setPhone(code, phone);
         });
 
         // 取消按钮
-        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
-        if (btnCancel != null) {
-            btnCancel.setOnClickListener(v -> {
-                if (forgotHelper != null) {
-                    forgotHelper.destroy();
-                }
-                dialog.dismiss();
-            });
-        }
+//        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+//        if (btnCancel != null) {
+//            btnCancel.setOnClickListener(v -> {
+//                if (forgotHelper != null) {
+//                    forgotHelper.destroy();
+//                }
+//                dialog.dismiss();
+//            });
+//        }
 
         dialog.setOnDismissListener(dialogInterface -> {
             if (forgotHelper != null) {
@@ -1109,12 +1088,14 @@ public class HomeFragment extends Fragment {
     }
 
     private void setPhone(String code,String phone) {
+        System.out.println("==验证" + 22);
         if (phone == null || phone.isEmpty() || code == null || code.isEmpty()) {
             return;
         }
         SetPhoneQo SetPhoneQo = new SetPhoneQo();
-        SetPhoneQo.setCode(code);
         SetPhoneQo.setPhone(phone);
+        SetPhoneQo.setCode(code);
+        System.out.println("==验证" + code + "||" + phone);
         apiService.setPhone(SetPhoneQo).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
@@ -1365,18 +1346,9 @@ public class HomeFragment extends Fragment {
 
         prefs.edit().putString(KEY_LANGUAGE, str).apply();
 
-//        Locale locale = new Locale(languageCode);
-//        Locale.setDefault(locale);
-//        Configuration config = new Configuration();
-
         AppCompatDelegate.setApplicationLocales(
                 LocaleListCompat.forLanguageTags(languageCode)
         );
-
-//        requireActivity().getResources().updateConfiguration(config,
-//                requireActivity().getResources().getDisplayMetrics());
-//
-//        requireActivity().recreate();
     }
     public void getRePayMoney() {
         apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
@@ -1430,8 +1402,7 @@ public class HomeFragment extends Fragment {
                 if (Common.isValidReq(response)) {
                     System.out.println("=====金额状态展示" + response.body().getData());
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
-                    binding.overdueLock.setText(getString(R.string.overdue_lock_warning, response.body().getData().getLockInFee()));
-
+//                    binding.overdueLock.setText(getString(R.string.overdue_lock_warning, response.body().getData().getLockInFee()));
                     status = response.body().getData().getStatus();
                     if (status == 0) {
                         binding.identity.setText(R.string.not_open); // 未开放
@@ -1476,12 +1447,15 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
-                    if (status != 1) return;
-                    if (response.body().getData().getStatus() == 1) {
+//                    if (channelText) {
+//                        return;
+//                    }
+                    if (response.body().getData().getStatus() == 3) return;
+                    if (response.body().getData().getStatus() == 2) {
                         Intent intent = new Intent(requireActivity(), NumberLoans.class);
                         startActivity(intent);
                     } else {
-                        Intent intent = new Intent(requireActivity(), HomeIdentity.class);
+                        Intent intent = new Intent(requireActivity(), Information.class);
                         startActivity(intent);
                     }
                 } else {
@@ -1501,5 +1475,17 @@ public class HomeFragment extends Fragment {
     private int dpToPx(int dp) {
         float density = getResources().getDisplayMetrics().density;
         return (int) (dp * density);
+    }
+
+    @androidx.annotation.Nullable
+    @Override
+    public Animation onCreateAnimation(int transit, boolean enter, int nextAnim) {
+        return super.onCreateAnimation(transit, enter, nextAnim);
+    }
+
+    @androidx.annotation.Nullable
+    @Override
+    public Animator onCreateAnimator(int transit, boolean enter, int nextAnim) {
+        return super.onCreateAnimator(transit, enter, nextAnim);
     }
 }
