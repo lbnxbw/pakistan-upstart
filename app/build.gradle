@@ -20,9 +20,7 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
                 ENGAGELAB_PRIVATES_APPKEY : "e50220e08f74470bab65020f",
-                // Engagelab appChannel，用于渠道统计
                 ENGAGELAB_PRIVATES_CHANNEL: "developer",
-                // Engagelab process，Engagelabsdk工作所在的进程，注意:开头
                 ENGAGELAB_PRIVATES_PROCESS: ":remote",
                 HONOR_APPID               : "your_honor_appid",
                 XIAOMI_APPID              : "your_xiaomi_appid",
