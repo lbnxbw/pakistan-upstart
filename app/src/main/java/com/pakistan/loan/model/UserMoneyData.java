@@ -17,4 +17,5 @@ public class UserMoneyData {
     private String createTime;
     private int status;
     private Integer lockInFee;
+    private Integer isResubmit;
 }

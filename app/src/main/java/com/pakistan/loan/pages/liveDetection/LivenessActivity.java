@@ -358,9 +358,6 @@ public class LivenessActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * 跳转到下一个页面
-     */
     private void goToNextPage() {
         String frontUrl = getIntent().getStringExtra("front_image_url");
         String backUrl = getIntent().getStringExtra("back_image_url");
@@ -377,41 +374,51 @@ public class LivenessActivity extends AppCompatActivity {
         String issueDate = getIntent().getStringExtra("ocr_issue_date");
         String expiryDate = getIntent().getStringExtra("ocr_expiry_date");
         String countryOfStay = getIntent().getStringExtra("ocr_country_of_stay");
+        String currentAddress = getIntent().getStringExtra("ocr_current_address");
+        String permanentAddress = getIntent().getStringExtra("ocr_permanent_address");
+
         String contactName = getIntent().getStringExtra("contact_name");
         String contactPhone = getIntent().getStringExtra("contact_phone");
         String contactName2 = getIntent().getStringExtra("contact_name2");
         String contactPhone2 = getIntent().getStringExtra("contact_phone2");
         String nameInput = getIntent().getStringExtra("real_name");
         String cnicInput = getIntent().getStringExtra("cnic");
+        Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
+        System.out.println("===cnicCopy" + cnicCopy);
         String whatInput = getIntent().getStringExtra("whats_app");
         String addressInput = getIntent().getStringExtra("address");
         String workInput = getIntent().getStringExtra("work");
+        String sexText = getIntent().getStringExtra("sex");
 
         ArrayList<String> easyList = getIntent().getStringArrayListExtra("easypaisa");
         ArrayList<String> jazzList = getIntent().getStringArrayListExtra("jazzcash");
 
-        System.out.println("==提交个人信息" + frontUrl);
-        System.out.println("==提交个人信息" + backUrl);
-        System.out.println("==提交个人信息" + handheldUrl);
-        System.out.println("==提交个人信息" + cardType);
-        System.out.println("==提交个人信息" + idNumber);
-        System.out.println("==提交个人信息" + name);
-        System.out.println("==提交个人信息" + nameUr);
-        System.out.println("==提交个人信息" + fatherName);
-        System.out.println("==提交个人信息" + birthday);
-        System.out.println("==提交个人信息" + gender);
-        System.out.println("==提交个人信息" + issueDate);
-        System.out.println("==提交个人信息" + expiryDate);
-        System.out.println("==提交个人信息" + countryOfStay);
-        System.out.println("==提交个人信息" + contactName);
-        System.out.println("==提交个人信息" + contactPhone);
-        System.out.println("==提交个人信息" + contactName2);
-        System.out.println("==提交个人信息" + contactPhone2);
-        System.out.println("==提交个人信息" + nameInput);
-        System.out.println("==提交个人信息" + cnicInput);
-        System.out.println("==提交个人信息" + whatInput);
-        System.out.println("==提交个人信息" + easyList);
-        System.out.println("==提交个人信息" + jazzList);
+        //身份证信息
+        System.out.println("==提交个人信息 正面照片" + frontUrl);
+        System.out.println("==提交个人信息 背面照片" + backUrl);
+        System.out.println("==提交个人信息 手持身份证照片" + handheldUrl);
+        System.out.println("==提交个人信息 工作证" + workUrl);
+        System.out.println("==提交个人信息 卡片类型" + cardType);
+        System.out.println("==提交个人信息 身份证号" + idNumber);
+        System.out.println("==提交个人信息 英文名" + name);
+        System.out.println("==提交个人信息 乌尔都名" + nameUr);
+        System.out.println("==提交个人信息 父亲名" + fatherName);
+        System.out.println("==提交个人信息 生日" + birthday);
+        System.out.println("==提交个人信息 性别" + gender);
+        System.out.println("==提交个人信息 身份证的签发日期" + issueDate);
+        System.out.println("==提交个人信息 有效期截止日期" + expiryDate);
+        System.out.println("==提交个人信息 居住国" + countryOfStay);
+        System.out.println("==提交个人信息 紧急联系人1" + contactName);
+        System.out.println("==提交个人信息 紧急联系人1手机号" + contactPhone);
+        System.out.println("==提交个人信息 紧急联系人2" + contactName2);
+        System.out.println("==提交个人信息 紧急联系人2手机号" + contactPhone2);
+        System.out.println("==提交个人信息 姓名" + nameInput);
+        System.out.println("==提交个人信息 cnic" + cnicInput);
+        System.out.println("==提交个人信息 whatsapp" + whatInput);
+        System.out.println("==提交个人信息 easy钱包号" + easyList);
+        System.out.println("==提交个人信息 jazz钱包号" + jazzList);
+        System.out.println("==提交个人信息 居家地址" + addressInput);
+        System.out.println("==提交个人信息 公共地址" + workInput);
 
         SaveIDCardInfoQo CardInfo = SaveIDCardInfoQo.builder()
                 .realName(nameInput)
@@ -424,15 +431,19 @@ public class LivenessActivity extends AppCompatActivity {
                 .ocrGerder(gender)
                 .ocrActivationDate(issueDate)
                 .ocrExpiryDate(expiryDate)
+                .ocrPermanentAddress(permanentAddress)
+                .ocrCurrentAddress(currentAddress)
                 .ocrCountry(countryOfStay)
                 .idCardFront(frontUrl)
                 .idCardReverse(backUrl)
                 .idCardHandheld(handheldUrl)
                 .residentialAddress(addressInput)
                 .workAddress(workInput)
+                .sex(sexText)
                 .workProof(workUrl)
                 .ocrScore(score)
                 .cnic(cnicInput)
+                .cnicCopy(cnicCopy)
                 .whatsApp(whatInput)
                 .easypaisa(easyList)
                 .jazzcash(jazzList)

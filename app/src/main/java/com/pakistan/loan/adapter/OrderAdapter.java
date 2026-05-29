@@ -273,7 +273,6 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             switch (order.getStatus()) {
                 case 0:
                 case 1:
-                case 8:
                     // 放款中状态 - 显示倒计时
                     tvStatus.setBackgroundResource(R.drawable.repayment_btn2);
                     tvStatus.setTextColor(0xFFB40134);
@@ -282,7 +281,16 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
                     String loanAmountStr = String.format(Locale.getDefault(), "%.2f", order.getLoanAmount());
                     tvLoanAmount.setText(loanAmountStr);
                     break;
-
+                case 8:
+                    if (order.getIsResubmit() == 0) {
+                        tvStatus.setBackgroundResource(R.drawable.repayment_btn2);
+                        tvStatus.setTextColor(0xFFB40134);
+                        startCountDownForOrder();
+                        tvDurationTitle.setText(R.string.loan_disbursed_amount);
+                        String loanAmountStrs = String.format(Locale.getDefault(), "%.2f", order.getLoanAmount());
+                        tvLoanAmount.setText(loanAmountStrs);
+                    }
+                    break;
                 case 2:
                     // 待还款状态 - 显示剩余天数
                     long days = calculateDaysRemaining(order.getRepayTime());
@@ -325,12 +333,21 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             switch (order.getStatus()) {
                 case 0:
                 case 1:
-                case 8:
                     btnText.setText(R.string.lending_status);
                     btnText.setBackgroundResource(R.drawable.repayment_btn2);
                     btnText.setTextColor(0xFFB40134);
                     break;
-
+                case 8:
+                    if (order.getIsResubmit() == 0) {
+                        btnText.setText(R.string.lending_status);
+                        btnText.setBackgroundResource(R.drawable.repayment_btn2);
+                        btnText.setTextColor(0xFFB40134);
+                    } else {
+                        btnText.setText(R.string.information_error);
+                        btnText.setBackgroundResource(R.drawable.repayment_btn2);
+                        btnText.setTextColor(0xFFB40134);
+                    }
+                    break;
                 case 2:
                 case 7:
                     btnText.setText(R.string.repay);

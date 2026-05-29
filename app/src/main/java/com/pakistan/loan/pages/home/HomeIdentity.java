@@ -104,6 +104,7 @@ public class HomeIdentity extends AppCompatActivity {
 
     // OCR识别结果
     private OcrResponse.CardInfo ocrCardInfo;
+    private OcrResponse.CardInfo ocrBackInfo;
     private String cardType;
     private String cardSide;
     private boolean ocrCompleted = false;
@@ -425,7 +426,7 @@ public class HomeIdentity extends AppCompatActivity {
      * 检查三张图片是否都已拍摄
      */
     private boolean checkAllImagesSelected() {
-        return frontImageFile != null && backImageFile != null && handheldImageFile != null;
+        return frontImageFile != null && backImageFile != null && handheldImageFile != null && workImageFile != null;
     }
 
     // ==================== 图片上传 ====================
@@ -444,10 +445,7 @@ public class HomeIdentity extends AppCompatActivity {
             addImagePartFromFile(imageParts, frontImageFile);
             addImagePartFromFile(imageParts, backImageFile);
             addImagePartFromFile(imageParts, handheldImageFile);
-
-            if (workImageFile != null && workImageFile.exists()) {
-                addImagePartFromFile(imageParts, workImageFile);
-            }
+            addImagePartFromFile(imageParts, workImageFile);
 
             apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
                 @Override
@@ -529,9 +527,18 @@ public class HomeIdentity extends AppCompatActivity {
                         public void onSuccess(OcrResponse response) {
                             if (response.getResults() != null && !response.getResults().isEmpty()) {
                                 OcrResponse.Result result = response.getResults().get(0);
+                                System.out.println("======身份证" + new Gson().toJson(result));
                                 ocrCardInfo = result.getCardInfo();
                                 cardType = result.getCardType();
                                 cardSide = result.getCardSide();
+                                System.out.println("======身份证" + ocrCardInfo.getSurname());
+                                System.out.println("======身份证" + ocrCardInfo.getGiveName());
+                                System.out.println("======身份证" + ocrCardInfo.getMiddleName());
+
+                                if (!cardSide.equals("front")) {
+                                    MyToast.showCustom(HomeIdentity.this, getString(R.string.id_card_front_not_recognized));
+                                    return;
+                                }
                                 ocrCompleted = true;
 
                                 runOnUiThread(() -> {
@@ -580,6 +587,8 @@ public class HomeIdentity extends AppCompatActivity {
                         public void onSuccess(OcrResponse response) {
                             if (response.getResults() != null && !response.getResults().isEmpty()) {
                                 OcrResponse.Result result = response.getResults().get(0);
+                                System.out.println("======身份证" + new Gson().toJson(result));
+                                ocrBackInfo = result.getCardInfo();
                                 String cardSides = result.getCardSide();
                                 if (cardSides.equals("back")) {
                                     runOnUiThread(() -> {
@@ -627,11 +636,45 @@ public class HomeIdentity extends AppCompatActivity {
             loadingDialog.dismiss();
             return;
         }
+        MyToast.showCustom(HomeIdentity.this, getString(R.string.front_verify_success_wait_back));
         performOcrOnbackImage(backImageUrl);
     }
 
     private void goToLivenessActivity() {
         Intent intent = new Intent(HomeIdentity.this, LivenessActivity.class);
+
+        if (ocrCardInfo.isPakistanId()) {
+            intent.putExtra("ocr_type", cardType);
+            intent.putExtra("ocr_id_number", nullToEmpty(ocrCardInfo.getIdNumber()));
+            intent.putExtra("ocr_name", nullToEmpty(ocrCardInfo.getName()));
+            intent.putExtra("ocr_name_ur", nullToEmpty(ocrCardInfo.getNameUrdu()));
+            intent.putExtra("ocr_father_name", nullToEmpty(ocrCardInfo.getFatherName()));
+            intent.putExtra("ocr_birthday", nullToEmpty(ocrCardInfo.getBirthday()));
+            intent.putExtra("ocr_gender", nullToEmpty(ocrCardInfo.getGender()));
+            intent.putExtra("ocr_issue_date", nullToEmpty(ocrCardInfo.getIssueDate()));
+            intent.putExtra("ocr_expiry_date", nullToEmpty(ocrCardInfo.getExpiryDate()));
+            intent.putExtra("ocr_country_of_stay", nullToEmpty(ocrCardInfo.getCountryOfStay()));
+            intent.putExtra("ocr_current_address", nullToEmpty(ocrBackInfo.getCurrentAddress()));
+            intent.putExtra("ocr_permanent_address", nullToEmpty(ocrBackInfo.getPermanentAddress()));
+        } else {
+            intent.putExtra("ocr_country_of_stay", "Philippines");
+            intent.putExtra("ocr_type", cardType);
+            intent.putExtra("ocr_id_number", nullToEmpty(ocrCardInfo.getIdNumber())); // CRN: 0111-4697304-3
+            if (ocrCardInfo.getName() == null || ocrCardInfo.getName().isEmpty()) {
+                intent.putExtra("ocr_name", nullToEmpty(ocrCardInfo.getGiveName()+ocrCardInfo.getMiddleName() + ocrCardInfo.getSurname())); // 名
+            } else {
+                intent.putExtra("ocr_name", nullToEmpty(ocrCardInfo.getName()));// 名
+            }
+            intent.putExtra("ocr_permanent_address", nullToEmpty(ocrCardInfo.getAddress()));   // 地址: PRK ROSAL...
+            intent.putExtra("ocr_birthday", nullToEmpty(ocrCardInfo.getBirthday())); // 生日: 1992/05/10
+            intent.putExtra("ocr_gender", nullToEmpty(ocrCardInfo.getGender()));  // 性别: FEMALE
+        }
+        intent.putExtra("id_card_image_url", frontImageUrl);
+        intent.putExtra("front_image_url", frontImageUrl);
+        intent.putExtra("back_image_url", backImageUrl);
+        intent.putExtra("handheld_image_url", handheldImageUrl);
+        intent.putExtra("work_image_url", workImageUrl);
+
 
         String contactName1 = getIntent().getStringExtra("contact_name");
         String contactPhone1 = getIntent().getStringExtra("contact_phone");
@@ -639,28 +682,14 @@ public class HomeIdentity extends AppCompatActivity {
         String contactPhone2 = getIntent().getStringExtra("contact_phone2");
         String nameInput = getIntent().getStringExtra("real_name");
         String cnicInput = getIntent().getStringExtra("cnic");
+        Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
+        System.out.println("===cnicCopy" + cnicCopy);
         String whatInput = getIntent().getStringExtra("whats_app");
         String addressInput = getIntent().getStringExtra("address");
         String workInput = getIntent().getStringExtra("work");
+        String sexText = getIntent().getStringExtra("sex");
         ArrayList<String> easyList = getIntent().getStringArrayListExtra("easypaisa");
         ArrayList<String> jazzList = getIntent().getStringArrayListExtra("jazzcash");
-
-        intent.putExtra("id_card_image_url", frontImageUrl);
-        intent.putExtra("front_image_url", frontImageUrl);
-        intent.putExtra("back_image_url", backImageUrl);
-        intent.putExtra("handheld_image_url", handheldImageUrl);
-        intent.putExtra("work_image_url", workImageUrl);
-
-        intent.putExtra("ocr_type", cardType);
-        intent.putExtra("ocr_id_number", nullToEmpty(ocrCardInfo.getIdNumber()));
-        intent.putExtra("ocr_name", nullToEmpty(ocrCardInfo.getName()));
-        intent.putExtra("ocr_name_ur", nullToEmpty(ocrCardInfo.getNameUrdu()));
-        intent.putExtra("ocr_father_name", nullToEmpty(ocrCardInfo.getFatherName()));
-        intent.putExtra("ocr_birthday", nullToEmpty(ocrCardInfo.getBirthday()));
-        intent.putExtra("ocr_gender", nullToEmpty(ocrCardInfo.getGender()));
-        intent.putExtra("ocr_issue_date", nullToEmpty(ocrCardInfo.getIssueDate()));
-        intent.putExtra("ocr_expiry_date", nullToEmpty(ocrCardInfo.getExpiryDate()));
-        intent.putExtra("ocr_country_of_stay", nullToEmpty(ocrCardInfo.getCountryOfStay()));
 
         intent.putExtra("contact_name", contactName1);
         intent.putExtra("contact_phone", contactPhone1);
@@ -668,9 +697,11 @@ public class HomeIdentity extends AppCompatActivity {
         intent.putExtra("contact_phone2", contactPhone2);
         intent.putExtra("real_name", nameInput);
         intent.putExtra("cnic", cnicInput);
+        intent.putExtra("cnic_copy", cnicCopy);
         intent.putExtra("whats_app", whatInput);
         intent.putExtra("address", addressInput);
         intent.putExtra("work", workInput);
+        intent.putExtra("sex", sexText);
         intent.putStringArrayListExtra("easypaisa", easyList);
         intent.putStringArrayListExtra("jazzcash", jazzList);
 

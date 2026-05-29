@@ -428,6 +428,9 @@ public class FillEmergencyActivity extends AppCompatActivity {
         String whatInput = getIntent().getStringExtra("whats_app");
         String addressInput = getIntent().getStringExtra("address");
         String workInput = getIntent().getStringExtra("work");
+        String sexText = getIntent().getStringExtra("sex");
+        Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
+        System.out.println("===cnicCopy" + cnicCopy);
         ArrayList<String> easyList = getIntent().getStringArrayListExtra("easypaisa");
         ArrayList<String> jazzList = getIntent().getStringArrayListExtra("jazzcash");
 
@@ -437,9 +440,11 @@ public class FillEmergencyActivity extends AppCompatActivity {
         intents.putExtra("contact_phone2", contactPhone2); // '紧急联系人手机号2'
         intents.putExtra("real_name", nameInput); // '紧急联系人手机号2'
         intents.putExtra("cnic", cnicInput); // '紧急联系人手机号2'
+        intents.putExtra("cnic_copy", cnicCopy); // cnic是否是粘贴的
         intents.putExtra("whats_app", whatInput); // '紧急联系人手机号2'
         intents.putExtra("address", addressInput); // '紧急联系人手机号2'
         intents.putExtra("work", workInput); // '紧急联系人手机号2'
+        intents.putExtra("sex", sexText);
         intents.putStringArrayListExtra("easypaisa", easyList); // '紧急联系人手机号2'
         intents.putStringArrayListExtra("jazzcash", jazzList); // '紧急联系人手机号2'
 

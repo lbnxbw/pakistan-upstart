@@ -693,6 +693,15 @@
                                     android:text="@string/easypaisa"
                                     android:textColor="#1C6B5A"
                                     android:textSize="12sp" />
+
+                                <RadioButton
+                                    android:id="@+id/rb_gcash"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:buttonTint="#1C6B5A"
+                                    android:text="@string/gcash_label"
+                                    android:textColor="#1C6B5A"
+                                    android:textSize="12sp" />
                             </RadioGroup>
                         </LinearLayout>
                     </LinearLayout>

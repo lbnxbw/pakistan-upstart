@@ -30,8 +30,10 @@ public class  GetUserInfoData {
     private String walletAccount; // 钱包账户
     private List<String> easypaisa;
     private List<String> jazzcash;
+    private List<String> gcash;
     private List<PUserWallet> easypaisaArr;
     private List<PUserWallet> jazzcashArr;
+    private List<PUserWallet> gcashArr;
     private String whatsApp;
     private String contactName;
     private String contactPhone;

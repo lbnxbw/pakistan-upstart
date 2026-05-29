@@ -14,8 +14,8 @@ android {
 
         minSdk 23
         targetSdk 34
-        versionCode 208
-        versionName "2.0.8"
+        versionCode 221
+        versionName "2.2.1"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
@@ -42,104 +42,99 @@ android {
     flavorDimensions "channel"
 
     productFlavors {
+        app {
+            dimension "channel"
+        }
 //    菲律宾    ================================
-        flb_google {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"google\""
-            buildConfigField "String", "APP_ID", "\"1000002\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PHP\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"₱\""
-            buildConfigField "String", "PAYMENT_ONE", "\"GCASH\"" // gcash电子钱包渠道
-            buildConfigField "String", "PAYMENT_TWO", "\"PAYMAYA\"" // paymaya电子钱包渠道
-            buildConfigField "String", "MOBILE_PHONE", "\"09\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"500\"" // 登录提示钱数
-        }
+//        flb_google {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"google\""
+//            buildConfigField "String", "APP_ID", "\"1000002\""
+//            buildConfigField "String", "CURRENCY", "\"PH\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PHP\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"₱\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"09\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"500\"" // 登录提示钱数
+//        }
 //    巴基斯坦    ================================
-        bjst_google {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"google\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
-            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
-        bjst_tk {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"tk\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
-            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
-        bjst_code {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"code\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
-            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
-        bjst_old {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"old\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
-            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
-        bjst_fb {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"fb\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
-            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
-        bjst_phone {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"phone\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
-            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
-        bjst_new_google {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"new_google\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
-            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
+//        bjst_google {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"google\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+//        bjst_tk {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"tk\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+//        bjst_code {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"dubai\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+//        bjst_old {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"old\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+//        bjst_fb {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"fb\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+//        bjst_phone {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"phone\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+//        bjst_new_google {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"new_google\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
     }
 
     signingConfigs {
@@ -238,7 +233,7 @@ dependencies {
     // =====================
     // 第三方库
     // =====================
-    implementation 'com.skytech.devicelock:device-lock-wrapper:1.1.1'
+    implementation 'com.skytech.devicelock:device-lock-wrapper:1.1.2'
 
     // =====================
     // 测试
@@ -280,6 +275,12 @@ dependencies {
 
     implementation 'com.github.dhaval2404:imagepicker:2.1'
     implementation 'com.github.bumptech.glide:glide:4.12.0'
+    implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
+
+    //gif
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.28'
+
     implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
 
 //    文字换行

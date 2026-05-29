@@ -14,4 +14,5 @@ import lombok.NoArgsConstructor;
 public class UpdateGiaoGiaoQo {
     private List<PUserWallet> easypaisaArr;
     private List<PUserWallet> jazzcashArr;
+    private List<PUserWallet> gcashArr;
 }

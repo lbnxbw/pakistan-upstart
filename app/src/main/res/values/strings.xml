@@ -281,7 +281,7 @@
     <string name="update_default_message">New version found, please update</string>
     <string name="cannot_open_link">Cannot open download link</string>
     <!--    身份证ja-->
-    <string name="toast_upload_all_images_first">Please upload all three ID card photos first</string>
+    <string name="toast_upload_all_images_first">Please upload all four photos first</string>
     <string name="toast_storage_permission_required">Storage permission required to select images</string>
     <string name="toast_all_images_upload_success">All images uploaded successfully</string>
     <string name="toast_upload_failed">Upload failed</string>
@@ -500,7 +500,7 @@
     <string name="id_card_front_not_recognized">ID card information not recognized, please re-upload the front side of your ID card</string>
     <string name="uploading_and_recognizing">Image uploaded successfully, recognizing ID card...</string>
     <string name="overdue_lock_warning">If your payment is overdue, we will lock your phone. Unlocking it will require you to bear a cost of %d PKR.</string>
-    <string name="deferred_repayment">Pay Defer</string>
+    <string name="deferred_repayment">Deferred payment</string>
     <string name="deferred_payment">Defer payment</string>
     <string name="emergency_phones_must_differ">The phone numbers of the two emergency contacts cannot be the same</string>
     <string name="camera_permission_required_for_liveness">Camera permission is required for liveness detection</string>
@@ -523,5 +523,20 @@
     <string name="fill_may_increase_amount">(Filling may increase loan amount)</string>
     <string name="please_enter_residential_address">Please enter residential address</string>
     <string name="work_id_upload_may_increase">Work ID (Uploading may increase credit limit)</string>
+    <string name="information_error">wallet error</string>
+    <string name="please_resubmit">Please resubmit</string>
+    <string name="error">error</string>
+    <string name="btn_resubmit">resubmit</string>
+    <string name="please_select_wallet_number">Please select wallet number</string>
+    <string name="wallet_errors">Wallet error</string>
+    <string name="front_verify_success_wait_back">Front side verification successful, verifying back side. Please wait...</string>
+    <string name="gcash_label">GCash</string>
+    <string name="hint_gcash">Enter your GCash wallet account</string>
+    <string name="wallet_warning_gcash">Please make sure the wallet account you enter is a GCash account, otherwise the payment will fail</string>
 
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="bind_email_number">Bind email</string>
+    <string name="save_success">Saved successfully</string>
+    <string name="qualification_not_met">Sorry, you do not meet the qualifications</string>
 </resources>

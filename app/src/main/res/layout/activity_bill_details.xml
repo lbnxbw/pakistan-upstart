@@ -673,6 +673,22 @@
             android:textStyle="bold"
             app:backgroundTint="@null" />
 
+        <Button
+            android:id="@+id/btn_resubmit"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bill_btn1"
+            android:backgroundTint="@null"
+            android:text="@string/btn_resubmit"
+            android:layout_marginRight="22dp"
+            android:layout_marginLeft="22dp"
+            android:textColor="#016839"
+            android:textSize="16sp"
+            android:layout_marginBottom="20dp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
     </LinearLayout>
     </androidx.core.widget.NestedScrollView>
     </LinearLayout>

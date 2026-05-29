@@ -21,7 +21,6 @@
 <string name="chinese">中文</string>
 <string name="english">English</string>
 <string name="urdu">اردو</string>
-<!--<string name="pkr_currency">PKR</string>-->
 
 
 <!--账单详情-->
@@ -50,7 +49,6 @@
 
 <string name="early_repayment_warning">اگر قبل از وقت ادائیگی کی جائے تو، سود کا حساب اصل دنوں کی بنیاد پر کیا جائے گا، اور سالانہ زیادہ سے زیادہ شرح سود 27% سے زیادہ نہیں ہوگی</string>
 <string name="pay_now_button">ابھی ادائیگی کریں</string>
-<!--<string name="currency_rs">Rs.</string>-->
 <string name="date_format">dd-MM-yyyy</string>
 <string name="not_available">---</string>
 
@@ -280,7 +278,7 @@
 
 
 <!--    身份证ja-->
-<string name="toast_upload_all_images_first">براہ کرم پہلے تینوں شناختی کارڈ کی تصاویر اپ لوڈ کریں</string>
+<string name="toast_upload_all_images_first">براہ کرم پہلے تمام چار تصاویر اپ لوڈ کریں</string>
 <string name="toast_storage_permission_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
 <string name="toast_all_images_upload_success">تمام تصاویر کامیابی سے اپ لوڈ ہوگئیں</string>
 <string name="toast_upload_failed">اپ لوڈ ناکام ہوگیا</string>
@@ -558,4 +556,21 @@
     <string name="fill_may_increase_amount">(پُر کرنے سے قرض کی رقم بڑھنے کا امکان ہے)</string>
     <string name="please_enter_residential_address">براہ کرم رہائشی پتہ درج کریں</string>
     <string name="work_id_upload_may_increase">ورک آئی ڈی (اپ لوڈ کرنے سے حد بڑھنے کا امکان ہے)</string>
+    <string name="information_error">پرس کی غلطی</string>
+    <string name="please_resubmit">براہ کرم دوبارہ جمع کریں</string>
+    <string name="error">غلطی</string>
+    <string name="btn_resubmit">دوبارہ جمع کریں</string>
+    <string name="please_select_wallet_number">براہ کرم والیٹ نمبر منتخب کریں</string>
+    <string name="wallet_errors">والیٹ کی خرابی</string>
+    <string name="front_verify_success_wait_back">اگلا حصہ تصدیق کامیاب، پچھلا حصہ تصدیق ہو رہا ہے۔ براہ کرم انتظار کریں...</string>
+    <string name="gcash_label">جی کیش</string>
+    <string name="hint_gcash">اپنا جی کیش والیٹ اکاؤنٹ درج کریں</string>
+    <string name="wallet_warning_gcash">براہ کرم یقینی بنائیں کہ آپ جو والیٹ اکاؤنٹ درج کر رہے ہیں وہ جی کیش اکاؤنٹ ہے، بصورت دیگر ادائیگی ناکام ہو جائے گی</string>
+
+    <string name="male">مرد</string>
+    <string name="female">خاتون</string>
+    <string name="bind_email_number">ای میل منسلک کریں</string>
+    <string name="save_success">کامیابی سے محفوظ ہوگیا</string>
+    <string name="qualification_not_met">معذرت، آپ اہلیت کے معیار پر پورا نہیں اترتے</string>
+
 </resources>

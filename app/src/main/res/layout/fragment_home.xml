@@ -28,29 +28,29 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <LinearLayout
-            android:id="@+id/zh_btn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+<!--        <LinearLayout-->
+<!--            android:id="@+id/zh_btn"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:gravity="center_vertical"-->
+<!--            android:orientation="horizontal">-->
 
-            <TextView
-                android:id="@+id/zh"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/chinese"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+<!--            <TextView-->
+<!--                android:id="@+id/zh"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/chinese"-->
+<!--                android:textColor="#FFFFFF"-->
+<!--                android:textSize="15sp"-->
+<!--                android:textStyle="bold" />-->
 
-            <ImageView
-                android:id="@+id/zh_icon"
-                android:layout_width="10dp"
-                android:layout_height="6dp"
-                android:layout_marginLeft="5dp"
-                android:src="@drawable/ic_invertedtriangle_white" />
-        </LinearLayout>
+<!--            <ImageView-->
+<!--                android:id="@+id/zh_icon"-->
+<!--                android:layout_width="10dp"-->
+<!--                android:layout_height="6dp"-->
+<!--                android:layout_marginLeft="5dp"-->
+<!--                android:src="@drawable/ic_invertedtriangle_white" />-->
+<!--        </LinearLayout>-->
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -114,7 +114,7 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="335dp"
+                    android:layout_height="310dp"
                     android:background="@drawable/ic_shadow_box0"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
@@ -136,7 +136,8 @@
                         android:paddingLeft="5dp"
                         android:text="@string/flexible_quota"
                         android:textColor="#ff016839"
-                        android:textSize="15sp" />
+                        android:textSize="13sp" />
+
                     <TextView
                         android:id="@+id/tvQuotaMoney"
                         android:layout_width="wrap_content"
@@ -204,7 +205,7 @@
                         android:layout_marginTop="3dp"
                         android:text="@string/customer_service"
                         android:textColor="#ff016839"
-                        android:textSize="13sp"
+                        android:textSize="12sp"
                         android:gravity="center"
                         />
                 </LinearLayout>
@@ -268,7 +269,7 @@
                             android:layout_marginTop="6dp"
                             android:text="@string/quick_review"
                             android:textColor="#2E7D66"
-                            android:textSize="14sp"
+                            android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -291,8 +292,9 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="@string/stable_platform"
+                            android:singleLine="true"
                             android:textColor="#2E7D66"
-                            android:textSize="14sp"
+                            android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -316,7 +318,7 @@
                             android:layout_marginTop="6dp"
                             android:text="@string/privacy_protection"
                             android:textColor="#2E7D66"
-                            android:textSize="14sp"
+                            android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>

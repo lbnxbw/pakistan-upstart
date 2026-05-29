@@ -16,6 +16,9 @@ import com.pakistan.loan.model.RegisterQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.RepayData;
+import com.pakistan.loan.model.ResubmitTheOrderQo;
+import com.pakistan.loan.model.RiskControlData;
+import com.pakistan.loan.model.SetEmailQo;
 import com.pakistan.loan.model.SetPhoneQo;
 import com.pakistan.loan.model.UpdateAvatarQo;
 import com.pakistan.loan.model.VersionData;
@@ -25,6 +28,7 @@ import com.pakistan.loan.model.getATickerQo;
 import com.pakistan.loan.model.getContactUsQo;
 import com.pakistan.loan.model.getDeviceInfoQo;
 import com.pakistan.loan.model.IsAppAuthQo;
+import com.pakistan.loan.model.openTheAppQo;
 import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.model.ReportPermissionQo;
 import com.pakistan.loan.model.RetrievePasswordQo;
@@ -94,20 +98,21 @@ public interface ApiService {
     Call<ResultData<Object>> verifyEmail(@Query("phone") String phone,@Query("code") String code);
 
     @GET("home/getQuotaMoney")
-    Call<ResultData<QuotaMoneyQo>> getQuotaMoney();
+    Call<ResultData<QuotaMoneyQo>> getQuotaMoney(@Query("phoneModel") String phoneModel);
 
     @GET("home/money")
-    Call<ResultData<UserMoneyData>> userMoney(@Query("appId") Integer appId);
+    Call<ResultData<UserMoneyData>> userMoney(@Query("appId") Integer appId,@Query("phoneModel") String phoneModel);
 
     @GET("home/payChannel")
     Call<ResultData<List<payChannelData>>> payChannel();
 
     @GET("home/getIsEditUserInfo")
-    Call<ResultData<GetIsEditUserInfoData>> getIsEditUserInfo();
+    Call<ResultData<GetIsEditUserInfoData>> getIsEditUserInfo(@Query("phoneModel") String phoneModel);
 
     @GET("order/getOrderList")
     Call<ResultData<List<OrderListQo>>> getOrderList();
-
+    @GET("order/getRiskControl")
+    Call<ResultData<RiskControlData>> getRiskControl();
     @GET("order/getOrderDetails")
     Call<ResultData<OrderListQo>> getOrderDetails(@Query("orderNo") String orderNo);
 
@@ -128,6 +133,9 @@ public interface ApiService {
 
     @POST("info/setPhone")
     Call<ResultData<Object>> setPhone(@Body SetPhoneQo setPhoneQo);
+
+    @POST("info/setEmail")
+    Call<ResultData<Object>> setEmail(@Body SetEmailQo setEmailQo);
     @GET("info/isPhone")
     Call<ResultData<IsPhoneQo>> isPhone();
 
@@ -152,6 +160,12 @@ public interface ApiService {
     Call<ResultData<getATickerQo>> getATicker();
 
     @POST("user/phoneLogin")
-    Call<ResultData<LoginToken>> reportPermission(@Body phoneLoginQo phoneLoginQo);
+    Call<ResultData<LoginToken>> phoneLogin(@Body phoneLoginQo phoneLoginQo);
+
+    @POST("order/resubmitTheOrder")
+    Call<ResultData<Object>> resubmitTheOrder(@Body ResubmitTheOrderQo resubmitTheOrderQo);
+
+    @POST("user/openTheApp")
+    Call<ResultData<Object>> openTheApp(@Body openTheAppQo openTheAppQo);
 }
 

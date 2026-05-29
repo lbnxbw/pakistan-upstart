@@ -11,6 +11,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.support.annotation.NonNull;
+import android.telephony.TelephonyManager;
 import android.text.InputType;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -23,8 +24,10 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 
 import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.pakistan.loan.base.BaseActivity;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.model.CaptchaData;
+import com.pakistan.loan.model.OpeninStallQo;
 import com.pakistan.loan.model.phoneLoginQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.HomeFragment;
@@ -62,6 +65,7 @@ import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
+import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 import com.squareup.picasso.Picasso;
 
 import java.util.Date;
@@ -96,6 +100,8 @@ public class LoginActivity extends AppCompatActivity {
                 binding.topContent.getPaddingRight(),
                 binding.topContent.getPaddingBottom()
         );
+
+
 
         homeFragment = new HomeFragment();
         //去注册
@@ -359,11 +365,25 @@ public class LoginActivity extends AppCompatActivity {
                 MyToast.showCustom(this, getString(R.string.invalid_phone_format));
                 return;
             }
-            DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
-            String phoneModel = deviceUtils.getPhoneModel();
+//            DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
+//            String phoneModel = deviceUtils.getPhoneModel();
+            String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+            OpeninStallQo qo = PrefsUtil.getOpenInstallInfo(LoginActivity.this);
+            String adId = "";
+            String getSessionId = "";
+            if (qo != null) {
+                adId = qo.getFbclid();
+                getSessionId = qo.getSessionId();
+            }
 
-            phoneLoginQo data = phoneLoginQo.builder().phone(phone).code(code).appId(AppConfig.APP_ID).phoneModel(phoneModel).channel(AppConfig.CHANNEL).build();
-            apiService.reportPermission(data).enqueue(new Callback<ResultData<LoginToken>>() {
+            TelephonyManager tm = (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
+            String networkCountry = "";
+            if (tm.getNetworkCountryIso() != null) {
+                networkCountry = tm.getNetworkCountryIso();
+            }
+
+            phoneLoginQo data = phoneLoginQo.builder().phone(phone).code(code).appId(AppConfig.APP_ID).phoneModel(phoneModel).channel(AppConfig.CHANNEL).adId(adId).sessionId(getSessionId).country(networkCountry).build();
+            apiService.phoneLogin(data).enqueue(new Callback<ResultData<LoginToken>>() {
                 @Override
                 public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
                     if(Common.isValidReq(response)){
@@ -375,6 +395,9 @@ public class LoginActivity extends AppCompatActivity {
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         startActivity(intent);
                         finish();
+
+                        runOnUiThread(BaseActivity::getATicker);
+                        runOnUiThread(BaseActivity::startTimer);
                     } else {
                         MyToast.showCustom(getBaseContext(), response.body().getMsg());
                     }
@@ -397,7 +420,8 @@ public class LoginActivity extends AppCompatActivity {
             } else if (!Validator.isValidPassword(password)) {
                 MyToast.showCustom(this, getString(R.string.error_password_invalid));
             } else {
-                String model = DeviceInfoHelper.getModel();
+//                String model = DeviceInfoHelper.getModel();
+                String model = SkyTechDeviceLockManager.getDeviceModelPublic();
                 LoginQo data = LoginQo.builder().email(account).password(password).appId(AppConfig.APP_ID).phoneModel(model).build();
                 apiService.login(data).enqueue(new Callback<ResultData<LoginToken>>() {
                     @Override

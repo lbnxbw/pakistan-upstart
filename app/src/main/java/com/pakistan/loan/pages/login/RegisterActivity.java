@@ -55,6 +55,7 @@ import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
+import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 import com.squareup.picasso.Picasso;
 
 import android.Manifest;
@@ -379,10 +380,13 @@ public class RegisterActivity extends AppCompatActivity {
             loadingDialog.show();
         }
 
-        DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
-        String phoneModel = deviceUtils.getPhoneModel();
+//        DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
+//        String phoneModel = deviceUtils.getPhoneModel();
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+
         Integer appId = AppConfig.APP_ID;
-        String channel = AppConfig.CHANNEL;
+        String channel = "";
+//        String channel = AppConfig.CHANNEL;
 
         System.out.println("phonephonephonephone"  + phone);
         RegisterQo registerData = RegisterQo.builder()

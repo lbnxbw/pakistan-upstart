@@ -83,7 +83,7 @@
                 android:gravity="left"
                 android:text="Answer：First, tap Tap to Pay on the lock screen to enter the repayment interface."
                 android:textColor="#ff016839"
-                android:textSize="14sp"></TextView>
+                android:textSize="14sp"/>
 
             <ImageView
                 android:layout_width="wrap_content"
@@ -96,7 +96,7 @@
                 android:gravity="left"
                 android:text="Then enter your wallet account on the payment order page."
                 android:textColor="#ff016839"
-                android:textSize="14sp"></TextView>
+                android:textSize="14sp"/>
 
             <ImageView
                 android:layout_width="240dp"
@@ -109,11 +109,11 @@
                 android:gravity="left"
                 android:text="Make your repayment according to the instructions on the order page."
                 android:textColor="#ff016839"
-                android:textSize="14sp"></TextView>
+                android:textSize="14sp"/>
 
             <ImageView
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
+                android:layout_height="110dp"
                 android:src="@drawable/aq_3" />
         </LinearLayout>
     </LinearLayout>

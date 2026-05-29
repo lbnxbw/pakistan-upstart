@@ -14,4 +14,7 @@ public class phoneLoginQo {
     private Integer appId;
     private String phoneModel;
     private String channel;
+    private String adId;
+    private String sessionId;
+    private String country;
 }

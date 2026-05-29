@@ -181,6 +181,10 @@
     <string name="hint_jazzcash">输入您的Jazzcash钱包账户</string>
     <string name="wallet_warning">请确保您填写的钱包账户是Easypaisa或Jazzcash账户，否则将导致支付失败</string>
 
+    <string name="gcash_label">GCash</string>
+    <string name="hint_gcash">输入您的GCash钱包账户</string>
+    <string name="wallet_warning_gcash">请确保您填写的钱包账户是GCash账户，否则将导致支付失败</string>
+<!--Gcash-->
 <!--    订单状态-->
     <string name="repayment_amount_label">还款金额</string>
     <string name="status_normal">正常</string>
@@ -291,7 +295,7 @@
 
 
 <!--    身份证ja-->
-    <string name="toast_upload_all_images_first">请先上传三张身份证照片</string>
+    <string name="toast_upload_all_images_first">请先上传四张全部照片</string>
     <string name="toast_storage_permission_required">需要存储权限才能选择图片</string>
     <string name="toast_all_images_upload_success">所有图片上传成功</string>
     <string name="toast_upload_failed">上传失败</string>
@@ -549,6 +553,8 @@
     <string name="camera_permission_required_for_liveness">需要相机权限才能进行活体检测</string>
     <string name="phone_verification_code">Please enter 4 digit OTP</string>
     <string name="bind_phone_number">绑定手机号</string>
+    <string name="bind_email_number">绑定邮箱</string>
+    <string name="save_success">保存成功</string>
     <string name="please_enter_phone_number">请输入手机号</string>
     <string name="repay_on_time_increase_format">按时还款，下次额度将上涨 2000 PKR！</string>
     <string name="email_password_login">邮箱密码登录</string>
@@ -565,4 +571,15 @@
     <string name="fill_may_increase_amount">（填写有概率增加贷款额度）</string>
     <string name="please_enter_residential_address">请输入居住地址</string>
     <string name="work_id_upload_may_increase">工作证（上传有概率增加额度）</string>
+    <string name="information_error">信息错误</string>
+    <string name="error">错误</string>
+    <string name="please_resubmit">请重新提交</string>
+    <string name="btn_resubmit">重新提交</string>
+    <string name="please_select_wallet_number">请选择钱包号</string>
+    <string name="wallet_errors">钱包错误</string>
+    <string name="front_verify_success_wait_back">正面验证成功，正在验证反面请稍等...</string>
+
+    <string name="male">男</string>
+    <string name="female">女</string>
+    <string name="qualification_not_met">抱歉，你的资质不符合</string>
 </resources>

@@ -59,10 +59,11 @@ public class TokenInterceptor implements Interceptor {
                 if (code == 401) {
                     if (loginType) {
                         loginType = false;
+                        Thread.sleep(800);
+                        System.out.println("loan-> 请求接口2222：" + request.url());
                         Intent intent = new Intent("com.pakistan.loan");
                         intent.setPackage(context.getPackageName());
                         context.getApplicationContext().sendBroadcast(intent);
-
 //                        new Handler(Looper.getMainLooper()).post(() -> {
 //                            // 清空 token
 //                            PrefsUtil.clearLoginInfo(context);

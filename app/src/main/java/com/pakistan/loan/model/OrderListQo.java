@@ -39,4 +39,5 @@ import lombok.NoArgsConstructor;
         private String settlementTime;
         private String repayTime;
         private String settlementAccount;
+        private Integer isResubmit; // 0 打款 1 钱包错误
     }

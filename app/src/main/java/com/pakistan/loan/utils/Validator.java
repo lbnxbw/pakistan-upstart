@@ -14,8 +14,8 @@ public class Validator {
     // 密码正则：至少1个大写，1个小写，1个数字，最少8位
     private static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$";
 
-    // 巴基斯坦手机号正则
-    private static final String PHONE_BJST = "^" + AppConfig.MOBILE_PHONE + "\\d{9}$";
+    // 手机号正则
+    private static final String PHONE_TYPE = "^" + AppConfig.MOBILE_PHONE + "\\d{9}$";
     /**
      * 校验邮箱
      */
@@ -38,7 +38,7 @@ public class Validator {
         if (phone == null) return false;
         String phones = phone;
         phones = phones.replaceAll("\\s", "");
-        return Pattern.matches(PHONE_BJST, phones);
+        return Pattern.matches(PHONE_TYPE, phones);
     }
 
     public static class PakistaniCNICValidator {

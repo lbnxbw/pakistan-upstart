@@ -83,14 +83,17 @@
             </LinearLayout>
 
         </LinearLayout>
-
+<!--  android:layout_width="77dp"-->
         <TextView
             android:id="@+id/repay_button"
-            android:layout_width="77dp"
+            android:layout_width="wrap_content"
+            android:minWidth="77dp"
             android:layout_height="27dp"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
             android:layout_marginTop="55dp"
+            android:paddingLeft="5dp"
+            android:paddingRight="5dp"
             android:background="@drawable/greenbar"
             android:gravity="center"
             android:text="@string/repay_button"

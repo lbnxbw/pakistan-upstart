@@ -5,15 +5,15 @@
     "kind": "Directory"
   },
   "applicationId": "com.pakistan.loan",
-  "variantName": "bjst_fbRelease",
+  "variantName": "appRelease",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 208,
-      "versionName": "2.0.8",
-      "outputFile": "app-bjst_fb-release.apk"
+      "versionCode": 221,
+      "versionName": "2.2.1",
+      "outputFile": "app-app-release.apk"
     }
   ],
   "elementType": "File",
@@ -22,14 +22,14 @@
       "minApi": 28,
       "maxApi": 30,
       "baselineProfiles": [
-        "baselineProfiles/1/app-bjst_fb-release.dm"
+        "baselineProfiles/1/app-app-release.dm"
       ]
     },
     {
       "minApi": 31,
       "maxApi": 2147483647,
       "baselineProfiles": [
-        "baselineProfiles/0/app-bjst_fb-release.dm"
+        "baselineProfiles/0/app-app-release.dm"
       ]
     }
   ],

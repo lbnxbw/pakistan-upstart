@@ -49,6 +49,7 @@ import com.pakistan.loan.model.PlaceAnOrderQo;
 import com.pakistan.loan.model.ProductListQo;
 import com.pakistan.loan.model.ProductTermsQo;
 import com.pakistan.loan.model.QuotaMoneyQo;
+import com.pakistan.loan.model.RiskControlData;
 import com.pakistan.loan.model.getDeviceInfoQo;
 import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
@@ -101,6 +102,7 @@ public class NumberLoans extends AppCompatActivity {
     boolean testStatus = false;
     private String easyText;
     private String jazzText;
+    private String gcashText;
     Dialog loanDialogStatus;
     String orderNo;
     private RecyclerView recyclerView;
@@ -222,7 +224,9 @@ public class NumberLoans extends AppCompatActivity {
         }
     }
     private void getQuotaMoney() {
-        apiService.getQuotaMoney().enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+        System.out.println("===phoneModel" + phoneModel);
+        apiService.getQuotaMoney(phoneModel).enqueue(new Callback<ResultData<QuotaMoneyQo>>() {
             @SuppressLint("SetTextI18n")
             @Override
             public void onResponse(Call<ResultData<QuotaMoneyQo>> call, Response<ResultData<QuotaMoneyQo>> response) {
@@ -248,29 +252,37 @@ public class NumberLoans extends AppCompatActivity {
                     //贷款期限数据
                     ProductTermsData = data.getProductTerms();
 
-                    // 收款账户
-                    List<PUserWallet> elist = data.getEasypaisaArr();
+                    if (AppConfig.COUNTRY.equals("PK")) {
+                        binding.rbGcash.setVisibility(View.GONE);
+                        // 收款账户
+                        List<PUserWallet> elist = data.getEasypaisaArr();
 
-                    if (elist != null && !elist.isEmpty()) {
-                        easyText = elist.get(0).getAccount();
+                        if (elist != null && !elist.isEmpty()) {
+                            easyText = elist.get(0).getAccount();
+                        } else {
+                            binding.rbEasy.setVisibility(View.GONE);
+                            binding.rbJazz.setChecked(true);
+                        }
+
+                        List<PUserWallet> jlist = data.getJazzcashArr();
+
+                        if (jlist != null && !jlist.isEmpty()) {
+                            jazzText = jlist.get(0).getAccount();
+                        } else {
+                            binding.rbJazz.setVisibility(View.GONE);
+                            binding.rbEasy.setChecked(true);
+                        }
+                        if (jazzText == null || jazzText.isEmpty()) {
+                            binding.userAccount.setText(easyText);
+                        } else {
+                            binding.userAccount.setText(jazzText);
+                        }
                     } else {
                         binding.rbEasy.setVisibility(View.GONE);
-                        binding.rbJazz.setChecked(true);
-                    }
-
-                    List<PUserWallet> jlist = data.getJazzcashArr();
-
-                    if (jlist != null && !jlist.isEmpty()) {
-                        jazzText = jlist.get(0).getAccount();
-                    } else {
                         binding.rbJazz.setVisibility(View.GONE);
-                        binding.rbEasy.setChecked(true);
-                    }
-
-                    if (jazzText == null || jazzText.isEmpty()) {
-                        binding.userAccount.setText(easyText);
-                    } else {
-                        binding.userAccount.setText(jazzText);
+                        binding.rbGcash.setChecked(true);
+                        List<PUserWallet> glist = data.getGcashArr();
+                        gcashText = glist.get(0).getAccount();
                     }
 
                     messageDay();
@@ -288,13 +300,13 @@ public class NumberLoans extends AppCompatActivity {
 
     private void messageDay() {
         double tax = ProductTermsData.get(dayId).getTax();
-        binding.taxText.setText((int) (tax * 100) + "%");
+        binding.taxText.setText(AppConfig.CURRENCY_SYMBOL + (int) (tax * loanAmount));
         double interest = ProductTermsData.get(dayId).getInterest();
-        binding.interestText.setText((int) (interest * 100) + "%");
+        binding.interestText.setText(AppConfig.CURRENCY_SYMBOL + (int) (interest * loanAmount));
         double totalRepay = ProductTermsData.get(dayId).getTotalRepay();
         binding.totalRepayText.setText(AppConfig.CURRENCY_SYMBOL + (int) (loanAmount));
         double audit = ProductTermsData.get(dayId).getAudit();
-        binding.auditText.setText((int) (audit * 100) + "%");
+        binding.auditText.setText(AppConfig.CURRENCY_SYMBOL + (int) (audit * loanAmount));
         String expire = ProductTermsData.get(dayId).getExpire();
         binding.createTimeText.setText(expire);
     }
@@ -327,7 +339,9 @@ public class NumberLoans extends AppCompatActivity {
 
     // 验证收款渠道
     private void verifyPaymentChannel() {
+        System.out.println("=== paychannel 666");
         Dialog dialog = new Dialog(NumberLoans.this);
+        dialog.setContentView(R.layout.activity_dialog_verify);
         dialog.setContentView(R.layout.activity_dialog_verify);
         TextView wallet = dialog.findViewById(R.id.wallet);
 
@@ -340,10 +354,15 @@ public class NumberLoans extends AppCompatActivity {
                 public void onResponse(Call<ResultData<List<payChannelData>>> call, Response<ResultData<List<payChannelData>>> response) {
                     if (Common.isValidReq(response)) {
                         payChannelList = response.body().getData();
+                        System.out.println("=== paychannel" + response.body().getData());
                         binding.rbEasy.setText(payChannelList.get(0).getName());
                         binding.rbJazz.setText(payChannelList.get(1).getName());
-                        text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
-                        wallet.setText(text);
+                        if (AppConfig.COUNTRY.equals("PK")) {
+                            text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
+                            wallet.setText(text);
+                        } else {
+                            wallet.setText("GCash");
+                        }
                     } else {
                         MyToast.showCustom(NumberLoans.this, response.body().getMsg());
                     }
@@ -355,8 +374,12 @@ public class NumberLoans extends AppCompatActivity {
                 }
             });
         } else {
-            text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
-            wallet.setText(text);
+            if (AppConfig.COUNTRY.equals("PK")) {
+                text = selectedId == R.id.rb_easy ? payChannelList.get(0).getName() : payChannelList.get(1).getName();
+                wallet.setText(text);
+            } else {
+                wallet.setText("GCash");
+            }
         }
 
         // 设置窗口属性
@@ -460,7 +483,59 @@ public class NumberLoans extends AppCompatActivity {
      * 申请贷款按钮
      */
     public void loanApply() {
+        apiService.getRiskControl().enqueue(new Callback<ResultData<RiskControlData>>() {
+            @Override
+            public void onResponse(Call<ResultData<RiskControlData>> call, Response<ResultData<RiskControlData>> response) {
+                if (Common.isValidReq(response)) {
+                    // isApply  Approve通过 Reject拒绝
+                    if (response.body().getData().getIsApply().equals("Approve")) {
+                        nextLoanApply();
+                    } else {
+                        showUnfollowDialogs();
+                    }
+                } else {
+                    showUnfollowDialogs();
+                }
+            }
 
+            @Override
+            public void onFailure(Call<ResultData<RiskControlData>> call, Throwable t) {
+                showUnfollowDialogs();
+            }
+        });
+    }
+
+    private void showUnfollowDialogs() {
+        Dialog dialog = new Dialog(NumberLoans.this);
+        dialog.setContentView(R.layout.activity_dialog_unfollow);
+        TextView textView = dialog.findViewById(R.id.text);
+        textView.setText((R.string.qualification_not_met));
+
+        // 设置窗口属性
+        if (dialog.getWindow() != null) {
+            // 关键：设置背景透明
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            // 设置宽度
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
+        // 设置按钮点击事件
+        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+        Button btnConfirm = dialog.findViewById(R.id.btn_confirm);
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        btnConfirm.setOnClickListener(v -> {
+            dialog.dismiss();
+        });
+
+        dialog.show();
+    }
+    public void nextLoanApply() {
         loadingDialog.show();
 
         //获取选择的钱包
@@ -485,11 +560,16 @@ public class NumberLoans extends AppCompatActivity {
                         if (Common.isValidReq(response)) {
                             if (!response.body().getData().getIsControlled()) {
 
-                                String model = DeviceInfoHelper.getModel();
+                                String model = SkyTechDeviceLockManager.getDeviceModelPublic();
 
                                 orderNo = s + generateOrderNo();
 
-                                String channelText = selectedId == R.id.rb_easy ? "Easypaisa" : "Jazzcash";
+                                String channelText = "";
+                                if (AppConfig.COUNTRY.equals("PK")) {
+                                    channelText = selectedId == R.id.rb_easy ? "Easypaisa" : "Jazzcash";
+                                } else {
+                                    channelText = "gcash";
+                                }
                                 System.out.println("==channelText" + channelText);
 
                                 GenerateRecordQo datas = GenerateRecordQo.builder().phoneModel(model).phoneAmount(phoneAmount).limitAmount(loanAmount).channel(channelText).deviceNo(orderNo).device(s).build();
@@ -514,16 +594,29 @@ public class NumberLoans extends AppCompatActivity {
 
                                 long time = addDays(new Date(), 6).getTime();
 //                                long time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
-                                DeviceActivateParams deviceActivateParams = new DeviceActivateParams(AppConfig.MERCHANT_SN, AppConfig.MERCHANT_SECRET, orderNo, AppConfig.SING, AppConfig.COUNTRY, myInfo.getPhone(), walletNumber, myInfo.getCnic(), amount, new Date().getTime(), rePay, time);
+                                DeviceActivateParams deviceActivateParams = new DeviceActivateParams(
+                                        AppConfig.MERCHANT_SN,
+                                        AppConfig.MERCHANT_SECRET,
+                                        orderNo,
+                                        AppConfig.SING,
+                                        AppConfig.COUNTRY,
+                                        myInfo.getRealName(),
+                                        walletNumber,
+                                        myInfo.getCnic(),
+                                        amount,
+                                        new Date().getTime(),
+                                        rePay,
+                                        time,
+                                        myInfo.getPhone());
 
                                 installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", s);
 
                                 setLoanDialog(getString(R.string.submit_2));
 
-                                // 激活！！！！！！！！！！！
-                                SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
-                                    @Override
-                                    public void onEnableSuccess(String time) {
+//                                // 激活！！！！！！！！！！！
+//                                SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
+//                                    @Override
+//                                    public void onEnableSuccess(String time) {
                                         installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-onEnableSuccess", s);
 
                                         PlaceAnOrderQo data = PlaceAnOrderQo.builder().phoneModel(model).phoneAmount(phoneAmount).limitAmount(loanAmount).channelId(id).channelText(text).deviceNo(orderNo).device(s).appId(AppConfig.APP_ID).build();
@@ -544,26 +637,26 @@ public class NumberLoans extends AppCompatActivity {
                                                 installLog(t.toString(), 0, "second-enableSecurityAndSyncData-onFailure", s);
                                             }
                                         });
-                                    }
+//                                    }
 
-                                    @Override
-                                    public void onEnableFail(int i, String s) {
-                                        installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", s);
-                                        loanDialogStatus.dismiss();
-                                        handleErrors(i, s);
-                                    }
-
-                                    @Override
-                                    public void onEnableNeedPermission(String[] strings) {
-                                        loanDialogStatus.dismiss();
-                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
-                                    }
-
-                                    @Override
-                                    public void onEnableProgress(String s) {
-                                        System.out.println("on---------onEnableProgress" + s);
-                                    }
-                                });
+//                                    @Override
+//                                    public void onEnableFail(int i, String s) {
+//                                        installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", s);
+//                                        loanDialogStatus.dismiss();
+//                                        handleErrors(i, s);
+//                                    }
+//
+//                                    @Override
+//                                    public void onEnableNeedPermission(String[] strings) {
+//                                        loanDialogStatus.dismiss();
+//                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
+//                                    }
+//
+//                                    @Override
+//                                    public void onEnableProgress(String s) {
+//                                        System.out.println("on---------onEnableProgress" + s);
+//                                    }
+//                                });
                             } else {
                                 loanDialogStatus.dismiss();
                                 Dialog dialog = new Dialog(NumberLoans.this);
@@ -646,7 +739,6 @@ public class NumberLoans extends AppCompatActivity {
             }
         });
     }
-
     private void setLoanDialog(String title) {
         loanDialogStatus.dismiss();
         loadingDialog.dismiss();
@@ -655,7 +747,7 @@ public class NumberLoans extends AppCompatActivity {
         TextView titleInfo = loanDialogStatus.findViewById(R.id.title);
         titleInfo.setText(title);
         Glide.with(this)
-                .load(R.drawable.aduit_gif)
+                .load(R.drawable.aduit_gif2)
                 .into(ivGif);
         // 设置窗口属性（圆角背景需要）
         if (loanDialogStatus.getWindow() != null) {
@@ -674,8 +766,7 @@ public class NumberLoans extends AppCompatActivity {
     }
 
     void installLog(String s, Integer i, String name, String deviceSdk) {
-        DeviceAppUtils deviceUtils = new DeviceAppUtils(NumberLoans.this);
-        String phoneModel = deviceUtils.getPhoneModel();
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
         apiService.insertEvent(PAppEvent.builder().email(myInfo.getEmail()).deviceSdk(deviceSdk).content(s).device(phoneModel).eventCode(i).eventName(name).build()).enqueue(new Callback<ResultData<getDeviceInfoQo>>() {
             @Override
             public void onResponse(Call<ResultData<getDeviceInfoQo>> call, Response<ResultData<getDeviceInfoQo>> response) {

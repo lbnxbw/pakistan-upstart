@@ -9,7 +9,15 @@
     android:paddingLeft="16dp"
     android:paddingRight="16dp"
     android:gravity="center_horizontal"
-    android:background="@drawable/dialog_background">  <!-- 添加背景 -->
+    android:background="@drawable/dialog_background">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="left"
+        android:textColor="#016839"
+        android:textSize="18dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/bind_email_number"/>
     <EditText
         android:text=""
         android:id="@+id/text_input"
@@ -17,8 +25,7 @@
         android:layout_height="50dp"
         android:gravity="center_vertical|left"
         android:paddingLeft="10dp"
-        android:hint="@string/phone_number"
-        android:enabled="false"
+        android:hint="@string/hint_enter_email"
         android:textColorHint="#888888"
         android:textColor="#ff016839"
         android:inputType="text"
@@ -26,75 +33,44 @@
         android:textSize="16sp"
         android:layout_marginBottom="16dp"
         />
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="49dp"
-        android:layout_marginBottom="16dp"
-        android:background="@drawable/ic_logininput">
 
-        <EditText
-            android:id="@+id/numcode_input"
-            android:layout_width="220dp"
-            android:layout_height="match_parent"
-            android:background="@drawable/ic_logininput"
-            android:hint="@string/dynamic_code_hint"
-            android:maxLength="4"
-            android:gravity="left"
-            android:textColor="#ff016839"
-            android:textColorHint="#888888"
-            android:inputType="text"
-            android:padding="15dp"
-            android:textSize="16sp" />
+<!--    <RelativeLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="49dp"-->
+<!--        android:layout_marginBottom="30dp"-->
+<!--        android:background="@drawable/ic_logininput">-->
 
-        <ImageView
-            android:id="@+id/btn_send_numcode"
-            android:layout_width="99dp"
-            android:layout_height="33dp"
-            android:layout_alignParentRight="true"
-            android:layout_centerVertical="true"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginRight="10dp" />
-    </RelativeLayout>
+<!--        <EditText-->
+<!--            android:id="@+id/code_input"-->
+<!--            android:layout_width="220dp"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:background="@drawable/ic_logininput"-->
+<!--            android:maxLength="4"-->
+<!--            android:hint="@string/phone_verification_code"-->
+<!--            android:textColorHint="#888888"-->
+<!--            android:gravity="left"-->
+<!--            android:textColor="#ff016839"-->
+<!--            android:inputType="text"-->
+<!--            android:padding="15dp"-->
+<!--            android:textSize="16sp" />-->
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="49dp"
-        android:layout_marginBottom="30dp"
-        android:background="@drawable/ic_logininput">
-
-        <EditText
-            android:id="@+id/code_input"
-            android:layout_width="220dp"
-            android:layout_height="match_parent"
-            android:background="@drawable/ic_logininput"
-            android:maxLength="4"
-            android:hint="@string/phone_verification_code"
-            android:textColorHint="#888888"
-            android:gravity="left"
-            android:textColor="#ff016839"
-            android:inputType="text"
-            android:padding="15dp"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btn_send_code"
-            android:layout_width="wrap_content"
-            android:layout_alignParentRight="true"
-            android:layout_marginRight="10dp"
-            android:minWidth="120dp"
-            android:layout_height="33dp"
-            android:layout_centerVertical="true"
-            android:background="@drawable/code_but"
-            android:fontFamily="monospace"
-            android:text="@string/send_code"
-            android:textSize="14sp"
-            android:includeFontPadding="false"
-            android:paddingTop="0dp"
-            android:paddingBottom="0dp"
-            android:gravity="center"
-            android:textColor="#ffffff"
-            app:backgroundTint="@null" />
-    </RelativeLayout>
+<!--        <TextView-->
+<!--            android:id="@+id/btn_send_code"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_alignParentRight="true"-->
+<!--            android:layout_marginRight="10dp"-->
+<!--            android:minWidth="70dp"-->
+<!--            android:layout_height="33dp"-->
+<!--            android:layout_centerVertical="true"-->
+<!--            android:fontFamily="monospace"-->
+<!--            android:text="@string/send_code"-->
+<!--            android:textSize="14sp"-->
+<!--            android:includeFontPadding="false"-->
+<!--            android:paddingTop="0dp"-->
+<!--            android:paddingBottom="0dp"-->
+<!--            android:gravity="center"-->
+<!--            android:textColor="#ff016839" />-->
+<!--    </RelativeLayout>-->
 
     <Button
         android:id="@+id/btn_nextstep"

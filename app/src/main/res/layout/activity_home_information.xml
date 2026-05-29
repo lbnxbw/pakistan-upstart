@@ -109,7 +109,21 @@
                                 android:textSize="15dp" />
                         </LinearLayout>
 
-                        <EditText
+<!--                        <EditText-->
+<!--                            android:id="@+id/name_input"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_marginBottom="16dp"-->
+<!--                            android:gravity="left"-->
+<!--                            android:background="@drawable/ic_logininput"-->
+<!--                            android:hint="@string/hint_name"-->
+<!--                            android:text="namename"-->
+<!--                            android:inputType="text"-->
+<!--                            android:padding="15dp"-->
+<!--                            android:textColor="#ff016839"-->
+<!--                            android:textColorHint="#888888"-->
+<!--                            android:textSize="16sp" />-->
+                        <com.pakistan.loan.utils.PasteDetectEditText
                             android:id="@+id/name_input"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -122,9 +136,8 @@
                             android:padding="15dp"
                             android:textColor="#ff016839"
                             android:textColorHint="#888888"
-                            android:textSize="16sp" />
-
-                        <EditText
+                            android:textSize="16sp"/>
+                        <com.pakistan.loan.utils.PasteDetectEditText
                             android:id="@+id/cnic_input"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -132,13 +145,12 @@
                             android:gravity="left"
                             android:background="@drawable/ic_logininput"
                             android:hint="@string/hint_cnic"
-                            android:inputType="number"
                             android:text=""
-                            android:maxLength="13"
+                            android:inputType="text"
                             android:padding="15dp"
                             android:textColor="#ff016839"
                             android:textColorHint="#888888"
-                            android:textSize="16sp" />
+                            android:textSize="16sp"/>
 
                         <EditText
                             android:id="@+id/what_input"
@@ -154,7 +166,32 @@
                             android:textColor="#ff016839"
                             android:textColorHint="#888888"
                             android:textSize="16sp" />
+                        <RadioGroup
+                            android:id="@+id/radio_group"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rd_male"
+                                android:layout_weight="1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:buttonTint="#1C6B5A"
+                                android:checked="true"
+                                android:text="@string/male"
+                                android:textColor="#1C6B5A"
+                                android:textSize="17sp" />
 
+                            <RadioButton
+                                android:id="@+id/rd_female"
+                                android:layout_weight="1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:buttonTint="#1C6B5A"
+                                android:text="@string/female"
+                                android:textColor="#1C6B5A"
+                                android:textSize="17sp" />
+                        </RadioGroup>
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -164,304 +201,437 @@
                             android:textColor="#ffb40134"
                             android:textSize="14sp" />
 
-                        <!-- Easypaisa  -->
+                        <!-- 巴基斯坦支付  -->
                         <LinearLayout
+                            android:id="@+id/pakistan_cash"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
+                            android:visibility="gone"
+                            android:orientation="vertical">
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
+                                android:orientation="horizontal">
 
-                                <TextView
+                                <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/easypaisa_label"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/easypaisa_label"
+                                        android:gravity="left"
+                                        android:textColor="#ff016839"
+                                        android:textSize="19sp" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginBottom="10dp"
+                                        android:gravity="left"
+                                        android:text="@string/easypaisa_optional"
+                                        android:textColor="#ff016839"
+                                        android:textSize="13sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/easy_add"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="26dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_add_info" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <EditText
+                                android:id="@+id/easy_input1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/ic_logininput"
+                                android:hint="@string/hint_easypaisa"
+                                android:inputType="text"
+                                android:padding="15dp"
+                                android:maxLength="11"
+                                android:text=""
+                                android:gravity="left"
+                                android:textColor="#ff016839"
+                                android:textColorHint="#888888"
+                                android:textSize="16sp" />
+
+                            <LinearLayout
+                                android:id="@+id/easy2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:background="@drawable/ic_logininput"
+                                android:gravity="center_vertical"
+                                android:visibility="gone">
+
+                                <EditText
+                                    android:id="@+id/easy_input2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/ic_logininput"
+                                    android:hint="@string/hint_easypaisa"
+                                    android:inputType="text"
+                                    android:minEms="8"
+                                    android:maxLength="11"
+                                    android:padding="15dp"
+                                    android:textColor="#ff016839"
+                                    android:textSize="16sp" />
+
+                                <LinearLayout
+                                    android:id="@+id/easy_btn1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_de_info" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/easy3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:layout_marginBottom="5dp"
+                                android:background="@drawable/ic_logininput"
+                                android:gravity="center_vertical"
+                                android:visibility="gone">
+
+                                <EditText
+                                    android:id="@+id/easy_input3"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/ic_logininput"
+                                    android:hint="@string/hint_easypaisa"
+                                    android:inputType="text"
+                                    android:minEms="8"
+                                    android:maxLength="11"
+                                    android:padding="15dp"
+                                    android:textColor="#ff016839"
+                                    android:textSize="16sp" />
+
+                                <LinearLayout
+                                    android:id="@+id/easy_btn2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_de_info" />
+                                </LinearLayout>
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/jazzcash_label"
+                                        android:gravity="left"
+                                        android:textColor="#ff016839"
+                                        android:textSize="19sp" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginBottom="10dp"
+                                        android:gravity="left"
+                                        android:text="@string/jazzcash_optional"
+                                        android:textColor="#ff016839"
+                                        android:textSize="13sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/jazz_add"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="26dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_add_info" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <EditText
+                                android:id="@+id/jazz_input1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/ic_logininput"
+                                android:hint="@string/hint_jazzcash"
+                                android:inputType="text"
+                                android:padding="15dp"
+                                android:maxLength="11"
+                                android:gravity="left"
+                                android:textColor="#ff016839"
+                                android:textColorHint="#888888"
+                                android:textSize="16sp" />
+
+                            <LinearLayout
+                                android:id="@+id/jazz2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:background="@drawable/ic_logininput"
+                                android:gravity="center_vertical"
+                                android:visibility="gone">
+
+                                <EditText
+                                    android:id="@+id/jazz_input2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/ic_logininput"
+                                    android:hint="@string/hint_jazzcash"
+                                    android:inputType="text"
+                                    android:minEms="8"
+                                    android:maxLength="11"
+                                    android:padding="15dp"
+                                    android:textColor="#ff016839"
+                                    android:textSize="16sp" />
+
+                                <LinearLayout
+                                    android:id="@+id/jazz_btn1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_de_info" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/jazz3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:background="@drawable/ic_logininput"
+                                android:gravity="center_vertical"
+                                android:visibility="gone">
+
+                                <EditText
+                                    android:id="@+id/jazz_input3"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/ic_logininput"
+                                    android:hint="@string/hint_jazzcash"
+                                    android:inputType="text"
+                                    android:minEms="8"
+                                    android:maxLength="11"
+                                    android:padding="15dp"
+                                    android:textColor="#ff016839"
+                                    android:textSize="16sp" />
+
+                                <LinearLayout
+                                    android:id="@+id/jazz_btn2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_de_info" />
+                                </LinearLayout>
+                            </LinearLayout>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="left"
+                                android:text="@string/wallet_warning"
+                                android:layout_marginBottom="16dp"
+                                android:textColor="#ff016839"
+                                android:textSize="15sp" />
+                        </LinearLayout>
+                        <!-- 菲律宾支付 -->
+                        <LinearLayout
+                            android:id="@+id/philippines_cash"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="5dp"
+                                android:orientation="horizontal">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/gcash_label"
+                                    android:layout_weight="1"
                                     android:gravity="left"
                                     android:textColor="#ff016839"
                                     android:textSize="19sp" />
 
-                                <TextView
+                                <LinearLayout
+                                    android:id="@+id/gcash_add"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="26dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_add_info" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <EditText
+                                android:id="@+id/gcash_input1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/ic_logininput"
+                                android:hint="@string/hint_gcash"
+                                android:inputType="text"
+                                android:padding="15dp"
+                                android:maxLength="11"
+                                android:text=""
+                                android:gravity="left"
+                                android:textColor="#ff016839"
+                                android:textColorHint="#888888"
+                                android:textSize="16sp" />
+
+                            <LinearLayout
+                                android:id="@+id/gcash2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:background="@drawable/ic_logininput"
+                                android:gravity="center_vertical"
+                                android:visibility="gone">
+
+                                <EditText
+                                    android:id="@+id/gcash_input2"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginBottom="10dp"
-                                    android:gravity="left"
-                                    android:text="@string/easypaisa_optional"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/ic_logininput"
+                                    android:hint="@string/hint_gcash"
+                                    android:inputType="text"
+                                    android:minEms="8"
+                                    android:maxLength="11"
+                                    android:padding="15dp"
                                     android:textColor="#ff016839"
-                                    android:textSize="13sp" />
+                                    android:textSize="16sp" />
+
+                                <LinearLayout
+                                    android:id="@+id/gcash_btn1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_de_info" />
+                                </LinearLayout>
                             </LinearLayout>
 
                             <LinearLayout
-                                android:id="@+id/easy_add"
-                                android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="26dp"
-                                    android:layout_marginLeft="17dp"
-                                    android:layout_marginRight="17dp"
-                                    android:src="@drawable/ic_add_info" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <EditText
-                            android:id="@+id/easy_input1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/ic_logininput"
-                            android:hint="@string/hint_easypaisa"
-                            android:inputType="text"
-                            android:padding="15dp"
-                            android:maxLength="11"
-                            android:text=""
-                            android:gravity="left"
-                            android:textColor="#ff016839"
-                            android:textColorHint="#888888"
-                            android:textSize="16sp" />
-
-                        <LinearLayout
-                            android:id="@+id/easy2"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:background="@drawable/ic_logininput"
-                            android:gravity="center_vertical"
-                            android:visibility="gone">
-
-                            <EditText
-                                android:id="@+id/easy_input2"
+                                android:id="@+id/gcash3"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
+                                android:layout_marginTop="16dp"
+                                android:layout_marginBottom="5dp"
                                 android:background="@drawable/ic_logininput"
-                                android:hint="@string/hint_easypaisa"
-                                android:inputType="text"
-                                android:minEms="8"
-                                android:maxLength="11"
-                                android:padding="15dp"
-                                android:textColor="#ff016839"
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:id="@+id/easy_btn1"
-                                android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
                                 android:gravity="center_vertical"
-                                android:orientation="horizontal">
+                                android:visibility="gone">
 
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="24dp"
-                                    android:layout_marginLeft="17dp"
-                                    android:layout_marginRight="17dp"
-                                    android:src="@drawable/ic_de_info" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/easy3"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:layout_marginBottom="5dp"
-                            android:background="@drawable/ic_logininput"
-                            android:gravity="center_vertical"
-                            android:visibility="gone">
-
-                            <EditText
-                                android:id="@+id/easy_input3"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:background="@drawable/ic_logininput"
-                                android:hint="@string/hint_easypaisa"
-                                android:inputType="text"
-                                android:minEms="8"
-                                android:maxLength="11"
-                                android:padding="15dp"
-                                android:textColor="#ff016839"
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:id="@+id/easy_btn2"
-                                android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="24dp"
-                                    android:layout_marginLeft="17dp"
-                                    android:layout_marginRight="17dp"
-                                    android:src="@drawable/ic_de_info" />
-                            </LinearLayout>
-                        </LinearLayout>
-                        <!-- Jazzcash  -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
+                                <EditText
+                                    android:id="@+id/gcash_input3"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/jazzcash_label"
-                                    android:gravity="left"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/ic_logininput"
+                                    android:hint="@string/hint_gcash"
+                                    android:inputType="text"
+                                    android:minEms="8"
+                                    android:maxLength="11"
+                                    android:padding="15dp"
                                     android:textColor="#ff016839"
-                                    android:textSize="19sp" />
+                                    android:textSize="16sp" />
 
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginBottom="10dp"
-                                    android:gravity="left"
-                                    android:text="@string/jazzcash_optional"
-                                    android:textColor="#ff016839"
-                                    android:textSize="13sp" />
+                                <LinearLayout
+                                    android:id="@+id/gcash_btn2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:layout_marginLeft="17dp"
+                                        android:layout_marginRight="17dp"
+                                        android:src="@drawable/ic_de_info" />
+                                </LinearLayout>
                             </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/jazz_add"
+                            <TextView
                                 android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="26dp"
-                                    android:layout_marginLeft="17dp"
-                                    android:layout_marginRight="17dp"
-                                    android:src="@drawable/ic_add_info" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <EditText
-                            android:id="@+id/jazz_input1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/ic_logininput"
-                            android:hint="@string/hint_jazzcash"
-                            android:inputType="text"
-                            android:padding="15dp"
-                            android:maxLength="11"
-                            android:gravity="left"
-                            android:textColor="#ff016839"
-                            android:textColorHint="#888888"
-                            android:textSize="16sp" />
-
-                        <LinearLayout
-                            android:id="@+id/jazz2"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:background="@drawable/ic_logininput"
-                            android:gravity="center_vertical"
-                            android:visibility="gone">
-
-                            <EditText
-                                android:id="@+id/jazz_input2"
-                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:background="@drawable/ic_logininput"
-                                android:hint="@string/hint_jazzcash"
-                                android:inputType="text"
-                                android:minEms="8"
-                                android:maxLength="11"
-                                android:padding="15dp"
+                                android:layout_marginTop="10dp"
+                                android:gravity="left"
+                                android:text="@string/wallet_warning_gcash"
+                                android:layout_marginBottom="16dp"
                                 android:textColor="#ff016839"
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:id="@+id/jazz_btn1"
-                                android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="24dp"
-                                    android:layout_marginLeft="17dp"
-                                    android:layout_marginRight="17dp"
-                                    android:src="@drawable/ic_de_info" />
-                            </LinearLayout>
+                                android:textSize="15sp" />
                         </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/jazz3"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:background="@drawable/ic_logininput"
-                            android:gravity="center_vertical"
-                            android:visibility="gone">
-
-                            <EditText
-                                android:id="@+id/jazz_input3"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:background="@drawable/ic_logininput"
-                                android:hint="@string/hint_jazzcash"
-                                android:inputType="text"
-                                android:minEms="8"
-                                android:maxLength="11"
-                                android:padding="15dp"
-                                android:textColor="#ff016839"
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:id="@+id/jazz_btn2"
-                                android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="24dp"
-                                    android:layout_marginLeft="17dp"
-                                    android:layout_marginRight="17dp"
-                                    android:src="@drawable/ic_de_info" />
-                            </LinearLayout>
-                        </LinearLayout>
-                        <!--                    <EditText-->
-                        <!--                        android:id="@+id/passtrue_input"-->
-                        <!--                        android:layout_width="match_parent"-->
-                        <!--                        android:layout_height="wrap_content"-->
-                        <!--                        android:layout_marginBottom="16dp"-->
-                        <!--                        android:background="@drawable/ic_logininput"-->
-                        <!--                        android:hint="确认您的钱包账户"-->
-                        <!--                        android:textColorHint="#888888"-->
-                        <!--                        android:textColor="#ff016839"-->
-                        <!--                        android:inputType="text"-->
-                        <!--                        android:padding="15dp"-->
-                        <!--                        android:textSize="16sp" />-->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="left"
-                            android:text="@string/wallet_warning"
-                            android:layout_marginBottom="16dp"
-                            android:textColor="#ff016839"
-                            android:textSize="15sp" />
-
                         <EditText
                             android:id="@+id/address_input"
                             android:layout_width="match_parent"

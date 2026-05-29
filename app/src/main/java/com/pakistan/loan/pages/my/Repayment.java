@@ -60,7 +60,6 @@ public class Repayment extends AppCompatActivity {
     private ActivityRepaymentBinding binding;
     private OrderListQo orderData;
     DialogOrbitLoading loadingDialog;
-    List<QuotaMoneyQo> list;
     Dialog dialog;
     Button goReturn;
     RadioGroup radioGroup;
@@ -73,17 +72,9 @@ public class Repayment extends AppCompatActivity {
 
         binding = ActivityRepaymentBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        List<QuotaMoneyQo> list = Collections.emptyList();
 
 
         loadingDialog = new DialogOrbitLoading(this);
-
-//        if (list == null || list.isEmpty()) {
-//            // 没有数据
-//            binding.layoutEmpty.setVisibility(View.GONE);
-//        } else {
-//            // 有数据
-//            binding.layoutEmpty.setVisibility(View.VISIBLE);
 //        }
         Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
@@ -195,17 +186,43 @@ public class Repayment extends AppCompatActivity {
                 return;
             }
             // 显示弹窗
-            dialog.show();
-            goReturn.setOnClickListener(v -> {
-                int checkedId = radioGroup.getCheckedRadioButtonId();
-                RadioButton radioButton = dialog.findViewById(checkedId);
-                String text = radioButton.getText().toString();
-                dialog.dismiss();
-                loadingDialog.show();
+            if (AppConfig.COUNTRY.equals("PK")) {
+                dialog.show();
+                goReturn.setOnClickListener(v -> {
+                    int checkedId = radioGroup.getCheckedRadioButtonId();
+                    RadioButton radioButton = dialog.findViewById(checkedId);
+                    String text = radioButton.getText().toString();
+                    dialog.dismiss();
+                    loadingDialog.show();
+                    PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
+                    placeAnOrderQo.setOrderNo(orderData.getId());
+                    placeAnOrderQo.setChannelText(text);
+                    placeAnOrderQo.setPayType(type);
+                    apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
+                        @Override
+                        public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
+                            loadingDialog.dismiss();
+                            if (Common.isValidReq(response)) {
+                                RepayData data = response.body().getData().getData();
+                                Intent intent = new Intent(Repayment.this, WebViewActivity.class);
+                                intent.putExtra("url", data.getOrder_data());
+                                startActivity(intent);
+                            } else {
+                                MyToast.showCustom(Repayment.this, getString(R.string.system_maintenance));
+                            }
+                        }
+                        @Override
+                        public void onFailure(Call<ResultData<PayResult<RepayData>>> call, Throwable t) {
+                            loadingDialog.dismiss();
+                        }
+                    });
+                });
+            } else {
                 PlaceAnOrderQo placeAnOrderQo = new PlaceAnOrderQo();
                 placeAnOrderQo.setOrderNo(orderData.getId());
-                placeAnOrderQo.setChannelText(text);
+                placeAnOrderQo.setChannelText("gcash");
                 placeAnOrderQo.setPayType(type);
+                System.out.println("=== placeAnOrderQo" + placeAnOrderQo);
                 apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
                     @Override
                     public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
@@ -224,7 +241,7 @@ public class Repayment extends AppCompatActivity {
                         loadingDialog.dismiss();
                     }
                 });
-            });
+            }
         });
         getRePayMoney();
     }

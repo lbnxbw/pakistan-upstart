@@ -23,4 +23,5 @@ public class QuotaMoneyQo {
     private Integer lockInFee;
     private List<PUserWallet> easypaisaArr;
     private List<PUserWallet> jazzcashArr;
+    private List<PUserWallet> gcashArr;
 }

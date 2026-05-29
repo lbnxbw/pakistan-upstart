@@ -75,6 +75,7 @@ import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.model.PAppEvent;
 import com.pakistan.loan.model.ReportPermissionQo;
+import com.pakistan.loan.model.SetEmailQo;
 import com.pakistan.loan.model.SetPhoneQo;
 import com.pakistan.loan.model.UserMoneyData;
 import com.pakistan.loan.model.IsAppAuthQo;
@@ -103,7 +104,9 @@ import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.utils.SimCardHelper;
 import com.pakistan.loan.utils.SmsHelper;
 import com.pakistan.loan.utils.SmsInfo;
+import com.pakistan.loan.utils.Validator;
 import com.pakistan.loan.utils.WifiHelper;
+import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -133,50 +136,9 @@ import org.json.JSONObject;
 public class HomeFragment extends Fragment {
     String token = null;
     FragmentHomeBinding binding;
-    List<QuotaMoneyQo> list;
-
-    // 添加语言选择相关的变量
-    private PopupWindow languagePopup;
-    private String currentLanguage = "اردو"; // 默认语言
-    private static final String PREFS_NAME = "settings";
-    private static final String KEY_LANGUAGE = "language";
     GetUserInfoData myInfo = new GetUserInfoData();
     private int status = -1;
     private String orderId = null;
-    // 权限回调
-//    private final ActivityResultLauncher<String> requestPermissionLauncher =
-//    registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-//        if (isGranted) {
-//            System.out.println("==================xx 同意了 短信");
-////            checkPermissionAndReadSms(2);
-//        } else {
-//            System.out.println("==================xx 不同意了 短信");
-//            MyToast.showCustom(getContext(), getString(R.string.sms_permission_risk));
-//            new Handler().postDelayed(new Runnable() {
-//                @Override
-//                public void run() {
-//                    goToSettings(2);
-//                }
-//            }, 1000);
-//        }
-//    });
-//private final ActivityResultLauncher<Intent> roleRequestLauncher = registerForActivityResult(
-//        new ActivityResultContracts.StartActivityForResult(),
-//        result -> {
-//            // 用户从默认应用设置页面返回后的处理
-//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-//                String defaultSmsPackage = Telephony.Sms.getDefaultSmsPackage(requireContext());
-//                boolean isDefault = requireContext().getPackageName().equals(defaultSmsPackage);
-//                if (isDefault) {
-//                    // 用户成功设置为默认短信应用，现在可以正常读取短信了
-//                    readSms();
-//                } else {
-//                    // 用户没有设置，可以给出提示
-//                    MyToast.showCustom(getContext(), "需要设置为默认短信应用才能读取验证码");
-//                }
-//            }
-//        }
-//);
     private final ActivityResultLauncher<String> requestPermissionLauncher1 =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
                 if (isGranted) {
@@ -199,45 +161,9 @@ public class HomeFragment extends Fragment {
     private static final int REQUEST_SMS_CODE = 201; // 短信
     private static final int REQUEST_CALL_CODE = 202; // 通话记录
     private static final int READ_CONTACTS_PERMISSION_CODE = 220;
-    private FusedLocationProviderClient fusedLocationClient;
-    private BigDecimal lat = BigDecimal.ZERO;
-    private BigDecimal lon = BigDecimal.ZERO;
-    private final ActivityResultLauncher<String> requestPermissionLauncher2 =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-                if (isGranted) {
-                    System.out.println("==================xx 同意了 获取经纬度");
-                    getCurrentLocation();
-                } else {
-                    System.out.println("==================xx 不同意 获取经纬度");
-                    MyToast.showCustom(getContext(), getString(R.string.location_permission_risk));
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            goToSettings(5);
-                        }
-                    }, 1000);
-                }
-            });
-    private final ActivityResultLauncher<String> requestContactsPermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-                if (isGranted) {
-                    System.out.println("==================xx 同意 通讯录权限");
-                    getAllContacts();
-                } else {
-                    System.out.println("==================xx 不同意 通讯录权限");
-                    MyToast.showCustom(getContext(), getString(R.string.contacts_permission_risk));
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            goToSettings(7);
-                        }
-                    }, 1000);
-                }
-            });
     private Dialog loanDialogStatus;
     private IsAppAuthQo isAppAuthData;
     DialogOrbitLoading loadingDialog;
-    private Integer isPhone;
     private DialogPhoneHelper forgotHelper;
     private Dialog dialog;
     // ===========================================================================================================================================================
@@ -260,7 +186,6 @@ public class HomeFragment extends Fragment {
         token = PrefsUtil.getToken(requireContext());
         getUserMoney();
     }
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
@@ -275,7 +200,7 @@ public class HomeFragment extends Fragment {
         }
 
         loadingDialog = new DialogOrbitLoading(getContext());
-
+//        loadingDialog.show();
         token = PrefsUtil.getToken(requireContext());
 
         if (PrefsUtil.getToken(requireContext()) != null && !PrefsUtil.getToken(requireContext()).isEmpty()) {
@@ -310,14 +235,10 @@ public class HomeFragment extends Fragment {
                 public void onScrollChange(View view, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
                     if (scrollY > 0) {
                         binding.topContent.setBackgroundResource(R.color.white);
-                        binding.zh.setTextColor(getResources().getColor(R.color.colorPrimary));
                         binding.upStart.setImageResource(R.drawable.ic_logos_green);
-                        binding.zhIcon.setImageResource(R.drawable.ic_invertedtriangle);
                     } else {
                         binding.topContent.setBackgroundResource(R.color.colorPrimary);
-                        binding.zh.setTextColor(getResources().getColor(R.color.white));
                         binding.upStart.setImageResource(R.drawable.ic_logos_white);
-                        binding.zhIcon.setImageResource(R.drawable.ic_invertedtriangle_white);
                     }
                 }
             });
@@ -348,13 +269,6 @@ public class HomeFragment extends Fragment {
         binding.goLoanInfo.setOnClickListener(view -> {
             goLoanInfo();
         });
-
-        // 修改这里：设置语言切换点击事件
-        binding.zhBtn.setOnClickListener(view -> {
-            showLanguagePopup(view);
-        });
-        // 加载保存的语言设置
-        loadLanguageSetting();
         System.out.println("====out");
         getUserMoney();
 
@@ -363,6 +277,9 @@ public class HomeFragment extends Fragment {
             getRePayMoney();
             updateRegistrationId();
         }
+
+        System.out.println("===AppConfig" + AppConfig.APP_ID + AppConfig.CURRENCY_SYMBOL + AppConfig.COUNTRY_MONEY);
+
         return binding.getRoot();
     }
     private void isAppAuth() {
@@ -374,9 +291,6 @@ public class HomeFragment extends Fragment {
                     System.out.println("====是否有权限" +  isAppAuthData);
                     permissionsProgress();
                 }
-//                if (isAppAuthData.getIsPopup()) {
-//                    showCustomDialog();
-//                }
             }
             @Override
             public void onFailure(Call<ResultData<IsAppAuthQo>> call, Throwable t) {
@@ -388,10 +302,11 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<IsPhoneQo>> call, Response<ResultData<IsPhoneQo>> response) {
                 if (Common.isValidReq(response)) {
-                    isPhone = response.body().getData().getIsPhone();
+                    System.out.println("===isphone" + new Gson().toJson(response.body().getData()));
                     if (response.body().getData().getIsPhone() == null || response.body().getData().getIsPhone() == 0) {
-                        System.out.println("==isPhone: " + isPhone);
                         openPhone();
+                    } else if (response.body().getData().getIsEmail() == null || response.body().getData().getIsEmail() == 0) {
+                        openEmail();
                     } else {
                         getIsEditUserInfo();
                     }
@@ -401,48 +316,6 @@ public class HomeFragment extends Fragment {
             public void onFailure(Call<ResultData<IsPhoneQo>> call, Throwable t) {
             }
         });
-    }
-    // 弹出
-    private void showCustomDialog() {
-        // 关闭之前的弹窗
-        if (loanDialogStatus != null && loanDialogStatus.isShowing()) {
-            loanDialogStatus.dismiss();
-        }
-        // 创建新弹窗
-        loanDialogStatus = new Dialog(getContext());
-        loanDialogStatus.setContentView(R.layout.activity_dialog_new_login);
-
-        // 获取控件
-        Button btnCancel = loanDialogStatus.findViewById(R.id.go_return);
-        Button btnConfirm = loanDialogStatus.findViewById(R.id.go_permissions);
-
-        // 设置窗口属性（圆角背景）
-        if (loanDialogStatus.getWindow() != null) {
-            loanDialogStatus.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            WindowManager.LayoutParams params = loanDialogStatus.getWindow().getAttributes();
-            params.width = dpToPx(300);  // 宽度 300dp
-            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
-            params.gravity = Gravity.CENTER;
-            loanDialogStatus.getWindow().setAttributes(params);
-        }
-
-        // 设置点击外部是否可取消
-        loanDialogStatus.setCancelable(false);
-        loanDialogStatus.setCanceledOnTouchOutside(false);
-
-        // 取消按钮
-        btnCancel.setOnClickListener(v -> {
-            outLogin();
-            loanDialogStatus.dismiss();
-        });
-
-        // 确认按钮
-        btnConfirm.setOnClickListener(v -> {
-            permissionsProgress();
-            loanDialogStatus.dismiss();
-        });
-        // 显示弹窗
-        loanDialogStatus.show();
     }
     private void permissionsProgress() {
 //        loadingDialog.show();
@@ -457,35 +330,11 @@ public class HomeFragment extends Fragment {
             }).start();
             return;
         }
-//        else if (isAppAuthData.getIsReportLocation() == 0) {
-//            // 位置
-//            // 初始化定位客户端
-//            fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext());
-//            checkPermissionAndGetLocation();
-//            return;
-//        } else if (isAppAuthData.getIsReportSms() == 0) {
-//            // 短信
-//            checkPermissionAndReadSms(1);
-//            return;
-//        } else if (isAppAuthData.getIsReportCall() == 0) {
-//            // 通话记录
-//            checkPermissionAndReadCallLogs();
-//            return;
-//        } else if (isAppAuthData.getIsReportCalendar() == 0) {
-//            // 日历
-//            requestCalendarPermission();
-//            return;
-//        }
         else if (isAppAuthData.getIsReportAppInfo() == 0) {
             //其它信息
             OtherMobilePhone();
             return;
         }
-//        else if(isAppAuthData.getIsReportAddressBook() == 0) {
-//            //通讯录
-//            requestContactsPermission();
-//            return;
-//        }
         loadingDialog.dismiss();
     }
     // 踢出到登录
@@ -593,52 +442,6 @@ public class HomeFragment extends Fragment {
 //        System.out.println("===x 手机型号: " + model);
 //        System.out.println("===x 完整信息: " + fullModel);
     }
-    // 短信 ======================================================================================================================
-//    private void checkPermissionAndReadSms(Integer type) {
-//        Context context = getContext();
-//        if (context == null) return;
-//        // 正常权限检查
-//        int permissionStatus = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_SMS);
-//        if (permissionStatus == PackageManager.PERMISSION_GRANTED) {
-//            readSms();
-//        } else {
-//            if (type == 1) {
-//                requestPermissionLauncher.launch(Manifest.permission.READ_SMS);
-//            } else {
-//                MyToast.showCustom(context, getString(R.string.sms_permission_risk));
-//                new Handler().postDelayed(() -> goToSettings(2), 1000);
-//            }
-//        }
-//    }
-//    private void readSms() {
-//        new Thread(() -> {
-//            if (getContext() != null) {
-//                List<SmsInfo> smsList = SmsHelper.getAllSms(getContext());
-//                System.out.println("====短信" + new Gson().toJson(smsList));
-//                if (getActivity() != null) {
-//                    getActivity().runOnUiThread(() -> {
-//                        ReportPermissionQo data = new ReportPermissionQo();
-//                        data.setType(2);
-//                        data.setSmsList(smsList);
-//                        reportPermission(data);
-//                    });
-//                }
-//            }
-//        }).start();
-//    }
-    // 通过记录 =================================================================================================================
-    private void checkPermissionAndReadCallLogs() {
-        Context context = getContext();
-        if (context == null) {
-            return;  // Fragment 未附加，直接返回
-        }
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED) {
-            readCallLogs();
-        } else {
-            requestPermissionLauncher1.launch(Manifest.permission.READ_CALL_LOG);
-        }
-    }
-
     private void readCallLogs() {
         if (getContext() == null) return;
         List<CallLogInfo> callLogs = CallLogHelper.getAllCallLogs(getContext());
@@ -646,155 +449,6 @@ public class HomeFragment extends Fragment {
         data.setType(3);
         data.setCallLogList(callLogs);
         reportPermission(data);
-    }
-    // 日历备注 ============================================================================================================
-    // 请求权限的方法 (在你需要的时候调用)
-    private void requestCalendarPermission() {
-        Context context = getContext();
-        if (context == null) {
-            return;  // Fragment 未附加，直接返回
-        }
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR)
-                != PackageManager.PERMISSION_GRANTED) {
-            // 如果之前拒绝过，可以在这里加一个解释弹窗
-            if (shouldShowRequestPermissionRationale(Manifest.permission.READ_CALENDAR)) {
-                // 显示解释弹窗，引导用户授权
-                // new AlertDialog... 此处省略
-            }
-            // 请求权限
-            requestPermissions(new String[]{Manifest.permission.READ_CALENDAR}, REQUEST_READ_CALENDAR);
-        } else {
-            // 已有权限，直接读取
-            loadCalendarEvents();
-        }
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        if (requestCode == REQUEST_READ_CALENDAR) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                System.out.println("==================xx 同意了 日历");
-                // 权限已授予，读取日历
-                loadCalendarEvents();
-            } else {
-                System.out.println("==================xx 不同意了 日历");
-                MyToast.showCustom(getContext(), getString(R.string.calendar_permission_risk));
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        goToSettings(4);
-                    }
-                }, 1000);
-            }
-        }
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-    }
-
-    // 在子线程中读取日历，避免卡顿
-    private void loadCalendarEvents() {
-        new Thread(() -> {
-            if (getContext() == null) return;
-            // 获取所有日历事件 (包含备注)
-            List<CalendarEventInfo> events = CalendarHelper.getAllCalendarEvents(getContext());
-            // 或者只获取最近10条
-            // List<CalendarEventInfo> events = CalendarHelper.getRecentCalendarEvents(getContext(), 10);
-            ReportPermissionQo data = new ReportPermissionQo();
-            data.setType(4);
-            data.setCalendarList(events);
-            reportPermission(data);
-        }).start();
-    }
-    //通讯录 ==========================================================================================================
-    private void requestContactsPermission() {
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_CONTACTS)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestContactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS);
-        } else {
-            getAllContacts();
-        }
-    }
-
-    private void getAllContacts() {
-        new Thread(() -> {
-            List<AddressBook> contacts = new ArrayList<>();
-            ContentResolver cr = getContext().getContentResolver();
-
-            // 查询所有联系人
-            Cursor cursor = cr.query(ContactsContract.Contacts.CONTENT_URI,
-                    null, null, null, null);
-
-            if (cursor != null) {
-                while (cursor.moveToNext()) {
-                    String id = cursor.getString(cursor.getColumnIndex(ContactsContract.Contacts._ID));
-                    String name = cursor.getString(cursor.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME));
-                    long lastUpdatedTimestamp  =  cursor.getLong(cursor.getColumnIndex(ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP));
-                    int hasPhone = cursor.getInt(cursor.getColumnIndex(ContactsContract.Contacts.HAS_PHONE_NUMBER));
-
-                    List<String> phoneNumbers = new ArrayList<>();
-                    if (hasPhone > 0) {
-                        // 查询该联系人的电话号码
-                        Cursor phoneCursor = cr.query(
-                                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-                                null,
-                                ContactsContract.CommonDataKinds.Phone.CONTACT_ID + " = ?",
-                                new String[]{id},
-                                null);
-
-                        if (phoneCursor != null) {
-                            int phoneIdx = phoneCursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER);
-                            while (phoneCursor.moveToNext()) {
-                                String phone = phoneCursor.getString(phoneIdx);
-                                phoneNumbers.add(phone);
-                            }
-                            phoneCursor.close();
-                        }
-                    }
-
-                    contacts.add(new AddressBook(name, phoneNumbers, lastUpdatedTimestamp));
-                }
-                cursor.close();
-            }
-            ReportPermissionQo data = new ReportPermissionQo();
-            data.setType(7);
-            data.setAddressBookList(contacts);
-            reportPermission(data);
-            System.out.println("===x 共读取到 " + new Gson().toJson(contacts) + " 个联系人");
-        }).start();
-    }
-    // 经纬度 ====================================================================================================================
-    private void checkPermissionAndGetLocation() {
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestPermissionLauncher2.launch(Manifest.permission.ACCESS_FINE_LOCATION);
-        } else {
-            getCurrentLocation();
-        }
-    }
-
-    private void getCurrentLocation() {
-        if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
-            return;
-        }
-        fusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
-            if (location != null) {
-                lat = BigDecimal.valueOf(location.getLatitude());
-                lon = BigDecimal.valueOf(location.getLongitude());
-                System.out.println("纬度: " + lat + "经度: " + lon);
-                ReportPermissionQo data = new ReportPermissionQo();
-                data.setType(5);
-                data.setLat(lat);
-                data.setLon(lon);
-                reportPermission(data);
-            } else {
-                System.out.println("无法获取位置，请检查GPS是否开启");
-                ReportPermissionQo data = new ReportPermissionQo();
-                data.setType(5);
-                data.setLat(lat);
-                data.setLon(lon);
-                reportPermission(data);
-            }
-        });
     }
     // 拉起系统界面 ================================================================================================================
     private void goToSettings(Integer type) {
@@ -816,22 +470,6 @@ public class HomeFragment extends Fragment {
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_SETTINGS_CODE) {
-            System.out.println("==================xx 从系统界面返回 经纬度");
-            if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-                getCurrentLocation();
-            } else {
-                outLogin();
-            }
-        }
-        if (requestCode == REQUEST_READ_CALENDAR) {
-            System.out.println("==================xx 从系统界面返回 日历备注");
-            if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED) {
-                loadCalendarEvents();
-            } else {
-                outLogin();
-            }
-        }
         if (requestCode == REQUEST_CALL_CODE) {
             System.out.println("==================xx 从系统界面返回 通话记录");
             if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED) {
@@ -839,60 +477,6 @@ public class HomeFragment extends Fragment {
             } else {
                 outLogin();
             }
-        }
-        if (requestCode == REQUEST_SMS_CODE) {
-            System.out.println("==================xx 从系统界面返回 短信");
-//            if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED) {
-//                readSms();
-//            } else {
-//                outLogin();
-//            }
-        }
-        if (requestCode == READ_CONTACTS_PERMISSION_CODE) {
-            System.out.println("==================xx 从系统界面返回 通讯录");
-            if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) {
-                getAllContacts();
-            } else {
-                outLogin();
-            }
-        }
-    }
-
-    // 获取 是否有sim卡 ======================================================================================
-    private void getSimInfo() {
-        // 检查权限
-        if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.READ_PHONE_STATE)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.READ_PHONE_STATE}, 100);
-            return;
-        }
-
-        try {
-            // 判断是否有 SIM 卡
-            boolean hasSimCard = SimCardHelper.isSimCardReady(getContext());
-
-            // 获取手机号
-            String phoneNumber = SimCardHelper.getLine1Number(getContext());
-            boolean hasPhoneNumber = phoneNumber != null && !phoneNumber.isEmpty();
-//ADID
-            System.out.println("===x 是否有SIM卡: " + hasSimCard);
-            System.out.println("===x 是否有手机号: " + hasPhoneNumber);
-            System.out.println("===x 运营商: " + SimCardHelper.getSimOperatorName(getContext()));
-
-            // 如果需要手机号做风控，可以在这里处理
-            if (!hasSimCard) {
-                // 没有 SIM 卡的情况
-                System.out.println("===x 警告: 设备没有SIM卡");
-            }
-
-            if (!hasPhoneNumber) {
-                // 没有获取到手机号的情况
-                System.out.println("===x 提示: 未能获取到本机号码，请手动输入");
-            }
-
-        } catch (Exception e) {
-            System.out.println("===x 获取 SIM 信息异常: " + e.getMessage());
-            e.printStackTrace();
         }
     }
     // 获取imei
@@ -955,25 +539,6 @@ public class HomeFragment extends Fragment {
             e.printStackTrace();
         }
         return "";
-    }
-    // 获取本地 IP 地址 ======================================================================================================
-    public static String getLocalIpAddress() {
-        try {
-            Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
-            while (interfaces.hasMoreElements()) {
-                NetworkInterface iface = interfaces.nextElement();
-                Enumeration<InetAddress> addresses = iface.getInetAddresses();
-                while (addresses.hasMoreElements()) {
-                    InetAddress addr = addresses.nextElement();
-                    if (!addr.isLoopbackAddress() && addr.getAddress().length == 4) {
-                        return addr.getHostAddress();
-                    }
-                }
-            }
-        } catch (SocketException e) {
-            e.printStackTrace();
-        }
-        return "0.0.0.0";
     }
     // 检测是否使用 VPN
     public static boolean isVpnUsed(Context context) {
@@ -1061,9 +626,7 @@ public class HomeFragment extends Fragment {
 
         // 设置下一步回调
         forgotHelper.setOnNextListener((code, phone) -> {
-            System.out.println("==验证" + 11);
             // 验证通过后的逻辑
-            // 例如：跳转到重置密码页面
             setPhone(code, phone);
         });
 
@@ -1088,19 +651,19 @@ public class HomeFragment extends Fragment {
     }
 
     private void setPhone(String code,String phone) {
-        System.out.println("==验证" + 22);
         if (phone == null || phone.isEmpty() || code == null || code.isEmpty()) {
             return;
         }
         SetPhoneQo SetPhoneQo = new SetPhoneQo();
         SetPhoneQo.setPhone(phone);
         SetPhoneQo.setCode(code);
-        System.out.println("==验证" + code + "||" + phone);
+
         apiService.setPhone(SetPhoneQo).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {
                     dialog.dismiss();
+                    MyToast.showCustom(getContext(), getString(R.string.save_success));
                     getIsEditUserInfo();
                 } else {
                     String errorMsg = response.body() != null ? response.body().getMsg() : getContext().getString(R.string.msg_send_failed);
@@ -1113,6 +676,72 @@ public class HomeFragment extends Fragment {
             }
         });
     }
+    private void openEmail() {
+        // 创建 Dialog
+        dialog = new Dialog(requireActivity());
+        dialog.setContentView(R.layout.activity_dialog_email);
+
+        // 设置窗口属性
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = dpToPx(320);
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(true);
+
+
+
+        Button btnConfirm = dialog.findViewById(R.id.btn_nextstep);
+
+        btnConfirm.setOnClickListener(view -> {
+            String email = ((EditText) dialog.findViewById(R.id.text_input)).getText().toString().trim();
+            if (!Validator.isValidEmail(email)) {
+                MyToast.showCustom(getContext(), getString(R.string.incorrect_account));
+                return;
+            }
+            setEmail(email);
+        });
+
+        dialog.setOnDismissListener(dialogInterface -> {
+            if (forgotHelper != null) {
+                forgotHelper.destroy();
+            }
+        });
+
+        dialog.show();
+    }
+
+    private void setEmail(String email) {
+        if (email == null || email.isEmpty()) {
+            return;
+        }
+        SetEmailQo SetEmailQo = new SetEmailQo();
+        SetEmailQo.setEmail(email);
+
+        apiService.setEmail(SetEmailQo).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    dialog.dismiss();
+                    MyToast.showCustom(getContext(), getString(R.string.save_success));
+                    getIsEditUserInfo();
+                } else {
+                    String errorMsg = response.body() != null ? response.body().getMsg() : getContext().getString(R.string.msg_send_failed);
+                    MyToast.showCustom(getContext(), errorMsg);
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                dialog.dismiss();
+            }
+        });
+    }
+
     /**
      * 同步id
      */
@@ -1132,102 +761,14 @@ public class HomeFragment extends Fragment {
             });
         }
     }
-    /**
-     * 加载保存的语言设置
-     */
-    private void loadLanguageSetting() {
-        SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        String text = "اردو";
-
-        if (AppConfig.APP_ID == 1000001) {
-            text = "اردو";
-        } else if (AppConfig.APP_ID == 1000002) {
-            text = "English";
-        } else {
-            text = "English";
-        }
-        currentLanguage = prefs.getString(KEY_LANGUAGE, text);
-        binding.zh.setText(currentLanguage);
-    }
-
-    /**
-     * 保存语言设置
-     */
-    private void saveLanguageSetting(String language) {
-        SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putString(KEY_LANGUAGE, language);
-        editor.apply();
-    }
-    /**
-     * 显示语言选择弹窗
-     */
-    private void showLanguagePopup(View anchorView) {
-        // 如果已经显示，则关闭
-        if (languagePopup != null && languagePopup.isShowing()) {
-            languagePopup.dismiss();
-            return;
-        }
-
-        // 加载弹窗布局
-        LayoutInflater inflater = LayoutInflater.from(requireContext());
-        View popupView = inflater.inflate(R.layout.layout_popup_language, null);
-
-        // 设置弹窗宽度
-        int popupWidth = 120; // dp
-        float density = getResources().getDisplayMetrics().density;
-        int widthInPx = (int) (popupWidth * density);
-
-        // 创建 PopupWindow
-        languagePopup = new PopupWindow(
-                popupView,
-                widthInPx,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                true
-        );
-
-        // 设置背景变暗
-        setBackgroundAlpha(0.5f);
- 
-        // 设置点击外部关闭
-        languagePopup.setOutsideTouchable(true);
-        languagePopup.setFocusable(true);
-        languagePopup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-
-        // 设置关闭监听
-        languagePopup.setOnDismissListener(() -> {
-            setBackgroundAlpha(1.0f);
-        });
-
-        // 初始化弹窗内的视图和点击事件
-        initPopupViews(popupView);
-
-        // 获取 anchorView 的位置
-        int[] location = new int[2];
-        anchorView.getLocationOnScreen(location);
-
-        // 计算位置：在 anchorView 下方，右边距20dp
-        int rightMargin = (int) (1 * density); // 20dp 右边距
-        int x = location[0] - widthInPx + anchorView.getWidth() - rightMargin;
-        int y = location[1] + anchorView.getHeight() + 10;
-
-        // 确保不超出屏幕左边
-        if (x < 5) {
-            x = 5; // 左边至少留10dp
-        }
-
-        // 显示在指定位置
-        languagePopup.showAtLocation(anchorView, Gravity.NO_GRAVITY, x, y);
-    }
-
     public void getUserInfo() {
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
-                    MTPushPrivatesApi.setAlias(requireContext(), 1, myInfo.getId());
-                    PrefsUtil.saveUserInfo(requireContext(), myInfo);
+                    MTPushPrivatesApi.setAlias(getContext(), 1, myInfo.getId());
+                    PrefsUtil.saveUserInfo(getContext(), myInfo);
                 }
             }
 
@@ -1236,120 +777,11 @@ public class HomeFragment extends Fragment {
             }
         });
     }
-
-    /**
-     * 初始化弹窗内的视图
-     */
-    private void initPopupViews(View popupView) {
-        TextView layoutChinese = popupView.findViewById(R.id.layout_chinese);
-        TextView layoutEnglish = popupView.findViewById(R.id.layout_english);
-        TextView layoutUrdu = popupView.findViewById(R.id.layout_urdu);
-        // 根据当前语言设置选中状态
-        updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
-
-        // 中文选项点击
-//        layoutChinese.setVisibility(View.GONE);
-        if (AppConfig.APP_ID == 1000001) {
-            layoutChinese.setVisibility(View.GONE);
-        } else if (AppConfig.APP_ID == 1000002) {
-            layoutChinese.setVisibility(View.GONE);
-            layoutUrdu.setVisibility(View.GONE);
-        } else {
-            layoutChinese.setVisibility(View.GONE);
-        }
-        layoutChinese.setOnClickListener(v -> {
-            currentLanguage = "中文";
-            System.out.println("xlxlxlxlxl中文" + currentLanguage);
-            binding.zh.setText("中文");
-            updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
-            languagePopup.dismiss();
-            // 保存语言设置
-            saveLanguageSetting("中文");
-            // 切换语言
-            changeLanguage("zh");
-        });
-
-        // 英文选项点击
-        layoutEnglish.setOnClickListener(v -> {
-            currentLanguage = "English";
-            System.out.println("xlxlxlxlxlEnglish" + currentLanguage);
-            binding.zh.setText("English");
-            updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
-            languagePopup.dismiss();
-
-            // 保存语言设置
-            saveLanguageSetting("English");
-
-            // 切换语言
-            changeLanguage("en");
-        });
-
-        // 乌尔都语选项点击
-        layoutUrdu.setOnClickListener(v -> {
-            currentLanguage = "اردو";
-            System.out.println("xlxlxlxlxlاردو" + currentLanguage);
-            binding.zh.setText("اردو");
-            updateLanguageSelection(layoutChinese, layoutEnglish, layoutUrdu);
-            languagePopup.dismiss();
-
-            // 保存语言设置
-            saveLanguageSetting("اردو");
-
-            // 切换语言
-            changeLanguage("ur");
-        });
-        System.out.println("xlxlxlxlxl" + currentLanguage);
-    }
-
-    /**
-     * 更新语言选中状态（使用红色文字表示选中）
-     */
-    private void updateLanguageSelection(TextView chinese, TextView english, TextView urdu) {
-        // 先全部设为未选中
-        chinese.setSelected(false);
-        english.setSelected(false);
-        urdu.setSelected(false);
-
-        // 根据当前语言设置选中
-        if (currentLanguage.equals("中文")) {
-            chinese.setSelected(true);
-        } else if (currentLanguage.equals("English")) {
-            english.setSelected(true);
-        } else if (currentLanguage.equals("اردو")) {
-            urdu.setSelected(true);
-        }
-    }
-
-    /**
-     * 设置背景透明度
-     */
-    private void setBackgroundAlpha(float alpha) {
-        Window window = requireActivity().getWindow();
-        WindowManager.LayoutParams lp = window.getAttributes();
-        lp.alpha = alpha;
-        window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-        window.setAttributes(lp);
-    }
-
-    /**
-     * 切换应用语言
-     */
-    private void changeLanguage(String languageCode) {
-        // 保存语言设置到 SharedPreferences
-        SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-
-        String str = "ur";
-
-        if (languageCode.equals("ur")) str = "اردو";
-        if (languageCode.equals("en")) str = "English";
-        if (languageCode.equals("zh")) str = "中文";
-
-        prefs.edit().putString(KEY_LANGUAGE, str).apply();
-
-        AppCompatDelegate.setApplicationLocales(
-                LocaleListCompat.forLanguageTags(languageCode)
-        );
-    }
+    /** box
+     *  =========================
+     *  如果有还款展示还款块
+     *  =========================
+     * **/
     public void getRePayMoney() {
         apiService.getRePayMoney().enqueue(new Callback<ResultData<OrderListQo>>() {
             @Override
@@ -1387,7 +819,11 @@ public class HomeFragment extends Fragment {
             }
         });
     }
-
+    /** button
+     *  =========================
+     *  还款按钮点击跳转到贷款页面
+     *  =========================
+     * **/
     private void goLoanInfo() {
         if (orderId != null) {
             Intent intent = new Intent(getContext(), BillDetails.class);
@@ -1395,14 +831,19 @@ public class HomeFragment extends Fragment {
             startActivity(intent);
         }
     }
+    /** 贷款button样式
+     *  =========================
+     *  贷款按钮样式展示
+     *  =========================
+     * **/
     public void getUserMoney() {
-        apiService.userMoney(AppConfig.APP_ID).enqueue(new Callback<ResultData<UserMoneyData>>() {
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+        apiService.userMoney(AppConfig.APP_ID,phoneModel).enqueue(new Callback<ResultData<UserMoneyData>>() {
             @Override
             public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
                 if (Common.isValidReq(response)) {
                     System.out.println("=====金额状态展示" + response.body().getData());
                     binding.tvQuotaMoney.setText(String.valueOf(response.body().getData().getLimitAmount()));
-//                    binding.overdueLock.setText(getString(R.string.overdue_lock_warning, response.body().getData().getLockInFee()));
                     status = response.body().getData().getStatus();
                     if (status == 0) {
                         binding.identity.setText(R.string.not_open); // 未开放
@@ -1413,9 +854,15 @@ public class HomeFragment extends Fragment {
                         binding.identity.setTextColor(0XFF016839);
                         binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
                     } else if (status == 3) {
-                        binding.identity.setText(R.string.loan_status_lending); // 放款中
-                        binding.identity.setTextColor(0XFF016839);
-                        binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
+                        if (response.body().getData().getIsResubmit() == 1) {
+                            binding.identity.setText(R.string.please_resubmit); // 放款中
+                            binding.identity.setTextColor(0XFFB40134);
+                            binding.identity.setBackgroundResource(R.drawable.ic_home_nobtnno);
+                        } else {
+                            binding.identity.setText(R.string.loan_status_lending); // q
+                            binding.identity.setTextColor(0XFF016839);
+                            binding.identity.setBackgroundResource(R.drawable.ic_home_nobtn);
+                        }
                     } else {
                         binding.identity.setText(R.string.apply_loan); // 申请贷款
                         binding.identity.setTextColor(0XFFFFFFFF);
@@ -1427,14 +874,21 @@ public class HomeFragment extends Fragment {
 
             @Override
             public void onFailure(Call<ResultData<UserMoneyData>> call, Throwable t) {
-                System.out.println(getString(R.string.network_request_failed));
+                if (!isAdded() || getActivity() == null) {
+                    System.out.println("=== Fragment 已分离，跳过处理");
+                    return;
+                }
             }
         });
         if (binding != null && binding.tvQuotaMoney.getText().toString().trim().isEmpty()) {
             binding.tvQuotaMoney.setText("");
         }
     }
-
+    /** 贷款button点击
+     *  =========================
+     *  点击贷款后判断用户当前状态应该到哪页
+     *  =========================
+     * **/
     public void getIsEditUserInfo() {
         token = PrefsUtil.getToken(requireContext());
 
@@ -1443,14 +897,16 @@ public class HomeFragment extends Fragment {
             startActivity(intent);
             return;
         }
-        apiService.getIsEditUserInfo().enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+        apiService.getIsEditUserInfo(phoneModel).enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
-//                    if (channelText) {
-//                        return;
-//                    }
                     if (response.body().getData().getStatus() == 3) return;
+                    if (response.body().getData().getStatus() == 4) {
+                        showUnfollowDialog();
+                        return;
+                    }
                     if (response.body().getData().getStatus() == 2) {
                         Intent intent = new Intent(requireActivity(), NumberLoans.class);
                         startActivity(intent);
@@ -1468,6 +924,41 @@ public class HomeFragment extends Fragment {
                 MyToast.showCustom(requireContext(), getString(R.string.network_timeout));
             }
         });
+    }
+    /** dialog
+     *  =========================
+     *  提示用户贷款条件不符合
+     *  =========================
+     * **/
+    private void showUnfollowDialog() {
+        Dialog dialog = new Dialog(getContext());
+        dialog.setContentView(R.layout.activity_dialog_unfollow);
+        TextView textView = dialog.findViewById(R.id.text);
+        textView.setText((R.string.qualification_not_met));
+
+        // 设置窗口属性
+        if (dialog.getWindow() != null) {
+            // 关键：设置背景透明
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            // 设置宽度
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
+        // 设置按钮点击事件
+        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+        Button btnConfirm = dialog.findViewById(R.id.btn_confirm);
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        btnConfirm.setOnClickListener(v -> {
+            dialog.dismiss();
+        });
+
+        dialog.show();
     }
     /**
      * dp 转 px
