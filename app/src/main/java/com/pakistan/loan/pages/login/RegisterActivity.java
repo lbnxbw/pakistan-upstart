@@ -546,7 +546,9 @@ public class RegisterActivity extends AppCompatActivity {
         }
         loadingDialog.show();
         System.out.println("===验证码数据" + captchaUuid + captchaCode + phone);
-        apiService.sendEmail(captchaUuid, captchaCode, phone).enqueue(new Callback<ResultData<Object>>() {
+        String channel = AppConfig.CHANNEL;
+        Integer appid = AppConfig.APP_ID;
+        apiService.sendEmail(captchaUuid, captchaCode, phone, channel, appid).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 loadingDialog.dismiss();

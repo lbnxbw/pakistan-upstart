@@ -9,6 +9,7 @@ import android.widget.ImageView;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.squareup.picasso.Picasso;
@@ -134,9 +135,11 @@ public class DialogEmailHelper {
         loadingDialog = new DialogOrbitLoading(context);
         btnSendCode.setEnabled(false);
         btnSendCode.setBackgroundResource(R.drawable.code_but_p);
+        String channel = AppConfig.CHANNEL;
+        Integer appid = AppConfig.APP_ID;
         loadingDialog.show();
         System.out.println("===验证码数据" + captchaUuid + "||" + captchaCode + "||" + email);
-        apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
+        apiService.sendEmail(captchaUuid, captchaCode, email, channel, appid).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {

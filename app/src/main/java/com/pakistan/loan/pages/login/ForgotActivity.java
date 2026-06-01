@@ -15,6 +15,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityForgotBinding;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
@@ -239,7 +240,11 @@ public class ForgotActivity extends AppCompatActivity {
 
         loadingDialog.show();
         System.out.println("===验证码数据" + captchaUuid + "||" + captchaCode + "||" + email);
-        apiService.sendEmail(captchaUuid, captchaCode, email).enqueue(new Callback<ResultData<Object>>() {
+
+        String channel = AppConfig.CHANNEL;
+        Integer appid = AppConfig.APP_ID;
+
+        apiService.sendEmail(captchaUuid, captchaCode, email,channel,appid).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 loadingDialog.dismiss();

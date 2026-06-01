@@ -62,7 +62,6 @@
         android:id="@+id/layoutEmpty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
         android:orientation="vertical">
         <ImageView
             android:layout_width="350dp"
@@ -207,7 +206,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/interest_label"
+                    android:text="@string/interest"
                     android:textColor="#1C7A4D"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -233,7 +232,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/tax_label"
+                    android:text="@string/service_fee"
                     android:textColor="#1C7A4D"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -258,7 +257,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/review_fee"
+                    android:text="@string/audit_fee"
                     android:textColor="#1C7A4D"
                     android:textSize="14sp"
                     android:textStyle="bold" />

@@ -590,9 +590,9 @@ public class BillDetails extends AppCompatActivity {
                     binding.tvAmount.setText(AppConfig.CURRENCY_SYMBOL + detail.getLoanAmount());
                     binding.paymentOrderNo.setText(AppConfig.CURRENCY_SYMBOL + detail.getPaymentAmount());
 
-                    binding.tvInterest.setText(AppConfig.CURRENCY_SYMBOL + detail.getInterest());
+                    binding.tvInterest.setText(AppConfig.CURRENCY_SYMBOL + detail.getAudit());
                     binding.disbursement.setText(AppConfig.CURRENCY_SYMBOL + detail.getTax());
-                    binding.audit.setText(AppConfig.CURRENCY_SYMBOL + detail.getAudit());
+                    binding.audit.setText(AppConfig.CURRENCY_SYMBOL + detail.getInterest());
 
                     //贷款金额
                     binding.loanAccount.setText(String.valueOf( detail.getLoanAccount()));

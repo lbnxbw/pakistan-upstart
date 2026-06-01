@@ -170,7 +170,11 @@ public class DialogPhoneHelper {
         loadingDialog.show();
 //        captchaUuid + "||" + captchaCode +
         System.out.println("===验证码数据" +  "||" + phone);
-        apiService.sendEmail("", "", phone).enqueue(new Callback<ResultData<Object>>() {
+
+        String channel = AppConfig.CHANNEL;
+        Integer appid = AppConfig.APP_ID;
+
+        apiService.sendEmail("", "", phone, channel, appid).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response)) {

@@ -174,7 +174,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             tvLoanAmount.setText(loanAmountStr);
 
             // 2. 设置利息
-            String interestStr = String.format(Locale.getDefault(), AppConfig.CURRENCY_SYMBOL + "%.2f", order.getInterest());
+            String interestStr = String.format(Locale.getDefault(), AppConfig.CURRENCY_SYMBOL + "%.2f", order.getAudit());
             tvInterest.setText(interestStr);
 
             // 3. 设置税费
@@ -182,7 +182,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             tvTax.setText(taxStr);
 
             // 4. 设置审核费
-            String reviewStr = String.format(Locale.getDefault(), AppConfig.CURRENCY_SYMBOL + "%.2f", order.getAudit());
+            String reviewStr = String.format(Locale.getDefault(), AppConfig.CURRENCY_SYMBOL + "%.2f", order.getInterest());
             tvReview.setText(reviewStr);
 
             // 逾期利息

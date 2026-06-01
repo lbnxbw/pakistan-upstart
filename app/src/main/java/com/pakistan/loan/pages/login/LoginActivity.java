@@ -211,8 +211,12 @@ public class LoginActivity extends AppCompatActivity {
 
         phone = AppConfig.COUNTRY_PHONE + phone;
 
+        String channel = AppConfig.CHANNEL;
+        Integer appid = AppConfig.APP_ID;
+
+        System.out.println("===channel" + channel + "||" + appid);
         loadingDialog.show();
-        apiService.sendEmail("","",phone).enqueue(new Callback<ResultData<Object>>() {
+        apiService.sendEmail("","",phone,channel,appid).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 loadingDialog.dismiss();

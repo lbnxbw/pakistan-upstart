@@ -582,4 +582,8 @@
     <string name="male">男</string>
     <string name="female">女</string>
     <string name="qualification_not_met">抱歉，你的资质不符合</string>
+
+    <string name="audit_fee">审核费</string>
+    <string name="service_fee">服务费</string>
+    <string name="interest">利息 5%</string>
 </resources>

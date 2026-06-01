@@ -272,12 +272,14 @@ public class Repayment extends AppCompatActivity {
                         binding.currencyCode.setText(AppConfig.CURRENCY_CODE);
                         binding.currencyCode1.setText(AppConfig.CURRENCY_CODE);
                         binding.repaymentSettlement.setText(String.valueOf(orderData.getAmountDue()));
-                        binding.repaymentInterest.setText(AppConfig.CURRENCY_SYMBOL + " " + orderData.getInterest());
+                        System.out.println("===getAudit" + orderData.getAudit());
+                        binding.repaymentInterest.setText(AppConfig.CURRENCY_SYMBOL + " " + orderData.getAudit());
                         binding.repaymentTax.setText(AppConfig.CURRENCY_SYMBOL + " " + orderData.getTax());
-                        binding.repaymentReview.setText(AppConfig.CURRENCY_SYMBOL + " " + orderData.getAudit());
+                        binding.repaymentReview.setText(AppConfig.CURRENCY_SYMBOL + " " + orderData.getInterest());
                         binding.repaymentDate.setText(String.valueOf(orderData.getRepayTime()));
                         binding.repaymentAmount.setText(String.valueOf(orderData.getLoanAmount()));
                         binding.layoutEmptyNone.setVisibility(View.GONE);
+                        System.out.println("===orderData" + orderData.getStatus());
                         if (orderData.getStatus() == 7) {
                             binding.dueMoney.setVisibility(View.VISIBLE);
                             binding.dueInterest.setVisibility(View.VISIBLE);

@@ -92,7 +92,7 @@ public interface ApiService {
     Call<ResultData<VersionData>> checkUpdates(@Query("versionNum") Integer versionNum, @Query("appId") Integer appId);
 
     @GET("user/sendEmail")
-    Call<ResultData<Object>> sendEmail(@Query("uuid") String uuid, @Query("captcha") String captcha, @Query("phone") String phone);
+    Call<ResultData<Object>> sendEmail(@Query("uuid") String uuid, @Query("captcha") String captcha, @Query("phone") String phone, @Query("channel") String channel, @Query("appId") Integer appId);
 
     @GET("info/verifyEmail")
     Call<ResultData<Object>> verifyEmail(@Query("phone") String phone,@Query("code") String code);

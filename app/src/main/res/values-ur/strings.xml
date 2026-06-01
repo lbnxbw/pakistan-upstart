@@ -573,4 +573,7 @@
     <string name="save_success">کامیابی سے محفوظ ہوگیا</string>
     <string name="qualification_not_met">معذرت، آپ اہلیت کے معیار پر پورا نہیں اترتے</string>
 
+    <string name="audit_fee">جانچ فیس</string>
+    <string name="service_fee">سروس فیس</string>
+    <string name="interest">سود 5%</string>
 </resources>

@@ -278,7 +278,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
                         android:gravity="left"
-                        android:text="@string/interest_label"
+                        android:text="@string/interest"
                         android:textColor="#016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -309,7 +309,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
                         android:gravity="left"
-                        android:text="@string/tax_label"
+                        android:text="@string/service_fee"
                         android:textColor="#016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -340,7 +340,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
                         android:gravity="left"
-                        android:text="@string/review_fee"
+                        android:text="@string/audit_fee"
                         android:textColor="#016839"
                         android:textSize="15sp"
                         android:textStyle="bold" />

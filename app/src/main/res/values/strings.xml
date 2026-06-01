@@ -539,4 +539,8 @@
     <string name="bind_email_number">Bind email</string>
     <string name="save_success">Saved successfully</string>
     <string name="qualification_not_met">Sorry, you do not meet the qualifications</string>
+
+    <string name="audit_fee">Audit fee</string>
+    <string name="service_fee">Service fee</string>
+    <string name="interest">Interest 5%</string>
 </resources>
