@@ -9,6 +9,8 @@ import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.PrefsUtil;
+import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
+
 import org.json.JSONObject;
 import java.io.IOException;
 import okhttp3.Interceptor;
@@ -30,11 +32,15 @@ public class TokenInterceptor implements Interceptor {
         String token = PrefsUtil.getToken(context);
         Request.Builder builder = original.newBuilder();
 
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+        System.out.println("===phoneModel" + phoneModel);
         if (token != null && !token.isEmpty()) {
             builder.header("Authorization", token);
             builder.header("X-Client-Type", "APP");
             builder.header("appVersion", String.valueOf(BuildConfig.VERSION_CODE));
             builder.header("appId", String.valueOf(AppConfig.APP_ID));
+            builder.header("phoneModel", phoneModel);
+
         }
 
         Request request = builder.build();

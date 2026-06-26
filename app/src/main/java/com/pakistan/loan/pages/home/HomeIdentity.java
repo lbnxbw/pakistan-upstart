@@ -74,6 +74,10 @@ public class HomeIdentity extends AppCompatActivity {
 
     private ActivityHomeIdentityBinding binding;
 
+    // 压缩配置
+    private static final int COMPRESS_QUALITY = 70;      // 压缩质量 70%
+    private static final int COMPRESS_MAX_SIZE = 1080;   // 最大尺寸 1080px
+
     // 相机请求码
     private static final int CAMERA_FRONT_REQUEST = 1001;
     private static final int CAMERA_BACK_REQUEST = 1002;
@@ -94,13 +98,13 @@ public class HomeIdentity extends AppCompatActivity {
     private File frontImageFile;
     private File backImageFile;
     private File handheldImageFile;
-    private File workImageFile;
+//    private File workImageFile;
 
     // 三张图片的上传结果URL
     private String frontImageUrl;
     private String backImageUrl;
     private String handheldImageUrl;
-    private String workImageUrl;
+//    private String workImageUrl;
 
     // OCR识别结果
     private OcrResponse.CardInfo ocrCardInfo;
@@ -113,15 +117,15 @@ public class HomeIdentity extends AppCompatActivity {
     private LinearLayout idCardFront;
     private LinearLayout idCardReverse;
     private LinearLayout idCardHandheld;
-    private LinearLayout idCardWork;
+    //    private LinearLayout idCardWork;
     private ImageView cardFrontImg;
     private ImageView cardFrontIcon;
     private ImageView cardReverseImg;
-    private ImageView cardWorkImg;
+    //    private ImageView cardWorkImg;
     private ImageView cardReverseIcon;
     private ImageView cardHandheldImg;
     private ImageView cardHandheldIcon;
-    private ImageView cardWorkIcon;
+//    private ImageView cardWorkIcon;
 
     private DialogOrbitLoading loadingDialog;
     private OcrService ocrService;
@@ -277,7 +281,7 @@ public class HomeIdentity extends AppCompatActivity {
             case 0: return CAMERA_FRONT_REQUEST;
             case 1: return CAMERA_BACK_REQUEST;
             case 2: return CAMERA_HANDHELD_REQUEST;
-            case 3: return CAMERA_WORK_REQUEST;
+//            case 3: return CAMERA_WORK_REQUEST;
             default: return CAMERA_FRONT_REQUEST;
         }
     }
@@ -302,10 +306,10 @@ public class HomeIdentity extends AppCompatActivity {
                         handheldImageFile = photoFile;
                         updateCardImageFromFile(2, photoFile);
                         break;
-                    case CAMERA_WORK_REQUEST:
-                        workImageFile = photoFile;
-                        updateCardImageFromFile(3, photoFile);
-                        break;
+//                    case CAMERA_WORK_REQUEST:
+//                        workImageFile = photoFile;
+//                        updateCardImageFromFile(3, photoFile);
+//                        break;
                 }
             }
         }
@@ -345,15 +349,15 @@ public class HomeIdentity extends AppCompatActivity {
                         cardHandheldIcon.setVisibility(View.GONE);
                     }
                     break;
-                case 3: // 工作证
-                    if (cardWorkImg != null) {
-                        cardWorkImg.setImageBitmap(bitmap);
-                        cardWorkImg.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                    }
-                    if (cardWorkIcon != null) {
-                        cardWorkIcon.setVisibility(View.GONE);
-                    }
-                    break;
+//                case 3: // 工作证
+//                    if (cardWorkImg != null) {
+//                        cardWorkImg.setImageBitmap(bitmap);
+//                        cardWorkImg.setScaleType(ImageView.ScaleType.CENTER_CROP);
+//                    }
+//                    if (cardWorkIcon != null) {
+//                        cardWorkIcon.setVisibility(View.GONE);
+//                    }
+//                    break;
             }
         }
     }
@@ -375,7 +379,7 @@ public class HomeIdentity extends AppCompatActivity {
         idCardFront = findViewById(R.id.id_card_front);
         idCardReverse = findViewById(R.id.id_card_reverse);
         idCardHandheld = findViewById(R.id.id_card_handheld);
-        idCardWork = findViewById(R.id.id_card_work);
+//        idCardWork = findViewById(R.id.id_card_work);
 
         cardFrontImg = findViewById(R.id.card_front_img);
         cardFrontIcon = findViewById(R.id.card_front_icon);
@@ -383,8 +387,8 @@ public class HomeIdentity extends AppCompatActivity {
         cardReverseIcon = findViewById(R.id.card_reverse_icon);
         cardHandheldImg = findViewById(R.id.card_handheld_img);
         cardHandheldIcon = findViewById(R.id.card_handheld_icon);
-        cardWorkImg = findViewById(R.id.card_work_img);
-        cardWorkIcon = findViewById(R.id.card_work_icon);
+//        cardWorkImg = findViewById(R.id.card_work_img);
+//        cardWorkIcon = findViewById(R.id.card_work_icon);
     }
 
     private void setupClickListeners() {
@@ -400,9 +404,9 @@ public class HomeIdentity extends AppCompatActivity {
             checkCameraPermission(2);
         });
 
-        idCardWork.setOnClickListener(v -> {
-            checkCameraPermission(3);
-        });
+//        idCardWork.setOnClickListener(v -> {
+//            checkCameraPermission(3);
+//        });
 
         binding.information.setOnClickListener(v -> {
             if (ClickUtils.isFastClick(1000)) {
@@ -426,7 +430,8 @@ public class HomeIdentity extends AppCompatActivity {
      * 检查三张图片是否都已拍摄
      */
     private boolean checkAllImagesSelected() {
-        return frontImageFile != null && backImageFile != null && handheldImageFile != null && workImageFile != null;
+        return frontImageFile != null && backImageFile != null && handheldImageFile != null;
+//        && workImageFile != null
     }
 
     // ==================== 图片上传 ====================
@@ -442,10 +447,46 @@ public class HomeIdentity extends AppCompatActivity {
         try {
             List<MultipartBody.Part> imageParts = new ArrayList<>();
 
-            addImagePartFromFile(imageParts, frontImageFile);
-            addImagePartFromFile(imageParts, backImageFile);
-            addImagePartFromFile(imageParts, handheldImageFile);
-            addImagePartFromFile(imageParts, workImageFile);
+            // 压缩并添加图片（使用压缩质量 70%）
+//            addImagePartFromFile(imageParts, frontImageFile, COMPRESS_QUALITY);
+//            addImagePartFromFile(imageParts, backImageFile, COMPRESS_QUALITY);
+//            addImagePartFromFile(imageParts, handheldImageFile, COMPRESS_QUALITY);
+//            addImagePartFromFile(imageParts, workImageFile, COMPRESS_QUALITY);
+            // 打印原图大小
+            if (frontImageFile != null && frontImageFile.exists()) {
+                long sizeInKB = frontImageFile.length() / 1024;
+                Log.d("ImageCompress", "正面原图大小: " + sizeInKB + " KB (" + frontImageFile.length() + " bytes)");
+            }
+            if (backImageFile != null && backImageFile.exists()) {
+                long sizeInKB = backImageFile.length() / 1024;
+                Log.d("ImageCompress", "反面原图大小: " + sizeInKB + " KB (" + backImageFile.length() + " bytes)");
+            }
+            if (handheldImageFile != null && handheldImageFile.exists()) {
+                long sizeInKB = handheldImageFile.length() / 1024;
+                Log.d("ImageCompress", "手持原图大小: " + sizeInKB + " KB (" + handheldImageFile.length() + " bytes)");
+            }
+            // 压缩并添加图片
+            File compressedFront = compressImageFromFile(frontImageFile, COMPRESS_QUALITY);
+            File compressedBack = compressImageFromFile(backImageFile, COMPRESS_QUALITY);
+            File compressedHandheld = compressImageFromFile(handheldImageFile, COMPRESS_QUALITY);
+
+            // 打印压缩后大小
+            if (compressedFront != null && compressedFront.exists()) {
+                long sizeInKB = compressedFront.length() / 1024;
+                Log.d("ImageCompress", "正面压缩后大小: " + sizeInKB + " KB (" + compressedFront.length() + " bytes)");
+            }
+            if (compressedBack != null && compressedBack.exists()) {
+                long sizeInKB = compressedBack.length() / 1024;
+                Log.d("ImageCompress", "反面压缩后大小: " + sizeInKB + " KB (" + compressedBack.length() + " bytes)");
+            }
+            if (compressedHandheld != null && compressedHandheld.exists()) {
+                long sizeInKB = compressedHandheld.length() / 1024;
+                Log.d("ImageCompress", "手持压缩后大小: " + sizeInKB + " KB (" + compressedHandheld.length() + " bytes)");
+            }
+
+            addImagePartFromFile(imageParts, compressedFront, COMPRESS_QUALITY);
+            addImagePartFromFile(imageParts, compressedBack, COMPRESS_QUALITY);
+            addImagePartFromFile(imageParts, compressedHandheld, COMPRESS_QUALITY);
 
             apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
                 @Override
@@ -456,9 +497,12 @@ public class HomeIdentity extends AppCompatActivity {
                             frontImageUrl = uploadedImages.getUrls().get(0);
                             backImageUrl = uploadedImages.getUrls().get(1);
                             handheldImageUrl = uploadedImages.getUrls().get(2);
-                            if (uploadedImages.getUrls().size() >= 4) {
-                                workImageUrl = uploadedImages.getUrls().get(3);
-                            }
+                            System.out.println("ImageCompress" + new Gson().toJson(frontImageUrl));
+                            System.out.println("ImageCompress" + new Gson().toJson(backImageUrl));
+                            System.out.println("ImageCompress" + new Gson().toJson(handheldImageUrl));
+//                            if (uploadedImages.getUrls().size() >= 4) {
+//                                workImageUrl = uploadedImages.getUrls().get(3);
+//                            }
 
                             MyToast.showCustom(HomeIdentity.this, getString(R.string.uploading_and_recognizing));
                             performOcrOnFrontImage(frontImageUrl);
@@ -485,11 +529,14 @@ public class HomeIdentity extends AppCompatActivity {
     }
 
     /**
-     * 从本地文件添加图片到上传列表
+     * 从本地文件添加图片到上传列表（支持指定压缩质量）
+     * @param parts 图片列表
+     * @param imageFile 原始图片文件
+     * @param quality 压缩质量（50-100），建议70-80
      */
-    private void addImagePartFromFile(List<MultipartBody.Part> parts, File imageFile) throws IOException {
+    private void addImagePartFromFile(List<MultipartBody.Part> parts, File imageFile, int quality) throws IOException {
         if (imageFile != null && imageFile.exists()) {
-            File compressedFile = compressImageFromFile(imageFile);
+            File compressedFile = compressImageFromFile(imageFile, quality);
             RequestBody requestBody = RequestBody.create(MediaType.parse("image/jpeg"), compressedFile);
             MultipartBody.Part part = MultipartBody.Part.createFormData("files", compressedFile.getName(), requestBody);
             parts.add(part);
@@ -497,14 +544,50 @@ public class HomeIdentity extends AppCompatActivity {
     }
 
     /**
-     * 压缩图片文件
+     * 压缩图片文件（尺寸压缩 + 质量压缩）
+     * @param imageFile 原始图片文件
+     * @param quality 压缩质量（50-100）
+     * @return 压缩后的文件
      */
-    private File compressImageFromFile(File imageFile) throws IOException {
-        Bitmap bitmap = BitmapFactory.decodeFile(imageFile.getAbsolutePath());
+    private File compressImageFromFile(File imageFile, int quality) throws IOException {
+        // 1. 获取原图尺寸
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(imageFile.getAbsolutePath(), options);
 
+        int originalWidth = options.outWidth;
+        int originalHeight = options.outHeight;
+
+        // 2. 计算采样率（目标最大宽度 1080px，保持比例）
+        int targetMaxSize = COMPRESS_MAX_SIZE;
+        int sampleSize = 1;
+        if (originalWidth > targetMaxSize || originalHeight > targetMaxSize) {
+            if (originalWidth > originalHeight) {
+                sampleSize = Math.round((float) originalWidth / targetMaxSize);
+            } else {
+                sampleSize = Math.round((float) originalHeight / targetMaxSize);
+            }
+            // 确保采样率至少为1
+            if (sampleSize < 1) {
+                sampleSize = 1;
+            }
+        }
+
+        // 3. 采样解码
+        options.inJustDecodeBounds = false;
+        options.inSampleSize = sampleSize;
+        Bitmap bitmap = BitmapFactory.decodeFile(imageFile.getAbsolutePath(), options);
+
+        if (bitmap == null) {
+            // 如果解码失败，返回原图
+            return imageFile;
+        }
+
+        // 4. 质量压缩
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 70, baos);
+        bitmap.compress(Bitmap.CompressFormat.JPEG, quality, baos);
 
+        // 5. 保存到缓存文件
         File tempFile = new File(getCacheDir(), "compressed_" + System.currentTimeMillis() + ".jpg");
         try (FileOutputStream fos = new FileOutputStream(tempFile)) {
             fos.write(baos.toByteArray());
@@ -673,40 +756,50 @@ public class HomeIdentity extends AppCompatActivity {
         intent.putExtra("front_image_url", frontImageUrl);
         intent.putExtra("back_image_url", backImageUrl);
         intent.putExtra("handheld_image_url", handheldImageUrl);
-        intent.putExtra("work_image_url", workImageUrl);
+//        intent.putExtra("work_image_url", workImageUrl);
 
-
-        String contactName1 = getIntent().getStringExtra("contact_name");
-        String contactPhone1 = getIntent().getStringExtra("contact_phone");
-        String contactName2 = getIntent().getStringExtra("contact_name2");
-        String contactPhone2 = getIntent().getStringExtra("contact_phone2");
-        String nameInput = getIntent().getStringExtra("real_name");
-        String cnicInput = getIntent().getStringExtra("cnic");
-        Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
-        System.out.println("===cnicCopy" + cnicCopy);
-        String whatInput = getIntent().getStringExtra("whats_app");
-        String addressInput = getIntent().getStringExtra("address");
-        String workInput = getIntent().getStringExtra("work");
-        String sexText = getIntent().getStringExtra("sex");
+//        String contactName1 = getIntent().getStringExtra("contact_name");
+//        String contactPhone1 = getIntent().getStringExtra("contact_phone");
+//        String contactName2 = getIntent().getStringExtra("contact_name2");
+//        String contactPhone2 = getIntent().getStringExtra("contact_phone2");
+//        String nameInput = getIntent().getStringExtra("real_name");
+//        String cnicInput = getIntent().getStringExtra("cnic");
+//        Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
+//        System.out.println("===cnicCopy" + cnicCopy);
+//        String whatInput = getIntent().getStringExtra("whats_app");
+//        String addressInput = getIntent().getStringExtra("address");
+//        String workInput = getIntent().getStringExtra("work");
+//        String sexText = getIntent().getStringExtra("sex");
         ArrayList<String> easyList = getIntent().getStringArrayListExtra("easypaisa");
         ArrayList<String> jazzList = getIntent().getStringArrayListExtra("jazzcash");
 
-        intent.putExtra("contact_name", contactName1);
-        intent.putExtra("contact_phone", contactPhone1);
-        intent.putExtra("contact_name2", contactName2);
-        intent.putExtra("contact_phone2", contactPhone2);
-        intent.putExtra("real_name", nameInput);
-        intent.putExtra("cnic", cnicInput);
-        intent.putExtra("cnic_copy", cnicCopy);
-        intent.putExtra("whats_app", whatInput);
-        intent.putExtra("address", addressInput);
-        intent.putExtra("work", workInput);
-        intent.putExtra("sex", sexText);
+//        intent.putExtra("contact_name", contactName1);
+//        intent.putExtra("contact_phone", contactPhone1);
+//        intent.putExtra("contact_name2", contactName2);
+//        intent.putExtra("contact_phone2", contactPhone2);
+//        intent.putExtra("real_name", nameInput);
+//        intent.putExtra("cnic", cnicInput);
+//        intent.putExtra("cnic_copy", cnicCopy);
+//        intent.putExtra("whats_app", whatInput);
+//        intent.putExtra("address", addressInput);
+//        intent.putExtra("work", workInput);
+//        intent.putExtra("sex", sexText);
         intent.putStringArrayListExtra("easypaisa", easyList);
         intent.putStringArrayListExtra("jazzcash", jazzList);
 
         loadingDialog.dismiss();
-        startActivity(intent);
+        apiService.saveUserInfoProgress(3).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    System.out.println("=== 埋点 3");
+                    startActivity(intent);
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+            }
+        });
     }
 
     private String downloadImageToFile(String imageUrl) throws Exception {

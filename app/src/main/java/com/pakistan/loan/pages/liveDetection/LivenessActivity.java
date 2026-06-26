@@ -90,7 +90,7 @@ public class LivenessActivity extends AppCompatActivity {
         // 从Intent接收身份证图片URL
         idCardImageUrl = getIntent().getStringExtra("id_card_image_url");
         System.out.println("接收到的身份证图片URL: " + idCardImageUrl);
-
+        saveUserInfoProgress();
         if (idCardImageUrl == null || idCardImageUrl.isEmpty()) {
             // 错误：未获取到身份证照片
             tvStatus.setText(getString(R.string.error_no_id_photo));
@@ -118,6 +118,19 @@ public class LivenessActivity extends AppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         // 返回按钮
         toolbar.setOnClickListener(v -> finish());
+    }
+    private void saveUserInfoProgress() {
+        apiService.saveUserInfoProgress(4).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    System.out.println("=== 埋点 4");
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+            }
+        });
     }
     // 检查相机权限
     private boolean checkCameraPermission() {
@@ -362,7 +375,7 @@ public class LivenessActivity extends AppCompatActivity {
         String frontUrl = getIntent().getStringExtra("front_image_url");
         String backUrl = getIntent().getStringExtra("back_image_url");
         String handheldUrl = getIntent().getStringExtra("handheld_image_url");
-        String workUrl = getIntent().getStringExtra("work_image_url");
+//        String workUrl = getIntent().getStringExtra("work_image_url");
 
         String cardType = getIntent().getStringExtra("ocr_type");
         String idNumber = getIntent().getStringExtra("ocr_id_number");
@@ -377,18 +390,18 @@ public class LivenessActivity extends AppCompatActivity {
         String currentAddress = getIntent().getStringExtra("ocr_current_address");
         String permanentAddress = getIntent().getStringExtra("ocr_permanent_address");
 
-        String contactName = getIntent().getStringExtra("contact_name");
-        String contactPhone = getIntent().getStringExtra("contact_phone");
-        String contactName2 = getIntent().getStringExtra("contact_name2");
-        String contactPhone2 = getIntent().getStringExtra("contact_phone2");
-        String nameInput = getIntent().getStringExtra("real_name");
-        String cnicInput = getIntent().getStringExtra("cnic");
-        Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
-        System.out.println("===cnicCopy" + cnicCopy);
-        String whatInput = getIntent().getStringExtra("whats_app");
-        String addressInput = getIntent().getStringExtra("address");
-        String workInput = getIntent().getStringExtra("work");
-        String sexText = getIntent().getStringExtra("sex");
+//        String contactName = getIntent().getStringExtra("contact_name");
+//        String contactPhone = getIntent().getStringExtra("contact_phone");
+//        String contactName2 = getIntent().getStringExtra("contact_name2");
+//        String contactPhone2 = getIntent().getStringExtra("contact_phone2");
+//        String nameInput = getIntent().getStringExtra("real_name");
+//        String cnicInput = getIntent().getStringExtra("cnic");
+//        Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
+//        System.out.println("===cnicCopy" + cnicCopy);
+//        String whatInput = getIntent().getStringExtra("whats_app");
+//        String addressInput = getIntent().getStringExtra("address");
+//        String workInput = getIntent().getStringExtra("work");
+//        String sexText = getIntent().getStringExtra("sex");
 
         ArrayList<String> easyList = getIntent().getStringArrayListExtra("easypaisa");
         ArrayList<String> jazzList = getIntent().getStringArrayListExtra("jazzcash");
@@ -397,7 +410,7 @@ public class LivenessActivity extends AppCompatActivity {
         System.out.println("==提交个人信息 正面照片" + frontUrl);
         System.out.println("==提交个人信息 背面照片" + backUrl);
         System.out.println("==提交个人信息 手持身份证照片" + handheldUrl);
-        System.out.println("==提交个人信息 工作证" + workUrl);
+//        System.out.println("==提交个人信息 工作证" + workUrl);
         System.out.println("==提交个人信息 卡片类型" + cardType);
         System.out.println("==提交个人信息 身份证号" + idNumber);
         System.out.println("==提交个人信息 英文名" + name);
@@ -408,20 +421,20 @@ public class LivenessActivity extends AppCompatActivity {
         System.out.println("==提交个人信息 身份证的签发日期" + issueDate);
         System.out.println("==提交个人信息 有效期截止日期" + expiryDate);
         System.out.println("==提交个人信息 居住国" + countryOfStay);
-        System.out.println("==提交个人信息 紧急联系人1" + contactName);
-        System.out.println("==提交个人信息 紧急联系人1手机号" + contactPhone);
-        System.out.println("==提交个人信息 紧急联系人2" + contactName2);
-        System.out.println("==提交个人信息 紧急联系人2手机号" + contactPhone2);
-        System.out.println("==提交个人信息 姓名" + nameInput);
-        System.out.println("==提交个人信息 cnic" + cnicInput);
-        System.out.println("==提交个人信息 whatsapp" + whatInput);
+//        System.out.println("==提交个人信息 紧急联系人1" + contactName);
+//        System.out.println("==提交个人信息 紧急联系人1手机号" + contactPhone);
+//        System.out.println("==提交个人信息 紧急联系人2" + contactName2);
+//        System.out.println("==提交个人信息 紧急联系人2手机号" + contactPhone2);
+//        System.out.println("==提交个人信息 姓名" + nameInput);
+//        System.out.println("==提交个人信息 cnic" + cnicInput);
+//        System.out.println("==提交个人信息 whatsapp" + whatInput);
         System.out.println("==提交个人信息 easy钱包号" + easyList);
         System.out.println("==提交个人信息 jazz钱包号" + jazzList);
-        System.out.println("==提交个人信息 居家地址" + addressInput);
-        System.out.println("==提交个人信息 公共地址" + workInput);
+//        System.out.println("==提交个人信息 居家地址" + addressInput);
+//        System.out.println("==提交个人信息 公共地址" + workInput);
 
         SaveIDCardInfoQo CardInfo = SaveIDCardInfoQo.builder()
-                .realName(nameInput)
+//                .realName(nameInput)
                 .ocrCardType(cardType)
                 .ocrCnic(idNumber)
                 .ocrName(name)
@@ -437,44 +450,55 @@ public class LivenessActivity extends AppCompatActivity {
                 .idCardFront(frontUrl)
                 .idCardReverse(backUrl)
                 .idCardHandheld(handheldUrl)
-                .residentialAddress(addressInput)
-                .workAddress(workInput)
-                .sex(sexText)
-                .workProof(workUrl)
+//                .residentialAddress(addressInput)
+//                .workAddress(workInput)
+//                .sex(sexText)
+//                .workProof(workUrl)
                 .ocrScore(score)
-                .cnic(cnicInput)
-                .cnicCopy(cnicCopy)
-                .whatsApp(whatInput)
+//                .cnic(cnicInput)
+//                .cnicCopy(cnicCopy)
+//                .whatsApp(whatInput)
                 .easypaisa(easyList)
                 .jazzcash(jazzList)
-                .contactName(contactName)
-                .contactPhone(contactPhone)
-                .contactName2(contactName2)
-                .contactPhone2(contactPhone2)
+//                .contactName(contactName)
+//                .contactPhone(contactPhone)
+//                .contactName2(contactName2)
+//                .contactPhone2(contactPhone2)
                 .build();
         apiService.saveIDCardInfo(CardInfo).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 if (Common.isValidReq(response) && response.body() != null) {
-                    Intent intents = new Intent(LivenessActivity.this, NumberLoans.class);
-                    MyToast.showCustom(LivenessActivity.this, getString(R.string.msg_submit_success));
-                    // 修改字段值
-                    myInfo.setRealName(nameInput);
-                    myInfo.setIdCardFront(frontUrl);
-                    myInfo.setIdCardReverse(backUrl);
-                    myInfo.setIdCardHandheld(handheldUrl);
-                    myInfo.setWhatsApp(whatInput);
-                    myInfo.setCnic(cnicInput);
-                    myInfo.setEasypaisa(easyList);
-                    myInfo.setJazzcash(jazzList);
-                    myInfo.setContactName(contactName);
-                    myInfo.setContactPhone(contactPhone);
-                    myInfo.setContactName2(contactName2);
-                    myInfo.setContactPhone2(contactPhone2);
-                    // 修改完成后，重新保存回 SharedPreferences
-                    PrefsUtil.saveUserInfo(LivenessActivity.this, myInfo);
-                    startActivity(intents);
-                    finish();
+                    apiService.saveUserInfoProgress(5).enqueue(new Callback<ResultData<Object>>() {
+                        @Override
+                        public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                            if (Common.isValidReq(response)) {
+                                System.out.println("=== 埋点 5");
+                                Intent intents = new Intent(LivenessActivity.this, NumberLoans.class);
+                                MyToast.showCustom(LivenessActivity.this, getString(R.string.msg_submit_success));
+                                // 修改字段值
+//                                myInfo.setRealName(nameInput);
+                                myInfo.setIdCardFront(frontUrl);
+                                myInfo.setIdCardReverse(backUrl);
+                                myInfo.setIdCardHandheld(handheldUrl);
+//                                myInfo.setWhatsApp(whatInput);
+//                                myInfo.setCnic(cnicInput);
+                                myInfo.setEasypaisa(easyList);
+                                myInfo.setJazzcash(jazzList);
+//                                myInfo.setContactName(contactName);
+//                                myInfo.setContactPhone(contactPhone);
+//                                myInfo.setContactName2(contactName2);
+//                                myInfo.setContactPhone2(contactPhone2);
+                                // 修改完成后，重新保存回 SharedPreferences
+                                PrefsUtil.saveUserInfo(LivenessActivity.this, myInfo);
+                                startActivity(intents);
+                                finish();
+                            }
+                        }
+                        @Override
+                        public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                        }
+                    });
                 } else {
                     String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.msg_submit_failed);
                     MyToast.showCustom(LivenessActivity.this, errorMsg);

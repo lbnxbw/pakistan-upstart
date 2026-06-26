@@ -24,6 +24,7 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 
 import com.engagelab.privates.core.api.MTCorePrivatesApi;
+import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.base.BaseActivity;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.model.CaptchaData;
@@ -211,7 +212,8 @@ public class LoginActivity extends AppCompatActivity {
 
         phone = AppConfig.COUNTRY_PHONE + phone;
 
-        String channel = AppConfig.CHANNEL;
+//        String channel = AppConfig.CHANNEL;
+        String channel = BuildConfig.CHANNEL;
         Integer appid = AppConfig.APP_ID;
 
         System.out.println("===channel" + channel + "||" + appid);
@@ -219,11 +221,12 @@ public class LoginActivity extends AppCompatActivity {
         apiService.sendEmail("","",phone,channel,appid).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                loadingDialog.dismiss();
                 if (Common.isValidReq(response)) {
+                    loadingDialog.dismiss();
                     startCountDown();
                     MyToast.showCustom(LoginActivity.this, getString(R.string.msg_code_sent));
                 } else {
+                    loadingDialog.dismiss();
                     String errorMsg = response.body() != null ?
                             response.body().getMsg() : getString(R.string.msg_send_failed);
                     MyToast.showCustom(LoginActivity.this, errorMsg);

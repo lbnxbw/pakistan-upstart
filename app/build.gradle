@@ -14,8 +14,8 @@ android {
 
         minSdk 23
         targetSdk 34
-        versionCode 224
-        versionName "2.2.4"
+        versionCode 244
+        versionName "2.4.4"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
@@ -69,17 +69,39 @@ android {
 //            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
 //            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
 //        }
-//        bjst_tk {
-//            dimension "channel"
-//            buildConfigField "String", "CHANNEL", "\"tk\""
-//            buildConfigField "String", "APP_ID", "\"1000001\""
-//            buildConfigField "String", "CURRENCY", "\"PK\""
-//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-//        }
+        bjst_tk {
+            dimension "channel"
+            buildConfigField "String", "CHANNEL", "\"tk\""
+            buildConfigField "String", "APP_ID", "\"1000001\""
+            buildConfigField "String", "CURRENCY", "\"PK\""
+            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+        }
+        bjst_tk_xh {
+            dimension "channel"
+            buildConfigField "String", "CHANNEL", "\"tiktokxg\""
+            buildConfigField "String", "APP_ID", "\"1000001\""
+            buildConfigField "String", "CURRENCY", "\"PK\""
+            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+        }
+        bjst_fb {
+            dimension "channel"
+            buildConfigField "String", "CHANNEL", "\"fb\""
+            buildConfigField "String", "APP_ID", "\"1000001\""
+            buildConfigField "String", "CURRENCY", "\"PK\""
+            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+        }
 //        bjst_code {
 //            dimension "channel"
 //            buildConfigField "String", "CHANNEL", "\"dubai\""
@@ -94,17 +116,6 @@ android {
 //        bjst_old {
 //            dimension "channel"
 //            buildConfigField "String", "CHANNEL", "\"old\""
-//            buildConfigField "String", "APP_ID", "\"1000001\""
-//            buildConfigField "String", "CURRENCY", "\"PK\""
-//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-//        }
-//        bjst_fb {
-//            dimension "channel"
-//            buildConfigField "String", "CHANNEL", "\"fb\""
 //            buildConfigField "String", "APP_ID", "\"1000001\""
 //            buildConfigField "String", "CURRENCY", "\"PK\""
 //            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""

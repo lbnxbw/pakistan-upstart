@@ -65,9 +65,9 @@ public class Information extends AppCompatActivity {
     private List<String> gcashList = new ArrayList<>();  // 新增 GCash 列表
     private GetUserInfoData myInfo = new GetUserInfoData();
 
-    String nameInput;
-    String cnicInput;
-    String whatInput;
+//    String nameInput;
+//    String cnicInput;
+//    String whatInput;
     String easyInput1;
     String easyInput2;
     String easyInput3;
@@ -77,11 +77,11 @@ public class Information extends AppCompatActivity {
     String gcashInput1;  // 新增 GCash 输入
     String gcashInput2;  // 新增 GCash 输入
     String gcashInput3;  // 新增 GCash 输入
-    String addressInput;
-    String workInput;
-    String emailInput;
-    private int cnicCopy = 0;
-    private String sexText = "M";
+//    String addressInput;
+//    String workInput;
+//    String emailInput;
+//    private int cnicCopy = 0;
+//    private String sexText = "M";
     private IsAppAuthQo isAppAuthData;
     private FusedLocationProviderClient fusedLocationClient;
     private static final int REQUEST_SETTINGS_CODE = 200;
@@ -126,6 +126,7 @@ public class Information extends AppCompatActivity {
         binding.toolbar.setOnClickListener(v -> {
             finish();
         });
+        saveUserInfoProgress();
         isAppAuth();
         binding.GoLoan.setOnClickListener(v -> {
             if (ClickUtils.isFastClick(1000)) {
@@ -138,19 +139,31 @@ public class Information extends AppCompatActivity {
         } else {
             binding.philippinesCash.setVisibility(View.VISIBLE);
         }
-        PasteDetectEditText etInput = findViewById(R.id.cnic_input);
+//        PasteDetectEditText etInput = findViewById(R.id.cnic_input);
 
-        etInput.setOnPasteListener(content -> {
-            cnicCopy = 1;
-            // 内容是通过粘贴输入的
-            System.out.println("===粘贴了");
-        });
+//        etInput.setOnPasteListener(content -> {
+//            cnicCopy = 1;
+//            // 内容是通过粘贴输入的
+//            System.out.println("===粘贴了");
+//        });
 
         locationHelper = LocationHelper.getInstance(this);
         getcheckPermissionAndGetLocation();
         dataCreate();
     }
-
+    private void saveUserInfoProgress() {
+        apiService.saveUserInfoProgress(0).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    System.out.println("=== 埋点 0");
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+            }
+        });
+    }
     private void isAppAuth() {
         apiService.isAppAuth().enqueue(new Callback<ResultData<IsAppAuthQo>>() {
             @Override
@@ -162,7 +175,6 @@ public class Information extends AppCompatActivity {
                     getcheckPermissionAndGetLocation();
                 }
             }
-
             @Override
             public void onFailure(Call<ResultData<IsAppAuthQo>> call, Throwable t) {
             }
@@ -312,12 +324,12 @@ public class Information extends AppCompatActivity {
                 easyList.remove(2);
             }
         });
-        binding.rdMale.setOnClickListener(view -> {
-            sexText = "M";
-        });
-        binding.rdFemale.setOnClickListener(view -> {
-            sexText = "F";
-        });
+//        binding.rdMale.setOnClickListener(view -> {
+//            sexText = "M";
+//        });
+//        binding.rdFemale.setOnClickListener(view -> {
+//            sexText = "F";
+//        });
         // ========== Jazzcash ==========
         binding.jazzAdd.setOnClickListener(view -> {
             jazzInput1 = binding.jazzInput1.getText().toString().trim();
@@ -384,17 +396,21 @@ public class Information extends AppCompatActivity {
     }
 
     private void callRegisterApi() {
+        // 添加空值判断
+        if (isAppAuthData == null) {
+            MyToast.showCustom(this, getString(R.string.loading));
+            return;
+        }
         if (isAppAuthData.getIsReportLocation() == 0) {
             getcheckPermissionAndGetLocation();
-        } else {
-            goNext();
         }
+        goNext();
     }
 
     private void goNext() {
-        nameInput = binding.nameInput.getText().toString().trim();
-        cnicInput = binding.cnicInput.getText().toString().trim();
-        whatInput = binding.whatInput.getText().toString().trim();
+//        nameInput = binding.nameInput.getText().toString().trim();
+//        cnicInput = binding.cnicInput.getText().toString().trim();
+//        whatInput = binding.whatInput.getText().toString().trim();
 
         easyInput1 = binding.easyInput1.getText().toString().trim();
         easyInput2 = binding.easyInput2.getText().toString().trim();
@@ -409,26 +425,26 @@ public class Information extends AppCompatActivity {
         gcashInput2 = binding.gcashInput2.getText().toString().trim();
         gcashInput3 = binding.gcashInput3.getText().toString().trim();
 
-        addressInput = binding.addressInput.getText().toString().trim();
-        workInput = binding.workInput.getText().toString().trim();
+//        addressInput = binding.addressInput.getText().toString().trim();
+//        workInput = binding.workInput.getText().toString().trim();
 
         // 验证基本信息
-        if (nameInput.isEmpty()) {
-            MyToast.showCustom(this, getString(R.string.error_name_required));
-            return;
-        }
-        if (cnicInput.isEmpty()) {
-            MyToast.showCustom(this, getString(R.string.error_cnic_required));
-            return;
-        }
-        if (cnicInput.length() != 13) {
-            MyToast.showCustom(this, getString(R.string.error_cnic_invalid));
-            return;
-        }
-        if (whatInput.isEmpty()) {
-            MyToast.showCustom(this, getString(R.string.error_whatsapp_required));
-            return;
-        }
+//        if (nameInput.isEmpty()) {
+//            MyToast.showCustom(this, getString(R.string.error_name_required));
+//            return;
+//        }
+//        if (cnicInput.isEmpty()) {
+//            MyToast.showCustom(this, getString(R.string.error_cnic_required));
+//            return;
+//        }
+//        if (cnicInput.length() != 13) {
+//            MyToast.showCustom(this, getString(R.string.error_cnic_invalid));
+//            return;
+//        }
+//        if (whatInput.isEmpty()) {
+//            MyToast.showCustom(this, getString(R.string.error_whatsapp_required));
+//            return;
+//        }
 
         // 验证至少有一个钱包账户（包括 GCash）
         if (easyInput1.isEmpty() && easyInput2.isEmpty() && easyInput3.isEmpty() &&
@@ -437,11 +453,11 @@ public class Information extends AppCompatActivity {
             MyToast.showCustom(this, getString(R.string.error_wallet_required));
             return;
         }
-
-        if (addressInput.isEmpty()) {
-            MyToast.showCustom(this, getString(R.string.please_enter_residential_address));
-            return;
-        }
+//
+//        if (addressInput.isEmpty()) {
+//            MyToast.showCustom(this, getString(R.string.please_enter_residential_address));
+//            return;
+//        }
 
         // 验证 Easypaisa 账户
         String[] easyInputs = {easyInput1, easyInput2, easyInput3};
@@ -457,7 +473,7 @@ public class Information extends AppCompatActivity {
                 if (!easyList.contains(input)) {
                     easyList.add(input);
                 } else {
-                    System.out.println("=== GCash 账户重复，已跳过: " + input);
+                    System.out.println("=== Easypaisa 账户重复，已跳过: " + input);
                 }
             }
         }
@@ -476,7 +492,7 @@ public class Information extends AppCompatActivity {
                 if (!jazzList.contains(input)) {
                     jazzList.add(input);
                 } else {
-                    System.out.println("=== GCash 账户重复，已跳过: " + input);
+                    System.out.println("=== Jazzcash 账户重复，已跳过: " + input);
                 }
             }
         }
@@ -499,34 +515,46 @@ public class Information extends AppCompatActivity {
                 }
             }
         }
+//        if (isAppAuthData.getIsReportLocation() == 0) {
+//            MyToast.showCustom(this, getString(R.string.please_enable_location_permission));
+//            return;
+//        }
+        apiService.saveUserInfoProgress(1).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    System.out.println("=== 埋点 1");
+//                    Intent intent = new Intent(Information.this, FillEmergencyActivity.class);
+                      Intent intent = new Intent(Information.this, HomeIdentity.class);
 
-        if (isAppAuthData.getIsReportLocation() == 0) {
-            MyToast.showCustom(this, getString(R.string.please_enable_location_permission));
-            return;
-        }
-
-        Intent intent = new Intent(Information.this, FillEmergencyActivity.class);
-        System.out.println("=== information nameInput" + nameInput);
-        System.out.println("=== information cnicInput" + cnicInput);
-        System.out.println("=== information whatInput" + whatInput);
-        System.out.println("=== information addressInput" + addressInput);
-        System.out.println("=== information workInput" + workInput);
-        System.out.println("=== information easyList" + easyList);
-        System.out.println("=== information jazzList" + jazzList);
-        System.out.println("=== information gcashList" + gcashList);
-        intent.putExtra("real_name", nameInput);
-        intent.putExtra("cnic", cnicInput);
-        intent.putExtra("cnic_copy", cnicCopy);
-        System.out.println("===cnicCopy" + cnicCopy);
-        intent.putExtra("whats_app", whatInput);
-
-        intent.putExtra("address", addressInput);
-        intent.putExtra("work", workInput);
-        intent.putExtra("sex", sexText);
-        intent.putStringArrayListExtra("easypaisa", new ArrayList<>(easyList));
-        intent.putStringArrayListExtra("jazzcash", new ArrayList<>(jazzList));
-        intent.putStringArrayListExtra("gcash", new ArrayList<>(gcashList));  // 新增 GCash 传递
-        startActivity(intent);
+//                    System.out.println("=== information nameInput" + nameInput);
+//                    System.out.println("=== information cnicInput" + cnicInput);
+//                    System.out.println("=== information whatInput" + whatInput);
+//                    System.out.println("=== information addressInput" + addressInput);
+//                    System.out.println("=== information workInput" + workInput);
+                    System.out.println("=== information easyList" + easyList);
+                    System.out.println("=== information jazzList" + jazzList);
+                    System.out.println("=== information gcashList" + gcashList);
+//                    System.out.println("===cnicCopy" + cnicCopy);
+//                    intent.putExtra("real_name", nameInput);
+//                    intent.putExtra("cnic", cnicInput);
+//                    intent.putExtra("cnic_copy", cnicCopy);
+//                    intent.putExtra("whats_app", whatInput);
+//
+//                    intent.putExtra("address", addressInput);
+//                    intent.putExtra("work", workInput);
+//                    intent.putExtra("sex", sexText);
+                    intent.putStringArrayListExtra("easypaisa", new ArrayList<>(easyList));
+                    intent.putStringArrayListExtra("jazzcash", new ArrayList<>(jazzList));
+                    intent.putStringArrayListExtra("gcash", new ArrayList<>(gcashList));  // 新增 GCash 传递
+                    startActivity(intent);
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                MyToast.showCustom(Information.this, getString(R.string.network_error_title));
+            }
+        });
     }
 
     @Override

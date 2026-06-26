@@ -576,4 +576,6 @@
     <string name="audit_fee">جانچ فیس</string>
     <string name="service_fee">سروس فیس</string>
     <string name="interest">سود 5%</string>
+    <string name="getting_location">مقام حاصل کیا جا رہا ہے۔۔۔</string>
+    <string name="loading">لوڈ ہو رہا ہے، براہ کرم انتظار کریں...</string>
 </resources>

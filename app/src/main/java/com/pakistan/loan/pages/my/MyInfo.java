@@ -60,11 +60,11 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class MyInfo extends AppCompatActivity {
-    private Picasso picasso;
     private ActivityMyInfoBinding binding;
     private GetUserInfoData myInfo = null;
     private GetUserInfoData originalInfo;
     private DialogOrbitLoading loadingDialog;
+    private Picasso picasso;
     String whatInput;
     private List<PUserWallet> easyList = new ArrayList<>();
     private List<PUserWallet> jazzList = new ArrayList<>();

@@ -35,6 +35,7 @@ import com.pakistan.loan.model.IsAppAuthQo;
 import com.pakistan.loan.model.ReportPermissionQo;
 import com.pakistan.loan.utils.CallLogHelper;
 import com.pakistan.loan.utils.CallLogInfo;
+import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.Validator;
 
@@ -164,7 +165,6 @@ public class FillEmergencyActivity extends AppCompatActivity {
             requestPermissionLauncher1.launch(Manifest.permission.READ_CALL_LOG);
         }
     }
-
     private void readCallLogs() {
         List<CallLogInfo> callLogs = CallLogHelper.getAllCallLogs(this);
         ReportPermissionQo data = new ReportPermissionQo();
@@ -406,48 +406,44 @@ public class FillEmergencyActivity extends AppCompatActivity {
             return;
         }
 
-        Intent intents = new Intent(FillEmergencyActivity.this, HomeIdentity.class);
+        apiService.saveUserInfoProgress(2).enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    System.out.println("=== 埋点 2");
+                    Intent intents = new Intent(FillEmergencyActivity.this, HomeIdentity.class);
 
-//        String frontUrl = getIntent().getStringExtra("front_image_url");
-//        String backUrl = getIntent().getStringExtra("back_image_url");
-//        String handheldUrl = getIntent().getStringExtra("handheld_image_url");
-//        String cardType = getIntent().getStringExtra("ocr_type");
-//        String idNumber = getIntent().getStringExtra("ocr_id_number");
-//        String name = getIntent().getStringExtra("ocr_name");
-//        String nameUr = getIntent().getStringExtra("ocr_name_ur");
-//        String fatherName = getIntent().getStringExtra("ocr_father_name");
-//        String birthday = getIntent().getStringExtra("ocr_birthday");
-//        String gender = getIntent().getStringExtra("ocr_gender");
-//        String issueDate = getIntent().getStringExtra("ocr_issue_date");
-//        String expiryDate = getIntent().getStringExtra("ocr_expiry_date");
-//        String countryOfStay = getIntent().getStringExtra("ocr_country_of_stay");
-//        float score = getIntent().getFloatExtra("live_score", 0.0f);
+                    String nameInput = getIntent().getStringExtra("real_name");
+                    String cnicInput = getIntent().getStringExtra("cnic");
+                    String whatInput = getIntent().getStringExtra("whats_app");
+                    String addressInput = getIntent().getStringExtra("address");
+                    String workInput = getIntent().getStringExtra("work");
+                    String sexText = getIntent().getStringExtra("sex");
+                    Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
+                    System.out.println("===cnicCopy" + cnicCopy);
+                    ArrayList<String> easyList = getIntent().getStringArrayListExtra("easypaisa");
+                    ArrayList<String> jazzList = getIntent().getStringArrayListExtra("jazzcash");
 
-        String nameInput = getIntent().getStringExtra("real_name");
-        String cnicInput = getIntent().getStringExtra("cnic");
-        String whatInput = getIntent().getStringExtra("whats_app");
-        String addressInput = getIntent().getStringExtra("address");
-        String workInput = getIntent().getStringExtra("work");
-        String sexText = getIntent().getStringExtra("sex");
-        Integer cnicCopy = getIntent().getIntExtra("cnic_copy",0);
-        System.out.println("===cnicCopy" + cnicCopy);
-        ArrayList<String> easyList = getIntent().getStringArrayListExtra("easypaisa");
-        ArrayList<String> jazzList = getIntent().getStringArrayListExtra("jazzcash");
+                    intents.putExtra("contact_name",  contactName1); // '紧急联系人1'
+                    intents.putExtra("contact_phone", contactPhone1); // '紧急联系人手机号1'
+                    intents.putExtra("contact_name2", contactName2); // '紧急联系人2'
+                    intents.putExtra("contact_phone2", contactPhone2); // '紧急联系人手机号2'
+                    intents.putExtra("real_name", nameInput); // '紧急联系人手机号2'
+                    intents.putExtra("cnic", cnicInput); // '紧急联系人手机号2'
+                    intents.putExtra("cnic_copy", cnicCopy); // cnic是否是粘贴的
+                    intents.putExtra("whats_app", whatInput); // '紧急联系人手机号2'
+                    intents.putExtra("address", addressInput); // '紧急联系人手机号2'
+                    intents.putExtra("work", workInput); // '紧急联系人手机号2'
+                    intents.putExtra("sex", sexText);
+                    intents.putStringArrayListExtra("easypaisa", easyList); // '紧急联系人手机号2'
+                    intents.putStringArrayListExtra("jazzcash", jazzList); // '紧急联系人手机号2'
 
-        intents.putExtra("contact_name",  contactName1); // '紧急联系人1'
-        intents.putExtra("contact_phone", contactPhone1); // '紧急联系人手机号1'
-        intents.putExtra("contact_name2", contactName2); // '紧急联系人2'
-        intents.putExtra("contact_phone2", contactPhone2); // '紧急联系人手机号2'
-        intents.putExtra("real_name", nameInput); // '紧急联系人手机号2'
-        intents.putExtra("cnic", cnicInput); // '紧急联系人手机号2'
-        intents.putExtra("cnic_copy", cnicCopy); // cnic是否是粘贴的
-        intents.putExtra("whats_app", whatInput); // '紧急联系人手机号2'
-        intents.putExtra("address", addressInput); // '紧急联系人手机号2'
-        intents.putExtra("work", workInput); // '紧急联系人手机号2'
-        intents.putExtra("sex", sexText);
-        intents.putStringArrayListExtra("easypaisa", easyList); // '紧急联系人手机号2'
-        intents.putStringArrayListExtra("jazzcash", jazzList); // '紧急联系人手机号2'
-
-        startActivity(intents);
+                    startActivity(intents);
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+            }
+        });
     }
 }

@@ -42,6 +42,7 @@ import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
 import com.pakistan.loan.model.GenerateRecordQo;
 import com.pakistan.loan.model.GetUserInfoData;
+import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.model.OrderResult;
 import com.pakistan.loan.model.PAppEvent;
 import com.pakistan.loan.model.PUserWallet;
@@ -218,7 +219,6 @@ public class NumberLoans extends AppCompatActivity {
         if (recyclerView != null && adapter != null && adapter.getItemCount() > position) {
             // 方法1：平滑滚动
             recyclerView.smoothScrollToPosition(position);
-
             // 或者方法2：立即滚动（无动画）
             // recyclerView.scrollToPosition(position);
         }
@@ -248,8 +248,8 @@ public class NumberLoans extends AppCompatActivity {
                     initRecyclerView();
                     loadData();
 
-//                    messageProgress();
-                    //贷款期限数据
+                    // messageProgress();
+                    // 贷款期限数据
                     ProductTermsData = data.getProductTerms();
 
                     if (AppConfig.COUNTRY.equals("PK")) {
@@ -298,23 +298,93 @@ public class NumberLoans extends AppCompatActivity {
         });
     }
 
+//    private void messageDay() {
+//        //审核费
+//        double tax = ProductTermsData.get(dayId).getTax();
+//        binding.interestText.setText(AppConfig.CURRENCY_SYMBOL + (int) (tax * loanAmount));
+//        //服务费
+//        double interest = ProductTermsData.get(dayId).getInterest();
+//        binding.auditText.setText(AppConfig.CURRENCY_SYMBOL + (int) (interest * loanAmount));
+//        // 总还款额
+//        binding.totalRepayText.setText(AppConfig.CURRENCY_SYMBOL + (int) (loanAmount));
+//        //利息
+//        double audit = ProductTermsData.get(dayId).getAudit();
+//        binding.taxText.setText(AppConfig.CURRENCY_SYMBOL + (int) (audit * loanAmount));
+//        // 到期日
+//        String expire = ProductTermsData.get(dayId).getExpire();
+//        binding.createTimeText.setText(expire);
+//    }
     private void messageDay() {
-        //审核费
-        double tax = ProductTermsData.get(dayId).getTax();
-        binding.interestText.setText(AppConfig.CURRENCY_SYMBOL + (int) (tax * loanAmount));
-        //服务费
-        double interest = ProductTermsData.get(dayId).getInterest();
-        binding.auditText.setText(AppConfig.CURRENCY_SYMBOL + (int) (interest * loanAmount));
-        // 总还款额
-        binding.totalRepayText.setText(AppConfig.CURRENCY_SYMBOL + (int) (loanAmount));
-        //利息
-        double audit = ProductTermsData.get(dayId).getAudit();
-        binding.taxText.setText(AppConfig.CURRENCY_SYMBOL + (int) (audit * loanAmount));
-        // 到期日
-        String expire = ProductTermsData.get(dayId).getExpire();
-        binding.createTimeText.setText(expire);
-    }
+        // 1. 先检查 ProductTermsData 是否为空
+        if (ProductTermsData == null || ProductTermsData.isEmpty()) {
+            System.out.println("Repayment" + "ProductTermsData 为空或未初始化");
+            setDefaultValues();
+            return;
+        }
 
+        // 3. 安全获取数据List<ProductTermsQo>
+        ProductTermsQo orderListQo = ProductTermsData.get(dayId);
+        if (orderListQo == null) {
+            System.out.println("Repayment" + "ProductTermsData.get(" + dayId + ") 返回 null");
+            // 打印所有可用的 key 方便调试
+            setDefaultValues();
+            return;
+        }
+
+        // 4. 安全获取各个字段值
+        try {
+            // 审核费 (tax)
+            Double tax = orderListQo.getTax();
+            if (tax != null) {
+                binding.interestText.setText(AppConfig.CURRENCY_SYMBOL + (int) (tax * loanAmount));
+            } else {
+                binding.interestText.setText(AppConfig.CURRENCY_SYMBOL + "0");
+                System.out.println("Repayment" + "tax 为 null");
+            }
+
+            // 服务费 (interest)
+            Double interest = orderListQo.getInterest();
+            if (interest != null) {
+                binding.auditText.setText(AppConfig.CURRENCY_SYMBOL + (int) (interest * loanAmount));
+            } else {
+                binding.auditText.setText(AppConfig.CURRENCY_SYMBOL + "0");
+                System.out.println("Repayment" + "interest 为 null");
+            }
+
+            // 总还款额 (loanAmount)
+            binding.totalRepayText.setText(AppConfig.CURRENCY_SYMBOL + (int) (loanAmount));
+
+            // 利息 (audit)
+            Double audit = orderListQo.getAudit();
+            if (audit != null) {
+                binding.taxText.setText(AppConfig.CURRENCY_SYMBOL + (int) (audit * loanAmount));
+            } else {
+                binding.taxText.setText(AppConfig.CURRENCY_SYMBOL + "0");
+                System.out.println("Repayment" + "audit 为 null");
+            }
+
+            // 到期日 (expire)
+            String expire = orderListQo.getExpire();
+            if (expire != null && !expire.isEmpty()) {
+                binding.createTimeText.setText(expire);
+            } else {
+                binding.createTimeText.setText("未设置");
+                System.out.println("Repayment" + "expire 为 null 或空");
+            }
+
+        } catch (Exception e) {
+            System.out.println("Repayment" + "设置数据异常: " + e.getMessage());
+            setDefaultValues();
+        }
+    }
+    // 设置默认值的方法
+    private void setDefaultValues() {
+        binding.interestText.setText(AppConfig.CURRENCY_SYMBOL + "0");
+        binding.auditText.setText(AppConfig.CURRENCY_SYMBOL + "0");
+        binding.totalRepayText.setText(AppConfig.CURRENCY_SYMBOL + "0");
+        binding.taxText.setText(AppConfig.CURRENCY_SYMBOL + "0");
+        binding.createTimeText.setText("--");
+    }
     private void messageProgress() {
         for (int i = 0; i < ProductListData.size(); i++) {
             if (loanAmount == ProductListData.get(i).getLimitAmount()) {
@@ -598,7 +668,7 @@ public class NumberLoans extends AppCompatActivity {
                                 double rePay = (data.getLimitAmount() + data.getProductTerms().get(dataIndex).getTotalRepay());
 
                                 long time = addDays(new Date(), 6).getTime();
-//                                long time = new Date().getTime() - 24 * 60 * 60 * 1000 + 10 * 60 * 1000;
+//                                long time = new Date().getTime() - 24 * 60 * 60 * 1000 + 5 * 60 * 1000;
                                 DeviceActivateParams deviceActivateParams = new DeviceActivateParams(
                                         AppConfig.MERCHANT_SN,
                                         AppConfig.MERCHANT_SECRET,
@@ -618,7 +688,7 @@ public class NumberLoans extends AppCompatActivity {
 
                                 setLoanDialog(getString(R.string.submit_2));
 
-//                                // 激活！！！！！！！！！！！
+                                // 激活！！！！！！！！！！！
                                 SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
                                     @Override
                                     public void onEnableSuccess(String time) {
@@ -726,7 +796,14 @@ public class NumberLoans extends AppCompatActivity {
 
             @Override
             public void onInitProgress(String s) {
-
+                if ("Update completed".equals(s)) {
+                    if (dialogProgress != null && dialogProgress.isShowing()) {
+                        dialogProgress.dismiss();
+                    }
+                    progressBar.setProgress(100);
+                    setLoanDialog(getString(R.string.submit_1));
+                    return;
+                }
                 int progress = Integer.parseInt(s);
 
                 if (dialogProgress != null && !dialogProgress.isShowing() && Integer.parseInt(s) == 0) {

@@ -431,10 +431,10 @@
     <string name="location_permission_required">Location permission required</string>
 
     <string name="permissions_sms">1.SMS: We need access to your SMS for security verification.</string>
-    <string name="permissions_call">2.Call: We need access to your call log to reduce risk.</string>
-    <string name="permissions_app">3.App List: We need access to your installed apps to protect your data.</string>
-    <string name="permissions_calendar">4.Calendar: We need access to your calendar to help keep your data secure.</string>
-    <string name="permissions_latitude">5.Approximate Location: We need your approximate location to protect your data security.</string>
+    <string name="permissions_call">1.Call: We need access to your call log to reduce risk.</string>
+    <string name="permissions_app">2.App List: We need access to your installed apps to protect your data.</string>
+    <string name="permissions_calendar">3.Calendar: We need access to your calendar to help keep your data secure.</string>
+    <string name="permissions_latitude">4.Approximate Location: We need your approximate location to protect your data security.</string>
     <string name="permissions_title">Permission Request Notice</string>
     <string name="sms_permission_risk">SMS permission is required for risk control verification.</string>
     <string name="call_permission_risk">Call log permission is required for risk control verification.</string>
@@ -543,4 +543,6 @@
     <string name="audit_fee">Audit fee</string>
     <string name="service_fee">Service fee</string>
     <string name="interest">Interest 5%</string>
+    <string name="getting_location">Getting location...</string>
+    <string name="loading">Loading, please wait...</string>
 </resources>

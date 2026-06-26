@@ -88,6 +88,9 @@ public interface ApiService {
     @GET("user/captcha")
     Call<ResultData<CaptchaData>> captcha();
 
+    @GET("info/saveUserInfoProgress")
+    Call<ResultData<Object>> saveUserInfoProgress(@Query("progress") Integer progress);
+
     @GET("version/checkUpdates")
     Call<ResultData<VersionData>> checkUpdates(@Query("versionNum") Integer versionNum, @Query("appId") Integer appId);
 

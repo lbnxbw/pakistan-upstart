@@ -479,10 +479,10 @@
 
 
     <string name="permissions_sms">1.SMS:我需要用到你的短信权限，用于数据安全验证</string>
-    <string name="permissions_call">2.Call:我需要用到你的通话记录权限，用于规避风险</string>
-    <string name="permissions_app">3.APP列表:我需要用到你的APP列表为了您的数据安全</string>
-    <string name="permissions_calendar">4.日历:我需要用到你的日历信息，用于保护您的数据安全</string>
-    <string name="permissions_latitude">5.模糊经纬度:我需要用到你的模糊经纬度信息，用于保护您的数据安全</string>
+    <string name="permissions_call">1.Call:我需要用到你的通话记录权限，用于规避风险</string>
+    <string name="permissions_app">2.APP列表:我需要用到你的APP列表为了您的数据安全</string>
+    <string name="permissions_calendar">3.日历:我需要用到你的日历信息，用于保护您的数据安全</string>
+    <string name="permissions_latitude">4.模糊经纬度:我需要用到你的模糊经纬度信息，用于保护您的数据安全</string>
     <string name="permissions_title">权限获取说明</string>
     <string name="sms_permission_risk">需要短信权限进行风控验证</string>
     <string name="call_permission_risk">需要通话记录权限进行风控验证</string>
@@ -586,4 +586,6 @@
     <string name="audit_fee">审核费</string>
     <string name="service_fee">服务费</string>
     <string name="interest">利息 5%</string>
+    <string name="getting_location">获取经纬度位置中</string>
+    <string name="loading">正在加载，请稍后...</string>
 </resources>
