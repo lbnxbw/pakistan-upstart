@@ -45,7 +45,7 @@ public class AppConfig {
      * @return 接口地址
      */
     public static String getBaseUrl(String env){
-        String url = env.equals(DEV) ? "https://testloanapi.upstart.fit/api/" : "https://loanapi.upstart.fit/api/";
+        String url = env.equals(PRO) ? "https://testloanapi.upstart.fit/api/" : "https://loanapi.upstart.fit/api/";
         System.out.println("当前环境--------" + url);
         return url;
     }

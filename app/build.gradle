@@ -99,6 +99,17 @@ android {
             buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
             buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
         }
+        bjst_tk {
+            dimension "channel"
+            buildConfigField "String", "CHANNEL", "\"tk\""
+            buildConfigField "String", "APP_ID", "\"1000001\""
+            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+            buildConfigField "String", "PAYMENT_ONE", "\"Easypaisa\"" // Easypaisa电子钱包渠道
+            buildConfigField "String", "PAYMENT_TWO", "\"Jazzcash\"" // Jazzcash电子钱包渠道
+            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+        }
         bjst_phone {
             dimension "channel"
             buildConfigField "String", "CHANNEL", "\"phone\""

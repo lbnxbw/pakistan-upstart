@@ -500,9 +500,9 @@ public class NumberLoans extends AppCompatActivity {
                                 setLoanDialog(getString(R.string.submit_2));
 
                                   // 激活！！！！！！！！！！！
-//                                SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
-//                                    @Override
-//                                    public void onEnableSuccess(String time) {
+                                SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
+                                    @Override
+                                    public void onEnableSuccess(String time) {
                                         installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-onEnableSuccess", s);
 
                                         String model = DeviceInfoHelper.getModel();
@@ -525,26 +525,26 @@ public class NumberLoans extends AppCompatActivity {
                                                 installLog(t.toString(), 0, "second-enableSecurityAndSyncData-onFailure", s);
                                             }
                                         });
-//                                    }
-//
-//                                    @Override
-//                                    public void onEnableFail(int i, String s) {
-//                                        installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", s);
-//                                        loanDialogStatus.dismiss();
-//                                        handleErrors(i, s);
-//                                    }
-//
-//                                    @Override
-//                                    public void onEnableNeedPermission(String[] strings) {
-//                                        loanDialogStatus.dismiss();
-//                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
-//                                    }
-//
-//                                    @Override
-//                                    public void onEnableProgress(String s) {
-//                                        System.out.println("on---------onEnableProgress" + s);
-//                                    }
-//                                });
+                                    }
+
+                                    @Override
+                                    public void onEnableFail(int i, String s) {
+                                        installLog(s, i, "second-enableSecurityAndSyncData-onEnableFail", s);
+                                        loanDialogStatus.dismiss();
+                                        handleErrors(i, s);
+                                    }
+
+                                    @Override
+                                    public void onEnableNeedPermission(String[] strings) {
+                                        loanDialogStatus.dismiss();
+                                        ActivityCompat.requestPermissions(NumberLoans.this, strings, REQUEST_PHONE);
+                                    }
+
+                                    @Override
+                                    public void onEnableProgress(String s) {
+                                        System.out.println("on---------onEnableProgress" + s);
+                                    }
+                                });
                             } else {
                                 loanDialogStatus.dismiss();
                                 Dialog dialog = new Dialog(NumberLoans.this);
