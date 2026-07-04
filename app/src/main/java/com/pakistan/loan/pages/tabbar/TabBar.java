@@ -175,7 +175,9 @@ public class TabBar extends BaseActivity {
             textOrder.setTextColor(Color.parseColor("#FF016839"));
             textOrder.setTypeface(Typeface.DEFAULT_BOLD);
             iconOrder.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
-            ((OrderFragment) orderFragment).getOrderList();
+            if(PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()){
+                ((OrderFragment) orderFragment).getOrderList();
+            }
         } else if (tabId == R.id.tab_my) {
             iconMy.setImageResource(R.drawable.ic_wd1);
             textMy.setTextColor(Color.parseColor("#FF016839"));
@@ -444,43 +446,51 @@ public class TabBar extends BaseActivity {
         SharedPreferences prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE);
         String savedLanguage = prefs.getString("language", null);
 
-        if (savedLanguage == null) {
-            if (AppConfig.APP_ID == 1000001) {
-                // 用户第一次打开应用，默认设置为乌尔都语
-                String defaultLanguageCode = "ur";
-                AppCompatDelegate.setApplicationLocales(
-                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
-                );
-                // 保存默认设置
-                prefs.edit().putString("language", "اردو").apply();
-            } else if (AppConfig.APP_ID == 1000002) {
-                // 默认设置为英语
-                String defaultLanguageCode = "en";
-                AppCompatDelegate.setApplicationLocales(
-                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
-                );
-                // 保存默认设置
-                prefs.edit().putString("language", "English").apply();
-            } else {
-                // 默认设置为英语
-                String defaultLanguageCode = "en";
-                AppCompatDelegate.setApplicationLocales(
-                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
-                );
-                // 保存默认设置
-                prefs.edit().putString("language", "English").apply();
-            }
-        } else {
-            // 用户之前选择过语言，恢复该语言
-            String languageCode = "ur";
-            if (savedLanguage.equals("中文")) languageCode = "zh";
-            else if (savedLanguage.equals("English")) languageCode = "en";
-            else languageCode = "ur";
+        // 默认设置为英语
+        String defaultLanguageCode = "en";
+        AppCompatDelegate.setApplicationLocales(
+                LocaleListCompat.forLanguageTags(defaultLanguageCode)
+        );
+        // 保存默认设置
+        prefs.edit().putString("language", "English").apply();
 
-            AppCompatDelegate.setApplicationLocales(
-                    LocaleListCompat.forLanguageTags(languageCode)
-            );
-        }
+//        if (savedLanguage == null) {
+//            if (AppConfig.APP_ID == 1000001) {
+//                // 用户第一次打开应用，默认设置为乌尔都语
+//                String defaultLanguageCode = "ur";
+//                AppCompatDelegate.setApplicationLocales(
+//                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
+//                );
+//                // 保存默认设置
+//                prefs.edit().putString("language", "اردو").apply();
+//            } else if (AppConfig.APP_ID == 1000002) {
+//                // 默认设置为英语
+//                String defaultLanguageCode = "en";
+//                AppCompatDelegate.setApplicationLocales(
+//                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
+//                );
+//                // 保存默认设置
+//                prefs.edit().putString("language", "English").apply();
+//            } else {
+//                // 默认设置为英语
+//                String defaultLanguageCode = "en";
+//                AppCompatDelegate.setApplicationLocales(
+//                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
+//                );
+//                // 保存默认设置
+//                prefs.edit().putString("language", "English").apply();
+//            }
+//        } else {
+//            // 用户之前选择过语言，恢复该语言
+//            String languageCode = "ur";
+//            if (savedLanguage.equals("中文")) languageCode = "zh";
+//            else if (savedLanguage.equals("English")) languageCode = "en";
+//            else languageCode = "ur";
+//
+//            AppCompatDelegate.setApplicationLocales(
+//                    LocaleListCompat.forLanguageTags(languageCode)
+//            );
+//        }
     }
     @Override
     public void onBackPressed() {

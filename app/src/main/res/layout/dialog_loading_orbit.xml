@@ -13,14 +13,23 @@
         android:layout_gravity="center"
         android:orientation="vertical"
         android:gravity="center"
+        android:background="@drawable/bg_gif_loading"
         android:padding="24dp"
         android:elevation="10dp">
-        <com.wang.avi.AVLoadingIndicatorView
-            android:id="@+id/avi"
-            android:layout_gravity="center"
+<!--    两个绿点    -->
+<!--        <com.wang.avi.AVLoadingIndicatorView-->
+<!--            android:id="@+id/avi"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_width="50dp"-->
+<!--            android:layout_height="50dp"-->
+<!--            app:indicatorName="CubeTransitionIndicator"-->
+<!--            app:indicatorColor="#FF016839" />-->
+
+<!--    logo的gif    -->
+        <pl.droidsonroids.gif.GifImageView
+            android:id="@+id/gifImageView"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            app:indicatorName="CubeTransitionIndicator"
-            app:indicatorColor="#FF016839" />
+            android:src="@drawable/logo_gif" />
     </LinearLayout>
 </FrameLayout>

@@ -55,6 +55,7 @@ import com.pakistan.loan.utils.DeviceAppUtils;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
+import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 import com.squareup.picasso.Picasso;
 
 import android.Manifest;
@@ -110,7 +111,7 @@ public class RegisterActivity extends AppCompatActivity {
                 cachedId = PrefsUtil.generateAndSaveId(this);
             }
 
-            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + cachedId + "&code=Aa11111&chatIdx=0&time=" + new Date().getTime());
+            intent.putExtra("url", "https://service.upstart.fit/h5/#/pages/chat/chat-box?email=" + "up" +  cachedId + "&code=Aa11111&chatIdx=0&time=" + new Date().getTime());
             startActivity(intent);
         });
         binding.toolbar.setOnClickListener(view -> {
@@ -379,10 +380,13 @@ public class RegisterActivity extends AppCompatActivity {
             loadingDialog.show();
         }
 
-        DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
-        String phoneModel = deviceUtils.getPhoneModel();
+//        DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
+//        String phoneModel = deviceUtils.getPhoneModel();
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+
         Integer appId = AppConfig.APP_ID;
-        String channel = AppConfig.CHANNEL;
+        String channel = "";
+//        String channel = AppConfig.CHANNEL;
 
         System.out.println("phonephonephonephone"  + phone);
         RegisterQo registerData = RegisterQo.builder()
@@ -541,7 +545,10 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
         loadingDialog.show();
-        apiService.sendEmail(captchaUuid, captchaCode, phone).enqueue(new Callback<ResultData<Object>>() {
+        System.out.println("===验证码数据" + captchaUuid + captchaCode + phone);
+        String channel = AppConfig.CHANNEL;
+        Integer appid = AppConfig.APP_ID;
+        apiService.sendEmail(captchaUuid, captchaCode, phone, channel, appid).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                 loadingDialog.dismiss();

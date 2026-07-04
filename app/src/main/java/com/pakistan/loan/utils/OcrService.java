@@ -23,9 +23,13 @@ public class OcrService {
     private static final String API_URL_PRIMARY = "https://cloudapi.pakistan-1.accuauth.com/ocr/idcard";
     private static final String API_URL_BACKUP = "https://cloudapi.pakistan.accuauth.com/ocr/idcard";
 
-    // 你的 API 凭证
+//    private static final String API_URL_PRIMARY = "https://cloudapi.philippine.accuauth.com/ocr/idcard";
+//    private static final String API_URL_BACKUP = "https://cloudapi.philippine.accuauth.com/ocr/idcard";
+    // API 凭证
     private static final String API_ID = "5da1a583a2e74abfbe1c4579d14e4623";
     private static final String API_SECRET = "2c4da922d3ca4aea8cc9cae946019e8a";
+
+    
 
     private OkHttpClient client;
     private Gson gson;

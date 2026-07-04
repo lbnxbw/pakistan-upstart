@@ -262,7 +262,60 @@
                                 </FrameLayout>
                             </LinearLayout>
                         </LinearLayout>
+<!--                        <TextView-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_marginTop="15dp"-->
+<!--                            android:gravity="left"-->
+<!--                            android:layout_marginBottom="15dp"-->
+<!--                            android:text="@string/work_id_upload_may_increase"-->
+<!--                            android:textColor="#ff016839"-->
+<!--                            android:textSize="16sp"-->
+<!--                            android:textStyle="bold" />-->
 
+<!--                        <LinearLayout-->
+<!--                            android:layout_width="wrap_content"-->
+<!--                            android:layout_height="200dp"-->
+<!--                            android:layout_marginBottom="35dp"-->
+<!--                            android:background="@drawable/ic_identity_border"-->
+<!--                            android:gravity="center">-->
+
+<!--                            <LinearLayout-->
+<!--                                android:id="@+id/id_card_work"-->
+<!--                                android:layout_width="275dp"-->
+<!--                                android:layout_height="160dp"-->
+<!--                                android:background="@drawable/ic_identity_inne_border"-->
+<!--                                android:gravity="center">-->
+
+<!--                                <FrameLayout-->
+<!--                                    android:layout_width="235dp"-->
+<!--                                    android:layout_height="148dp">-->
+
+<!--                                    <androidx.cardview.widget.CardView-->
+<!--                                        android:layout_width="match_parent"-->
+<!--                                        android:layout_height="wrap_content"-->
+<!--                                        app:cardCornerRadius="15dp"-->
+<!--                                        app:cardElevation="0dp">-->
+
+<!--                                        <ImageView-->
+<!--                                            android:id="@+id/card_work_img"-->
+<!--                                            android:layout_width="235dp"-->
+<!--                                            android:layout_height="148dp"-->
+<!--                                            android:scaleType="fitXY"-->
+<!--                                            android:src="@drawable/ic_work_side" />-->
+
+<!--                                    </androidx.cardview.widget.CardView>-->
+
+<!--                                    <ImageView-->
+<!--                                        android:id="@+id/card_work_icon"-->
+<!--                                        android:layout_width="60dp"-->
+<!--                                        android:layout_height="60dp"-->
+<!--                                        android:layout_gravity="center"-->
+<!--                                        android:src="@drawable/ic_camera" />-->
+
+<!--                                </FrameLayout>-->
+<!--                            </LinearLayout>-->
+<!--                        </LinearLayout>-->
                         <Button
                             android:id="@+id/information"
                             android:layout_width="match_parent"

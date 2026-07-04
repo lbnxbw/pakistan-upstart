@@ -38,7 +38,6 @@ import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 
-
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -48,7 +47,9 @@ public class OrderFragment extends Fragment {
     OrderAdapter indexRoomAdapter;
     String token = null;
     Dialog loanProgressDialog;
+
     private void initRecycler() {
+        if (getContext() == null) return;
         binding.list.setLayoutManager(new LinearLayoutManager(getContext()));
         indexRoomAdapter = new OrderAdapter(getContext());
         indexRoomAdapter.clearData();
@@ -66,20 +67,43 @@ public class OrderFragment extends Fragment {
                 binding.topContent.getPaddingBottom()
         );
         initRecycler();
-        getOrderList();
+        if (PrefsUtil.getToken(requireContext()) != null && !PrefsUtil.getToken(requireContext()).isEmpty()) {
+            getOrderList();
+        }
         return binding.getRoot();
     }
+
     public void getOrderList() {
-        indexRoomAdapter.clearData();
+        // ✅ 检查 Fragment 是否存活
+        if (!isAdded() || isDetached() || getActivity() == null) {
+            return;
+        }
+
+        if (indexRoomAdapter != null) {
+            indexRoomAdapter.clearData();
+        }
+
         token = PrefsUtil.getToken(requireContext());
-        if(token == null || token.isEmpty()){
-            binding.NoOrders.setVisibility(View.VISIBLE);
+        if (token == null || token.isEmpty()) {
+            if (binding != null) {
+                binding.NoOrders.setVisibility(View.VISIBLE);
+            }
             return;
         }
 
         apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
             @Override
             public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
+                // ✅ 检查 Fragment 是否还存活
+                if (!isAdded() || isDetached() || getActivity() == null) {
+                    return;
+                }
+
+                // ✅ 检查 binding 是否为空
+                if (binding == null) {
+                    return;
+                }
+
                 if (Common.isValidReq(response)) {
                     if (response.body() != null) {
                         List<OrderListQo> list = response.body().getData();
@@ -90,7 +114,6 @@ public class OrderFragment extends Fragment {
 
                             // 检查是否有状态为 0,1,8 的订单
                             boolean hasSpecialStatus = false;
-
                             for (OrderListQo order : list) {
                                 int status = order.getStatus();
                                 if (status == 0 || status == 1 || status == 8) {
@@ -103,28 +126,36 @@ public class OrderFragment extends Fragment {
                             if (hasSpecialStatus) {
                                 startPolling();
                             } else {
-                                stopPolling(); // 停止轮询
+                                stopPolling();
                             }
 
                             // 更新列表数据
-                            indexRoomAdapter.clearData();
-                            indexRoomAdapter.addData(list);
-
-                            // 设置布局管理器和点击事件
-                            setupRecyclerView();
+                            if (indexRoomAdapter != null) {
+                                indexRoomAdapter.clearData();
+                                indexRoomAdapter.addData(list);
+                                setupRecyclerView();
+                            }
                         }
                     } else {
                         binding.NoOrders.setVisibility(View.VISIBLE);
                     }
-                } else {
-                    MyToast.showCustom(getContext(), response.body().getMsg());
                 }
             }
 
             @Override
             public void onFailure(Call<ResultData<List<OrderListQo>>> call, Throwable t) {
-                binding.NoOrders.setVisibility(View.VISIBLE);
-                MyToast.showCustom(getContext(), getString(R.string.error_network_check));
+                // ✅ 检查 Fragment 是否还存活
+                if (!isAdded() || isDetached() || getActivity() == null) {
+                    return;
+                }
+
+                // ✅ 检查 binding 是否为空
+                if (binding != null) {
+                    binding.NoOrders.setVisibility(View.VISIBLE);
+                }
+                if (getContext() != null) {
+                    MyToast.showCustom(getContext(), getString(R.string.error_network_check));
+                }
             }
         });
     }
@@ -142,30 +173,47 @@ public class OrderFragment extends Fragment {
         pollingRunnable = new Runnable() {
             @Override
             public void run() {
+                // ✅ 检查 Fragment 是否还存活
+                if (!isAdded() || isDetached() || getActivity() == null) {
+                    stopPolling();
+                    return;
+                }
+
                 // 重新请求接口
                 apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
                     @Override
                     public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
-                        if (response.body() != null) {
+                        // ✅ 检查 Fragment 是否还存活
+                        if (!isAdded() || isDetached() || getActivity() == null) {
+                            stopPolling();
+                            return;
+                        }
 
+                        if (binding == null) {
+                            stopPolling();
+                            return;
+                        }
+
+                        if (response.body() != null) {
                             List<OrderListQo> list = response.body().getData();
 
-                            if(indexRoomAdapter.orderList.isEmpty()){
+                            if (indexRoomAdapter != null && indexRoomAdapter.orderList != null && indexRoomAdapter.orderList.isEmpty()) {
                                 indexRoomAdapter.clearData();
                                 indexRoomAdapter.addData(list);
                             }
 
                             if (list != null && !list.isEmpty()) {
-                                //再次检查是否还有特殊状态
                                 boolean hasSpecialStatus = false;
                                 for (OrderListQo order : list) {
                                     int status = order.getStatus();
                                     if (status == 0 || status == 1 || status == 8) {
                                         hasSpecialStatus = true;
                                         break;
-                                    } else if (status  == 2) {
-                                        indexRoomAdapter.clearData();
-                                        indexRoomAdapter.addData(list);
+                                    } else if (status == 2) {
+                                        if (indexRoomAdapter != null) {
+                                            indexRoomAdapter.clearData();
+                                            indexRoomAdapter.addData(list);
+                                        }
                                         LoanProgressDialog(order);
                                     }
                                 }
@@ -177,7 +225,6 @@ public class OrderFragment extends Fragment {
                                     stopPolling();
                                 }
                             }
-
                         }
                     }
 
@@ -192,43 +239,54 @@ public class OrderFragment extends Fragment {
             }
         };
 
-        // 5秒后开始第一次轮询
         pollingHandler.postDelayed(pollingRunnable, 5000);
     }
-    // 申请成功弹窗  在放款中 到  成功调用
+
+    // 申请成功弹窗
     private void LoanProgressDialog(OrderListQo order) {
-        if(loanProgressDialog != null) return;
+        // ✅ 检查 Fragment 是否存活
+        if (!isAdded() || isDetached() || getActivity() == null) {
+            return;
+        }
+
+        if (loanProgressDialog != null) {
+            return;
+        }
+
         loanProgressDialog = new Dialog(requireContext());
-        loanProgressDialog.setContentView(R.layout.activity_dialog_loantrue); // 替换为你的布局文件名
+        loanProgressDialog.setContentView(R.layout.activity_dialog_loantrue);
         Button goReturn = loanProgressDialog.findViewById(R.id.go_return);
         TextView moneyType = loanProgressDialog.findViewById(R.id.money_type);
         TextView moneyId = loanProgressDialog.findViewById(R.id.money_id);
 
         moneyId.setText(getString(R.string.wallet_type_label) + order.getChannelText());
         moneyType.setText(getString(R.string.wallet_account_label) + order.getLoanAccount());
-        // 设置窗口属性（圆角背景需要）
+
         if (loanProgressDialog.getWindow() != null) {
             loanProgressDialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             WindowManager.LayoutParams params = loanProgressDialog.getWindow().getAttributes();
-            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.width = dpToPx(260);
             params.height = WindowManager.LayoutParams.WRAP_CONTENT;
             params.gravity = Gravity.CENTER;
             loanProgressDialog.getWindow().setAttributes(params);
         }
-        // 设置点击外部是否可取消
-        loanProgressDialog.setCancelable(false); // 点击外部可以取消
-        loanProgressDialog.setCanceledOnTouchOutside(false); // 点击外部可以取消
-        // 显示弹窗
+
+        loanProgressDialog.setCancelable(false);
+        loanProgressDialog.setCanceledOnTouchOutside(false);
         loanProgressDialog.show();
+
         goReturn.setOnClickListener(v -> {
-            loanProgressDialog.dismiss();
-            loanProgressDialog = null;
+            if (loanProgressDialog != null && loanProgressDialog.isShowing()) {
+                loanProgressDialog.dismiss();
+                loanProgressDialog = null;
+            }
         });
     }
-    // dp 转 px 工具方法
+
     private int dpToPx(int dp) {
         return (int) (dp * getResources().getDisplayMetrics().density);
     }
+
     /**
      * 停止轮询
      */
@@ -238,87 +296,59 @@ public class OrderFragment extends Fragment {
             pollingHandler.removeCallbacks(pollingRunnable);
         }
     }
+
     /**
      * 设置RecyclerView
      */
     private void setupRecyclerView() {
+        // ✅ 检查 Fragment 和 binding
+        if (!isAdded() || isDetached() || getActivity() == null || binding == null) {
+            return;
+        }
+
+        if (getContext() == null) {
+            return;
+        }
+
         binding.list.setLayoutManager(new GridLayoutManager(getContext(), 1));
-        indexRoomAdapter.setOnItemClickListener(new OrderAdapter.OnItemClickListener() {
-            @Override
-            public void onItemClick(OrderListQo order) {
-                Intent intent = new Intent(getContext(), BillDetails.class);
-                intent.putExtra("order_no", String.valueOf(order.getId()));
-                startActivity(intent);
-            }
 
-            @Override
-            public void onRepayClick(OrderListQo order) {
-                // 处理还款按钮点击
-            }
-        });
+        if (indexRoomAdapter != null) {
+            indexRoomAdapter.setOnItemClickListener(new OrderAdapter.OnItemClickListener() {
+                @Override
+                public void onItemClick(OrderListQo order) {
+                    if (!isAdded() || isDetached() || getActivity() == null) {
+                        return;
+                    }
+                    Intent intent = new Intent(getContext(), BillDetails.class);
+                    intent.putExtra("order_no", String.valueOf(order.getId()));
+                    startActivity(intent);
+                }
+
+                @Override
+                public void onRepayClick(OrderListQo order) {
+                    // 处理还款按钮点击
+                }
+            });
+        }
     }
-
-//    public void getOrderList() {
-//        indexRoomAdapter.clearData();
-//        token = PrefsUtil.getToken(requireContext());
-//        if(token == null || token.isEmpty()){
-//            binding.NoOrders.setVisibility(View.VISIBLE);
-//            return;
-//        }
-//        boolean[] show = {true};
-//        apiService.getOrderList().enqueue(new Callback<ResultData<List<OrderListQo>>>() {
-//            @Override
-//            public void onResponse(Call<ResultData<List<OrderListQo>>> call, Response<ResultData<List<OrderListQo>>> response) {
-//                show[0] = false;
-//                if (response.body() != null) {
-//                    List<OrderListQo> list = response.body().getData();
-//                    if (list == null || list.isEmpty()) {
-//                        binding.NoOrders.setVisibility(View.VISIBLE);
-//                    } else {
-//                        binding.NoOrders.setVisibility(View.GONE);
-//                        List<OrderListQo> orderList = response.body().getData();
-//                        indexRoomAdapter.clearData();
-//                        indexRoomAdapter.addData(orderList);
-//                        binding.list.setLayoutManager(
-//                                new GridLayoutManager(getContext(), 1)
-//                        );
-//                        indexRoomAdapter.setOnItemClickListener(new OrderAdapter.OnItemClickListener() {
-//                            @Override
-//                            public void onItemClick(OrderListQo order) {
-//                                // 处理整个item点击（如果还有的话）
-//                                Intent intent = new Intent(getContext(), BillDetails.class);
-//                                intent.putExtra("order_no", String.valueOf(order.getId()));
-//                                startActivity(intent);
-//                            }
-//
-//                            @Override
-//                            public void onRepayClick(OrderListQo order) {
-//                                // 处理还款按钮点击
-//                            }
-//                        });
-//                    }
-//                } else {
-//                    binding.NoOrders.setVisibility(View.VISIBLE);
-//                }
-//            }
-//
-//            @Override
-//            public void onFailure(Call<ResultData<List<OrderListQo>>> call, Throwable t) {
-//                show[0] = false;
-//
-//                binding.NoOrders.setVisibility(View.VISIBLE);
-//                MyToast.showCustom(getContext(), "网络超时，请检查网络连接");
-//            }
-//        });
-//    }
-
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         // 停止轮询，防止内存泄漏
         stopPolling();
-        binding = null;
-    }
 
+        // 关闭 dialog
+        if (loanProgressDialog != null && loanProgressDialog.isShowing()) {
+            try {
+                loanProgressDialog.dismiss();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            loanProgressDialog = null;
+        }
+
+        binding = null;
+        indexRoomAdapter = null;
+    }
 }

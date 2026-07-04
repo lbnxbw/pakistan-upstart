@@ -72,14 +72,12 @@ public class FeedList extends AppCompatActivity {
             public void onResponse(Call<ResultData<List<FeedbackListQo>>> call,
                                    Response<ResultData<List<FeedbackListQo>>> response) {
                 if (Common.isValidReq(response) && response.body() != null) {
-                    System.out.println("999999666666666" + response.body().getData());
                     List<FeedbackListQo> list = response.body().getData();
                     if (list != null && !list.isEmpty()) {
                         dataList.clear();
                         dataList.addAll(list);
                         adapter.notifyDataSetChanged();
                     } else {
-                        System.out.println("9999xxxxzzz");
                         binding.liveDurationNone.setVisibility(View.VISIBLE);
                     }
                 } else {

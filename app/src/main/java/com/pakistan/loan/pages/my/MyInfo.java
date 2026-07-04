@@ -60,58 +60,21 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class MyInfo extends AppCompatActivity {
-    private Picasso picasso;
     private ActivityMyInfoBinding binding;
-    private static final int CAPTCHA_IMAGE_WIDTH = 109;
-    private static final int CAPTCHA_IMAGE_HEIGHT = 109;
     private GetUserInfoData myInfo = null;
-    private GetUserInfoData originalInfo; // 保存原始数据用于比较
-
-    // 三个独立的请求码
-    private static final int PICK_POSITIVE_IMAGE_REQUEST = 1;  // 正面
-    private static final int PICK_BACK_IMAGE_REQUEST = 2;      // 反面
-    private static final int PICK_HANDHELD_IMAGE_REQUEST = 3;  // 手持
-    private static final int PICK_AVATAR_IMAGE_REQUEST = 4;    // 头像
-    private static final int PERMISSION_REQUEST_CODE = 100;
-
-    // 三张图片的URI
-    private Uri positiveImageUri;   // 正面
-    private Uri backImageUri;       // 反面
-    private Uri handheldImageUri;   // 手持
-    private Uri avatarImageUri;     // 头像
-
-    // 三张图片的上传结果URL
-    private String positiveImageUrl;
-    private String backImageUrl;
-    private String handheldImageUrl;
-    private String avatarImageUrl;  // 头像URL
-
-    // 原始图片URL，用于判断是否变化
-    private String originalPositiveImageUrl;
-    private String originalBackImageUrl;
-    private String originalHandheldImageUrl;
-    private String originalAvatarUrl;  // 原始头像URL
-
+    private GetUserInfoData originalInfo;
     private DialogOrbitLoading loadingDialog;
-    private int currentUploadType = 0; // 0:正面, 1:反面, 2:手持, 3:头像
+    private Picasso picasso;
     String whatInput;
-    String easyInput1;
-    String easyInput2;
-    String easyInput3;
-    String jazzInput1;
-    String jazzInput2;
-    String jazzInput3;
     private List<PUserWallet> easyList = new ArrayList<>();
     private List<PUserWallet> jazzList = new ArrayList<>();
-    private List<payChannelData> payChannelList;
+    private List<PUserWallet> gcashList = new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityMyInfoBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // 初始化加载对话框
-//        loadingDialog = new LoadingDialog(this, "上传中...");
         loadingDialog = new DialogOrbitLoading(this);
         Common.transparentStatusBar(this);
         int statusBarHeight = Common.getStatusBarHeight(this);
@@ -126,12 +89,14 @@ public class MyInfo extends AppCompatActivity {
         binding.toolbar.setOnClickListener(view -> {
             finish();
         });
-
-        getpayChannel();
-        dataCreate();
         initComponents();
         getInfo();
-        setupButtonClickListeners();
+        binding.btnSave.setOnClickListener(v -> {
+            if (ClickUtils.isFastClick(1000)) {
+                return;
+            }
+            updateInfo();
+        });
     }
 
     /**
@@ -141,326 +106,6 @@ public class MyInfo extends AppCompatActivity {
         picasso = new Picasso.Builder(this)
                 .addRequestHandler(new Base64RequestHandler())
                 .build();
-    }
-
-    /**
-     * 设置三个按钮的点击事件
-     */
-    private void setupButtonClickListeners() {
-        // 上传正面按钮 - 点击后替换 positive_identity
-//        binding.uploadPositive.setOnClickListener(v -> {
-//            currentUploadType = 0;
-//            checkPermissionAndSelectImage(PICK_POSITIVE_IMAGE_REQUEST);
-//        });
-
-        // 上传反面按钮 - 点击后替换 reverse_side
-//        binding.uploadBack.setOnClickListener(v -> {
-//            currentUploadType = 1;
-//            checkPermissionAndSelectImage(PICK_BACK_IMAGE_REQUEST);
-//        });
-
-        // 上传手持按钮 - 点击后替换 handheld
-//        binding.uploadHandheld.setOnClickListener(v -> {
-//            currentUploadType = 2;
-//            checkPermissionAndSelectImage(PICK_HANDHELD_IMAGE_REQUEST);
-//        });
-
-        // 上传头像按钮
-//        binding.upheaderImg.setOnClickListener(v -> {
-//            currentUploadType = 3;
-//            checkPermissionAndSelectImage(PICK_AVATAR_IMAGE_REQUEST);
-//        });
-
-        // 保存按钮
-        binding.btnSave.setOnClickListener(v -> {
-            if (ClickUtils.isFastClick(1000)) {
-                return;
-            }
-            // 先上传图片，再更新信息
-            uploadAllImages();
-        });
-    }
-
-    /**
-     * 更新ImageView显示选中的图片
-     */
-    private void updateCardImage(int cardType, Uri imageUri) {
-        switch (cardType) {
-            case 0: // 正面 - 替换 positive_identity
-                if (binding.positiveIdentity != null) {
-                    binding.positiveIdentity.setImageURI(imageUri);
-                    binding.positiveIdentity.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                }
-                break;
-            case 1: // 反面 - 替换 reverse_side
-                if (binding.reverseSide != null) {
-                    binding.reverseSide.setImageURI(imageUri);
-                    binding.reverseSide.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                }
-                break;
-            case 2: // 手持 - 替换 handheld
-                if (binding.handheld != null) {
-                    binding.handheld.setImageURI(imageUri);
-                    binding.handheld.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                }
-                break;
-            case 3: // 头像
-//                if (binding.memberImg != null) {
-//                    binding.memberImg.setImageURI(imageUri);
-//                    binding.memberImg.setScaleType(ImageView.ScaleType.CENTER_CROP);
-//                }
-                break;
-        }
-    }
-
-    /**
-     * 检查并请求权限
-     */
-    private void checkPermissionAndSelectImage(int requestCode) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES)
-                    != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this,
-                        new String[]{Manifest.permission.READ_MEDIA_IMAGES},
-                        PERMISSION_REQUEST_CODE);
-            } else {
-                openImagePicker(requestCode);
-            }
-        } else {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
-                    != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this,
-                        new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
-                        PERMISSION_REQUEST_CODE);
-            } else {
-                openImagePicker(requestCode);
-            }
-        }
-    }
-
-    /**
-     * 打开图片选择器
-     */
-    private void openImagePicker(int requestCode) {
-        Intent intent = new Intent(Intent.ACTION_PICK);
-        intent.setType("image/*");
-        startActivityForResult(intent, requestCode);
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == PERMISSION_REQUEST_CODE) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                switch (currentUploadType) {
-                    case 0:
-                        openImagePicker(PICK_POSITIVE_IMAGE_REQUEST);
-                        break;
-                    case 1:
-                        openImagePicker(PICK_BACK_IMAGE_REQUEST);
-                        break;
-                    case 2:
-                        openImagePicker(PICK_HANDHELD_IMAGE_REQUEST);
-                        break;
-                    case 3:
-                        openImagePicker(PICK_AVATAR_IMAGE_REQUEST);
-                        break;
-                }
-            } else {
-                MyToast.showCustom(this, getString(R.string.permission_storage_required));
-                openAppPermissionSettings();
-            }
-        }
-    }
-
-    private void openAppPermissionSettings() {
-        Intent intent = new Intent();
-        intent.setAction(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-        Uri uri = Uri.fromParts("package", getPackageName(), null);
-        intent.setData(uri);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try {
-            startActivity(intent);
-        } catch (Exception e) {
-            e.printStackTrace();
-            Intent settingsIntent = new Intent(android.provider.Settings.ACTION_SETTINGS);
-            startActivity(settingsIntent);
-        }
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == RESULT_OK && data != null) {
-            Uri selectedImageUri = data.getData();
-            if (selectedImageUri != null) {
-                switch (requestCode) {
-                    case PICK_POSITIVE_IMAGE_REQUEST:
-                        positiveImageUri = selectedImageUri;
-                        updateCardImage(0, selectedImageUri);
-                        break;
-                    case PICK_BACK_IMAGE_REQUEST:
-                        backImageUri = selectedImageUri;
-                        updateCardImage(1, selectedImageUri);
-                        break;
-                    case PICK_HANDHELD_IMAGE_REQUEST:
-                        handheldImageUri = selectedImageUri;
-                        updateCardImage(2, selectedImageUri);
-                        break;
-                    case PICK_AVATAR_IMAGE_REQUEST:
-                        avatarImageUri = selectedImageUri;
-                        updateCardImage(3, selectedImageUri);
-                        // 选择后立即上传头像
-//                        goUpheaderImg();
-                        break;
-                }
-            }
-        }
-    }
-
-    /**
-     * 上传所有已选择的图片（支持1-3张）
-     */
-    private void uploadAllImages() {
-        // 检查是否至少选择了一张图片
-        if (positiveImageUri == null && backImageUri == null && handheldImageUri == null) {
-            // 没有新图片，直接更新信息
-            updateInfo();
-            return;
-        }
-        loadingDialog.show();
-
-        try {
-            List<MultipartBody.Part> imageParts = new ArrayList<>();
-
-            // 记录每个图片在列表中的位置
-            final int positiveIndex = positiveImageUri != null ? imageParts.size() : -1;
-            if (positiveImageUri != null) {
-                addImagePart(imageParts, positiveImageUri);
-            }
-
-            final int backIndex = backImageUri != null ? imageParts.size() : -1;
-            if (backImageUri != null) {
-                addImagePart(imageParts, backImageUri);
-            }
-
-            final int handheldIndex = handheldImageUri != null ? imageParts.size() : -1;
-            if (handheldImageUri != null) {
-                addImagePart(imageParts, handheldImageUri);
-            }
-
-            apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
-                @Override
-                public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
-                    loadingDialog.dismiss();
-
-                    if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
-                        HomeUploadData uploadedImages = response.body().getData();
-
-                        if (uploadedImages.getUrls() != null) {
-                            List<String> urls = uploadedImages.getUrls();
-
-                            // 根据之前记录的位置，把URL赋值给对应的变量
-                            StringBuilder uploadedInfo = new StringBuilder(getString(R.string.upload_success_prefix));
-
-                            // 正面图片
-                            if (positiveIndex >= 0 && positiveIndex < urls.size()) {
-                                positiveImageUrl = urls.get(positiveIndex);
-                                uploadedInfo.append(getString(R.string.image_type_front));
-                            }
-
-                            // 反面图片
-                            if (backIndex >= 0 && backIndex < urls.size()) {
-                                backImageUrl = urls.get(backIndex);
-                                uploadedInfo.append(getString(R.string.image_type_back));
-                            }
-
-                            // 手持图片
-                            if (handheldIndex >= 0 && handheldIndex < urls.size()) {
-                                handheldImageUrl = urls.get(handheldIndex);
-                                uploadedInfo.append(getString(R.string.image_type_handheld));
-                            }
-
-                            // 去掉最后的顿号
-                            String result = uploadedInfo.toString().replaceAll("、$", "");
-//                            MyToast.showCustom(MyInfo.this, result);
-
-                            // 打印详细信息
-//                            System.out.println("正面URL: " + positiveImageUrl);
-//                            System.out.println("反面URL: " + backImageUrl);
-//                            System.out.println("手持URL: " + handheldImageUrl);
-
-                            // 图片上传成功后更新信息
-                            updateInfo();
-                        }
-                    } else {
-                        String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.upload_failed);
-                        MyToast.showCustom(MyInfo.this, errorMsg);
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
-                    loadingDialog.dismiss();
-                    MyToast.showCustom(MyInfo.this, getString(R.string.network_connection_failed));
-                }
-            });
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            loadingDialog.dismiss();
-            MyToast.showCustom(this, getString(R.string.image_processing_failed, e.getMessage()));
-        }
-    }
-
-    /**
-     * 辅助方法：添加图片到列表
-     */
-    private void addImagePart(List<MultipartBody.Part> parts, Uri imageUri) throws IOException {
-        if (imageUri != null) {
-            File imageFile = compressImage(imageUri);
-            String fileName = getFileName(imageUri);
-            RequestBody requestBody = RequestBody.create(MediaType.parse("image/*"), imageFile);
-            MultipartBody.Part part = MultipartBody.Part.createFormData("files", fileName, requestBody);
-            parts.add(part);
-        }
-    }
-
-    /**
-     * 获取文件名
-     */
-    private String getFileName(Uri uri) {
-        try (Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                int nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-                return cursor.getString(nameIndex);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return "image_" + System.currentTimeMillis() + ".jpg";
-    }
-
-    /**
-     * 压缩图片
-     */
-    private File compressImage(Uri imageUri) throws IOException {
-        try (InputStream inputStream = getContentResolver().openInputStream(imageUri)) {
-            Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
-
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, baos);
-
-            File tempFile = new File(getCacheDir(), "upload_temp_" + System.currentTimeMillis() + ".jpg");
-            try (FileOutputStream fos = new FileOutputStream(tempFile)) {
-                fos.write(baos.toByteArray());
-                fos.flush();
-            }
-
-            bitmap.recycle();
-            return tempFile;
-        }
     }
 
     @Override
@@ -481,79 +126,6 @@ public class MyInfo extends AppCompatActivity {
         }
         return super.dispatchTouchEvent(ev);
     }
-    private void dataCreate() {
-//        binding.easyAdd.setOnClickListener(view -> {
-//            easyInput1 = binding.easyInput1.getText().toString().trim();
-//            easyInput2 = binding.easyInput2.getText().toString().trim();
-//            easyInput3 = binding.easyInput3.getText().toString().trim();
-//            if (easyInput1.isEmpty()) {
-//                return;
-//            }
-//            if (easyInput2.isEmpty()) {
-//                easyList.add(new PUserWallet());
-//                binding.easy2.setVisibility(View.VISIBLE);
-//            } else if (easyInput3.isEmpty()) {
-//                easyList.add(new PUserWallet());
-//                binding.easy3.setVisibility(View.VISIBLE);
-//            }
-//        });
-//
-//        binding.easyBtn1.setOnClickListener(view -> {
-//            binding.easy2.setVisibility(View.GONE);
-//            binding.easyInput2.setText("");
-//            easyList.remove(1);
-//        });
-//
-//        binding.easyBtn2.setOnClickListener(view -> {
-//            binding.easy3.setVisibility(View.GONE);
-//            binding.easyInput3.setText("");
-//            easyList.remove(2);
-//        });
-//
-//        binding.jazzAdd.setOnClickListener(view -> {
-//            jazzInput1 = binding.jazzInput1.getText().toString().trim();
-//            jazzInput2 = binding.jazzInput2.getText().toString().trim();
-//            jazzInput3 = binding.jazzInput3.getText().toString().trim();
-//            if (jazzInput1.isEmpty()) {
-//                return;
-//            }
-//            if (jazzInput2.isEmpty()) {
-//                jazzList.add(new PUserWallet());
-//                binding.jazz2.setVisibility(View.VISIBLE);
-//            } else if (jazzInput3.isEmpty()) {
-//                jazzList.add(new PUserWallet());
-//                binding.jazz3.setVisibility(View.VISIBLE);
-//            }
-//        });
-//        binding.jazzBtn1.setOnClickListener(view -> {
-//            binding.jazz2.setVisibility(View.GONE);
-//            binding.jazzInput2.setText("");
-//            jazzList.remove(1);
-//        });
-//        binding.jazzBtn2.setOnClickListener(view -> {
-//            binding.jazz3.setVisibility(View.GONE);
-//            binding.jazzInput3.setText("");
-//            jazzList.remove(2);
-//        });
-    }
-    private void getpayChannel() {
-        apiService.payChannel().enqueue(new Callback<ResultData<List<payChannelData>>>() {
-            @SuppressLint("SetTextI18n")
-            @Override
-            public void onResponse(Call<ResultData<List<payChannelData>>> call, Response<ResultData<List<payChannelData>>> response) {
-                if (Common.isValidReq(response)) {
-                    payChannelList = response.body().getData();
-                } else {
-                    MyToast.showCustom(MyInfo.this, response.body().getMsg());
-                }
-            }
-
-            @Override
-            public void onFailure(Call<ResultData<List<payChannelData>>> call, Throwable t) {
-                MyToast.showCustom(MyInfo.this, getString(R.string.network_timeout));
-            }
-        });
-    }
     private void getInfo() {
         myInfo = PrefsUtil.getUserInfo(MyInfo.this);
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
@@ -564,14 +136,6 @@ public class MyInfo extends AppCompatActivity {
                     // 保存原始数据用于比较
                     originalInfo = myInfo;
                     if (myInfo != null) {
-                        // 加载头像 - 保存原始头像URL
-//                        if (myInfo.getAvatar() != null && !myInfo.getAvatar().isEmpty()) {
-//                            originalAvatarUrl = myInfo.getAvatar();
-//                            picasso.load(myInfo.getAvatar())
-//                                    .resize(CAPTCHA_IMAGE_WIDTH, CAPTCHA_IMAGE_HEIGHT)
-//                                    .into(binding.memberImg);
-//                        }
-
                         // 设置姓名
                         if (myInfo.getRealName() != null && !myInfo.getRealName().trim().isEmpty()) {
                             binding.memberName.setText(myInfo.getRealName().trim());
@@ -582,17 +146,20 @@ public class MyInfo extends AppCompatActivity {
                             binding.memberEmail.setText(myInfo.getEmail());
                         }
 
-                        // 设置银行账户
-                        if (myInfo.getWalletAccount() != null && !myInfo.getWalletAccount().trim().isEmpty()) {
-    //                            binding.memberBank.setText(myInfo.getWalletAccount());
+                        // 设置手机号
+                        if (myInfo.getPhone() != null) {
+                            binding.memberPhone.setText(myInfo.getPhone());
+                            binding.memberPhone.setVisibility(View.VISIBLE);
+                            binding.textPhone.setVisibility(View.VISIBLE);
                         }
-
                         // whatsapp
                         if (myInfo.getWhatsApp() != null) {
                             binding.whatInput.setText(myInfo.getWhatsApp());
                         }
+                        // Jazzcash
                         if (myInfo.getJazzcashArr() != null && !myInfo.getJazzcashArr().isEmpty()) {
                             jazzList = myInfo.getJazzcashArr();
+                            binding.pakistanCash.setVisibility(View.VISIBLE);
                             for (int i = 0; i < jazzList.size(); i++) {
                                 if (i == 0) {
                                     binding.jazzInput1.setText(jazzList.get(0).getAccount());
@@ -609,9 +176,10 @@ public class MyInfo extends AppCompatActivity {
                         } else {
                             jazzList.add(new PUserWallet());
                         }
+                        // Easypaisa
                         if (myInfo.getEasypaisaArr() != null && !myInfo.getEasypaisaArr().isEmpty()) {
                             easyList = myInfo.getEasypaisaArr();
-
+                            binding.pakistanCash.setVisibility(View.VISIBLE);
                             for (int i = 0; i < easyList.size(); i++) {
                                 if (i == 0) {
                                    binding.easyInput1.setText(easyList.get(0).getAccount());
@@ -628,22 +196,30 @@ public class MyInfo extends AppCompatActivity {
                         } else {
                             easyList.add(new PUserWallet());
                         }
+                        // GCash
+                        if (myInfo.getGcashArr() != null && !myInfo.getGcashArr().isEmpty()) {
+                            gcashList = myInfo.getGcashArr();
+                            binding.philippinesCash.setVisibility(View.VISIBLE);
+                            for (int i = 0; i < gcashList.size(); i++) {
+                                if (i == 0) {
+                                    binding.gcashInput1.setText(gcashList.get(0).getAccount());
+                                }
+                                if (i == 1) {
+                                    binding.gcashInput2.setText(gcashList.get(1).getAccount());
+                                    binding.gcash2.setVisibility(View.VISIBLE);
+                                }
+                                if (i == 2) {
+                                    binding.gcashInput3.setText(gcashList.get(2).getAccount());
+                                    binding.gcash3.setVisibility(View.VISIBLE);
+                                }
+                            }
+                        } else {
+                            gcashList.add(new PUserWallet());
+                        }
                         // 设置身份证号
                         if (myInfo.getCnic() != null && !myInfo.getCnic().trim().isEmpty()) {
                             binding.memberCnic.setText(myInfo.getCnic());
                         }
-
-                        // 保存原始图片URL
-                        if (myInfo.getIdCardFront() != null) {
-                            originalPositiveImageUrl = myInfo.getIdCardFront();
-                        }
-                        if (myInfo.getIdCardReverse() != null) {
-                            originalBackImageUrl = myInfo.getIdCardReverse();
-                        }
-                        if (myInfo.getIdCardHandheld() != null) {
-                            originalHandheldImageUrl = myInfo.getIdCardHandheld();
-                        }
-
                         // 加载身份证图片（如果有）
                         if (myInfo.getIdCardFront()!= null && !myInfo.getIdCardFront().isEmpty()) {
                             picasso.load(myInfo.getIdCardFront())
@@ -682,129 +258,10 @@ public class MyInfo extends AppCompatActivity {
             loadingDialog.dismiss();
         }
     }
-
-    /**
-     * 判断数据是否有变化（包含头像）
-     */
-//    private boolean hasDataChanged() {
-//        String currentName = binding.memberName.getText().toString().trim();
-//        String currentCnic = binding.memberCnic.getText().toString().trim();
-////        String currentBank = binding.currentBank.getText().toString().trim();
-//        whatInput = binding.whatInput.getText().toString().trim();
-//        easyInput1 = binding.easyInput1.getText().toString().trim();
-//        easyInput2 = binding.easyInput2.getText().toString().trim();
-//        easyInput3 = binding.easyInput3.getText().toString().trim();
-//        jazzInput1 = binding.jazzInput1.getText().toString().trim();
-//        jazzInput2 = binding.jazzInput2.getText().toString().trim();
-//        jazzInput3 = binding.jazzInput3.getText().toString().trim();
-//
-//        boolean nameChanged = originalInfo != null && !Objects.equals(currentName, originalInfo.getRealName());
-//        boolean whatChanged = originalInfo != null && !Objects.equals(whatInput, originalInfo.getWhatsApp());
-//        boolean cnicChanged = originalInfo != null && !Objects.equals(currentCnic, originalInfo.getCnic());
-////        boolean easyListChanged = originalInfo != null && !Objects.equals(easyList, originalInfo.getEasypaisaArr());
-////        boolean jazzListChanged = originalInfo != null && !Objects.equals(jazzList, originalInfo.getJazzcashArr());
-//        boolean easyShow1 = false;
-//        boolean easyShow2 = false;
-//        boolean easyShow3 = false;
-//        boolean jazzShow1 = false;
-//        boolean jazzShow2 = false;
-//        boolean jazzShow3 = false;
-//
-//// 检查 Easypaisa 列表
-//        List<PUserWallet> easyList = originalInfo.getEasypaisaArr();
-//        System.out.println("z;;;aau" + easyList.get(0) + "<><>" +binding.easyInput1.getText().toString().trim());
-//        if (easyList != null) {
-//            easyShow1 = easyList.size() > 0 ? Objects.equals(easyList.get(0).getAccount(), binding.easyInput1.getText().toString().trim()) : false;
-//            easyShow2 = easyList.size() > 1 ? Objects.equals(easyList.get(1).getAccount(), binding.easyInput2.getText().toString().trim()) : false;
-//            easyShow3 = easyList.size() > 2 ? Objects.equals(easyList.get(2).getAccount(), binding.easyInput3.getText().toString().trim()) : false;
-//        }
-//
-//// 检查 Jazzcash 列表
-//        List<PUserWallet> jazzList = originalInfo.getJazzcashArr();
-//        if (jazzList != null) {
-//            jazzShow1 = jazzList.size() > 0 ? Objects.equals(jazzList.get(0).getAccount(), binding.jazzInput1.getText().toString().trim()) : false;
-//            jazzShow2 = jazzList.size() > 1 ? Objects.equals(jazzList.get(1).getAccount(), binding.jazzInput2.getText().toString().trim()) : false;
-//            jazzShow3 = jazzList.size() > 2 ? Objects.equals(jazzList.get(2).getAccount(), binding.jazzInput3.getText().toString().trim()) : false;
-//        }
-//        // 图片URL是否有变化（新上传的图片）
-//        boolean frontImageChanged = positiveImageUrl != null && !positiveImageUrl.isEmpty() && !positiveImageUrl.equals(originalPositiveImageUrl);
-//        boolean backImageChanged = backImageUrl != null && !backImageUrl.isEmpty() && !backImageUrl.equals(originalBackImageUrl);
-//        boolean handheldImageChanged = handheldImageUrl != null && !handheldImageUrl.isEmpty() && !handheldImageUrl.equals(originalHandheldImageUrl);
-//
-//        // 头像是否有变化
-//        boolean avatarChanged = avatarImageUrl != null && !avatarImageUrl.isEmpty() && !avatarImageUrl.equals(originalAvatarUrl);
-//
-//        System.out.println("wzaaaa" + nameChanged  + "||" + cnicChanged  + "||" + whatChanged  + "||" +  easyShow1 + "||" + easyShow2  + "||" + easyShow3  + "||" +  jazzShow1  + "||" +  jazzShow2  + "||" +  jazzShow3  + "||" +
-//                frontImageChanged  + "||" +  backImageChanged  + "||" +  handheldImageChanged + "||" +
-//                avatarChanged);
-//        // || bankChanged
-//        return nameChanged  || cnicChanged || whatChanged || easyShow1 || easyShow2 || easyShow3 || jazzShow1 || jazzShow2 || jazzShow3 ||
-//                frontImageChanged || backImageChanged || handheldImageChanged ||
-//                avatarChanged;
-//
-//    }
     private void updateInfo() {
         whatInput = binding.whatInput.getText().toString().trim();
-        easyInput1 = binding.easyInput1.getText().toString().trim();
-        easyInput2 = binding.easyInput2.getText().toString().trim();
-        easyInput3 = binding.easyInput3.getText().toString().trim();
-        jazzInput1 = binding.jazzInput1.getText().toString().trim();
-        jazzInput2 = binding.jazzInput2.getText().toString().trim();
-        jazzInput3 = binding.jazzInput3.getText().toString().trim();
-            if ((easyInput1 == null || easyInput1.isEmpty()) &&
-                    (easyInput2 == null || easyInput2.isEmpty()) &&
-                    (easyInput3 == null || easyInput3.isEmpty()) &&
-                    (jazzInput1 == null || jazzInput1.isEmpty()) &&
-                    (jazzInput2 == null || jazzInput2.isEmpty()) &&
-                    (jazzInput3 == null || jazzInput3.isEmpty())) {
-            MyToast.showCustom(this, getString(R.string.wallet_account_required));
-            return;
-        }
-
-        String[] easyInputs = {easyInput1, easyInput2, easyInput3};
-
-        String[] jazzInputs = {jazzInput1, jazzInput2, jazzInput3};
-
-        // Easypaisa
-        int easySort = 0;
-        for (PUserWallet data : easyList) {
-            data.setAccount(easyInputs[easySort]);
-            if (data.getAccount() != null && !data.getAccount().isEmpty()) {
-                if (data.getAccount().charAt(0) != '0') {
-                    data.setAccount("0" + data.getAccount());
-                }
-                if (!Validator.isValidPhone(data.getAccount())) {
-                    MyToast.showCustom(this, getString(R.string.error_easypaisa_invalid));
-                    return;
-                }
-            }
-            easySort++;
-        }
-
-        // Jazzcash
-        int jszzSort = 0;
-        for (PUserWallet data : jazzList) {
-            data.setAccount(jazzInputs[jszzSort]);
-            if (data.getAccount() != null && !data.getAccount().isEmpty()) {
-                if (data.getAccount().charAt(0) != '0') {
-                    data.setAccount("0" + data.getAccount());
-                }
-                if (!Validator.isValidPhone(data.getAccount())) {
-                    MyToast.showCustom(this, getString(R.string.error_easypaisa_invalid));
-                    return;
-                }
-            }
-            jszzSort++;
-        }
-
         String memberName = binding.memberName.getText().toString().trim();
         String memberCnic = binding.memberCnic.getText().toString().trim();
-
-        // 如果没有新上传的图片，使用原有的图片URL
-        String finalFrontImageUrl = positiveImageUrl != null ? positiveImageUrl : originalPositiveImageUrl;
-        String finalBackImageUrl = backImageUrl != null ? backImageUrl : originalBackImageUrl;
-        String finalHandheldImageUrl = handheldImageUrl != null ? handheldImageUrl : originalHandheldImageUrl;
-
         if (memberName.isEmpty()) {
             MyToast.showCustom(this, getString(R.string.error_name_required));
             return;
@@ -817,20 +274,11 @@ public class MyInfo extends AppCompatActivity {
             MyToast.showCustom(this, getString(R.string.error_cnic_invalid));
             return;
         }
-        // 判断数据是否有变化
-//        if (!hasDataChanged()) {
-//            MyToast.showCustom(this, "数据未发生变化");
-//            return;
-//        }
 
         loadingDialog.show();
         SaveIDCardInfoQo data = SaveIDCardInfoQo.builder()
                 .realName(memberName)
-                .idCardFront(finalFrontImageUrl)
-                .idCardReverse(finalBackImageUrl)
-                .idCardHandheld(finalHandheldImageUrl)
                 .cnic(memberCnic)
-//                .walletAccount(memberBank)
                 .whatsApp(whatInput)
                 .easypaisaArr(easyList)
                 .jazzcashArr(jazzList)
@@ -844,14 +292,10 @@ public class MyInfo extends AppCompatActivity {
                     if (myInfo != null) {
                         // 修改字段值
                         myInfo.setRealName(memberName);
-                        myInfo.setIdCardFront(finalFrontImageUrl);
-                        myInfo.setIdCardReverse(finalBackImageUrl);
-                        myInfo.setIdCardHandheld(finalHandheldImageUrl);
                         myInfo.setCnic(memberCnic);
                         myInfo.setWhatsApp(whatInput);
                         myInfo.setEasypaisaArr(easyList);
                         myInfo.setJazzcashArr(jazzList);
-//                        myInfo.setWalletAccount(memberBank);
                         // 修改完成后，重新保存回 SharedPreferences
                         PrefsUtil.saveUserInfo(MyInfo.this, myInfo);
                     }
@@ -866,75 +310,6 @@ public class MyInfo extends AppCompatActivity {
                 runOnUiThread(() -> {
                     MyToast.showCustom(MyInfo.this, getString(R.string.network_request_failed));
                 });
-            }
-        });
-    }
-
-    /**
-     * 上传头像图片
-     */
-    private void goUpheaderImg() {
-        if (avatarImageUri == null) {
-            MyToast.showCustom(this, getString(R.string.please_select_avatar));
-            return;
-        }
-        loadingDialog.show();
-        try {
-            List<MultipartBody.Part> imageParts = new ArrayList<>();
-            addImagePart(imageParts, avatarImageUri);
-            apiService.homeUpload(imageParts).enqueue(new Callback<ResultData<HomeUploadData>>() {
-                @Override
-                public void onResponse(Call<ResultData<HomeUploadData>> call, Response<ResultData<HomeUploadData>> response) {
-                    loadingDialog.dismiss();
-                    if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
-                        HomeUploadData uploadedImages = response.body().getData();
-
-                        if (uploadedImages.getUrls() != null && !uploadedImages.getUrls().isEmpty()) {
-                            avatarImageUrl = uploadedImages.getUrls().get(0);
-                            // 可选：上传成功后直接更新信息
-                            updateAvatar();
-                        }
-                    } else {
-                        String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.upload_failed);
-                        MyToast.showCustom(MyInfo.this, errorMsg);
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<ResultData<HomeUploadData>> call, Throwable t) {
-                    loadingDialog.dismiss();
-                    MyToast.showCustom(MyInfo.this, getString(R.string.network_connection_failed));
-                }
-            });
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            loadingDialog.dismiss();
-            MyToast.showCustom(this, getString(R.string.image_processing_failed, e.getMessage()));
-        }
-    }
-
-    private void updateAvatar() {
-        String finalAvatarUrl = avatarImageUrl != null ? avatarImageUrl : originalAvatarUrl;
-        UpdateAvatarQo data = UpdateAvatarQo.builder().avatar(finalAvatarUrl).build();
-        apiService.updateAvatar(data).enqueue(new Callback<ResultData<Object>>() {
-            @Override
-            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                if(Common.isValidReq(response)){
-                    MyToast.showCustom(MyInfo.this, getString(R.string.avatar_upload_success));
-                    if (myInfo != null) {
-                        // 修改字段值
-                        myInfo.setAvatar(finalAvatarUrl);
-                        // 修改完成后，重新保存回 SharedPreferences
-                        PrefsUtil.saveUserInfo(MyInfo.this, myInfo);
-                    }
-                } else {
-                    MyToast.showCustom(getBaseContext(), response.body().getMsg());
-                }
-            }
-            @Override
-            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                MyToast.showCustom(getBaseContext(), getString(R.string.network_timeout));
             }
         });
     }

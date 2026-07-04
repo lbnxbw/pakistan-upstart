@@ -1,11 +1,16 @@
 package com.pakistan.loan.pages.my;
 
+
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -35,7 +40,6 @@ import retrofit2.Response;
 
 public class changeBank extends AppCompatActivity {
     private GetUserInfoData myInfo = null;
-    private GetUserInfoData originalInfo; // 保存原始数据用于比较
     private ActivityChangeBankBinding binding;
     private List<PUserWallet> easyList = new ArrayList<>();
     private List<PUserWallet> jazzList = new ArrayList<>();
@@ -50,7 +54,7 @@ public class changeBank extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         loadingDialog = new DialogOrbitLoading(this);
-        getpayChannel();
+
         getInfo();
         setupClickListeners();
 
@@ -78,25 +82,25 @@ public class changeBank extends AppCompatActivity {
                 binding.topContent.getPaddingBottom()
         );
     }
-    private void getpayChannel() {
-        apiService.payChannel().enqueue(new Callback<ResultData<List<payChannelData>>>() {
-            @SuppressLint("SetTextI18n")
-            @Override
-            public void onResponse(Call<ResultData<List<payChannelData>>> call, Response<ResultData<List<payChannelData>>> response) {
-                if (Common.isValidReq(response)) {
-                    payChannelList = response.body().getData();
-                } else {
-                    MyToast.showCustom(changeBank.this, response.body().getMsg());
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (ev.getAction() == MotionEvent.ACTION_DOWN) {
+            View v = getCurrentFocus();
+            if (v != null && (v instanceof EditText)) {
+                int[] location = new int[2];
+                v.getLocationOnScreen(location);
+                int x = location[0], y = location[1];
+                if (!(ev.getRawX() > x && ev.getRawX() < x + v.getWidth()
+                        && ev.getRawY() > y && ev.getRawY() < y + v.getHeight())) {
+                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                    imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    v.clearFocus();
                 }
             }
-
-            @Override
-            public void onFailure(Call<ResultData<List<payChannelData>>> call, Throwable t) {
-                MyToast.showCustom(changeBank.this, getString(R.string.error_network_timeout));
-            }
-        });
+        }
+        return super.dispatchTouchEvent(ev);
     }
-
     private void setupClickListeners() {
         // ========== Easypaisa 添加 ==========
         binding.easyAdd.setOnClickListener(view -> {
@@ -182,7 +186,6 @@ public class changeBank extends AppCompatActivity {
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
-                    originalInfo = myInfo;
 
                     if (myInfo != null) {
                         // 处理 Easypaisa
@@ -277,7 +280,7 @@ public class changeBank extends AppCompatActivity {
                 .jazzcashArr(newJazzList)
                 .build();
 
-        System.out.println("提交的数据: " + data);
+        System.out.println("===提交的数据: " + data);
         String ip = getLocalIpAddress();
         System.out.println("本机IP: " + ip);
         // 提交更新
@@ -330,12 +333,22 @@ public class changeBank extends AppCompatActivity {
      */
     private List<PUserWallet> buildWalletList(String[] inputs, String type) {
         List<PUserWallet> list = new ArrayList<>();
+        List<String> existingAccounts = new ArrayList<>();  // 用于去重
+
         for (String input : inputs) {
             if (!TextUtils.isEmpty(input)) {
-                PUserWallet wallet = new PUserWallet();
-                wallet.setType(type);
-                wallet.setAccount(input);
-                list.add(wallet);
+                String text = input;
+                // 补0
+                if (text.charAt(0) != '0') {
+                    text = "0" + text;
+                }
+                if (!existingAccounts.contains(text)) {
+                    existingAccounts.add(text);
+                    PUserWallet wallet = new PUserWallet();
+                    wallet.setType(type);
+                    wallet.setAccount(text);
+                    list.add(wallet);
+                }
             }
         }
         return list;
@@ -348,11 +361,6 @@ public class changeBank extends AppCompatActivity {
         for (PUserWallet wallet : list) {
             String account = wallet.getAccount();
             if (account != null && !account.isEmpty()) {
-                // 补0
-                if (account.charAt(0) != '0') {
-                    account = "0" + account;
-                    wallet.setAccount(account);
-                }
                 // 验证手机号
                 if (!Validator.isValidPhone(account)) {
                     String errorMsg = getString(R.string.error_account_format, type, account);

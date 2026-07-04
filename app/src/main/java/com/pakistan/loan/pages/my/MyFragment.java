@@ -32,6 +32,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
@@ -44,6 +45,7 @@ import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.base.BaseFragment;
+import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.FragmentMyBinding;
 import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.FeedbackReadNumQo;
@@ -53,7 +55,9 @@ import com.pakistan.loan.model.IsPhoneQo;
 import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.SetPhoneQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
+import com.pakistan.loan.pages.home.FillEmergencyActivity;
 import com.pakistan.loan.pages.home.HomeIdentity;
+import com.pakistan.loan.pages.home.Information;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.login.ForgotActivity;
@@ -67,6 +71,7 @@ import com.pakistan.loan.utils.DialogPhoneHelper;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
+import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 import com.squareup.picasso.Picasso;
 
 import retrofit2.Call;
@@ -174,16 +179,35 @@ public class MyFragment extends BaseFragment {
                 goLogin();
                 return;
             }
-            isPhone();
-        });
-        binding.changePassword.setOnClickListener(view -> {
-            if(token == null || token.isEmpty()){
-                goLogin();
-                return;
+
+            if (AppConfig.COUNTRY.equals("PK")) {
+                Intent intent = new Intent(getContext(), changeBank.class);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(getContext(), changeGcash.class);
+                startActivity(intent);
             }
-            Intent intent = new Intent(requireActivity(), ChangePassword.class);
-            startActivity(intent);
+//            有验证的方式
+//            isPhone();
         });
+//        binding.changePassword.setOnClickListener(view -> {
+//            if(token == null || token.isEmpty()){
+//                goLogin();
+//                return;
+//            }
+//            Intent intent = new Intent(requireActivity(), ChangePassword.class);
+//            startActivity(intent);
+//        });
+
+//        binding.emergencyContact.setOnClickListener(view -> {
+//            if(token == null || token.isEmpty()){
+//                goLogin();
+//                return;
+//            }
+//            Intent intent = new Intent(requireActivity(), FillEmergencyActivity.class);
+//            startActivity(intent);
+//        });
+
         binding.loan.setOnClickListener(view -> {
             Intent intent = new Intent(getContext(), WebViewActivity.class);
             intent.putExtra("url", "https://download.upstart.fit/uloan.html");
@@ -253,6 +277,10 @@ public class MyFragment extends BaseFragment {
     }
     @SuppressLint("SetTextI18n")
     private void openPhone() {
+        // 检查 Fragment 是否存活
+        if (!isAdded() || getActivity() == null) {
+            return;
+        }
         // 创建 Dialog
         phoneDialog = new Dialog(requireActivity());
         phoneDialog.setContentView(R.layout.activity_dialog_phone);
@@ -408,7 +436,6 @@ public class MyFragment extends BaseFragment {
         return (int) (dp * getResources().getDisplayMetrics().density);
     }
     private void getInfo() {
-
         myInfo = PrefsUtil.getUserInfo(requireContext());
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
@@ -464,16 +491,22 @@ public class MyFragment extends BaseFragment {
             startActivity(intent);
             return;
         }
-        apiService.getIsEditUserInfo().enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+        apiService.getIsEditUserInfo(phoneModel).enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
                 if(Common.isValidReq(response)){
                     goinfo = true;
-                    if (response.body().getData().getStatus() == 1) {
+                    if (response.body().getData().getStatus() == 4) {
+                        showUnfollowDialog();
+                        return;
+                    }
+
+                    if (response.body().getData().getStatus() == 2 || response.body().getData().getStatus() == 3) {
                         Intent intent = new Intent(requireActivity(), MyInfo.class);
                         startActivity(intent);
                     } else {
-                        Intent intent = new Intent(requireActivity(), HomeIdentity.class);
+                        Intent intent = new Intent(requireActivity(), Information.class);
                         startActivity(intent);
                     }
                 } else {
@@ -485,6 +518,37 @@ public class MyFragment extends BaseFragment {
                 MyToast.showCustom(requireContext(), getString(R.string.network_timeout));
             }
         });
+    }
+
+    private void showUnfollowDialog() {
+        Dialog dialog = new Dialog(getContext());
+        dialog.setContentView(R.layout.activity_dialog_unfollow);
+        TextView textView = dialog.findViewById(R.id.text);
+        textView.setText((R.string.qualification_not_met));
+
+        // 设置窗口属性
+        if (dialog.getWindow() != null) {
+            // 关键：设置背景透明
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            // 设置宽度
+            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+            params.width = dpToPx(260);  // 固定宽度 300dp
+            params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.CENTER;
+            dialog.getWindow().setAttributes(params);
+        }
+
+        // 设置按钮点击事件
+        Button btnCancel = dialog.findViewById(R.id.btn_cancel);
+        Button btnConfirm = dialog.findViewById(R.id.btn_confirm);
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        btnConfirm.setOnClickListener(v -> {
+            dialog.dismiss();
+        });
+
+        dialog.show();
     }
 
 }

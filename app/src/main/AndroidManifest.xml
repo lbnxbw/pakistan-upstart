@@ -26,14 +26,15 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 定位权限 -->
     <!-- <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /> -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 短信列表 -->
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <!-- <uses-permission android:name="android.permission.READ_SMS" /> -->
+    <!-- <uses-permission android:name="android.permission.RECEIVE_SMS" /> -->
     <uses-permission android:name="android.permission.SEND_SMS" /> <!-- 对于 Android 4.4+，可能需要这个 -->
     <uses-permission android:name="android.permission.WRITE_SMS" /> <!-- 获取通话记录 -->
     <uses-permission android:name="android.permission.READ_CALL_LOG" /> <!-- 获取用户的日历备注 -->
     <uses-permission android:name="android.permission.READ_CALENDAR" /> <!-- 新增权限：读取联系人（用于获取本机号码） -->
     <uses-permission android:name="android.permission.READ_CONTACTS" /> <!-- 添加查询用户app列表权限（Android 11+ 必需） -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
     <queries>
 
         <!-- 查询所有可启动的应用（用户能点击打开的应用） -->
@@ -68,6 +69,9 @@
         android:usesCleartextTraffic="true"
         tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules,android:supportsRtl"
         tools:targetApi="31">
+        <activity
+            android:name=".pages.my.changeGcash"
+            android:exported="false" />
         <activity
             android:name=".pages.liveDetection.IdCardScanActivity"
             android:exported="false" />
@@ -123,13 +127,29 @@
         <meta-data
             android:name="BUGLY_ENABLE_DEBUG"
             android:value="true" />
+        <meta-data
+            android:name="com.openinstall.APP_KEY"
+            android:value="s6aaru" />
+        <meta-data
+            android:name="com.openinstall.AD_TRACK"
+            android:value="true" />
 
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="s6aaru" />
             </intent-filter>
         </activity>
         <activity

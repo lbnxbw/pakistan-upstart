@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 
 import com.google.gson.Gson;
 import com.pakistan.loan.model.GetUserInfoData;
+import com.pakistan.loan.model.OpeninStallQo;
 
 
 public class PrefsUtil {
@@ -12,6 +13,9 @@ public class PrefsUtil {
 
     private static final String PREFS_NAME = "id_cache";
     private static final String KEY_GENERATED_ID = "generated_id";
+
+    private static final String PREF_OPENINSTALL = "openinstall_prefs";
+    private static final String KEY_OPENINSTALL_DATA = "openinstall_data";
     // 保存 token 和 userId
     public static void saveShow(Context context, String text) {
         SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
@@ -104,7 +108,31 @@ public class PrefsUtil {
         SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         return sp.getLong("userId", -1);
     }
+    /**
+     * 保存 openinstall 传入的信息
+     */
+    public static void saveOpenInstallInfo(Context context, OpeninStallQo qo) {
+        if (qo == null) return;
+        SharedPreferences sp = context.getSharedPreferences(PREF_OPENINSTALL, Context.MODE_PRIVATE);
+        Gson gson = new Gson();
+        String jsonString = gson.toJson(qo);
+        sp.edit()
+                .putString(KEY_OPENINSTALL_DATA, jsonString)
+                .apply();
+    }
 
+    /**
+     * 获取 openinstall 传入的信息
+     */
+    public static OpeninStallQo getOpenInstallInfo(Context context) {
+        SharedPreferences sp = context.getSharedPreferences(PREF_OPENINSTALL, Context.MODE_PRIVATE);
+        String jsonString = sp.getString(KEY_OPENINSTALL_DATA, null);
+        if (jsonString != null && !jsonString.isEmpty()) {
+            Gson gson = new Gson();
+            return gson.fromJson(jsonString, OpeninStallQo.class);
+        }
+        return null;
+    }
     // 清除登录信息
     public static void clearLoginInfo(Context context) {
         SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);

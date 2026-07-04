@@ -83,14 +83,17 @@
             </LinearLayout>
 
         </LinearLayout>
-
+<!--  android:layout_width="77dp"-->
         <TextView
             android:id="@+id/repay_button"
-            android:layout_width="77dp"
+            android:layout_width="wrap_content"
+            android:minWidth="77dp"
             android:layout_height="27dp"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
             android:layout_marginTop="55dp"
+            android:paddingLeft="5dp"
+            android:paddingRight="5dp"
             android:background="@drawable/greenbar"
             android:gravity="center"
             android:text="@string/repay_button"
@@ -123,7 +126,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/interest_label"
+            android:text="@string/interest"
             android:textColor="#1C7A4D"
             android:gravity="left"
 
@@ -152,7 +155,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/tax_label"
+            android:text="@string/service_fee"
             android:textColor="#1C7A4D"
             android:gravity="left"
 
@@ -181,7 +184,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/review_fee"
+            android:text="@string/audit_fee"
             android:textColor="#1C7A4D"
             android:gravity="left"
 

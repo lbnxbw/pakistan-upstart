@@ -6,6 +6,7 @@ import android.content.Context;
 
 import com.engagelab.privates.core.api.MTCorePrivatesApi;
 import com.engagelab.privates.push.api.MTPushPrivatesApi;
+import com.fm.openinstall.OpenInstall;
 import com.liveness.dflivenesslibrary.DFProductResult;
 import com.liveness.dflivenesslibrary.DFTransferResultInterface;
 
@@ -28,6 +29,7 @@ public class MyApp extends Application implements DFTransferResultInterface {
 
         }
         initDFSDK();
+        OpenInstall.preInit(this);
     }
 
     // 判断是否为主进程

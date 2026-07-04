@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.model.getATickerQo;
+import com.pakistan.loan.utils.PrefsUtil;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -20,20 +21,24 @@ import retrofit2.Response;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
-    protected View globalNotificationBar;
-    protected TextView tvGlobalMessage;
-    private String tip;
+    private static View globalNotificationBar;
+    private static TextView tvGlobalMessage;
+    private static String tip;
 
     // 添加定时器相关变量
-    private Handler handler = new Handler(Looper.getMainLooper());
-    private Runnable timerRunnable;
-    private Call<ResultData<getATickerQo>> currentCall; // 用于取消正在进行的请求
-
+    private static Handler handler = new Handler(Looper.getMainLooper());
+    private static Runnable timerRunnable;
+    private static Call<ResultData<getATickerQo>> currentCall; // 用于取消正在进行的请求
+    private static Integer numShow = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getATicker();
-        startTimer(); // 启动定时器
+
+        String token = PrefsUtil.getToken(this);
+        if (token != null && !token.isEmpty()) {
+            getATicker();
+            startTimer(); // 启动定时器
+        }
     }
 
     @Override
@@ -55,13 +60,27 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     // 启动定时器
-    private void startTimer() {
+    public static void startTimer() {
         if (timerRunnable == null) {
             timerRunnable = new Runnable() {
                 @Override
                 public void run() {
-                    getATicker(); // 重新调用接口
-                    handler.postDelayed(this, 15000); // 15秒后再次执行
+
+                    if (numShow > 1) {
+                        System.out.println("========走马灯停止" + numShow);
+                        stopTimer();
+                        tvGlobalMessage.setText("");
+                        globalNotificationBar.setVisibility(View.GONE);
+                        return;
+                    }
+                    if (PrefsUtil.getToken(tvGlobalMessage.getContext()) != null && !PrefsUtil.getToken(tvGlobalMessage.getContext()).isEmpty() && numShow < 2) {
+                        System.out.println("========走马灯开始" + numShow);
+                        getATicker(); // 重新调用接口
+                        handler.postDelayed(this, 15000); // 15秒后再次执行
+                        numShow ++;
+                    } else {
+                        stopTimer();
+                    }
                 }
             };
             handler.postDelayed(timerRunnable, 15000); // 15秒后开始第一次轮询
@@ -69,7 +88,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     // 停止定时器
-    private void stopTimer() {
+    public static void stopTimer() {
         if (handler != null && timerRunnable != null) {
             handler.removeCallbacks(timerRunnable);
             timerRunnable = null;
@@ -77,13 +96,13 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     // 取消网络请求
-    private void cancelRequest() {
+    private static void cancelRequest() {
         if (currentCall != null && !currentCall.isCanceled()) {
             currentCall.cancel();
         }
     }
 
-    private void getATicker() {
+    public static void getATicker() {
         // 取消之前的请求，避免重复
         cancelRequest();
 
@@ -95,25 +114,23 @@ public abstract class BaseActivity extends AppCompatActivity {
 
                 if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
                     tip = response.body().getData().getTip();
-                    System.out.println("xxxxxxlllllllllllll" + tip);
+                    System.out.println("========走马灯" + tip);
                     // 网络请求成功后自动显示
                     if (tip != null && !tip.isEmpty()) {
-                        runOnUiThread(() -> {
-                            if (globalNotificationBar != null && tvGlobalMessage != null) {
-                                tvGlobalMessage.setText(tip);
-                                globalNotificationBar.setVisibility(View.VISIBLE);
-                            } else {
-                                // 如果还没初始化，只更新 tip
-                                showGlobalMessage();
-                            }
-                        });
+                        if (globalNotificationBar != null && tvGlobalMessage != null) {
+                            tvGlobalMessage.setText(tip);
+                            globalNotificationBar.setVisibility(View.VISIBLE);
+                        } else {
+                            // 如果还没初始化，只更新 tip
+                            showGlobalMessage();
+                        }
+
                     } else {
                         tvGlobalMessage.setText("");
                         globalNotificationBar.setVisibility(View.GONE);
                     }
                 }
             }
-
             @Override
             public void onFailure(Call<ResultData<getATickerQo>> call, Throwable t) {
                 if (!call.isCanceled()) {
@@ -124,7 +141,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     // 显示通知
-    protected void showGlobalMessage() {
+    protected static void showGlobalMessage() {
         if (globalNotificationBar != null && tvGlobalMessage != null) {
             if (tip != null && !tip.isEmpty()) {
                 tvGlobalMessage.setText(tip);

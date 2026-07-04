@@ -21,7 +21,6 @@
 <string name="chinese">中文</string>
 <string name="english">English</string>
 <string name="urdu">اردو</string>
-<!--<string name="pkr_currency">PKR</string>-->
 
 
 <!--账单详情-->
@@ -50,7 +49,6 @@
 
 <string name="early_repayment_warning">اگر قبل از وقت ادائیگی کی جائے تو، سود کا حساب اصل دنوں کی بنیاد پر کیا جائے گا، اور سالانہ زیادہ سے زیادہ شرح سود 27% سے زیادہ نہیں ہوگی</string>
 <string name="pay_now_button">ابھی ادائیگی کریں</string>
-<!--<string name="currency_rs">Rs.</string>-->
 <string name="date_format">dd-MM-yyyy</string>
 <string name="not_available">---</string>
 
@@ -146,7 +144,7 @@
 <string name="email_hint">ای میل آئی ڈی</string>
 <string name="dynamic_code_hint">متحرک کوڈ درج کریں</string>
 <string name="email_code_hint">تصدیقی کوڈا</string>
-<string name="send_code">کوڈ بھیجیں</string>
+<string name="send_code">GET OTP</string>
 <string name="continue_button">جاری رکھیں</string>
 
 
@@ -280,7 +278,7 @@
 
 
 <!--    身份证ja-->
-<string name="toast_upload_all_images_first">براہ کرم پہلے تینوں شناختی کارڈ کی تصاویر اپ لوڈ کریں</string>
+<string name="toast_upload_all_images_first">براہ کرم پہلے تمام چار تصاویر اپ لوڈ کریں</string>
 <string name="toast_storage_permission_required">تصاویر منتخب کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
 <string name="toast_all_images_upload_success">تمام تصاویر کامیابی سے اپ لوڈ ہوگئیں</string>
 <string name="toast_upload_failed">اپ لوڈ ناکام ہوگیا</string>
@@ -539,10 +537,45 @@
     <string name="deferred_payment">ملتوی</string>
     <string name="emergency_phones_must_differ">دو ہنگامی رابطوں کے فون نمبر ایک جیسے نہیں ہو سکتے</string>
     <string name="camera_permission_required_for_liveness">لائیو-ness کی تشخیص کے لیے کیمرے کی اجازت درکار ہے</string>
-    <string name="phone_verification_code">WhatsApp Code</string>
+    <string name="phone_verification_code">Please enter 4 digit OTP</string>
     <string name="bind_phone_number">فون نمبر منسلک کریں</string>
     <string name="id_card_back_not_recognized">شناختی کارڈ کی معلومات کی شناخت نہیں ہوسکی، براہ کرم شناختی کارڈ کا پچھلا حصہ دوبارہ اپ لوڈ کریں</string>
     <string name="please_enter_phone_number">براہ کرم فون نمبر درج کریں</string>
     <string name="repay_on_time_increase_format">بروقت ادائیگی کریں، اگلی بار آپ کی حد 2000 روپے بڑھ جائے گی!</string>
+    <string name="email_password_login">ای میل پاس ورڈ لاگ ان</string>
+    <string name="phone_code_login">فون تصدیق کوڈ لاگ ان</string>
+    <string name="phone_type">03XX XXXXXXX</string>
+    <string name="apply_for_up_to">زیادہ سے زیادہ درخواست دیں</string>
+    <string name="please_enable_sms_permission">براہ کرم ایس ایم ایس کی اجازت کو آن کریں</string>
+    <string name="please_enable_location_permission">براہ کرم مقام کی اجازت کو آن کریں</string>
+    <string name="please_enable_contacts_permission">براہ کرم رابطوں کی اجازت کو آن کریں</string>
+    <string name="please_enable_call_log_permission">براہ کرم کال لاگ کی اجازت کو آن کریں</string>
+    <string name="please_enable_calendar_permission">براہ کرم کیلنڈر کی اجازت کو آن کریں</string>
+    <string name="residential_address">رہائشی پتہ</string>
+    <string name="work_address">کام کا پتہ</string>
+    <string name="fill_may_increase_amount">(پُر کرنے سے قرض کی رقم بڑھنے کا امکان ہے)</string>
+    <string name="please_enter_residential_address">براہ کرم رہائشی پتہ درج کریں</string>
+    <string name="work_id_upload_may_increase">ورک آئی ڈی (اپ لوڈ کرنے سے حد بڑھنے کا امکان ہے)</string>
+    <string name="information_error">پرس کی غلطی</string>
+    <string name="please_resubmit">براہ کرم دوبارہ جمع کریں</string>
+    <string name="error">غلطی</string>
+    <string name="btn_resubmit">دوبارہ جمع کریں</string>
+    <string name="please_select_wallet_number">براہ کرم والیٹ نمبر منتخب کریں</string>
+    <string name="wallet_errors">والیٹ کی خرابی</string>
+    <string name="front_verify_success_wait_back">اگلا حصہ تصدیق کامیاب، پچھلا حصہ تصدیق ہو رہا ہے۔ براہ کرم انتظار کریں...</string>
+    <string name="gcash_label">جی کیش</string>
+    <string name="hint_gcash">اپنا جی کیش والیٹ اکاؤنٹ درج کریں</string>
+    <string name="wallet_warning_gcash">براہ کرم یقینی بنائیں کہ آپ جو والیٹ اکاؤنٹ درج کر رہے ہیں وہ جی کیش اکاؤنٹ ہے، بصورت دیگر ادائیگی ناکام ہو جائے گی</string>
 
+    <string name="male">مرد</string>
+    <string name="female">خاتون</string>
+    <string name="bind_email_number">ای میل منسلک کریں</string>
+    <string name="save_success">کامیابی سے محفوظ ہوگیا</string>
+    <string name="qualification_not_met">معذرت، آپ اہلیت کے معیار پر پورا نہیں اترتے</string>
+
+    <string name="audit_fee">جانچ فیس</string>
+    <string name="service_fee">سروس فیس</string>
+    <string name="interest">سود 5%</string>
+    <string name="getting_location">مقام حاصل کیا جا رہا ہے۔۔۔</string>
+    <string name="loading">لوڈ ہو رہا ہے، براہ کرم انتظار کریں...</string>
 </resources>

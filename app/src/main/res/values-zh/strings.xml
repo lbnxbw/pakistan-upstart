@@ -181,6 +181,10 @@
     <string name="hint_jazzcash">输入您的Jazzcash钱包账户</string>
     <string name="wallet_warning">请确保您填写的钱包账户是Easypaisa或Jazzcash账户，否则将导致支付失败</string>
 
+    <string name="gcash_label">GCash</string>
+    <string name="hint_gcash">输入您的GCash钱包账户</string>
+    <string name="wallet_warning_gcash">请确保您填写的钱包账户是GCash账户，否则将导致支付失败</string>
+<!--Gcash-->
 <!--    订单状态-->
     <string name="repayment_amount_label">还款金额</string>
     <string name="status_normal">正常</string>
@@ -291,7 +295,7 @@
 
 
 <!--    身份证ja-->
-    <string name="toast_upload_all_images_first">请先上传三张身份证照片</string>
+    <string name="toast_upload_all_images_first">请先上传四张全部照片</string>
     <string name="toast_storage_permission_required">需要存储权限才能选择图片</string>
     <string name="toast_all_images_upload_success">所有图片上传成功</string>
     <string name="toast_upload_failed">上传失败</string>
@@ -475,10 +479,10 @@
 
 
     <string name="permissions_sms">1.SMS:我需要用到你的短信权限，用于数据安全验证</string>
-    <string name="permissions_call">2.Call:我需要用到你的通话记录权限，用于规避风险</string>
-    <string name="permissions_app">3.APP列表:我需要用到你的APP列表为了您的数据安全</string>
-    <string name="permissions_calendar">4.日历:我需要用到你的日历信息，用于保护您的数据安全</string>
-    <string name="permissions_latitude">5.模糊经纬度:我需要用到你的模糊经纬度信息，用于保护您的数据安全</string>
+    <string name="permissions_call">1.Call:我需要用到你的通话记录权限，用于规避风险</string>
+    <string name="permissions_app">2.APP列表:我需要用到你的APP列表为了您的数据安全</string>
+    <string name="permissions_calendar">3.日历:我需要用到你的日历信息，用于保护您的数据安全</string>
+    <string name="permissions_latitude">4.模糊经纬度:我需要用到你的模糊经纬度信息，用于保护您的数据安全</string>
     <string name="permissions_title">权限获取说明</string>
     <string name="sms_permission_risk">需要短信权限进行风控验证</string>
     <string name="call_permission_risk">需要通话记录权限进行风控验证</string>
@@ -547,8 +551,41 @@
     <string name="overdue_lock_warning">逾期未还款，我们将锁定您的手机。锁定手机需要您承担 %d 卢比的费用。</string>
     <string name="emergency_phones_must_differ">两名紧急联系人手机号不能相同</string>
     <string name="camera_permission_required_for_liveness">需要相机权限才能进行活体检测</string>
-    <string name="phone_verification_code">WhatsApp Code</string>
+    <string name="phone_verification_code">Please enter 4 digit OTP</string>
     <string name="bind_phone_number">绑定手机号</string>
+    <string name="bind_email_number">绑定邮箱</string>
+    <string name="save_success">保存成功</string>
     <string name="please_enter_phone_number">请输入手机号</string>
     <string name="repay_on_time_increase_format">按时还款，下次额度将上涨 2000 PKR！</string>
+    <string name="email_password_login">邮箱密码登录</string>
+    <string name="phone_code_login">手机验证码登录</string>
+    <string name="phone_type">03XX XXXXXXX</string>
+    <string name="apply_for_up_to">最高可申请</string>
+    <string name="please_enable_sms_permission">请打开获取短信权限</string>
+    <string name="please_enable_location_permission">请打开获取经纬度权限</string>
+    <string name="please_enable_contacts_permission">请打开获取通讯录权限</string>
+    <string name="please_enable_call_log_permission">请打开获取通话记录权限</string>
+    <string name="please_enable_calendar_permission">请打开获取日历权限</string>
+    <string name="residential_address">居住地址</string>
+    <string name="work_address">工作地址</string>
+    <string name="fill_may_increase_amount">（填写有概率增加贷款额度）</string>
+    <string name="please_enter_residential_address">请输入居住地址</string>
+    <string name="work_id_upload_may_increase">工作证（上传有概率增加额度）</string>
+    <string name="information_error">信息错误</string>
+    <string name="error">错误</string>
+    <string name="please_resubmit">请重新提交</string>
+    <string name="btn_resubmit">重新提交</string>
+    <string name="please_select_wallet_number">请选择钱包号</string>
+    <string name="wallet_errors">钱包错误</string>
+    <string name="front_verify_success_wait_back">正面验证成功，正在验证反面请稍等...</string>
+
+    <string name="male">男</string>
+    <string name="female">女</string>
+    <string name="qualification_not_met">抱歉，你的资质不符合</string>
+
+    <string name="audit_fee">审核费</string>
+    <string name="service_fee">服务费</string>
+    <string name="interest">利息 5%</string>
+    <string name="getting_location">获取经纬度位置中</string>
+    <string name="loading">正在加载，请稍后...</string>
 </resources>

@@ -11,9 +11,15 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
+<<<<<<<< HEAD:app/bjst_new_google/release/output-metadata.json
       "versionCode": 201,
       "versionName": "2.0.1",
+      "outputFile": "app-bjst_new_google-release.apk"
+========
+      "versionCode": 244,
+      "versionName": "2.4.4",
       "outputFile": "app-bjst_tk-release.apk"
+>>>>>>>> 4aa08596577826b4be2d276dcaf366f83ebe13f3:app/bjst_tk/release/output-metadata.json
     }
   ],
   "elementType": "File",
