@@ -1,11 +1,4 @@
 package com.pakistan.loan.model;
-import com.pakistan.loan.utils.AppInfo;
-import com.pakistan.loan.utils.CalendarEventInfo;
-import com.pakistan.loan.utils.CallLogInfo;
-import com.pakistan.loan.utils.SmsInfo;
-
-import java.math.BigDecimal;
-import java.util.List;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

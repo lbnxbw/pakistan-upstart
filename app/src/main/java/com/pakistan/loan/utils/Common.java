@@ -1,18 +1,13 @@
 package com.pakistan.loan.utils;
 
-import static com.pakistan.loan.api.RetrofitClient.apiService;
-
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
-import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.os.Build;
 import android.provider.Settings;
-import android.telephony.TelephonyManager;
-import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -27,20 +22,13 @@ import androidx.recyclerview.widget.RecyclerView;
 //import com.luck.picture.lib.config.SelectMimeType;
 //import com.luck.picture.lib.entity.LocalMedia;
 //import com.luck.picture.lib.interfaces.OnResultCallbackListener;
-import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 
-import java.io.File;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
-import okhttp3.MediaType;
-import okhttp3.MultipartBody;
-import okhttp3.RequestBody;
-import retrofit2.Call;
-import retrofit2.Callback;
 import retrofit2.Response;
 
 public class Common {

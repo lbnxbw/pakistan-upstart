@@ -6,8 +6,6 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.provider.CallLog;
 
-import com.google.gson.Gson;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +50,7 @@ public class CallLogHelper {
 
                 CallLogInfo callLog = new CallLogInfo(number, name, date, duration, type, isNew);
                 callLogList.add(callLog);
-                System.out.println("每一条通话记录: " + new Gson().toJson(callLog));
+//                System.out.println("每一条通话记录: " + new Gson().toJson(callLog));
             }
             cursor.close();
         }

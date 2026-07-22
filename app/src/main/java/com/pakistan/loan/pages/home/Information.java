@@ -25,7 +25,6 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
@@ -33,19 +32,10 @@ import com.pakistan.loan.databinding.ActivityHomeInformationBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.IsAppAuthQo;
 import com.pakistan.loan.model.ReportPermissionQo;
-import com.pakistan.loan.model.SaveIDCardInfoQo;
-import com.pakistan.loan.pages.my.changeBank;
-import com.pakistan.loan.pages.my.changeGcash;
-import com.pakistan.loan.utils.AppInfo;
-import com.pakistan.loan.utils.AppListHelper;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.LocationHelper;
 import com.pakistan.loan.utils.MyToast;
-import com.pakistan.loan.utils.PasteDetectEditText;
-import com.pakistan.loan.utils.PrefsUtil;
-import com.pakistan.loan.utils.SmsHelper;
-import com.pakistan.loan.utils.SmsInfo;
 import com.pakistan.loan.utils.Validator;
 
 
@@ -148,7 +138,7 @@ public class Information extends AppCompatActivity {
 //        });
 
         locationHelper = LocationHelper.getInstance(this);
-        getcheckPermissionAndGetLocation();
+//        getcheckPermissionAndGetLocation();
         dataCreate();
     }
     private void saveUserInfoProgress() {
@@ -169,11 +159,17 @@ public class Information extends AppCompatActivity {
             @Override
             public void onResponse(Call<ResultData<IsAppAuthQo>> call, Response<ResultData<IsAppAuthQo>> response) {
                 isAppAuthData = response.body().getData();
-                System.out.println("=== 当前位置" +  isAppAuthData.getIsReportLocation());
-                if (isAppAuthData.getIsReportLocation() == 0) {
-                    System.out.println("=== 当前位置 需要获取");
-                    getcheckPermissionAndGetLocation();
+                if (isAppAuthData != null) {
+                    if (isAppAuthData.getIsReportLocation() == 0) {
+                        System.out.println("=== 当前位置" +  isAppAuthData.getIsReportLocation());
+                        System.out.println("=== 当前位置 需要获取");
+                        getcheckPermissionAndGetLocation();
+                    }
+                } else {
+                    isAppAuthData = new IsAppAuthQo();
+                    isAppAuthData.setIsReportLocation(0);
                 }
+
             }
             @Override
             public void onFailure(Call<ResultData<IsAppAuthQo>> call, Throwable t) {

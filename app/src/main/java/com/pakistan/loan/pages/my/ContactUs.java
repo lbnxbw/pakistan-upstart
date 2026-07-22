@@ -56,6 +56,9 @@ public class ContactUs extends BaseActivity {
                 startActivity(intent);
                 return;
             }
+            if (myInfo == null) {
+                return;
+            }
             System.out.println("==客服2");
             if((myInfo.getEmail() == null || myInfo.getEmail().isEmpty()) && (myInfo.getPhone() == null || myInfo.getPhone().isEmpty())) return;
             Intent intent = new Intent(ContactUs.this, WebViewActivity.class);

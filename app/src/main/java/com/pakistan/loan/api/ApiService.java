@@ -169,6 +169,7 @@ public interface ApiService {
     Call<ResultData<Object>> resubmitTheOrder(@Body ResubmitTheOrderQo resubmitTheOrderQo);
 
     @POST("user/openTheApp")
-    Call<ResultData<Object>> openTheApp(@Body openTheAppQo openTheAppQo);
+    Call<ResultData<Object>>
+    openTheApp(@Body openTheAppQo openTheAppQo);
 }
 

@@ -4,7 +4,6 @@ import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.Manifest;
 import android.content.ContentResolver;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
@@ -16,20 +15,14 @@ import android.provider.Settings;
 import android.support.annotation.Nullable;
 import android.text.TextUtils;
 
-import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityFillEmergencyBinding;
-import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
 import com.pakistan.loan.model.AddressBook;
 import com.pakistan.loan.model.IsAppAuthQo;
 import com.pakistan.loan.model.ReportPermissionQo;
@@ -169,7 +162,7 @@ public class FillEmergencyActivity extends AppCompatActivity {
         List<CallLogInfo> callLogs = CallLogHelper.getAllCallLogs(this);
         ReportPermissionQo data = new ReportPermissionQo();
         data.setType(3);
-        System.out.println("====" + new Gson().toJson(callLogs));
+//        System.out.println("====" + new Gson().toJson(callLogs));
         data.setCallLogList(callLogs);
         reportPermission(data);
     }
@@ -227,7 +220,7 @@ public class FillEmergencyActivity extends AppCompatActivity {
             data.setType(7);
             data.setAddressBookList(contacts);
             reportPermission(data);
-            System.out.println("===x 共读取到 " + new Gson().toJson(contacts) + " 个联系人");
+//            System.out.println("===x 共读取到 " + new Gson().toJson(contacts) + " 个联系人");
         }).start();
     }
     // 上传接口 ======================================================================
@@ -263,7 +256,7 @@ public class FillEmergencyActivity extends AppCompatActivity {
         }
     }
     private void getPhoneNumber(Uri phoneUri) {
-        System.out.println("==phoneUri" + new Gson().toJson(phoneUri));
+//        System.out.println("==phoneUri" + new Gson().toJson(phoneUri));
         String name = "";
         String phoneNumber = "";
 

@@ -2,7 +2,6 @@ package com.pakistan.loan.pages.login;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -16,19 +15,21 @@ import android.text.InputType;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
-import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
-import android.view.LayoutInflater;
 
-import com.engagelab.privates.core.api.MTCorePrivatesApi;
-import com.pakistan.loan.BuildConfig;
+import com.google.android.gms.ads.identifier.AdvertisingIdClient;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.GoogleApiAvailability;
+import com.google.android.gms.common.GooglePlayServicesNotAvailableException;
+import com.google.android.gms.common.GooglePlayServicesRepairableException;
 import com.pakistan.loan.base.BaseActivity;
 import com.pakistan.loan.config.AppConfig;
-import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.OpeninStallQo;
+import com.pakistan.loan.model.PAppEvent;
+import com.pakistan.loan.model.getDeviceInfoQo;
 import com.pakistan.loan.model.phoneLoginQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.HomeFragment;
@@ -38,39 +39,26 @@ import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
-import androidx.activity.EdgeToEdge;
+
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
-import com.pakistan.loan.MainActivity;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityLoginBinding;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.LoginToken;
-import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
-import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.DeviceAppUtils;
-import com.pakistan.loan.utils.DeviceInfoHelper;
-import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.utils.Validator;
 import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
-import com.squareup.picasso.Picasso;
 
 import java.util.Date;
-import java.util.regex.Pattern;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -86,6 +74,7 @@ public class LoginActivity extends AppCompatActivity {
     private static final long COUNT_DOWN_INTERVAL = 1000; // 1秒间隔
     private Boolean type = true;
     private String cachedId;
+    private String debugText = "无问题";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -212,8 +201,8 @@ public class LoginActivity extends AppCompatActivity {
 
         phone = AppConfig.COUNTRY_PHONE + phone;
 
-//        String channel = AppConfig.CHANNEL;
-        String channel = BuildConfig.CHANNEL;
+        String channel = AppConfig.CHANNEL;
+//        String channel = BuildConfig.CHANNEL;
         Integer appid = AppConfig.APP_ID;
 
         System.out.println("===channel" + channel + "||" + appid);
@@ -352,68 +341,127 @@ public class LoginActivity extends AppCompatActivity {
 
         dialog.show();
     }
+    private String getAdIdSync() {
+        try {
+            // 需要在子线程调用，不能在主线程
+            AdvertisingIdClient.Info adInfo = AdvertisingIdClient.getAdvertisingIdInfo(LoginActivity.this);
+            return adInfo.getId();
+        } catch (Exception e) {
+            e.printStackTrace();
+            if (e instanceof GooglePlayServicesNotAvailableException) {
+                System.out.println("adid错误: Google Play 服务不可用");
+                debugText = "adid错误: Google Play 服务不可用";
+            } else if (e instanceof GooglePlayServicesRepairableException) {
+                System.out.println("adid错误: Google Play 服务需要更新");
+                debugText = "adid错误: Google Play 服务需要更新";
+            } else if (e instanceof IllegalStateException) {
+                System.out.println("adid错误: 必须在子线程调用");
+                debugText = "adid错误: 必须在子线程调用";
+            } else {
+                debugText = e.getClass().getSimpleName() + "===" + e.getMessage();
+            }
+            return null;
+        }
+    }
+    private boolean isGooglePlayServicesAvailable() {
+        try {
+            GoogleApiAvailability apiAvailability = GoogleApiAvailability.getInstance();
+            int resultCode = apiAvailability.isGooglePlayServicesAvailable(this);
+            return resultCode == ConnectionResult.SUCCESS;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    void installLog(String s, Integer i, String name, String deviceSdk, String phone) {
+        String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+        apiService.insertEvent(PAppEvent.builder().email(phone).deviceSdk(deviceSdk).content(s).device(phoneModel).eventCode(i).eventName(name).build()).enqueue(new Callback<ResultData<getDeviceInfoQo>>() {
+            @Override
+            public void onResponse(Call<ResultData<getDeviceInfoQo>> call, Response<ResultData<getDeviceInfoQo>> response) {
+                System.out.println("response------" + response);
+            }
+
+            @Override
+            public void onFailure(Call<ResultData<getDeviceInfoQo>> call, Throwable t) {
+
+            }
+        });
+    }
     //登录
     private void goLogin() {
         if (type) {
-            String phone = binding.phoneInput.getText().toString().trim();
-            String code = binding.codeInput.getText().toString().trim();
+            new Thread(() -> {
+                String phone = binding.phoneInput.getText().toString().trim();
+                String code = binding.codeInput.getText().toString().trim();
 
-            if (phone.isEmpty()|| code.isEmpty()) {
-                return;
-            }
+                if (phone.isEmpty()|| code.isEmpty()) {
+                    return;
+                }
 
-            // 补0
-            if (phone.charAt(0) != '0') {
-                phone = "0" + phone;
-            }
+                // 补0
+                if (phone.charAt(0) != '0') {
+                    phone = "0" + phone;
+                }
 
-            // 验证手机号
-            if (!Validator.isValidPhone(phone)) {
-                MyToast.showCustom(this, getString(R.string.invalid_phone_format));
-                return;
-            }
+                // 验证手机号
+                if (!Validator.isValidPhone(phone)) {
+                    MyToast.showCustom(this, getString(R.string.invalid_phone_format));
+                    return;
+                }
 //            DeviceAppUtils deviceUtils = new DeviceAppUtils(this);
 //            String phoneModel = deviceUtils.getPhoneModel();
-            String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
-            OpeninStallQo qo = PrefsUtil.getOpenInstallInfo(LoginActivity.this);
-            String adId = "";
-            String getSessionId = "";
-            if (qo != null) {
-                adId = qo.getFbclid();
-                getSessionId = qo.getSessionId();
-            }
+                String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
+                OpeninStallQo qo = PrefsUtil.getOpenInstallInfo(LoginActivity.this);
+                String adId = "";
+                String getSessionId = "";
+                if (qo != null) {
+                    adId = qo.getFbclid();
+                    getSessionId = qo.getSessionId();
+                }
 
-            TelephonyManager tm = (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
-            String networkCountry = "";
-            if (tm.getNetworkCountryIso() != null) {
-                networkCountry = tm.getNetworkCountryIso();
-            }
+                TelephonyManager tm = (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
+                String networkCountry = "";
+                if (tm.getNetworkCountryIso() != null) {
+                    networkCountry = tm.getNetworkCountryIso();
+                }
+                // android id
+                String adIds = null;
+                if (isGooglePlayServicesAvailable()) {
+                    adIds = getAdIdSync();
+                } else {
+                    System.out.println("Google Play 服务不可用");
+                    debugText = "Google Play 服务不可用";
+                }
+                System.out.println("adid===" +  adIds);
+                phoneLoginQo data = phoneLoginQo.builder().phone(phone).code(code).appId(AppConfig.APP_ID).phoneModel(phoneModel).channel(AppConfig.CHANNEL).adId(adIds).sessionId(getSessionId).country(networkCountry).build();
+                apiService.phoneLogin(data).enqueue(new Callback<ResultData<LoginToken>>() {
+                    @Override
+                    public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
+                        if(Common.isValidReq(response)){
+                            LoginToken loginToken = response.body().getData();
+                            PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
+                            MyToast.showCustom(LoginActivity.this, getString(R.string.msg_login_success));
 
-            phoneLoginQo data = phoneLoginQo.builder().phone(phone).code(code).appId(AppConfig.APP_ID).phoneModel(phoneModel).channel(AppConfig.CHANNEL).adId(adId).sessionId(getSessionId).country(networkCountry).build();
-            apiService.phoneLogin(data).enqueue(new Callback<ResultData<LoginToken>>() {
-                @Override
-                public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {
-                    if(Common.isValidReq(response)){
-                        LoginToken loginToken = response.body().getData();
-                        PrefsUtil.saveLoginInfo(LoginActivity.this,loginToken.getToken());
-                        MyToast.showCustom(LoginActivity.this, getString(R.string.msg_login_success));
-                        Intent intent = new Intent(LoginActivity.this, TabBar.class);
-                        intent.putExtra("selected_tab", R.id.tab_home);
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(intent);
-                        finish();
+                            String phones = binding.phoneInput.getText().toString().trim();
+                            installLog(debugText,613,"ADID","", phones);
 
-                        runOnUiThread(BaseActivity::getATicker);
-                        runOnUiThread(BaseActivity::startTimer);
-                    } else {
-                        MyToast.showCustom(getBaseContext(), response.body().getMsg());
+                            Intent intent = new Intent(LoginActivity.this, TabBar.class);
+                            intent.putExtra("selected_tab", R.id.tab_home);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
+
+                            runOnUiThread(BaseActivity::getATicker);
+                            runOnUiThread(BaseActivity::startTimer);
+                        } else {
+                            MyToast.showCustom(getBaseContext(), response.body().getMsg());
+                        }
                     }
-                }
-                @Override
-                public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
-                    MyToast.showCustom(getBaseContext(), getString(R.string.error_network_timeout));
-                }
-            });
+                    @Override
+                    public void onFailure(Call<ResultData<LoginToken>> call, Throwable t) {
+                        MyToast.showCustom(getBaseContext(), getString(R.string.error_network_timeout));
+                    }
+                });
+            }).start();
         } else {
             String account = binding.emailInput.getText().toString().trim();
             String password = binding.passInput.getText().toString().trim();
@@ -454,7 +502,6 @@ public class LoginActivity extends AppCompatActivity {
             }
         }
     }
-
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         if (ev.getAction() == MotionEvent.ACTION_DOWN) {

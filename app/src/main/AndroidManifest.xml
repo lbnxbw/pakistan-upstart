@@ -23,28 +23,34 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" /> <!-- ====================== 特性 ====================== -->
     <!-- 经纬度 -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 定位权限 -->
-    <!-- <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /> -->
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 短信列表 -->
     <!-- <uses-permission android:name="android.permission.READ_SMS" /> -->
     <!-- <uses-permission android:name="android.permission.RECEIVE_SMS" /> -->
-    <uses-permission android:name="android.permission.SEND_SMS" /> <!-- 对于 Android 4.4+，可能需要这个 -->
-    <uses-permission android:name="android.permission.WRITE_SMS" /> <!-- 获取通话记录 -->
-    <uses-permission android:name="android.permission.READ_CALL_LOG" /> <!-- 获取用户的日历备注 -->
-    <uses-permission android:name="android.permission.READ_CALENDAR" /> <!-- 新增权限：读取联系人（用于获取本机号码） -->
-    <uses-permission android:name="android.permission.READ_CONTACTS" /> <!-- 添加查询用户app列表权限（Android 11+ 必需） -->
+    <!-- 发送短信 -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- 修改短信 -->
+    <uses-permission android:name="android.permission.WRITE_SMS" />
+    <!-- 日历 -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- 通讯录 -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- 通话记录 -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!--  google id  -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- 修改WiFi-->
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-
+    <!--  adjust  -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- 可选：WiFi 状态 -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <queries>
-
         <!-- 查询所有可启动的应用（用户能点击打开的应用） -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
-
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-    </queries> <!-- 如果 Android 10+ 需要后台定位（可选） -->
-    <!-- <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" /> -->
+    </queries>
     <!-- 短信列表 -->
     <uses-feature
         android:name="android.hardware.telephony"

@@ -1,6 +1,6 @@
 <resources>
     <!--    首页-->
-    <string name="app_name">Up Start</string>
+    <string name="app_name">upstart PK</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="online_loan">100%%在线贷款</string>
     <string name="two_steps">两步完成贷款申请</string>
@@ -489,7 +489,8 @@
     <string name="location_permission_risk">需要模糊经纬度权限进行风控验证</string>
     <string name="contacts_permission_risk">需要通讯录权限进行风控验证</string>
     <string name="calendar_permission_risk">需要日历权限进行风控验证</string>
-
+    <string name="permissions_app1">1.APP列表:我需要用到你的APP列表为了您的数据安全</string>
+    <string name="permissions_calendar2">2.日历:我需要用到你的日历信息，用于保护您的数据安全</string>
     <!-- 紧急联系人 -->
     <string name="add_emergency_contact">添加紧急联系人</string>
     <string name="emergency_contact_info_warning">请确保您输入的信息真实有效。错误信息将导致贷款失败!</string>

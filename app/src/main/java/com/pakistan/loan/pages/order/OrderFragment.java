@@ -21,19 +21,13 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.adapter.OrderAdapter;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.FragmentOrderBinding;
 import com.pakistan.loan.model.OrderListQo;
-import com.pakistan.loan.pages.login.LoginActivity;
-import com.pakistan.loan.pages.login.RegisterActivity;
-import com.pakistan.loan.pages.my.ChangePassword;
-import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
@@ -109,6 +103,7 @@ public class OrderFragment extends Fragment {
                         List<OrderListQo> list = response.body().getData();
                         if (list == null || list.isEmpty()) {
                             binding.NoOrders.setVisibility(View.VISIBLE);
+                            stopPolling();
                         } else {
                             binding.NoOrders.setVisibility(View.GONE);
 
@@ -193,37 +188,49 @@ public class OrderFragment extends Fragment {
                             stopPolling();
                             return;
                         }
+                        // ✅ 检查 response 是否有效
+                        if (!Common.isValidReq(response)) {
+                            if (isPolling) {
+                                pollingHandler.postDelayed(pollingRunnable, 5000);
+                            }
+                            return;
+                        }
 
-                        if (response.body() != null) {
-                            List<OrderListQo> list = response.body().getData();
+                        if (response.body() == null) {
+                            if (isPolling) {
+                                pollingHandler.postDelayed(pollingRunnable, 5000);
+                            }
+                            return;
+                        }
 
-                            if (indexRoomAdapter != null && indexRoomAdapter.orderList != null && indexRoomAdapter.orderList.isEmpty()) {
-                                indexRoomAdapter.clearData();
-                                indexRoomAdapter.addData(list);
+                        List<OrderListQo> list = response.body().getData();
+
+                        if (indexRoomAdapter != null && indexRoomAdapter.orderList != null && indexRoomAdapter.orderList.isEmpty()) {
+                            indexRoomAdapter.clearData();
+                            indexRoomAdapter.addData(list);
+                        }
+
+                        if (list != null && !list.isEmpty()) {
+                            boolean hasSpecialStatus = false;
+                            for (OrderListQo order : list) {
+                                int status = order.getStatus();
+                                if (status == 0 || status == 1 || status == 8) {
+                                    hasSpecialStatus = true;
+                                    break;
+                                } else if (status == 2) {
+                                    if (indexRoomAdapter != null) {
+                                        indexRoomAdapter.clearData();
+                                        indexRoomAdapter.addData(list);
+                                    }
+                                    LoanProgressDialog(order);
+                                }
                             }
 
-                            if (list != null && !list.isEmpty()) {
-                                boolean hasSpecialStatus = false;
-                                for (OrderListQo order : list) {
-                                    int status = order.getStatus();
-                                    if (status == 0 || status == 1 || status == 8) {
-                                        hasSpecialStatus = true;
-                                        break;
-                                    } else if (status == 2) {
-                                        if (indexRoomAdapter != null) {
-                                            indexRoomAdapter.clearData();
-                                            indexRoomAdapter.addData(list);
-                                        }
-                                        LoanProgressDialog(order);
-                                    }
-                                }
-
-                                // 如果还有特殊状态，继续轮询；否则停止
-                                if (hasSpecialStatus && isPolling) {
-                                    pollingHandler.postDelayed(pollingRunnable, 10000);
-                                } else {
-                                    stopPolling();
-                                }
+                            // 如果还有特殊状态，继续轮询；否则停止
+                            if (hasSpecialStatus && isPolling) {
+                                pollingHandler.postDelayed(pollingRunnable, 10000);
+                            } else {
+                                stopPolling();
                             }
                         }
                     }

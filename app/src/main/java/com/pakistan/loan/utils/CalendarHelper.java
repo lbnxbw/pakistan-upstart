@@ -6,8 +6,6 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.provider.CalendarContract;
 
-import com.google.gson.Gson;
-
 import java.util.ArrayList;
 import java.util.List;
 public class CalendarHelper {
@@ -46,7 +44,7 @@ public class CalendarHelper {
                 String location = locationIndex >= 0 ? cursor.getString(locationIndex) : "";
 
                 eventList.add(new CalendarEventInfo(title, description, startTime, endTime, location));
-                System.out.println("每一条日历: " + new Gson().toJson(new CalendarEventInfo(title, description, startTime, endTime, location)));
+//                System.out.println("每一条日历: " + new Gson().toJson(new CalendarEventInfo(title, description, startTime, endTime, location)));
             }
             cursor.close();
         }

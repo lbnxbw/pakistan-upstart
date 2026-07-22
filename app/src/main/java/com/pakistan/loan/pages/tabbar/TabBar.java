@@ -1,17 +1,13 @@
 package com.pakistan.loan.pages.tabbar;
 
-import static androidx.core.content.ContentProviderCompat.requireContext;
-
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
@@ -30,7 +26,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
@@ -61,7 +56,6 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 import retrofit2.Callback;
-import retrofit2.Retrofit;
 
 public class TabBar extends BaseActivity {
 
@@ -72,13 +66,20 @@ public class TabBar extends BaseActivity {
     private Fragment activeFragment;
     private Fragment homeFragment, orderFragment, myFragment;
 
+    // ✅ Dialog 管理
+    private Dialog updateDialog;
     private ProgressDialog progressDialog;
+
+    // ✅ 标志位
+    private boolean isActivityDestroyed = false;
 
     @Override
     protected void onRestart() {
         super.onRestart();
-        // 回到前台时检查更新
-        checkUpdates();
+        // ✅ 检查 Activity 状态
+        if (!isActivityDestroyed && !isFinishing()) {
+            checkUpdates();
+        }
     }
 
     @Override
@@ -87,6 +88,9 @@ public class TabBar extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tab_bar);
 
+        // ✅ 重置标志位
+        isActivityDestroyed = false;
+
         initGlobalNotification();
 
         initViews();
@@ -94,9 +98,10 @@ public class TabBar extends BaseActivity {
         initTabClick();
         selectTab(R.id.tab_home);
 
-        // 延迟检查更新，避免影响启动速度
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            checkUpdates();
+            if (!isActivityDestroyed && !isFinishing()) {
+                checkUpdates();
+            }
         }, 2000);
     }
 
@@ -134,6 +139,105 @@ public class TabBar extends BaseActivity {
         tabMy.setOnClickListener(v -> selectTab(R.id.tab_my));
     }
 
+    // ==================== Dialog 安全管理 ====================
+
+    /**
+     * ✅ 安全显示 Dialog
+     */
+    private void showDialogSafely(Dialog dialog) {
+        if (isActivityDestroyed || isFinishing() || isDestroyed()) {
+            System.out.println("====Activity 已销毁，跳过显示 Dialog");
+            return;
+        }
+
+        if (dialog != null && !dialog.isShowing()) {
+            try {
+                dialog.show();
+            } catch (WindowManager.BadTokenException e) {
+                System.out.println("====显示 Dialog 异常: " + e.getMessage());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    /**
+     * ✅ 安全关闭 Dialog
+     */
+    private void dismissDialogSafely(Dialog dialog) {
+        if (dialog == null) {
+            return;
+        }
+
+        if (!dialog.isShowing()) {
+            return;
+        }
+
+        try {
+            if (!isActivityDestroyed && !isFinishing() && !isDestroyed()) {
+                dialog.dismiss();
+            } else {
+                System.out.println("====Activity 已销毁，跳过 dismiss");
+            }
+        } catch (IllegalArgumentException e) {
+            // View not attached to window manager
+            System.out.println("====Dialog dismiss 异常: " + e.getMessage());
+        } catch (WindowManager.BadTokenException e) {
+            System.out.println("====Dialog dismiss BadTokenException: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * ✅ 关闭更新 Dialog
+     */
+    private void dismissUpdateDialog() {
+        dismissDialogSafely(updateDialog);
+        updateDialog = null;
+    }
+
+    /**
+     * ✅ 关闭进度 Dialog
+     */
+    private void dismissProgressDialog() {
+        if (progressDialog == null) {
+            return;
+        }
+
+        if (progressDialog.isShowing()) {
+            try {
+                if (!isActivityDestroyed && !isFinishing() && !isDestroyed()) {
+                    progressDialog.dismiss();
+                }
+            } catch (IllegalArgumentException e) {
+                System.out.println("====ProgressDialog dismiss 异常: " + e.getMessage());
+            } catch (WindowManager.BadTokenException e) {
+                System.out.println("====ProgressDialog BadTokenException: " + e.getMessage());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        progressDialog = null;
+    }
+
+    /**
+     * ✅ 关闭所有 Dialog
+     */
+    private void dismissAllDialogs() {
+        dismissUpdateDialog();
+        dismissProgressDialog();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        isActivityDestroyed = true;
+        dismissAllDialogs();
+    }
+
+    // ==================== 原业务逻辑 ====================
+
     @SuppressLint("ResourceAsColor")
     public void selectTab(int tabId) {
         Fragment target = null;
@@ -166,7 +270,7 @@ public class TabBar extends BaseActivity {
             textHome.setTypeface(Typeface.DEFAULT_BOLD);
             iconHome.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
             ((HomeFragment) homeFragment).getUserMoney();
-            if(PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()){
+            if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
                 ((HomeFragment) homeFragment).getUserInfo();
                 ((HomeFragment) homeFragment).getRePayMoney();
             }
@@ -175,7 +279,7 @@ public class TabBar extends BaseActivity {
             textOrder.setTextColor(Color.parseColor("#FF016839"));
             textOrder.setTypeface(Typeface.DEFAULT_BOLD);
             iconOrder.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
-            if(PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()){
+            if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
                 ((OrderFragment) orderFragment).getOrderList();
             }
         } else if (tabId == R.id.tab_my) {
@@ -183,16 +287,21 @@ public class TabBar extends BaseActivity {
             textMy.setTextColor(Color.parseColor("#FF016839"));
             textMy.setTypeface(Typeface.DEFAULT_BOLD);
             iconMy.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
-            if(PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()){
+            if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
                 ((MyFragment) myFragment).onload();
             }
         }
     }
 
-    /**
-     * 检查更新
-     */
+    // ==================== 更新相关 ====================
+
     public void checkUpdates() {
+        // ✅ 检查 Activity 状态
+        if (isActivityDestroyed || isFinishing() || isDestroyed()) {
+            System.out.println("====checkUpdates: Activity 已销毁，跳过");
+            return;
+        }
+
         int code = Common.getVersionCode(this);
 
         apiService.checkUpdates(code, AppConfig.APP_ID)
@@ -200,29 +309,30 @@ public class TabBar extends BaseActivity {
 
                     @Override
                     public void onResponse(retrofit2.Call<ResultData<VersionData>> call, retrofit2.Response<ResultData<VersionData>> response) {
-                        // 1. 检查响应是否成功
+                        // ✅ 检查 Activity 状态
+                        if (isActivityDestroyed || isFinishing() || isDestroyed()) {
+                            System.out.println("====onResponse: Activity 已销毁，忽略回调");
+                            return;
+                        }
+
                         if (!response.isSuccessful()) {
                             return;
                         }
 
-                        // 2. 检查 body 是否存在
                         if (response.body() == null) {
                             return;
                         }
 
-                        // 3. 检查业务状态码
                         if (!Common.isValidReq(response)) {
                             return;
                         }
 
                         VersionData versionData = response.body().getData();
 
-                        // 4. 检查是否需要更新
                         if (versionData == null || !versionData.getNeedUpdate()) {
                             return;
                         }
 
-                        // 5. 显示更新弹窗
                         showUpdateDialog(
                                 versionData.getForceUpdate(),
                                 versionData.getDownloadUrl(),
@@ -234,25 +344,26 @@ public class TabBar extends BaseActivity {
                     @Override
                     public void onFailure(retrofit2.Call<ResultData<VersionData>> call, Throwable t) {
                         t.printStackTrace();
-
                     }
                 });
     }
 
-    /**
-     * 显示更新弹窗
-     */
     private void showUpdateDialog(boolean forceUpdate, String downloadUrl, String note, String versionName) {
-        if (isFinishing() || isDestroyed()) {
+        // ✅ 检查 Activity 状态
+        if (isActivityDestroyed || isFinishing() || isDestroyed()) {
+            System.out.println("====showUpdateDialog: Activity 已销毁，跳过");
             return;
         }
 
-        Dialog dialog = new Dialog(this);
-        dialog.setContentView(R.layout.activity_updated_version);
+        // ✅ 关闭之前的更新 Dialog
+        dismissUpdateDialog();
 
-        TextView textView = dialog.findViewById(R.id.text);
-        Button btnUpdate = dialog.findViewById(R.id.go_return);
-        TextView titleView = dialog.findViewById(R.id.title);
+        updateDialog = new Dialog(this);
+        updateDialog.setContentView(R.layout.activity_updated_version);
+
+        TextView textView = updateDialog.findViewById(R.id.text);
+        Button btnUpdate = updateDialog.findViewById(R.id.go_return);
+        TextView titleView = updateDialog.findViewById(R.id.title);
 
         if (titleView != null) {
             titleView.setText(getString(R.string.update_found_title) + versionName);
@@ -264,45 +375,40 @@ public class TabBar extends BaseActivity {
         note = note.replace("\\n", "\n");
         textView.setText(note);
 
-        // 设置窗口属性
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+        if (updateDialog.getWindow() != null) {
+            updateDialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams params = updateDialog.getWindow().getAttributes();
             params.width = Common.dp2px(this, 300);
             params.height = WindowManager.LayoutParams.WRAP_CONTENT;
             params.gravity = Gravity.CENTER;
-            dialog.getWindow().setAttributes(params);
+            updateDialog.getWindow().setAttributes(params);
         }
 
         btnUpdate.setOnClickListener(v -> {
-            dialog.dismiss();
-            // 检查安装权限
+            // ✅ 点击更新按钮时先关闭 Dialog
+            dismissUpdateDialog();
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 if (!getPackageManager().canRequestPackageInstalls()) {
                     requestInstallPermission();
                     return;
                 }
             }
-            // 下载并安装
             downloadAndInstallApk(downloadUrl);
         });
 
-        dialog.setCancelable(!forceUpdate);
-        dialog.setOnKeyListener((d, keyCode, event) -> {
+        updateDialog.setCancelable(!forceUpdate);
+        updateDialog.setOnKeyListener((d, keyCode, event) -> {
             if (forceUpdate && keyCode == KeyEvent.KEYCODE_BACK) {
                 return true;
             }
             return false;
         });
 
-        if (!isFinishing() && !isDestroyed()) {
-            dialog.show();
-        }
+        // ✅ 安全显示
+        showDialogSafely(updateDialog);
     }
 
-    /**
-     * 引导用户开启安装未知应用权限
-     */
     private void requestInstallPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Intent intent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
@@ -311,10 +417,16 @@ public class TabBar extends BaseActivity {
         }
     }
 
-    /**
-     * 下载 APK 并安装
-     */
     private void downloadAndInstallApk(String downloadUrl) {
+        // ✅ 检查 Activity 状态
+        if (isActivityDestroyed || isFinishing() || isDestroyed()) {
+            System.out.println("====downloadAndInstallApk: Activity 已销毁，跳过");
+            return;
+        }
+
+        // ✅ 关闭之前的进度 Dialog
+        dismissProgressDialog();
+
         progressDialog = new ProgressDialog(this);
         progressDialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
         progressDialog.setTitle(getString(R.string.are_downloadings));
@@ -322,7 +434,9 @@ public class TabBar extends BaseActivity {
         progressDialog.setProgress(0);
         progressDialog.setMax(100);
         progressDialog.setCancelable(false);
-        progressDialog.show();
+
+        // ✅ 安全显示
+        showDialogSafely(progressDialog);
 
         OkHttpClient client = new OkHttpClient.Builder()
                 .connectTimeout(30, TimeUnit.SECONDS)
@@ -337,10 +451,12 @@ public class TabBar extends BaseActivity {
             @Override
             public void onFailure(Call call, IOException e) {
                 runOnUiThread(() -> {
-                    if (progressDialog != null && progressDialog.isShowing()) {
-                        progressDialog.dismiss();
+                    // ✅ 安全关闭进度 Dialog
+                    dismissProgressDialog();
+
+                    if (!isActivityDestroyed && !isFinishing() && !isDestroyed()) {
+                        MyToast.showCustom(TabBar.this, getString(R.string.download_failed) + e.getMessage());
                     }
-                    MyToast.showCustom(TabBar.this, getString(R.string.download_failed) + e.getMessage());
                 });
             }
 
@@ -348,10 +464,10 @@ public class TabBar extends BaseActivity {
             public void onResponse(Call call, Response response) throws IOException {
                 if (!response.isSuccessful()) {
                     runOnUiThread(() -> {
-                        if (progressDialog != null && progressDialog.isShowing()) {
-                            progressDialog.dismiss();
+                        dismissProgressDialog();
+                        if (!isActivityDestroyed && !isFinishing() && !isDestroyed()) {
+                            MyToast.showCustom(TabBar.this, getString(R.string.download_failed));
                         }
-                        MyToast.showCustom(TabBar.this, getString(R.string.download_failed));
                     });
                     return;
                 }
@@ -373,7 +489,8 @@ public class TabBar extends BaseActivity {
 
                         int progress = (int) (downloaded * 100 / totalBytes);
                         runOnUiThread(() -> {
-                            if (progressDialog != null) {
+                            // ✅ 检查 Dialog 状态
+                            if (progressDialog != null && progressDialog.isShowing() && !isActivityDestroyed) {
                                 progressDialog.setProgress(progress);
                             }
                         });
@@ -381,27 +498,29 @@ public class TabBar extends BaseActivity {
                 } catch (Exception e) {
                     e.printStackTrace();
                     runOnUiThread(() -> {
-                        if (progressDialog != null && progressDialog.isShowing()) {
-                            progressDialog.dismiss();
-                        }
+                        dismissProgressDialog();
                     });
                     return;
                 }
 
                 runOnUiThread(() -> {
-                    if (progressDialog != null && progressDialog.isShowing()) {
-                        progressDialog.dismiss();
+                    // ✅ 安全关闭进度 Dialog
+                    dismissProgressDialog();
+
+                    if (!isActivityDestroyed && !isFinishing() && !isDestroyed()) {
+                        installApk(apkFile);
                     }
-                    installApk(apkFile);
                 });
             }
         });
     }
 
-    /**
-     * 安装 APK
-     */
     private void installApk(File apkFile) {
+        // ✅ 检查 Activity 状态
+        if (isActivityDestroyed || isFinishing() || isDestroyed()) {
+            return;
+        }
+
         if (!apkFile.exists()) {
             MyToast.showCustom(this, getString(R.string.file_not_found));
             return;
@@ -435,63 +554,25 @@ public class TabBar extends BaseActivity {
                 if (getPackageManager().canRequestPackageInstalls()) {
                     checkUpdates();
                 } else {
-                    MyToast.showCustom(this, getString(R.string.installation_permission_app));
+                    if (!isActivityDestroyed && !isFinishing()) {
+                        MyToast.showCustom(this, getString(R.string.installation_permission_app));
+                    }
                 }
             }
         }
     }
 
-
     private void setDefaultLanguage(Context context) {
         SharedPreferences prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE);
         String savedLanguage = prefs.getString("language", null);
 
-        // 默认设置为英语
         String defaultLanguageCode = "en";
         AppCompatDelegate.setApplicationLocales(
                 LocaleListCompat.forLanguageTags(defaultLanguageCode)
         );
-        // 保存默认设置
         prefs.edit().putString("language", "English").apply();
-
-//        if (savedLanguage == null) {
-//            if (AppConfig.APP_ID == 1000001) {
-//                // 用户第一次打开应用，默认设置为乌尔都语
-//                String defaultLanguageCode = "ur";
-//                AppCompatDelegate.setApplicationLocales(
-//                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
-//                );
-//                // 保存默认设置
-//                prefs.edit().putString("language", "اردو").apply();
-//            } else if (AppConfig.APP_ID == 1000002) {
-//                // 默认设置为英语
-//                String defaultLanguageCode = "en";
-//                AppCompatDelegate.setApplicationLocales(
-//                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
-//                );
-//                // 保存默认设置
-//                prefs.edit().putString("language", "English").apply();
-//            } else {
-//                // 默认设置为英语
-//                String defaultLanguageCode = "en";
-//                AppCompatDelegate.setApplicationLocales(
-//                        LocaleListCompat.forLanguageTags(defaultLanguageCode)
-//                );
-//                // 保存默认设置
-//                prefs.edit().putString("language", "English").apply();
-//            }
-//        } else {
-//            // 用户之前选择过语言，恢复该语言
-//            String languageCode = "ur";
-//            if (savedLanguage.equals("中文")) languageCode = "zh";
-//            else if (savedLanguage.equals("English")) languageCode = "en";
-//            else languageCode = "ur";
-//
-//            AppCompatDelegate.setApplicationLocales(
-//                    LocaleListCompat.forLanguageTags(languageCode)
-//            );
-//        }
     }
+
     @Override
     public void onBackPressed() {
         if (activeFragment != homeFragment) {

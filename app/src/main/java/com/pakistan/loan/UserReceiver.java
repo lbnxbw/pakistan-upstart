@@ -2,7 +2,7 @@ package com.pakistan.loan;
 
 
 import android.content.Context;
-import android.widget.Toast;
+
 import com.engagelab.privates.common.component.MTCommonReceiver;
 import com.engagelab.privates.push.api.NotificationMessage;
 import com.engagelab.privates.push.api.CustomMessage;

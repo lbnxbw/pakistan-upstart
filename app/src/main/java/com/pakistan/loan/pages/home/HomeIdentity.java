@@ -3,36 +3,28 @@ package com.pakistan.loan.pages.home;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.Manifest;
-import android.content.ContentValues;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
-import android.provider.OpenableColumns;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
-import androidx.appcompat.app.AlertDialog;
 
-import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityHomeIdentityBinding;
@@ -169,7 +161,7 @@ public class HomeIdentity extends AppCompatActivity {
             public void onResponse(Call<ResultData<IsAppAuthQo>> call, Response<ResultData<IsAppAuthQo>> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     isAppAuthData = response.body().getData();
-                    if (isAppAuthData.getIsReportCalendar() == 0) {
+                    if (isAppAuthData != null && isAppAuthData.getIsReportCalendar() == 0) {
                         requestCalendarPermission();
                     }
                 }
@@ -497,9 +489,6 @@ public class HomeIdentity extends AppCompatActivity {
                             frontImageUrl = uploadedImages.getUrls().get(0);
                             backImageUrl = uploadedImages.getUrls().get(1);
                             handheldImageUrl = uploadedImages.getUrls().get(2);
-                            System.out.println("ImageCompress" + new Gson().toJson(frontImageUrl));
-                            System.out.println("ImageCompress" + new Gson().toJson(backImageUrl));
-                            System.out.println("ImageCompress" + new Gson().toJson(handheldImageUrl));
 //                            if (uploadedImages.getUrls().size() >= 4) {
 //                                workImageUrl = uploadedImages.getUrls().get(3);
 //                            }
@@ -610,7 +599,6 @@ public class HomeIdentity extends AppCompatActivity {
                         public void onSuccess(OcrResponse response) {
                             if (response.getResults() != null && !response.getResults().isEmpty()) {
                                 OcrResponse.Result result = response.getResults().get(0);
-                                System.out.println("======身份证" + new Gson().toJson(result));
                                 ocrCardInfo = result.getCardInfo();
                                 cardType = result.getCardType();
                                 cardSide = result.getCardSide();
@@ -660,6 +648,16 @@ public class HomeIdentity extends AppCompatActivity {
     }
 
     private void performOcrOnbackImage(String imageUrl) {
+        // ✅ 1. 检查 Activity 是否存活
+        if (isFinishing() || isDestroyed()) {
+            System.out.println("====Activity 已销毁，取消 OCR 任务");
+            return;
+        }
+
+        // ✅ 2. 检查线程池状态
+        if (executorService == null || executorService.isShutdown()) {
+            executorService = Executors.newFixedThreadPool(2);
+        }
         loadingDialog.show();
         executorService.execute(() -> {
             try {
@@ -670,7 +668,6 @@ public class HomeIdentity extends AppCompatActivity {
                         public void onSuccess(OcrResponse response) {
                             if (response.getResults() != null && !response.getResults().isEmpty()) {
                                 OcrResponse.Result result = response.getResults().get(0);
-                                System.out.println("======身份证" + new Gson().toJson(result));
                                 ocrBackInfo = result.getCardInfo();
                                 String cardSides = result.getCardSide();
                                 if (cardSides.equals("back")) {

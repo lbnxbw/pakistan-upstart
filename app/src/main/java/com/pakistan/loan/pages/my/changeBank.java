@@ -3,7 +3,6 @@ package com.pakistan.loan.pages.my;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;

@@ -1,8 +1,6 @@
 package com.pakistan.loan.pages.order;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.LinearLayout;
 
 import androidx.activity.EdgeToEdge;

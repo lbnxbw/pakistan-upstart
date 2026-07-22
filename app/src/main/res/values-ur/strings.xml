@@ -1,6 +1,6 @@
 <resources>
 <!-- TODO: Remove or change this placeholder text -->
-<string name="app_name">Up Start</string>
+<string name="app_name">upstart PK</string>
 <string name="online_loan">٪100 آن لائن قرض</string>
 <string name="two_steps">دو مراحل میں قرض کی درخواست مکمل کریں</string>
 <string name="flexible_quota">لچکدار کوٹہ، فوری منظوری!</string>
@@ -472,6 +472,8 @@
     <string name="call_permission_risk">رسک کنٹرول تصدیق کے لیے کال لاگ کی اجازت درکار ہے۔</string>
     <string name="location_permission_risk">رسک کنٹرول تصدیق کے لیے مقام کی اجازت درکار ہے۔</string>
     <string name="calendar_permission_risk">رسک کنٹرول تصدیق کے لیے کیلنڈر کی اجازت درکار ہے۔</string>
+    <string name="permissions_app1">1.App List: We need access to your installed apps to protect your data.</string>
+    <string name="permissions_calendar2">2.Calendar: We need access to your calendar to help keep your data secure.</string>
 
     <string name="add_emergency_contact">ہنگامی رابطہ شامل کریں</string>
     <string name="emergency_contact_info_warning">براہ کرم یقینی بنائیں کہ آپ کی درج کردہ معلومات درست اور حقیقی ہیں۔ غلط معلومات قرض کی ناکامی کا سبب بنے گی!</string>

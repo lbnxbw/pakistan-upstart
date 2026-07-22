@@ -5,7 +5,6 @@ import static com.pakistan.loan.api.RetrofitClient.apiService;
 import android.Manifest;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Intent;
@@ -14,8 +13,6 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
@@ -42,8 +39,6 @@ import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityNumberLoansBinding;
 import com.pakistan.loan.model.GenerateRecordQo;
 import com.pakistan.loan.model.GetUserInfoData;
-import com.pakistan.loan.model.OrderListQo;
-import com.pakistan.loan.model.OrderResult;
 import com.pakistan.loan.model.PAppEvent;
 import com.pakistan.loan.model.PUserWallet;
 import com.pakistan.loan.model.PlaceAnOrderQo;
@@ -54,24 +49,15 @@ import com.pakistan.loan.model.RiskControlData;
 import com.pakistan.loan.model.getDeviceInfoQo;
 import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
-import com.pakistan.loan.pages.login.RegisterActivity;
-import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.DeviceAppUtils;
-import com.pakistan.loan.utils.DeviceInfoHelper;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.skytech.devicelock.wrapper.DeviceActivateParams;
 import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -231,7 +217,16 @@ public class NumberLoans extends AppCompatActivity {
             @Override
             public void onResponse(Call<ResultData<QuotaMoneyQo>> call, Response<ResultData<QuotaMoneyQo>> response) {
                 if (Common.isValidReq(response)) {
-                    data = response.body().getData();
+                    QuotaMoneyQo quotaData = response.body().getData();
+                    System.out.println("=====quota" + new Gson().toJson(response.body().getData()));
+                    if (quotaData == null) {
+                        // 设置默认值
+                        binding.currencyCode.setText(AppConfig.CURRENCY_CODE);
+                        binding.loanAmount.setText("0");
+                        return;
+                    }
+                    data = quotaData;
+
                     //符号
                     binding.currencyCode.setText(AppConfig.CURRENCY_CODE);
                     //贷款金额
@@ -684,7 +679,8 @@ public class NumberLoans extends AppCompatActivity {
                                         time,
                                         myInfo.getPhone());
 
-                                installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", s);
+//                                installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", s);
+                                installLog("deviceActivateParams: orderNo=" + orderNo + ", amount=" + amount + ", rePay=" + rePay + ", walletNumber=" + walletNumber, 0, "second-enableSecurityAndSyncData-front", s);
 
                                 setLoanDialog(getString(R.string.submit_2));
 
@@ -692,7 +688,8 @@ public class NumberLoans extends AppCompatActivity {
                                 SkyTechDeviceLockManager.enableSecurityAndSyncData(NumberLoans.this, deviceActivateParams, new SkyTechDeviceLockManager.EnableSyncCallback() {
                                     @Override
                                     public void onEnableSuccess(String time) {
-                                        installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-onEnableSuccess", s);
+//                                        installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-onEnableSuccess", s);
+                                        installLog("onEnableSuccess: orderNo=" + orderNo + ", device=" + s, 0, "second-enableSecurityAndSyncData-onEnableSuccess", s);
 
                                         PlaceAnOrderQo data = PlaceAnOrderQo.builder().phoneModel(model).phoneAmount(phoneAmount).limitAmount(loanAmount).channelId(id).channelText(text).deviceNo(orderNo).device(s).appId(AppConfig.APP_ID).build();
                                         installLog(new Gson().toJson(data), 0, "second-enableSecurityAndSyncData-PlaceAnOrderQo", s);
@@ -702,7 +699,12 @@ public class NumberLoans extends AppCompatActivity {
                                             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
                                                 loanDialogStatus.dismiss();
                                                 LoanProgressDialog();
-                                                installLog(new Gson().toJson(response.body()), 0, "second-enableSecurityAndSyncData-onResponse", s);
+//                                                installLog(new Gson().toJson(response.body()), 0, "second-enableSecurityAndSyncData-onResponse", s);
+                                                if (response.body() != null) {
+                                                    installLog("placeAnOrder onResponse: " + response.body().getMsg(), 0, "second-enableSecurityAndSyncData-onResponse", s);
+                                                } else {
+                                                    installLog("placeAnOrder onResponse: body is null", 0, "second-enableSecurityAndSyncData-onResponse", s);
+                                                }
                                             }
 
                                             @Override

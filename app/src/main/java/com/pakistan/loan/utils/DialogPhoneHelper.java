@@ -7,27 +7,17 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
-import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
-import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.MyToast;
-import com.pakistan.loan.utils.Validator;
-import com.squareup.picasso.Picasso;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
-
-import java.util.Objects;
 
 public class DialogPhoneHelper {
 

@@ -1,19 +1,9 @@
 package com.pakistan.loan.pages.componments;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.view.Gravity;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.view.animation.LinearInterpolator;
 
-import com.bumptech.glide.Glide;
 import com.pakistan.loan.R;
 
 import pl.droidsonroids.gif.GifDrawable;
@@ -39,9 +29,31 @@ public class DialogOrbitLoading extends Dialog {
 
     @Override
     public void dismiss() {
-        super.dismiss();
-        // 可选：停止 GIF 播放，释放资源
-        stopGif();
+        try {
+            // 检查 Activity 是否有效
+            if (getContext() != null && getContext() instanceof Activity) {
+                Activity activity = (Activity) getContext();
+                if (activity.isFinishing() || activity.isDestroyed()) {
+                    // Activity 已销毁，直接释放资源
+                    stopGif();
+                    return;
+                }
+            }
+
+            // 检查 Dialog 是否正在显示
+            if (isShowing()) {
+                super.dismiss();
+            }
+            // 停止 GIF 播放，释放资源
+            stopGif();
+        } catch (IllegalArgumentException e) {
+            // View not attached to window manager
+            e.printStackTrace();
+            stopGif();
+        } catch (Exception e) {
+            e.printStackTrace();
+            stopGif();
+        }
     }
 
     private void resetAndStartGif() {

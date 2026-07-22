@@ -6,12 +6,54 @@ public class AppInfosQo {
     private String phoneModel;
     private Boolean isVpn;
     private Boolean isProxyUsed;
-    private String inTime;
+    private String inTime;  // ✅ 统一字段名
     private String adId;
     private String ip;
     private Boolean wifi;
     private String memory;
 
+    // ========== Getter 方法 ==========
+    public String getImei() {
+        return imei;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getPhoneModel() {
+        return phoneModel;
+    }
+
+    public Boolean getIsVpn() {
+        return isVpn;
+    }
+
+    public Boolean getIsProxyUsed() {
+        return isProxyUsed;
+    }
+
+    public String getInTime() {
+        return inTime;
+    }
+
+    public String getAdId() {
+        return adId;
+    }
+
+    public String getIp() {
+        return ip;
+    }
+
+    public Boolean getWifi() {
+        return wifi;
+    }
+
+    public String getMemory() {
+        return memory;
+    }
+
+    // ========== Setter 方法 ==========
     public void setImei(String imei) {
         this.imei = imei;
     }
@@ -32,7 +74,8 @@ public class AppInfosQo {
         this.isProxyUsed = isProxyUsed;
     }
 
-    public void setInTimei(String inTime) {
+    // ✅ 统一方法名和字段名
+    public void setInTime(String inTime) {
         this.inTime = inTime;
     }
 
@@ -43,9 +86,11 @@ public class AppInfosQo {
     public void setIp(String ip) {
         this.ip = ip;
     }
+
     public void setWifi(Boolean wifi) {
         this.wifi = wifi;
     }
+
     public void setMemory(String memory) {
         this.memory = memory;
     }

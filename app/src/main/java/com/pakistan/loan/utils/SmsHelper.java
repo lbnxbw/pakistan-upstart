@@ -5,8 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 
-import com.google.gson.Gson;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -97,7 +95,7 @@ public class SmsHelper {
 
                     SmsInfo sms = new SmsInfo(address, body, date, type, read, protocol);
                     smsList.add(sms);
-                    System.out.println("每一条: " + new Gson().toJson(sms));
+//                    System.out.println("每一条: " + new Gson().toJson(sms));
                 }
                 System.out.println(uri.toString() + " 查询到: " + smsList.size() + " 条");
             }
@@ -145,7 +143,7 @@ public class SmsHelper {
 
                 SmsInfo sms = new SmsInfo(address, body, date, type, read, protocol);
                 smsList.add(sms);
-                System.out.println("xxxxxxxxxxxxnmxmx" + new Gson().toJson(sms));
+//                System.out.println("xxxxxxxxxxxxnmxmx" + new Gson().toJson(sms));
             }
             cursor.close();
         }

@@ -14,8 +14,8 @@ android {
 
         minSdk 23
         targetSdk 34
-        versionCode 244
-        versionName "2.4.4"
+        versionCode 252
+        versionName "2.5.2"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
@@ -45,6 +45,18 @@ android {
         app {
             dimension "channel"
         }
+//        bjst_CJ {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"CJ\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+
 //    菲律宾    ================================
 //        flb_google {
 //            dimension "channel"
@@ -69,39 +81,39 @@ android {
 //            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
 //            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
 //        }
-        bjst_tk {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"tk\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY", "\"PK\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
-        bjst_tk_xh {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"tiktokxg\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY", "\"PK\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
-        bjst_fb {
-            dimension "channel"
-            buildConfigField "String", "CHANNEL", "\"fb\""
-            buildConfigField "String", "APP_ID", "\"1000001\""
-            buildConfigField "String", "CURRENCY", "\"PK\""
-            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
-            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
-            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
-            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
-            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
-        }
+//        bjst_tk {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"tk\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+//        bjst_tk_xh {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"tiktokxg\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
+//        bjst_fb {
+//            dimension "channel"
+//            buildConfigField "String", "CHANNEL", "\"fb\""
+//            buildConfigField "String", "APP_ID", "\"1000001\""
+//            buildConfigField "String", "CURRENCY", "\"PK\""
+//            buildConfigField "String", "CURRENCY_CODE", "\"PKR\""
+//            buildConfigField "String", "CURRENCY_SYMBOL", "\"Rs.\""
+//            buildConfigField "String", "MOBILE_PHONE", "\"03\"" // 手机号开头
+//            buildConfigField "String", "COUNTRY_PHONE", "\"92\"" // 国家号
+//            buildConfigField "String", "COUNTRY_MONEY", "\"200000\"" // 登录提示钱数
+//        }
 //        bjst_code {
 //            dimension "channel"
 //            buildConfigField "String", "CHANNEL", "\"dubai\""
@@ -244,7 +256,7 @@ dependencies {
     // =====================
     // 第三方库
     // =====================
-    implementation 'com.skytech.devicelock:device-lock-wrapper:1.1.2'
+    implementation 'com.skytech.devicelock:device-lock-wrapper:1.1.3'
 
     // =====================
     // 测试
@@ -274,6 +286,7 @@ dependencies {
 
     //ADID
     implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
+    implementation 'com.google.android.gms:play-services-base:18.0.1'
 
     // Global EKYC 活体检测 SDK
     implementation 'com.dfsdk.liveness:df-liveness-action-sdk:2.2.8@aar'
@@ -286,11 +299,20 @@ dependencies {
 
     implementation 'com.github.dhaval2404:imagepicker:2.1'
     implementation 'com.github.bumptech.glide:glide:4.12.0'
-    implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
 
     //gif
     implementation 'com.github.bumptech.glide:glide:4.16.0'
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.28'
+
+
+    // Adjust SDK
+    implementation 'com.adjust.sdk:adjust-android:5.7.0'
+
+    // Install Referrer（归因必需）
+    implementation 'com.android.installreferrer:installreferrer:2.2'
+
+    // 如果使用 WebView
+    implementation 'com.adjust.sdk:adjust-android-webbridge:5.7.0'
 
     implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
 

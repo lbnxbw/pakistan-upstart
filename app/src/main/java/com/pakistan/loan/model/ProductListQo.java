@@ -1,7 +1,5 @@
 package com.pakistan.loan.model;
 
-import java.security.Key;
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

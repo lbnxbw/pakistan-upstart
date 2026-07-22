@@ -2,12 +2,10 @@ package com.pakistan.loan.pages.my;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
-import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -15,13 +13,8 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
@@ -31,13 +24,10 @@ import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.model.PayResult;
 import com.pakistan.loan.model.PlaceAnOrderQo;
-import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.model.RepayData;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
-import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.home.WebViewActivity;
 import com.pakistan.loan.pages.login.LoginActivity;
-import com.pakistan.loan.pages.order.BillDetails;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
@@ -46,9 +36,7 @@ import com.pakistan.loan.utils.PrefsUtil;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Collections;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 import retrofit2.Call;
@@ -132,53 +120,55 @@ public class Repayment extends AppCompatActivity {
         binding.type2.setTextColor(Color.parseColor("#ffffff"));
 
         binding.type1.setOnClickListener(view -> {
+            if (orderData == null) {
+                MyToast.showCustom(Repayment.this, getString(R.string.loading));
+                return;
+            }
             binding.type1.setBackgroundResource(R.drawable.repayment_type1);
             binding.type2.setBackgroundResource(R.drawable.repayment_type2);
-            binding.repaymentAmount.setText(String.valueOf(orderData.getLoanAmount()));
+            binding.repaymentSettlement.setText(String.valueOf(orderData.getAmountDue()));
             binding.repaymentDate.setText(String.valueOf(orderData.getRepayTime()));
             binding.btnNextstep.setText(R.string.pay_now_button);
+            binding.titleName.setText(R.string.pending_repayment_label);
             binding.type1.setTextColor(Color.parseColor("#FF016839"));
             binding.type2.setTextColor(Color.parseColor("#ffffff"));
-            if (orderData.getStatus() == 7) {
-                binding.dueMoney.setVisibility(View.VISIBLE);
-                binding.dueInterest.setVisibility(View.VISIBLE);
-                binding.dueDay.setVisibility(View.VISIBLE);
-                binding.dueDayTime.setVisibility(View.VISIBLE);
-                binding.dueNext.setVisibility(View.VISIBLE);
-            }
-//            binding.btnNextstep.setVisibility(View.VISIBLE);
             type = 0;
         });
 
         binding.type2.setOnClickListener(view -> {
+            if (orderData == null) {
+                MyToast.showCustom(Repayment.this, getString(R.string.loading));
+                return;
+            }
             binding.type1.setBackgroundResource(R.drawable.repayment_type2);
             binding.type2.setBackgroundResource(R.drawable.repayment_type1);
-            System.out.println("===展期" + orderData.getTax() + "||" + orderData.getInterest() + "||" + orderData.getAudit() + "||" + orderData.getAmountDue() + "||" + orderData.getSettlementAmount());
-            binding.repaymentAmount.setText(String.valueOf(orderData.getTax() + orderData.getInterest() + orderData.getAudit() + orderData.getAmountDue() - orderData.getSettlementAmount()));
+            binding.repaymentSettlement.setText(String.valueOf(orderData.getTax() + orderData.getInterest() + orderData.getAudit() + orderData.getAmountDue() - orderData.getSettlementAmount()));
             String repayTimeStr = orderData.getRepayTime();
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
             Date repayTime = null;
             try {
                 repayTime = sdf.parse(repayTimeStr);
             } catch (ParseException e) {
-                throw new RuntimeException(e);
+                e.printStackTrace();
+                // 如果解析失败，使用当前时间
+                repayTime = new Date();
             }
+
+            // ✅ 如果获取的时间小于当前时间，使用当前时间
+            Date now = new Date();
+            if (repayTime.before(now)) {
+                repayTime = now;
+            }
+
             Calendar calendar = Calendar.getInstance();
             calendar.setTime(repayTime);
             calendar.add(Calendar.DAY_OF_MONTH, 7);
             Date newDate = calendar.getTime();
             binding.repaymentDate.setText(sdf.format(newDate));
             binding.btnNextstep.setText(R.string.deferred_repayment);
+            binding.titleName.setText(R.string.deferred_repayment);
             binding.type1.setTextColor(Color.parseColor("#ffffff"));
             binding.type2.setTextColor(Color.parseColor("#FF016839"));
-            binding.dueMoney.setVisibility(View.GONE);
-            binding.dueInterest.setVisibility(View.GONE);
-            binding.dueDay.setVisibility(View.GONE);
-            binding.dueDayTime.setVisibility(View.GONE);
-            binding.dueNext.setVisibility(View.GONE);
-//            if (orderData.getTax() + orderData.getInterest() + orderData.getAudit() + orderData.getAmountDue() - orderData.getSettlementAmount() == 0) {
-//                binding.btnNextstep.setVisibility(View.GONE);
-//            }
             type = 2;
         });
         binding.btnNextstep.setOnClickListener(view -> {

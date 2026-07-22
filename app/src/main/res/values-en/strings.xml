@@ -1,7 +1,7 @@
 <resources>
 
     <!--    首页-->
-    <string name="app_name">Up Start</string>
+    <string name="app_name">upstart PK</string>
     <!-- TODO: Remove or change this placeholder text -->
 
     <string name="online_loan">100% Online Loan</string>
@@ -481,6 +481,8 @@
     <string name="call_permission_risk">Call log permission is required for risk control verification.</string>
     <string name="location_permission_risk">Approximate location permission is required for risk control verification.</string>
     <string name="calendar_permission_risk">Calendar permission is required for risk control verification.</string>
+    <string name="permissions_app1">1.App List: We need access to your installed apps to protect your data.</string>
+    <string name="permissions_calendar2">2.Calendar: We need access to your calendar to help keep your data secure.</string>
 
     <string name="add_emergency_contact">Add Emergency Contact</string>
     <string name="emergency_contact_info_warning">Please ensure the information you enter is true and valid. Incorrect information will result in loan failure!</string>

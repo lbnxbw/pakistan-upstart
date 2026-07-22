@@ -2,7 +2,6 @@ package com.pakistan.loan.utils;
 import android.content.Context;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
-import android.os.Build;
 
 public class WifiHelper {
 

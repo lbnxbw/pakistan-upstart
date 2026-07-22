@@ -46,7 +46,8 @@
         </LinearLayout>
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:fillViewport="true">
     <LinearLayout
         android:layout_width="match_parent"
@@ -55,6 +56,42 @@
         android:layout_marginTop="8dp"
         android:layout_height="match_parent"
         >
+
+        <LinearLayout
+            android:id="@+id/type_box"
+            android:layout_width="match_parent"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="20dp"
+            android:layout_height="40dp">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginRight="4dp"
+                android:layout_weight="1">
+                <TextView
+                    android:id="@+id/type_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:textColor="#FF016839"
+                    android:gravity="center"
+                    android:text="@string/order_repay_now"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="4dp"
+                android:layout_weight="1">
+                <TextView
+                    android:id="@+id/type_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:textColor="#FF016839"
+                    android:gravity="center"
+                    android:text="@string/deferred_repayment"/>
+            </LinearLayout>
+        </LinearLayout>
         <TextView
             android:id="@+id/loan_prompt"
             android:layout_width="match_parent"
@@ -91,7 +128,6 @@
             android:textSize="14sp"
             android:stateListAnimator="@null"
             app:backgroundTint="@null" />
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -656,40 +692,48 @@
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
-
-        <Button
-            android:id="@+id/btn_nextstep"
-            android:visibility="gone"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bill_btn1"
-            android:backgroundTint="@null"
-            android:text="@string/pay_now_button"
-            android:layout_marginRight="22dp"
-            android:layout_marginLeft="22dp"
-            android:textColor="#016839"
-            android:textSize="16sp"
-            android:layout_marginBottom="20dp"
-            android:textStyle="bold"
-            app:backgroundTint="@null" />
-
-        <Button
-            android:id="@+id/btn_resubmit"
-            android:visibility="gone"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bill_btn1"
-            android:backgroundTint="@null"
-            android:text="@string/btn_resubmit"
-            android:layout_marginRight="22dp"
-            android:layout_marginLeft="22dp"
-            android:textColor="#016839"
-            android:textSize="16sp"
-            android:layout_marginBottom="20dp"
-            android:textStyle="bold"
-            app:backgroundTint="@null" />
-
     </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout
+            android:id="@+id/bottomLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <Button
+                android:id="@+id/btn_nextstep"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bill_btn1"
+                android:backgroundTint="@null"
+                android:text="@string/pay_now_button"
+                android:layout_marginRight="22dp"
+                android:layout_marginLeft="22dp"
+                android:textColor="#016839"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                android:layout_gravity="bottom"
+                app:backgroundTint="@null" />
+            <!---->
+            <Button
+                android:id="@+id/btn_resubmit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bill_btn1"
+                android:backgroundTint="@null"
+                android:text="@string/btn_resubmit"
+                android:layout_marginLeft="22dp"
+                android:layout_marginRight="22dp"
+                android:textColor="#016839"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                android:layout_gravity="bottom"
+                app:backgroundTint="@null" />
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

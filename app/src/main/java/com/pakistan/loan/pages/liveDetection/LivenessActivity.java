@@ -11,15 +11,11 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.dfsdk.liveness.DFLivenessSDK;
@@ -32,9 +28,6 @@ import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.SaveIDCardInfoQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
-import com.pakistan.loan.pages.home.FillEmergencyActivity;
-import com.pakistan.loan.pages.home.HomeIdentity;
-import com.pakistan.loan.pages.home.Information;
 import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.FaceVerifyResponse;

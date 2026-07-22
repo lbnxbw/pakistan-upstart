@@ -22,7 +22,6 @@ import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.utils.Base64RequestHandler;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
-import com.pakistan.loan.utils.LoadingDialog;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.Validator;
 import com.squareup.picasso.Picasso;

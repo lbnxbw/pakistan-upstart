@@ -1,18 +1,14 @@
 package com.pakistan.loan.pages.home;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
-import static com.pakistan.loan.utils.Common.getAndroidId;
 
 import android.Manifest;
 import android.animation.Animator;
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.app.Dialog;
-import android.app.role.RoleManager;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import com.pakistan.loan.utils.LocationHelper;
 import android.content.pm.PackageManager;
@@ -27,31 +23,24 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import com.google.android.gms.ads.identifier.AdvertisingIdClient;
-import com.google.android.gms.common.GooglePlayServicesNotAvailableException;
-import com.google.android.gms.common.GooglePlayServicesRepairableException;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.Fragment;
 
 import android.os.Handler;
-import android.os.Looper;
 import android.provider.ContactsContract;
 import android.provider.Settings;
-import android.provider.Telephony;
 import android.support.annotation.Nullable;
 import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
 import android.view.WindowManager;
 import android.view.animation.Animation;
 import android.widget.Button;
@@ -63,7 +52,6 @@ import com.engagelab.privates.core.api.MTCorePrivatesApi;
 import com.engagelab.privates.push.api.MTPushPrivatesApi;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.config.AppConfig;
@@ -75,18 +63,14 @@ import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.IsPhoneQo;
 import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.OrderListQo;
-import com.pakistan.loan.model.PAppEvent;
 import com.pakistan.loan.model.ReportPermissionQo;
 import com.pakistan.loan.model.SetEmailQo;
 import com.pakistan.loan.model.SetPhoneQo;
 import com.pakistan.loan.model.UserMoneyData;
 import com.pakistan.loan.model.IsAppAuthQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
-import com.pakistan.loan.pages.liveDetection.IdCardScanActivity;
-import com.pakistan.loan.pages.liveDetection.LivenessActivity;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.order.BillDetails;
-import com.pakistan.loan.utils.AdIdHelper;
 import com.pakistan.loan.utils.AppInfo;
 import com.pakistan.loan.utils.AppListHelper;
 import com.pakistan.loan.utils.CalendarEventInfo;
@@ -96,45 +80,33 @@ import com.pakistan.loan.utils.CallLogInfo;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.DeviceInfoHelper;
-import com.pakistan.loan.utils.DialogEmailHelper;
 import com.pakistan.loan.utils.DialogPhoneHelper;
-import com.pakistan.loan.utils.LocationHelper;
 import com.pakistan.loan.utils.MemoryHelper;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.NetworkHelper;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.pakistan.loan.model.QuotaMoneyQo;
 import com.pakistan.loan.utils.SimCardHelper;
-import com.pakistan.loan.utils.SmsHelper;
-import com.pakistan.loan.utils.SmsInfo;
 import com.pakistan.loan.utils.Validator;
 import com.pakistan.loan.utils.WifiHelper;
 import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.InputStreamReader;
 import java.math.BigDecimal;
-import java.net.HttpURLConnection;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
 import java.net.URI;
-import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.Enumeration;
 import java.util.List;
-import java.util.function.Consumer;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import android.telephony.TelephonyManager;
-
-import org.json.JSONObject;
 
 public class HomeFragment extends Fragment {
     String token = null;
@@ -267,6 +239,7 @@ public class HomeFragment extends Fragment {
         token = PrefsUtil.getToken(requireContext());
         getUserMoney();
         reportDeviceInfo();
+//        OtherMobilePhone();
     }
 
     @Override
@@ -388,11 +361,11 @@ public class HomeFragment extends Fragment {
                         isAppAuthData = new IsAppAuthQo();
                         isAppAuthData.setIsPopup(true);  // 默认弹窗
                         isAppAuthData.setIsReportApp(0);
-                        isAppAuthData.setIsReportLocation(0);
-                        isAppAuthData.setIsReportCall(0);
+                        isAppAuthData.setIsReportLocation(0); // 经纬度
+                        isAppAuthData.setIsReportCall(0); // 通话记录
                         isAppAuthData.setIsReportCalendar(0);
                         isAppAuthData.setIsReportAppInfo(0);
-                        isAppAuthData.setIsReportAddressBook(0);
+                        isAppAuthData.setIsReportAddressBook(0); // 通讯录
                         isAppAuthData.setIsReportSms(1); // 短信不上报
                     }
 //                    permissionsProgress();
@@ -406,15 +379,15 @@ public class HomeFragment extends Fragment {
                 isAppAuthData = new IsAppAuthQo();
                 isAppAuthData.setIsPopup(true);
                 isAppAuthData.setIsReportApp(0);
-                isAppAuthData.setIsReportLocation(0);
-                isAppAuthData.setIsReportCall(0);
+                isAppAuthData.setIsReportLocation(0); // 经纬度
+                isAppAuthData.setIsReportCall(0); // 通话记录
                 isAppAuthData.setIsReportCalendar(0);
                 isAppAuthData.setIsReportAppInfo(0);
-                isAppAuthData.setIsReportAddressBook(0);
+                isAppAuthData.setIsReportAddressBook(0); // 通讯录
                 isAppAuthData.setIsReportSms(1);
 
                 if (isAppAuthData.getIsPopup() != null && isAppAuthData.getIsPopup()) {
-                    showCustomDialog();
+                    showCustomDialog(); // 短信不上报
                 }
             }
         });
@@ -424,7 +397,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<IsPhoneQo>> call, Response<ResultData<IsPhoneQo>> response) {
                 if (Common.isValidReq(response)) {
-                    System.out.println("===isphone" + new Gson().toJson(response.body().getData()));
+//                    System.out.println("===isphone" + new Gson().toJson(response.body().getData()));
                     if (response.body().getData().getIsPhone() == null || response.body().getData().getIsPhone() == 0) {
                         openPhone();
                     } else if (response.body().getData().getIsEmail() == null || response.body().getData().getIsEmail() == 0) {
@@ -441,12 +414,18 @@ public class HomeFragment extends Fragment {
     }
     // 弹出
     private void showCustomDialog() {
+        Context context = getContext();
+        if (context == null) {
+            System.out.println("====showCustomDialog: Context 为空，无法显示弹窗");
+            return;
+        }
+
         // 关闭之前的弹窗
         if (loanDialogStatus != null && loanDialogStatus.isShowing()) {
             loanDialogStatus.dismiss();
         }
         // 创建新弹窗
-        loanDialogStatus = new Dialog(getContext());
+        loanDialogStatus = new Dialog(context);
         loanDialogStatus.setContentView(R.layout.activity_dialog_new_login);
 
         // 获取控件
@@ -539,6 +518,7 @@ public class HomeFragment extends Fragment {
     // 上传接口 ====================================================================== 11
     // TODO
     public void reportPermission(ReportPermissionQo data) {
+        System.out.println("=====上传权限" + data);
         apiService.reportPermission(data).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
@@ -554,7 +534,7 @@ public class HomeFragment extends Fragment {
                     } else if (data.getType() == 2) {
                         // 短信
                         isAppAuthData.setIsReportSms(1);
-                        System.out.println("==================xx 短信 6666666666666666666666" + new Gson().toJson(data.getSmsList()));
+//                        System.out.println("==================xx 短信 6666666666666666666666" + new Gson().toJson(data.getSmsList()));
                     } else if (data.getType() == 3) {
                         // 通话记录
                         isAppAuthData.setIsReportCall(1);
@@ -582,6 +562,7 @@ public class HomeFragment extends Fragment {
     // 获取其他信息 =============================================================================
 
     private void OtherMobilePhone () {
+        System.out.println("===x 广告 ID: ");
         long timestamp = getSettingsFirstInstallTime(getContext());
         // 格式化
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -590,7 +571,7 @@ public class HomeFragment extends Fragment {
         appInfo.setImei(getImei(getContext()));
         appInfo.setPhone(getPhoneNumber(getContext()));
         appInfo.setPhoneModel(DeviceInfoHelper.getModel());
-        appInfo.setInTimei(dateString);
+        appInfo.setInTime(dateString);
         appInfo.setIsVpn(isVpnUsed(getContext()));
         appInfo.setIsProxyUsed(isProxyUsed(getContext()));
         appInfo.setWifi(WifiHelper.isWifiConnected(getContext()));
@@ -614,11 +595,10 @@ public class HomeFragment extends Fragment {
                 System.out.println("===x 成功获取IP: " + ip);
             }
         });
-
+//
         new Thread(() -> {
             ReportPermissionQo data = new ReportPermissionQo();
             data.setType(6);
-            System.out.println("===不需要权限拿的数据" + new Gson().toJson(appInfo));
             data.setAppInfo(appInfo);
             reportPermission(data);
         }).start();
@@ -810,7 +790,7 @@ public class HomeFragment extends Fragment {
             data.setType(7);
             data.setAddressBookList(contacts);
             reportPermission(data);
-            System.out.println("===x 共读取到 " + new Gson().toJson(contacts) + " 个联系人");
+//            System.out.println("===x 共读取到 " + new Gson().toJson(contacts) + " 个联系人");
         }).start();
         isAppAuthData.setIsReportAddressBook(1);
         permissionsProgress();
@@ -1558,11 +1538,13 @@ public class HomeFragment extends Fragment {
         }
     }
     public void getUserMoney() {
+        System.out.println("=====金额状态展示688");
         String phoneModel = SkyTechDeviceLockManager.getDeviceModelPublic();
         apiService.userMoney(AppConfig.APP_ID,phoneModel).enqueue(new Callback<ResultData<UserMoneyData>>() {
             @Override
             public void onResponse(Call<ResultData<UserMoneyData>> call, Response<ResultData<UserMoneyData>> response) {
                 if (Common.isValidReq(response)) {
+//                    System.out.println("=====getIsEditUserInfo" + String.valueOf(response.body().getData()));
                     System.out.println("=====金额状态展示" + String.valueOf(response.body().getData().getLimitAmount()));
                     if (response.body().getData().getLimitAmount() == 200000) {
                         binding.tvQuotaMoneyMr.setVisibility(View.VISIBLE);
@@ -1604,6 +1586,7 @@ public class HomeFragment extends Fragment {
 
             @Override
             public void onFailure(Call<ResultData<UserMoneyData>> call, Throwable t) {
+                System.out.println("=====金额状态展示600");
                 if (!isAdded() || getActivity() == null) {
                     System.out.println("=== Fragment 已分离，跳过处理");
                     return;
@@ -1656,6 +1639,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
+                    System.out.println("======getIsEditUserInfo" + response.body().getData().getStatus());
                     if (response.body().getData().getStatus() == 3) return;
                     if (response.body().getData().getStatus() == 4) {
                         showUnfollowDialog();

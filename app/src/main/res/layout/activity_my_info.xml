@@ -104,7 +104,7 @@
                     android:background="@drawable/ic_my_box"
                     android:inputType="text"
                     android:gravity="left"
-
+                    android:enabled="false"
                     android:padding="15dp"
                     android:text="@string/not_availablea"
                     android:textColor="#888888"
@@ -573,26 +573,27 @@
                     android:gravity="left"
                     android:text="@string/wallet_warning"
                     android:textColor="#ff016839"
+                    android:layout_marginBottom="40dp"
                     android:textSize="15sp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="40dp"
-                    android:layout_marginBottom="30dp">
+<!--                <LinearLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="40dp"-->
+<!--                    android:layout_marginBottom="30dp">-->
 
-                    <Button
-                        android:id="@+id/btnSave"
-                        android:layout_width="match_parent"
-                        android:layout_height="49dp"
-                        android:background="@drawable/detailsbutton"
-                        android:backgroundTint="@null"
-                        android:text="@string/update_button"
-                        android:textColor="#ffffff"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        app:backgroundTint="@null"/>
-                </LinearLayout>
+<!--                    <Button-->
+<!--                        android:id="@+id/btnSave"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="49dp"-->
+<!--                        android:background="@drawable/detailsbutton"-->
+<!--                        android:backgroundTint="@null"-->
+<!--                        android:text="@string/update_button"-->
+<!--                        android:textColor="#ffffff"-->
+<!--                        android:textSize="16sp"-->
+<!--                        android:textStyle="bold"-->
+<!--                        app:backgroundTint="@null"/>-->
+<!--                </LinearLayout>-->
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>

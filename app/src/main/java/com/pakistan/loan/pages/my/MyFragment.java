@@ -1,78 +1,49 @@
 package com.pakistan.loan.pages.my;
 
-import static androidx.core.content.ContextCompat.getSystemService;
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.Dialog;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
 
-import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.Looper;
 import android.support.annotation.Nullable;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.DataSource;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
-import com.bumptech.glide.load.engine.GlideException;
-import com.bumptech.glide.request.RequestListener;
-import com.bumptech.glide.request.RequestOptions;
-import com.bumptech.glide.request.target.Target;
-import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.base.BaseFragment;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.FragmentMyBinding;
-import com.pakistan.loan.model.CaptchaData;
 import com.pakistan.loan.model.FeedbackReadNumQo;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.IsPhoneQo;
-import com.pakistan.loan.model.LoginToken;
 import com.pakistan.loan.model.SetPhoneQo;
-import com.pakistan.loan.pages.componments.DialogOrbitLoading;
-import com.pakistan.loan.pages.home.FillEmergencyActivity;
-import com.pakistan.loan.pages.home.HomeIdentity;
 import com.pakistan.loan.pages.home.Information;
-import com.pakistan.loan.pages.home.NumberLoans;
 import com.pakistan.loan.pages.home.WebViewActivity;
-import com.pakistan.loan.pages.login.ForgotActivity;
 import com.pakistan.loan.pages.login.LoginActivity;
-import com.pakistan.loan.pages.login.ResetActivity;
-import com.pakistan.loan.utils.Base64RequestHandler;
-import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.DialogEmailHelper;
 import com.pakistan.loan.utils.DialogPhoneHelper;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
-import com.pakistan.loan.utils.Validator;
 import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
-import com.squareup.picasso.Picasso;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -495,6 +466,10 @@ public class MyFragment extends BaseFragment {
         apiService.getIsEditUserInfo(phoneModel).enqueue(new Callback<ResultData<GetIsEditUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetIsEditUserInfoData>> call, Response<ResultData<GetIsEditUserInfoData>> response) {
+                if (!isAdded() || getActivity() == null) {
+                    System.out.println("====Fragment 已分离，跳过处理");
+                    return;
+                }
                 if(Common.isValidReq(response)){
                     goinfo = true;
                     if (response.body().getData().getStatus() == 4) {

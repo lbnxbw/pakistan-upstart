@@ -2,12 +2,9 @@ package com.pakistan.loan.api;
 
 import android.content.Context;
 import android.content.Intent;
-import android.os.Handler;
-import android.os.Looper;
 
 import com.pakistan.loan.BuildConfig;
 import com.pakistan.loan.config.AppConfig;
-import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.utils.PrefsUtil;
 import com.skytech.devicelock.wrapper.SkyTechDeviceLockManager;
 

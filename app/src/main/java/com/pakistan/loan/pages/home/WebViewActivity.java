@@ -16,13 +16,10 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 
-import com.pakistan.loan.R;
 import com.pakistan.loan.databinding.ActivityWebViewBinding;
 import com.pakistan.loan.utils.Common;
 

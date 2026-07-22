@@ -49,11 +49,11 @@ public class AppConfig {
     public static String COUNTRY_MONEY = "200000";
     /**
      * 获取接口URL
-     * @param env PRO（正式） ｜ DEV (测试) http://192.168.10.14:9090/api/ /  打包测试 https://testloanapi.upstart.fit/api/
+     * @param env PRO（正式） ｜ DEV (测试) http://192.168.10.108:9091/api/ /  打包测试 https://loanapi.upstart.fit/api/  / GooGle上架包地址  https://testloanapi.upstart.fit/api/
      * @return 接口地址
      */
     public static String getBaseUrl(String env){
-        String url = env.equals(PRO) ? "http://192.168.10.22:9090/api/" : "https://loanapi.upstart.fit/api/";
+        String url = env.equals(PRO) ? "http://192.168.10.108:9091/api/" : "https://loanapi.upstart.fit/api/";
         System.out.println("当前环境--------" + url);
         return url;
     }

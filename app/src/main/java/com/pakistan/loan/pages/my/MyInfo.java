@@ -2,59 +2,31 @@ package com.pakistan.loan.pages.my;
 
 import static com.pakistan.loan.api.RetrofitClient.apiService;
 
-import android.Manifest;
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.database.Cursor;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.provider.OpenableColumns;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-import android.widget.ImageView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 
 import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.databinding.ActivityMyInfoBinding;
 import com.pakistan.loan.model.GetUserInfoData;
-import com.pakistan.loan.model.HomeUploadData;
 import com.pakistan.loan.model.PUserWallet;
-import com.pakistan.loan.model.UpdateAvatarQo;
-import com.pakistan.loan.model.payChannelData;
 import com.pakistan.loan.model.SaveIDCardInfoQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.utils.Base64RequestHandler;
-import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 import com.pakistan.loan.utils.MyToast;
 import com.pakistan.loan.utils.PrefsUtil;
-import com.pakistan.loan.utils.Validator;
 import com.squareup.picasso.Picasso;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-import okhttp3.MediaType;
-import okhttp3.MultipartBody;
-import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -91,12 +63,12 @@ public class MyInfo extends AppCompatActivity {
         });
         initComponents();
         getInfo();
-        binding.btnSave.setOnClickListener(v -> {
-            if (ClickUtils.isFastClick(1000)) {
-                return;
-            }
-            updateInfo();
-        });
+//        binding.btnSave.setOnClickListener(v -> {
+//            if (ClickUtils.isFastClick(1000)) {
+//                return;
+//            }
+//            updateInfo();
+//        });
     }
 
     /**

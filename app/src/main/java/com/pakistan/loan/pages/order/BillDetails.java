@@ -7,7 +7,6 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -18,17 +17,11 @@ import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.google.gson.Gson;
 import com.pakistan.loan.R;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.databinding.ActivityBillDetailsBinding;
-import com.pakistan.loan.databinding.ActivityFeedbackSuggestionsBinding;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.model.PUserWallet;
@@ -38,8 +31,6 @@ import com.pakistan.loan.model.RepayData;
 import com.pakistan.loan.model.ResubmitTheOrderQo;
 import com.pakistan.loan.pages.componments.DialogOrbitLoading;
 import com.pakistan.loan.pages.home.WebViewActivity;
-import com.pakistan.loan.pages.my.MyInfo;
-import com.pakistan.loan.pages.my.Repayment;
 import com.pakistan.loan.utils.ClickUtils;
 import com.pakistan.loan.utils.Common;
 
@@ -48,10 +39,9 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 import com.pakistan.loan.api.ResultData;
-import com.pakistan.loan.model.OrderDetailsQo;
 import com.pakistan.loan.utils.MyToast;
-import com.pakistan.loan.utils.PrefsUtil;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -78,6 +68,8 @@ public class BillDetails extends AppCompatActivity {
     private List<PUserWallet> gcashList = new ArrayList<>();
     private String loanAccount; // 钱包号
     private String channelText; // 收款渠道 Jazzcash ｜ Easypaisa
+    private boolean isDestroyed = false;
+    private Integer type = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -130,7 +122,9 @@ public class BillDetails extends AppCompatActivity {
             dialogs.getWindow().setAttributes(params);
         }
         getInfo();
-        // 重新提交
+
+        // 切换还款末世模式  ============================================================================================
+        // 重新提交 =============================================================================================
         binding.btnResubmit.setOnClickListener(view -> {
             if (ClickUtils.isFastClick(1000)) {
                 return;
@@ -391,6 +385,7 @@ public class BillDetails extends AppCompatActivity {
                     String orderNo = getIntent().getStringExtra("order_no");
                     placeAnOrderQo.setOrderNo(orderNo);
                     placeAnOrderQo.setChannelText(text);
+                    placeAnOrderQo.setPayType(type);
                     apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
                         @Override
                         public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
@@ -415,6 +410,7 @@ public class BillDetails extends AppCompatActivity {
                 String orderNo = getIntent().getStringExtra("order_no");
                 placeAnOrderQo.setOrderNo(orderNo);
                 placeAnOrderQo.setChannelText("gcash");
+                placeAnOrderQo.setPayType(type);
                 apiService.repayment(placeAnOrderQo).enqueue(new Callback<ResultData<PayResult<RepayData>>>() {
                     @Override
                     public void onResponse(Call<ResultData<PayResult<RepayData>>> call, Response<ResultData<PayResult<RepayData>>> response) {
@@ -438,14 +434,18 @@ public class BillDetails extends AppCompatActivity {
 
         loadOrder();
     }
-
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        isDestroyed = true;
+    }
     private void getInfo() {
         apiService.getInfo().enqueue(new Callback<ResultData<GetUserInfoData>>() {
             @Override
             public void onResponse(Call<ResultData<GetUserInfoData>> call, Response<ResultData<GetUserInfoData>> response) {
                 if (Common.isValidReq(response)) {
                     myInfo = response.body().getData();
-                    System.out.println("===myInfo" + new Gson().toJson(myInfo));
+//                    System.out.println("===myInfo" + new Gson().toJson(myInfo));
                 } else {
                     MyToast.showCustom(BillDetails.this, response.body() != null ? response.body().getMsg() : getString(R.string.get_info_failed));
                 }
@@ -496,9 +496,12 @@ public class BillDetails extends AppCompatActivity {
             @SuppressLint("ResourceAsColor")
             @Override
             public void onResponse(Call<ResultData<OrderListQo>> call, Response<ResultData<OrderListQo>> response) {
+                if (isDestroyed || isFinishing()) {
+                    Log.w("BillDetails", "Activity 已销毁，忽略回调");
+                    return;
+                }
                 if (Common.isValidReq(response)) {
                     detail = response.body().getData();
-
                     if (detail.getStatus() == 10) {
                         binding.loanType.setText(getString(R.string.application_failed));
                         binding.loanType.setTextColor(getResources().getColor(R.color.red));
@@ -614,6 +617,57 @@ public class BillDetails extends AppCompatActivity {
                         String dueMoneyStr = String.format(Locale.getDefault(), "%.2f", (detail.getAmountDue() - detail.getSettlementAmount()) * 10000 / 10000);
                         binding.tvDueMoney.setText(AppConfig.CURRENCY_SYMBOL + dueMoneyStr);
                         binding.tvDueDayTime.setText(detail.getOverdueTime());
+                    }
+
+                    if (detail.getStatus() == 2 || detail.getStatus() == 7) {
+                        binding.typeBox.setVisibility(View.VISIBLE);
+                        binding.type1.setBackgroundResource(R.drawable.repayment_type1);
+                        binding.type2.setBackgroundResource(R.drawable.repayment_type2);
+                        binding.type1.setTextColor(Color.parseColor("#FF016839"));
+                        binding.type2.setTextColor(Color.parseColor("#ffffff"));
+                        binding.type1.setOnClickListener(view -> {
+                            binding.type1.setBackgroundResource(R.drawable.repayment_type1);
+                            binding.type2.setBackgroundResource(R.drawable.repayment_type2);
+                            binding.type1.setTextColor(Color.parseColor("#FF016839"));
+                            binding.type2.setTextColor(Color.parseColor("#ffffff"));
+                            binding.loanPrompt.setText(getString(R.string.loan_prompt_repayment));
+                            binding.loanTitle.setText(AppConfig.CURRENCY_SYMBOL + detail.getAmountDue());
+                            binding.overdueTime.setText(detail.getRepayTime());
+                            binding.btnNextstep.setText(R.string.pay_now_button);
+                            type = 0;
+                        });
+
+                        binding.type2.setOnClickListener(view -> {
+                            binding.type1.setBackgroundResource(R.drawable.repayment_type2);
+                            binding.type2.setBackgroundResource(R.drawable.repayment_type1);
+                            binding.type1.setTextColor(Color.parseColor("#ffffff"));
+                            binding.type2.setTextColor(Color.parseColor("#FF016839"));
+                            binding.loanPrompt.setText(getString(R.string.deferred_repayment));
+                            binding.loanTitle.setText(String.valueOf(detail.getTax() + detail.getInterest() + detail.getAudit() + detail.getAmountDue() - detail.getSettlementAmount()));
+                            String repayTimeStr = detail.getRepayTime();
+                            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                            Date repayTime = null;
+                            try {
+                                repayTime = sdf.parse(repayTimeStr);
+                            } catch (ParseException e) {
+                                e.printStackTrace();
+                                // 如果解析失败，使用当前时间
+                                repayTime = new Date();
+                            }
+
+                            // ✅ 如果获取的时间小于当前时间，使用当前时间
+                            Date now = new Date();
+                            if (repayTime.before(now)) {
+                                repayTime = now;
+                            }
+
+                            Calendar calendar = Calendar.getInstance();
+                            calendar.setTime(repayTime);
+                            calendar.add(Calendar.DAY_OF_MONTH, 7);
+                            Date newDate = calendar.getTime();
+                            binding.overdueTime.setText(sdf.format(newDate));
+                            type = 2;
+                        });
                     }
                 }
             }
