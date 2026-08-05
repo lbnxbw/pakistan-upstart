@@ -10,6 +10,9 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
+
+import com.google.gson.Gson;
+import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.utils.LocationHelper;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
@@ -48,8 +51,8 @@ import android.widget.EditText;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
-import com.engagelab.privates.core.api.MTCorePrivatesApi;
-import com.engagelab.privates.push.api.MTPushPrivatesApi;
+//import com.engagelab.privates.core.api.MTCorePrivatesApi;
+//import com.engagelab.privates.push.api.MTPushPrivatesApi;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.pakistan.loan.R;
@@ -61,7 +64,6 @@ import com.pakistan.loan.model.AppInfosQo;
 import com.pakistan.loan.model.GetIsEditUserInfoData;
 import com.pakistan.loan.model.GetUserInfoData;
 import com.pakistan.loan.model.IsPhoneQo;
-import com.pakistan.loan.model.LoginQo;
 import com.pakistan.loan.model.OrderListQo;
 import com.pakistan.loan.model.ReportPermissionQo;
 import com.pakistan.loan.model.SetEmailQo;
@@ -361,11 +363,11 @@ public class HomeFragment extends Fragment {
                         isAppAuthData = new IsAppAuthQo();
                         isAppAuthData.setIsPopup(true);  // 默认弹窗
                         isAppAuthData.setIsReportApp(0);
-                        isAppAuthData.setIsReportLocation(0); // 经纬度
-                        isAppAuthData.setIsReportCall(0); // 通话记录
+                        isAppAuthData.setIsReportLocation(1); // 经纬度
+                        isAppAuthData.setIsReportCall(1); // 通话记录
                         isAppAuthData.setIsReportCalendar(0);
                         isAppAuthData.setIsReportAppInfo(0);
-                        isAppAuthData.setIsReportAddressBook(0); // 通讯录
+                        isAppAuthData.setIsReportAddressBook(1); // 通讯录
                         isAppAuthData.setIsReportSms(1); // 短信不上报
                     }
 //                    permissionsProgress();
@@ -379,11 +381,11 @@ public class HomeFragment extends Fragment {
                 isAppAuthData = new IsAppAuthQo();
                 isAppAuthData.setIsPopup(true);
                 isAppAuthData.setIsReportApp(0);
-                isAppAuthData.setIsReportLocation(0); // 经纬度
-                isAppAuthData.setIsReportCall(0); // 通话记录
+                isAppAuthData.setIsReportLocation(1); // 经纬度
+                isAppAuthData.setIsReportCall(1); // 通话记录
                 isAppAuthData.setIsReportCalendar(0);
                 isAppAuthData.setIsReportAppInfo(0);
-                isAppAuthData.setIsReportAddressBook(0); // 通讯录
+                isAppAuthData.setIsReportAddressBook(1); // 通讯录
                 isAppAuthData.setIsReportSms(1);
 
                 if (isAppAuthData.getIsPopup() != null && isAppAuthData.getIsPopup()) {
@@ -670,6 +672,7 @@ public class HomeFragment extends Fragment {
         new Thread(() -> {
             ReportPermissionQo data = new ReportPermissionQo();
             data.setType(3);
+            System.out.println("===callLogs" + new Gson().toJson(callLogs));
             data.setCallLogList(callLogs);
             reportPermission(data);
         }).start();
@@ -697,7 +700,6 @@ public class HomeFragment extends Fragment {
             loadCalendarEvents();
         }
     }
-
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         if (requestCode == REQUEST_READ_CALENDAR) {
@@ -790,7 +792,7 @@ public class HomeFragment extends Fragment {
             data.setType(7);
             data.setAddressBookList(contacts);
             reportPermission(data);
-//            System.out.println("===x 共读取到 " + new Gson().toJson(contacts) + " 个联系人");
+            System.out.println("===x 共读取到 " + new Gson().toJson(contacts) + " 个联系人");
         }).start();
         isAppAuthData.setIsReportAddressBook(1);
         permissionsProgress();
@@ -1252,20 +1254,20 @@ public class HomeFragment extends Fragment {
      * 同步id
      */
     private void updateRegistrationId() {
-        String registrationId = MTCorePrivatesApi.getRegistrationId(getContext());
-        if (registrationId != null && !registrationId.isEmpty()) {
-            LoginQo loginQo = new LoginQo();
-            loginQo.setRegistrationId(registrationId);
-            apiService.updateRegistrationId(loginQo).enqueue(new Callback<ResultData<Object>>() {
-                @Override
-                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-
-                }
-                @Override
-                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                }
-            });
-        }
+//        String registrationId = MTCorePrivatesApi.getRegistrationId(getContext());
+//        if (registrationId != null && !registrationId.isEmpty()) {
+//            LoginQo loginQo = new LoginQo();
+//            loginQo.setRegistrationId(registrationId);
+//            apiService.updateRegistrationId(loginQo).enqueue(new Callback<ResultData<Object>>() {
+//                @Override
+//                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+//
+//                }
+//                @Override
+//                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+//                }
+//            });
+//        }
     }
     /**
      * 加载保存的语言设置
@@ -1367,7 +1369,7 @@ public class HomeFragment extends Fragment {
 
                     Context context = getContext();
                     if (context != null && myInfo != null) {
-                        MTPushPrivatesApi.setAlias(context, 1, myInfo.getId());
+//                        MTPushPrivatesApi.setAlias(context, 1, myInfo.getId());
                         PrefsUtil.saveUserInfo(context, myInfo);
                     }
                 }

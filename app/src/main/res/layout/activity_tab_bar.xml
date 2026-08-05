@@ -13,7 +13,7 @@
         android:id="@+id/container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="70dp"/> <!-- 给 tabBar 留空间 -->
+        android:layout_marginBottom="70dp" />
 
     <!-- 自定义底部 TabBar -->
     <LinearLayout
@@ -29,6 +29,8 @@
         android:background="@android:color/white"
         android:elevation="8dp">
 
+        <!-- ==================== 默认模式 Tab（type=0） ==================== -->
+
         <!-- Tab Home -->
         <LinearLayout
             android:id="@+id/tab_home"
@@ -38,13 +40,14 @@
             android:layout_weight="1"
             android:clipChildren="false"
             android:clipToPadding="false"
+            android:visibility="gone"
             android:layout_height="match_parent">
 
             <ImageView
                 android:id="@+id/icon_home"
                 android:layout_width="22.5dp"
                 android:layout_height="22.5dp"
-                android:src="@drawable/ic_sy0"/>
+                android:src="@drawable/ic_sy0" />
 
             <TextView
                 android:layout_marginTop="5dp"
@@ -52,7 +55,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/tab_home"
-                android:textSize="14sp"/>
+                android:textSize="14sp" />
         </LinearLayout>
 
         <!-- Tab Order -->
@@ -64,13 +67,14 @@
             android:layout_weight="1"
             android:clipChildren="false"
             android:clipToPadding="false"
+            android:visibility="gone"
             android:layout_height="match_parent">
 
             <ImageView
                 android:id="@+id/icon_order"
                 android:layout_width="22.5dp"
                 android:layout_height="22.5dp"
-                android:src="@drawable/ic_dd0"/>
+                android:src="@drawable/ic_dd0" />
 
             <TextView
                 android:layout_marginTop="5dp"
@@ -78,7 +82,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/tab_order"
-                android:textSize="14sp"/>
+                android:textSize="14sp" />
         </LinearLayout>
 
         <!-- Tab My -->
@@ -90,13 +94,14 @@
             android:layout_weight="1"
             android:clipChildren="false"
             android:clipToPadding="false"
+            android:visibility="gone"
             android:layout_height="match_parent">
 
             <ImageView
                 android:id="@+id/icon_my"
                 android:layout_width="22.5dp"
                 android:layout_height="22.5dp"
-                android:src="@drawable/ic_wd0"/>
+                android:src="@drawable/ic_wd0" />
 
             <TextView
                 android:layout_marginTop="5dp"
@@ -104,11 +109,70 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/tab_my"
-                android:textSize="14sp"/>
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- ==================== 计算器模式 Tab（type=1，默认隐藏） ==================== -->
+
+        <!-- Tab CalHome -->
+        <LinearLayout
+            android:id="@+id/tab_cal_home"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/icon_cal_home"
+                android:layout_width="22.5dp"
+                android:layout_height="22.5dp"
+                android:src="@drawable/ic_sy0" />
+
+            <TextView
+                android:layout_marginTop="5dp"
+                android:id="@+id/text_cal_home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_home"
+                android:textSize="14sp"
+                android:textColor="@color/gray" />
+        </LinearLayout>
+
+        <!-- Tab CalResult -->
+        <LinearLayout
+            android:id="@+id/tab_cal_result"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/icon_cal_result"
+                android:layout_width="22.5dp"
+                android:layout_height="22.5dp"
+                android:src="@drawable/ic_jsq0" />
+
+            <TextView
+                android:layout_marginTop="5dp"
+                android:id="@+id/text_cal_result"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_cal"
+                android:textSize="14sp"
+                android:textColor="@color/gray" />
         </LinearLayout>
 
     </LinearLayout>
 
-    <!-- 全局通知栏 - 只需要在这里添加一次 -->
+    <!-- 全局通知栏 -->
     <include layout="@layout/global_notification" />
+
 </FrameLayout>

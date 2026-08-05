@@ -232,6 +232,10 @@ public class HomeIdentity extends AppCompatActivity {
     private void openCamera() {
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
+            takePictureIntent.putExtra("android.intent.extras.CAMERA_FACING", 0);
+            takePictureIntent.putExtra("android.intent.extras.CAMERA_FACING", 0);
+            takePictureIntent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
+            takePictureIntent.putExtra("android.intent.extras.LENS_FACING_FRONT", 0);
             // 创建保存图片的文件
             File photoFile = null;
             try {

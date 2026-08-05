@@ -1,5 +1,6 @@
 package com.pakistan.loan.api;
 
+import com.pakistan.loan.model.CalcutorQo;
 import com.pakistan.loan.model.FeedbackListQo;
 import com.pakistan.loan.model.FeedbackReadNumQo;
 import com.pakistan.loan.model.GenerateRecordQo;
@@ -168,8 +169,13 @@ public interface ApiService {
     @POST("order/resubmitTheOrder")
     Call<ResultData<Object>> resubmitTheOrder(@Body ResubmitTheOrderQo resubmitTheOrderQo);
 
+    @GET("user/getDisplayPermission")
+    Call<ResultData<CalcutorQo>> getDisplayPermission();
+
     @POST("user/openTheApp")
-    Call<ResultData<Object>>
-    openTheApp(@Body openTheAppQo openTheAppQo);
+    Call<ResultData<Object>> openTheApp(@Body openTheAppQo openTheAppQo);
+
+    @GET("info/getAuthenticationLimit")
+    Call<ResultData<Object>> getAuthenticationLimit();
 }
 

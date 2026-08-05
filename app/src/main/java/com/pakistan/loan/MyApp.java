@@ -13,9 +13,9 @@ import com.adjust.sdk.AdjustConfig;
 import com.adjust.sdk.AdjustSessionSuccess;
 import com.adjust.sdk.LogLevel;
 import com.adjust.sdk.OnSessionTrackingSucceededListener;
-import com.engagelab.privates.core.api.MTCorePrivatesApi;
-import com.engagelab.privates.push.api.MTPushPrivatesApi;
-import com.fm.openinstall.OpenInstall;
+//import com.engagelab.privates.core.api.MTCorePrivatesApi;
+//import com.engagelab.privates.push.api.MTPushPrivatesApi;
+//import com.fm.openinstall.OpenInstall;
 import com.google.android.gms.ads.identifier.AdvertisingIdClient;
 import com.liveness.dflivenesslibrary.DFProductResult;
 import com.liveness.dflivenesslibrary.DFTransferResultInterface;
@@ -43,13 +43,13 @@ public class MyApp extends Application implements DFTransferResultInterface {
         // 只在主进程初始化 SDK
         if (isMainProcess(this)) {
             // 开启 SDK 调试模式
-            MTCorePrivatesApi.configDebugMode(this, true);
-            // 初始化推送 SDK
-            MTPushPrivatesApi.init(this);
+//            MTCorePrivatesApi.configDebugMode(this, true);
+//            // 初始化推送 SDK
+//            MTPushPrivatesApi.init(this);
 
         }
         initDFSDK();
-        OpenInstall.preInit(this);
+//        OpenInstall.preInit(this);
     }
     private void initAdjustSdk() {
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
@@ -70,7 +70,6 @@ public class MyApp extends Application implements DFTransferResultInterface {
 
                 config.setLogLevel(LogLevel.VERBOSE);
                 Adjust.initSdk(config);
-                System.out.println("===openinstall111111122222222222222");
                 new Thread(() -> {
                     String adId = null;
                     try {
@@ -81,7 +80,6 @@ public class MyApp extends Application implements DFTransferResultInterface {
                         e.printStackTrace();
                         adId = null;
                     }
-                    System.out.println("===openinstall1111111" + adId);
                     openTheAppQo data = openTheAppQo.builder().adId(adId).sessionId("").channel("").gaid(adId).build();
                     apiService.openTheApp(data).enqueue(new Callback<ResultData<Object>>() {
                         @Override

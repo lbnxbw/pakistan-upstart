@@ -20,8 +20,12 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -37,7 +41,10 @@ import com.pakistan.loan.R;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.base.BaseActivity;
 import com.pakistan.loan.config.AppConfig;
+import com.pakistan.loan.model.CalcutorQo;
 import com.pakistan.loan.model.VersionData;
+import com.pakistan.loan.pages.calhome.CalhomeFragment;
+import com.pakistan.loan.pages.calresult.CalresultFragment;
 import com.pakistan.loan.pages.home.HomeFragment;
 import com.pakistan.loan.pages.my.MyFragment;
 import com.pakistan.loan.pages.order.OrderFragment;
@@ -66,6 +73,15 @@ public class TabBar extends BaseActivity {
     private Fragment activeFragment;
     private Fragment homeFragment, orderFragment, myFragment;
 
+    // ==================== 新增：计算器模式 Fragment ====================
+    private Fragment calHomeFragment, calResultFragment;
+    private LinearLayout tabCalHome, tabCalResult;
+    private ImageView iconCalHome, iconCalResult;
+    private TextView textCalHome, textCalResult;
+
+    // ==================== 新增：type 参数 ====================
+    private int type = 0;
+
     // ✅ Dialog 管理
     private Dialog updateDialog;
     private ProgressDialog progressDialog;
@@ -88,23 +104,91 @@ public class TabBar extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tab_bar);
 
-        // ✅ 重置标志位
-        isActivityDestroyed = false;
-
-        initGlobalNotification();
-
-        initViews();
-        initFragments();
-        initTabClick();
-        selectTab(R.id.tab_home);
-
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            if (!isActivityDestroyed && !isFinishing()) {
-                checkUpdates();
-            }
-        }, 2000);
+        // ==================== 新增：获取 type 参数 ====================
+        getDisplayPermission();
     }
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (ev.getAction() == MotionEvent.ACTION_DOWN) {
+            View v = getCurrentFocus();
+            if (v != null && (v instanceof EditText)) {
+                int[] location = new int[2];
+                v.getLocationOnScreen(location);
+                int x = location[0], y = location[1];
+                if (!(ev.getRawX() > x && ev.getRawX() < x + v.getWidth()
+                        && ev.getRawY() > y && ev.getRawY() < y + v.getHeight())) {
+                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                    imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    v.clearFocus();
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev);
+    }
+    private void  getDisplayPermission() {
+        apiService.getDisplayPermission().enqueue(new Callback<ResultData<CalcutorQo>>() {
+            @Override
+            public void onResponse(retrofit2.Call<ResultData<CalcutorQo>> call, retrofit2.Response<ResultData<CalcutorQo>> response) {
+                if (Common.isValidReq(response)) {
+                    if (response.body() != null) {
+                        System.out.println("xxx===2222" + response.body().getData());
+                        if (response.body().getData().getDisplayPermission() == 1) {
+                            System.out.println("xxx===2222" + response.body().getData());
+                            type = getIntent().getIntExtra("type", 1);
+                        } else {
+                            type = 0;
+                        }
+                    }
+                } else {
+                    type = 0;
+                }
 
+                // ✅ 重置标志位
+                isActivityDestroyed = false;
+                initGlobalNotification();
+
+                initViews();
+                initFragments();
+                initTabClick();
+
+                // ==================== 新增：根据 type 切换模式 ====================
+                boolean showResult = getIntent().getBooleanExtra("show_result", false);
+                if (type == 1) {
+                    showCalculatorMode();
+                    if (showResult) {
+                        selectTab(R.id.tab_cal_result);
+                    }
+                } else {
+                    showDefaultMode();
+                }
+
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    if (!isActivityDestroyed && !isFinishing()) {
+                        checkUpdates();
+                    }
+                }, 2000);
+            }
+
+            @Override
+            public void onFailure(retrofit2.Call<ResultData<CalcutorQo>> call, Throwable t) {
+                isActivityDestroyed = false;
+                initGlobalNotification();
+                initViews();
+                initFragments();
+                initTabClick();
+
+                // 默认使用 type = 0（默认模式）
+                type = 0;
+                showDefaultMode();
+
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    if (!isActivityDestroyed && !isFinishing()) {
+                        checkUpdates();
+                    }
+                }, 2000);
+            }
+        });
+    }
     private void initViews() {
         tabHome = findViewById(R.id.tab_home);
         tabOrder = findViewById(R.id.tab_order);
@@ -117,6 +201,16 @@ public class TabBar extends BaseActivity {
         textHome = findViewById(R.id.text_home);
         textOrder = findViewById(R.id.text_order);
         textMy = findViewById(R.id.text_my);
+
+        // ==================== 新增：初始化计算器模式的 Tab ====================
+        tabCalHome = findViewById(R.id.tab_cal_home);
+        tabCalResult = findViewById(R.id.tab_cal_result);
+
+        iconCalHome = findViewById(R.id.icon_cal_home);
+        iconCalResult = findViewById(R.id.icon_cal_result);
+
+        textCalHome = findViewById(R.id.text_cal_home);
+        textCalResult = findViewById(R.id.text_cal_result);
     }
 
     public void initFragments() {
@@ -124,19 +218,69 @@ public class TabBar extends BaseActivity {
         orderFragment = new OrderFragment();
         myFragment = new MyFragment();
 
+        // ==================== 新增：初始化计算器 Fragment ====================
+        calHomeFragment = new CalhomeFragment();
+        calResultFragment = new CalresultFragment();
+
         FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
         ft.add(R.id.container, homeFragment);
         ft.add(R.id.container, orderFragment).hide(orderFragment);
         ft.add(R.id.container, myFragment).hide(myFragment);
+
+        // ==================== 新增：添加计算器 Fragment ====================
+        ft.add(R.id.container, calHomeFragment).hide(calHomeFragment);
+        ft.add(R.id.container, calResultFragment).hide(calResultFragment);
+
         ft.commit();
 
         activeFragment = homeFragment;
     }
-
+    public void switchToResultFragment() {
+        // 获取当前 Fragment
+        selectTab(R.id.tab_cal_result);
+    }
     private void initTabClick() {
-        tabHome.setOnClickListener(v -> selectTab(R.id.tab_home));
-        tabOrder.setOnClickListener(v -> selectTab(R.id.tab_order));
-        tabMy.setOnClickListener(v -> selectTab(R.id.tab_my));
+        tabHome.setOnClickListener(v -> {
+            if (type == 0) selectTab(R.id.tab_home);
+        });
+        tabOrder.setOnClickListener(v -> {
+            if (type == 0) selectTab(R.id.tab_order);
+        });
+        tabMy.setOnClickListener(v -> {
+            if (type == 0) selectTab(R.id.tab_my);
+        });
+
+        // ==================== 新增：计算器模式点击事件 ====================
+        tabCalHome.setOnClickListener(v -> {
+            if (type == 1) selectTab(R.id.tab_cal_home);
+        });
+        tabCalResult.setOnClickListener(v -> {
+            if (type == 1) selectTab(R.id.tab_cal_result);
+        });
+    }
+
+    // ==================== 新增：显示默认模式 ====================
+    private void showDefaultMode() {
+        tabHome.setVisibility(View.VISIBLE);
+        tabOrder.setVisibility(View.VISIBLE);
+        tabMy.setVisibility(View.VISIBLE);
+
+        tabCalHome.setVisibility(View.GONE);
+        tabCalResult.setVisibility(View.GONE);
+
+        selectTab(R.id.tab_home);
+    }
+
+    // ==================== 新增：显示计算器模式 ====================
+    private void showCalculatorMode() {
+        tabHome.setVisibility(View.GONE);
+        tabOrder.setVisibility(View.GONE);
+        tabMy.setVisibility(View.GONE);
+
+        tabCalHome.setVisibility(View.VISIBLE);
+        tabCalResult.setVisibility(View.VISIBLE);
+
+        selectTab(R.id.tab_cal_home);
     }
 
     // ==================== Dialog 安全管理 ====================
@@ -180,7 +324,6 @@ public class TabBar extends BaseActivity {
                 System.out.println("====Activity 已销毁，跳过 dismiss");
             }
         } catch (IllegalArgumentException e) {
-            // View not attached to window manager
             System.out.println("====Dialog dismiss 异常: " + e.getMessage());
         } catch (WindowManager.BadTokenException e) {
             System.out.println("====Dialog dismiss BadTokenException: " + e.getMessage());
@@ -242,58 +385,118 @@ public class TabBar extends BaseActivity {
     public void selectTab(int tabId) {
         Fragment target = null;
 
-        if (tabId == R.id.tab_home) {
-            target = homeFragment;
-        } else if (tabId == R.id.tab_order) {
-            target = orderFragment;
-        } else if (tabId == R.id.tab_my) {
-            target = myFragment;
-        }
-
-        if (target != null && target != activeFragment) {
-            getSupportFragmentManager().beginTransaction()
-                    .hide(activeFragment)
-                    .show(target)
-                    .commitAllowingStateLoss();
-            activeFragment = target;
-        }
-
-        resetAllTabs();
-
-        float x = 2.5f;
-        float y = 2.5f;
-        float top = -40f;
-
-        if (tabId == R.id.tab_home) {
-            iconHome.setImageResource(R.drawable.ic_sy1);
-            textHome.setTextColor(Color.parseColor("#FF016839"));
-            textHome.setTypeface(Typeface.DEFAULT_BOLD);
-            iconHome.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
-            ((HomeFragment) homeFragment).getUserMoney();
-            if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
-                ((HomeFragment) homeFragment).getUserInfo();
-                ((HomeFragment) homeFragment).getRePayMoney();
+        if (type == 0) {
+            // ==================== 默认模式 ====================
+            if (tabId == R.id.tab_home) {
+                target = homeFragment;
+            } else if (tabId == R.id.tab_order) {
+                target = orderFragment;
+            } else if (tabId == R.id.tab_my) {
+                target = myFragment;
             }
-        } else if (tabId == R.id.tab_order) {
-            iconOrder.setImageResource(R.drawable.ic_dd1);
-            textOrder.setTextColor(Color.parseColor("#FF016839"));
-            textOrder.setTypeface(Typeface.DEFAULT_BOLD);
-            iconOrder.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
-            if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
-                ((OrderFragment) orderFragment).getOrderList();
+
+            if (target != null && target != activeFragment) {
+                getSupportFragmentManager().beginTransaction()
+                        .hide(activeFragment)
+                        .show(target)
+                        .commitAllowingStateLoss();
+                activeFragment = target;
             }
-        } else if (tabId == R.id.tab_my) {
-            iconMy.setImageResource(R.drawable.ic_wd1);
-            textMy.setTextColor(Color.parseColor("#FF016839"));
-            textMy.setTypeface(Typeface.DEFAULT_BOLD);
-            iconMy.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
-            if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
-                ((MyFragment) myFragment).onload();
+
+            resetAllTabs();
+
+            float x = 2.5f;
+            float y = 2.5f;
+            float top = -40f;
+
+            if (tabId == R.id.tab_home) {
+                iconHome.setImageResource(R.drawable.ic_sy1);
+                textHome.setTextColor(Color.parseColor("#FF016839"));
+                textHome.setTypeface(Typeface.DEFAULT_BOLD);
+                iconHome.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
+                ((HomeFragment) homeFragment).getUserMoney();
+                if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
+                    ((HomeFragment) homeFragment).getUserInfo();
+                    ((HomeFragment) homeFragment).getRePayMoney();
+                }
+            } else if (tabId == R.id.tab_order) {
+                iconOrder.setImageResource(R.drawable.ic_dd1);
+                textOrder.setTextColor(Color.parseColor("#FF016839"));
+                textOrder.setTypeface(Typeface.DEFAULT_BOLD);
+                iconOrder.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
+                if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
+                    ((OrderFragment) orderFragment).getOrderList();
+                }
+            } else if (tabId == R.id.tab_my) {
+                iconMy.setImageResource(R.drawable.ic_wd1);
+                textMy.setTextColor(Color.parseColor("#FF016839"));
+                textMy.setTypeface(Typeface.DEFAULT_BOLD);
+                iconMy.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
+                if (PrefsUtil.getToken(this) != null && !PrefsUtil.getToken(this).isEmpty()) {
+                    ((MyFragment) myFragment).onload();
+                }
+            }
+
+        } else {
+            // ==================== 计算器模式 ====================
+            if (tabId == R.id.tab_cal_home) {
+                target = calHomeFragment;
+            } else if (tabId == R.id.tab_cal_result) {
+                target = calResultFragment;
+            }
+
+            if (target != null && target != activeFragment) {
+                getSupportFragmentManager().beginTransaction()
+                        .hide(activeFragment)
+                        .show(target)
+                        .commitAllowingStateLoss();
+                activeFragment = target;
+            }
+
+            resetCalTabs();
+
+            float x = 2.5f;
+            float y = 2.5f;
+            float top = -40f;
+
+            if (tabId == R.id.tab_cal_home) {
+                iconCalHome.setImageResource(R.drawable.ic_sy1);
+                textCalHome.setTextColor(Color.parseColor("#FF016839"));
+                textCalHome.setTypeface(Typeface.DEFAULT_BOLD);
+                iconCalHome.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
+            } else if (tabId == R.id.tab_cal_result) {
+                iconCalResult.setImageResource(R.drawable.ic_jsq1);
+                textCalResult.setTextColor(Color.parseColor("#FF016839"));
+                textCalResult.setTypeface(Typeface.DEFAULT_BOLD);
+                iconCalResult.animate().scaleX(x).scaleY(y).translationY(top).setDuration(150).start();
             }
         }
     }
 
-    // ==================== 更新相关 ====================
+    // ==================== 新增：重置计算器模式 Tab ====================
+    @SuppressLint("ResourceAsColor")
+    private void resetCalTabs() {
+        textCalHome.setTextColor(ContextCompat.getColor(this, R.color.gray));
+        textCalResult.setTextColor(ContextCompat.getColor(this, R.color.gray));
+
+        textCalHome.setTypeface(Typeface.DEFAULT);
+        textCalResult.setTypeface(Typeface.DEFAULT);
+
+        iconCalHome.setImageResource(R.drawable.ic_sy0);
+        iconCalResult.setImageResource(R.drawable.ic_jsq0);
+
+        iconCalHome.animate().scaleX(1).scaleY(1).translationY(0).setDuration(150).start();
+        iconCalResult.animate().scaleX(1).scaleY(1).translationY(0).setDuration(150).start();
+    }
+
+    // ==================== 跳转方法 ====================
+    public static void start(Context context, int type) {
+        Intent intent = new Intent(context, TabBar.class);
+        intent.putExtra("type", type);
+        context.startActivity(intent);
+    }
+
+    // ==================== 更新相关（你的原有代码） ====================
 
     public void checkUpdates() {
         // ✅ 检查 Activity 状态
@@ -575,6 +778,9 @@ public class TabBar extends BaseActivity {
 
     @Override
     public void onBackPressed() {
+        if (type == 1) {
+            return;
+        }
         if (activeFragment != homeFragment) {
             getSupportFragmentManager().beginTransaction()
                     .hide(activeFragment)

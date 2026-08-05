@@ -188,15 +188,31 @@ public class LivenessActivity extends AppCompatActivity {
     }
 
     private void startLiveness() {
-        Bundle bundle = new Bundle();
-        bundle.putString(DFActionLivenessActivity.OUTTYPE, "MULTIIMG");
-        bundle.putString(DFActionLivenessActivity.EXTRA_MOTION_SEQUENCE, "STILL BLINK MOUTH");
 
-        Intent intent = new Intent(this, DFActionLivenessActivity.class);
-        intent.putExtras(bundle);
-        intent.putExtra(DFActionLivenessActivity.KEY_DETECT_IMAGE_RESULT, true);
+        apiService.getAuthenticationLimit().enqueue(new Callback<ResultData<Object>>() {
+            @Override
+            public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                if (Common.isValidReq(response)) {
+                    System.out.println("===getAuthenticationLimit111" + response.body().getMsg());
+                    Bundle bundle = new Bundle();
+                    bundle.putString(DFActionLivenessActivity.OUTTYPE, "MULTIIMG");
+                    bundle.putString(DFActionLivenessActivity.EXTRA_MOTION_SEQUENCE, "STILL BLINK MOUTH");
 
-        startActivityForResult(intent, REQUEST_CODE);
+                    Intent intent = new Intent(LivenessActivity.this, DFActionLivenessActivity.class);
+                    intent.putExtras(bundle);
+                    intent.putExtra(DFActionLivenessActivity.KEY_DETECT_IMAGE_RESULT, true);
+
+                    startActivityForResult(intent, REQUEST_CODE);
+                } else {
+                    System.out.println("===getAuthenticationLimit333" + response.body().getMsg());
+                    String errorMsg = response.body() != null ? response.body().getMsg() : getString(R.string.msg_submit_failed);
+                    MyToast.showCustom(LivenessActivity.this, errorMsg);
+                }
+            }
+            @Override
+            public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+            }
+        });
     }
 
     @Override

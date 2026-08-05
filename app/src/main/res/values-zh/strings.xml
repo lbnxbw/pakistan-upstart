@@ -261,6 +261,7 @@
     <string name="tab_home">首页</string>
     <string name="tab_order">订单</string>
     <string name="tab_my">我的</string>
+    <string name="tab_cal">计算器</string>
 
 
 <!--    跟新提示-->
@@ -589,4 +590,27 @@
     <string name="interest">利息 5%</string>
     <string name="getting_location">获取经纬度位置中</string>
     <string name="loading">正在加载，请稍后...</string>
+
+    <string name="select_app">选择APP</string>
+    <string name="loan_amount">贷款金额</string>
+    <string name="enter_amount">金额</string>
+    <string name="repayment_period">还款期</string>
+    <string name="enter_period">期限</string>
+    <string name="period_unit">天</string>
+    <string name="interest_rate">利率</string>
+    <string name="enter_annual_rate">请输入年化利率</string>
+    <string name="monthly_installment">每月分期还款</string>
+    <string name="monthly_fixed_payment">每月固定还款</string>
+    <string name="loan_principal">贷款本金</string>
+    <string name="total_interest">总利息</string>
+    <string name="service_fees">手续费</string>
+    <string name="total_repayment">还款总额</string>
+    <string name="annual_interest_rate">年化利率</string>
+    <string name="remaining_unpaid">剩余未还</string>
+    <string name="installment_period">期次</string>
+
+    <string name="enter_amount_r">请输入金额</string>
+    <string name="enter_days">请输入天数</string>
+    <string name="all_apps">全部APP</string>
+    <string name="max_value_exceeded">最大值不能超过36000</string>
 </resources>

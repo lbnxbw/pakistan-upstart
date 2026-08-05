@@ -245,6 +245,7 @@
 <string name="tab_home">ہوم</string>
 <string name="tab_order">آرڈرز</string>
 <string name="tab_my">میرا</string>
+<string name="tab_cal">کیلکولیٹر</string>
 
 <!--    更新提示-->
 <string name="update_found_title">نیا ورژن ملا</string>
@@ -580,4 +581,27 @@
     <string name="interest">سود 5%</string>
     <string name="getting_location">مقام حاصل کیا جا رہا ہے۔۔۔</string>
     <string name="loading">لوڈ ہو رہا ہے، براہ کرم انتظار کریں...</string>
+
+    <string name="select_app">ایپ منتخب کریں</string>
+    <string name="loan_amount">قرض کی رقم</string>
+    <string name="enter_amount">رقم درج کریں</string>
+    <string name="repayment_period">ادائیگی کی مدت</string>
+    <string name="enter_period">مدت درج کریں</string>
+    <string name="period_unit">مدتیں</string>
+    <string name="interest_rate">شرح سود</string>
+    <string name="enter_annual_rate">سالانہ شرح سود درج کریں</string>
+    <string name="monthly_installment">ماہانہ اقساط</string>
+    <string name="monthly_fixed_payment">ماہانہ مقررہ ادائیگی</string>
+    <string name="loan_principal">قرض کی اصل رقم</string>
+    <string name="total_interest">کل سود</string>
+    <string name="service_fees">سروس فیس</string>
+    <string name="total_repayment">کل ادائیگی</string>
+    <string name="annual_interest_rate">سالانہ شرح سود</string>
+    <string name="remaining_unpaid">باقی ادائیگی</string>
+    <string name="installment_period">قسط نمبر</string>
+
+    <string name="enter_amount_r">براہ کرم رقم درج کریں</string>
+    <string name="enter_days">براہ کرم دن درج کریں</string>
+    <string name="all_apps">تمام ایپس</string>
+    <string name="max_value_exceeded">زیادہ سے زیادہ قیمت 36000 سے زیادہ نہیں ہو سکتی</string>
 </resources>

@@ -1,0 +1,249 @@
+{
+  "apps": [
+    {
+      "id": 1,
+      "name": "easypaisa",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_easypaisa"
+    },
+    {
+      "id": 2,
+      "name": "JazzCash",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_jazzcash"
+    },
+    {
+      "id": 3,
+      "name": "Meezan ",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_meezan"
+    },
+    {
+      "id": 4,
+      "name": "NayaPay",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_nayapay"
+    },
+    {
+      "id": 5,
+      "name": "UBL",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_ubl"
+    },
+    {
+      "id": 6,
+      "name": "SadaPay",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_sadapay"
+    },
+    {
+      "id": 7,
+      "name": "Binance",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_binance"
+    },
+    {
+      "id": 8,
+      "name": "AL",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_al"
+    },
+    {
+      "id": 9,
+      "name": "Tasdeeq",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_tasdeeq"
+    },
+    {
+      "id": 10,
+      "name": "HBL",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_hbl"
+    },
+    {
+      "id": 11,
+      "name": "Alfa",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_alfa"
+    },
+    {
+      "id": 12,
+      "name": "MetaTrader",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_metatrader"
+    },
+    {
+      "id": 13,
+      "name": "Mobile",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_mobile"
+    },
+    {
+      "id": 14,
+      "name": "Askari",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_askari"
+    },
+    {
+      "id": 15,
+      "name": "ePay",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_epay"
+    },
+    {
+      "id": 16,
+      "name": "myABL",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_myabl"
+    },
+    {
+      "id": 17,
+      "name": "Faysal",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_faysall"
+    },
+    {
+      "id": 18,
+      "name": "Exness",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_exness"
+    },
+    {
+      "id": 19,
+      "name": "Payoneer",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_payoneer"
+    },
+    {
+      "id": 20,
+      "name": "MCB",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_mcb"
+    },
+    {
+      "id": 21,
+      "name": "SAHARA",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_sahara"
+    },
+    {
+      "id": 22,
+      "name": "Mashreq",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_mashreq"
+    },
+    {
+      "id": 23,
+      "name": "Golootlo",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_golootlo"
+    },
+    {
+      "id": 24,
+      "name": "Fasset",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_fasset"
+    },
+    {
+      "id": 25,
+      "name": "Raqami",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_raqami"
+    },
+    {
+      "id": 26,
+      "name": "Zindigi",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_zindigii"
+    },
+    {
+      "id": 27,
+      "name": "UPaisa",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_upaisa"
+    },
+    {
+      "id": 28,
+      "name": "QarzMitra",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_qarzmitra"
+    },
+    {
+      "id": 29,
+      "name": "MoneyTap",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_moneytap"
+    },
+    {
+      "id": 30,
+      "name": "digiBOP",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_digibop"
+    },
+    {
+      "id": 31,
+      "name": "PaisaGhur",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_paisaghur"
+    },
+    {
+      "id": 32,
+      "name": "Hakeem",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_hakeem"
+    },
+    {
+      "id": 33,
+      "name": "CashNow",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_cashnow"
+    },
+    {
+      "id": 34,
+      "name": "ABHI",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_abhi"
+    },
+    {
+      "id": 35,
+      "name": "AlRajhi",
+      "category": "",
+      "description": "",
+      "iconUrl": "ic_rectangle_airajhi"
+    }
+  ]
+}

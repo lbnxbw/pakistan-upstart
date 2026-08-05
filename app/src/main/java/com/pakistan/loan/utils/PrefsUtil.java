@@ -16,6 +16,10 @@ public class PrefsUtil {
 
     private static final String PREF_OPENINSTALL = "openinstall_prefs";
     private static final String KEY_OPENINSTALL_DATA = "openinstall_data";
+
+    private static final String PREF_APP_DATA = "app_data";
+    private static final String KEY_SELECTED_APP_ID = "selected_app_id";
+
     // 保存 token 和 userId
     public static void saveShow(Context context, String text) {
         SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
@@ -58,7 +62,31 @@ public class PrefsUtil {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         prefs.edit().remove(KEY_GENERATED_ID).apply();
     }
+    /**
+     * 保存选择的 App ID
+     */
+    public static void saveSelectedAppId(Context context, int id) {
+        if (context == null) return;
+        SharedPreferences sp = context.getSharedPreferences(PREF_APP_DATA, Context.MODE_PRIVATE);
+        sp.edit().putInt(KEY_SELECTED_APP_ID, id).apply();
+    }
 
+    /**
+     * 获取选择的 App ID
+     */
+    public static int getSelectedAppId(Context context) {
+        if (context == null) return 1;
+        SharedPreferences sp = context.getSharedPreferences(PREF_APP_DATA, Context.MODE_PRIVATE);
+        return sp.getInt(KEY_SELECTED_APP_ID, 1);
+    }
+    /**
+     * 清除选择的 App ID
+     */
+    public static void clearSelectedAppId(Context context) {
+        if (context == null) return;
+        SharedPreferences sp = context.getSharedPreferences(PREF_APP_DATA, Context.MODE_PRIVATE);
+        sp.edit().remove(KEY_SELECTED_APP_ID).apply();
+    }
     // 保存 token 和 userId
     public static void saveLoginInfo(Context context, String token) {
         SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);

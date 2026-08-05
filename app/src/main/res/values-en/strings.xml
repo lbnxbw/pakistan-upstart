@@ -251,6 +251,7 @@
     <string name="tab_home">Home</string>
     <string name="tab_order">Orders</string>
     <string name="tab_my">Profile</string>
+    <string name="tab_cal">Calculator</string>
 
 
     <!--    更新提示-->
@@ -588,4 +589,27 @@
     <string name="interest">Interest 5%</string>
     <string name="getting_location">Getting location...</string>
     <string name="loading">Loading, please wait...</string>
+
+    <string name="select_app">Select APP</string>
+    <string name="loan_amount">Loan Amount</string>
+    <string name="enter_amount">Amount</string>
+    <string name="repayment_period">Repayment period</string>
+    <string name="enter_period">Period</string>
+    <string name="period_unit">days</string>
+    <string name="interest_rate">Interest Rate</string>
+    <string name="enter_annual_rate">Enter annual interest rate</string>
+    <string name="monthly_installment">Monthly installment</string>
+    <string name="monthly_fixed_payment">Monthly fixed payment</string>
+    <string name="loan_principal">Loan principal</string>
+    <string name="total_interest">Total interest</string>
+    <string name="service_fees">Service fee</string>
+    <string name="total_repayment">Total repayment</string>
+    <string name="annual_interest_rate">Annual interest rate</string>
+    <string name="remaining_unpaid">Remaining unpaid</string>
+    <string name="installment_period">Period</string>
+
+    <string name="enter_amount_r">Please enter amount</string>
+    <string name="enter_days">Please enter days</string>
+    <string name="all_apps">All Apps</string>
+    <string name="max_value_exceeded">Maximum value cannot exceed 36000</string>
 </resources>

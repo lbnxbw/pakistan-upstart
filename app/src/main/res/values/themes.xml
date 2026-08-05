@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.LoanPakistanApp" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.LoanPakistanApp" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- 窗口背景，16+ 安全 -->
         <item name="android:windowBackground">#FFFFFF</item>
 

@@ -3,12 +3,18 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- package="com.pakistan.loan" -->
     <!-- ====================== 权限 ====================== -->
-    <uses-permission android:name="android.permission.INTERNET" /> <!-- 腾讯Bugly -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- adjust -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 腾讯Bugly -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- 可选：WiFi 状态 -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -19,8 +25,10 @@
         tools:ignore="UnusedAttribute" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-    <uses-permission android:name="android.permission.BLUETOOTH" /> <!-- Android 8.0+ 安装未知应用权限 -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" /> <!-- ====================== 特性 ====================== -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <!-- Android 8.0+ 安装未知应用权限 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- ====================== 特性 ====================== -->
     <!-- 经纬度 -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- <uses-permission android:name="android.permission.READ_SMS" /> -->
@@ -35,23 +43,20 @@
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!-- 通话记录 -->
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
-    <!--  google id  -->
+    <!-- google id -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
-    <!-- 修改WiFi-->
+    <!-- 修改WiFi -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-    <!--  adjust  -->
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <!-- 可选：WiFi 状态 -->
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+
     <queries>
+
         <!-- 查询所有可启动的应用（用户能点击打开的应用） -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
+
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-    </queries>
-    <!-- 短信列表 -->
+    </queries> <!-- 短信列表 -->
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
@@ -75,6 +80,9 @@
         android:usesCleartextTraffic="true"
         tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules,android:supportsRtl"
         tools:targetApi="31">
+        <activity
+            android:name=".pages.calhome.CalListActivity"
+            android:exported="false" />
         <activity
             android:name=".pages.my.changeGcash"
             android:exported="false" />
@@ -249,22 +257,22 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-        <service
-            android:name=".UserService"
-            android:exported="false"
-            android:process="${ENGAGELAB_PRIVATES_PROCESS}">
-            <intent-filter>
-                <action android:name="com.engagelab.privates.intent.USER_SERVICE" />
-            </intent-filter>
-        </service>
+<!--        <service-->
+<!--            android:name=".UserService"-->
+<!--            android:exported="false"-->
+<!--            android:process="${ENGAGELAB_PRIVATES_PROCESS}">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="com.engagelab.privates.intent.USER_SERVICE" />-->
+<!--            </intent-filter>-->
+<!--        </service>-->
 
-        <receiver
-            android:name=".UserReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.engagelab.privates.intent.USER_RECEIVER" />
-            </intent-filter>
-        </receiver>
+<!--        <receiver-->
+<!--            android:name=".UserReceiver"-->
+<!--            android:exported="false">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="com.engagelab.privates.intent.USER_RECEIVER" />-->
+<!--            </intent-filter>-->
+<!--        </receiver>-->
     </application>
 
 </manifest>

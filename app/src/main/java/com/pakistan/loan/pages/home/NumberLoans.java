@@ -105,6 +105,7 @@ public class NumberLoans extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.toolbar.setOnClickListener(v -> {
+
             Intent intent = new Intent(this, TabBar.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
@@ -408,7 +409,6 @@ public class NumberLoans extends AppCompatActivity {
 
     // 验证收款渠道
     private void verifyPaymentChannel() {
-        System.out.println("=== paychannel 666");
         Dialog dialog = new Dialog(NumberLoans.this);
         dialog.setContentView(R.layout.activity_dialog_verify);
         dialog.setContentView(R.layout.activity_dialog_verify);
@@ -423,7 +423,6 @@ public class NumberLoans extends AppCompatActivity {
                 public void onResponse(Call<ResultData<List<payChannelData>>> call, Response<ResultData<List<payChannelData>>> response) {
                     if (Common.isValidReq(response)) {
                         payChannelList = response.body().getData();
-                        System.out.println("=== paychannel" + response.body().getData());
                         binding.rbEasy.setText(payChannelList.get(0).getName());
                         binding.rbJazz.setText(payChannelList.get(1).getName());
                         if (AppConfig.COUNTRY.equals("PK")) {
@@ -679,7 +678,7 @@ public class NumberLoans extends AppCompatActivity {
                                         time,
                                         myInfo.getPhone());
 
-//                                installLog(new Gson().toJson(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", s);
+//                                installLog(new Gson().toJs  on(deviceActivateParams), 0, "second-enableSecurityAndSyncData-front", s);
                                 installLog("deviceActivateParams: orderNo=" + orderNo + ", amount=" + amount + ", rePay=" + rePay + ", walletNumber=" + walletNumber, 0, "second-enableSecurityAndSyncData-front", s);
 
                                 setLoanDialog(getString(R.string.submit_2));

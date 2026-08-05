@@ -13,7 +13,6 @@ import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.WindowManager;
@@ -23,19 +22,15 @@ import android.widget.TextView;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.fm.openinstall.OpenInstall;
-import com.fm.openinstall.listener.AppInstallListener;
-import com.fm.openinstall.model.AppData;
-import com.fm.openinstall.model.Error;
+//import com.fm.openinstall.OpenInstall;
+//import com.fm.openinstall.listener.AppInstallListener;
+//import com.fm.openinstall.model.AppData;
+//import com.fm.openinstall.model.Error;
 
-import com.google.android.gms.ads.identifier.AdvertisingIdClient;
-import com.google.gson.Gson;
 import com.pakistan.loan.api.ResultData;
 import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.config.AppConfig;
-import com.pakistan.loan.model.OpeninStallQo;
 import com.pakistan.loan.model.VersionData;
-import com.pakistan.loan.model.openTheAppQo;
 import com.pakistan.loan.pages.login.LoginActivity;
 import com.pakistan.loan.pages.tabbar.TabBar;
 import com.pakistan.loan.utils.Common;
@@ -59,9 +54,13 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+
         RetrofitClient.createService(this);
         startActivity(new Intent(this, TabBar.class));
 
+        // 清除A面的appid
+        PrefsUtil.clearSelectedAppId(this);
         // ======================================================================================================================================
         // ======================================================================================================================================
 //        System.out.println("===openinstall 开始开始");
@@ -90,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
         IntentFilter updateApp = new IntentFilter("com.pakistan.loan.update");
         registerReceiver(updateAppReceiver, updateApp, Context.RECEIVER_NOT_EXPORTED);
 
-        com.engagelab.privates.common.api.MTCommonPrivatesApi.init(this, true);
+//        com.engagelab.privates.common.api.MTCommonPrivatesApi.init(this, true);
 
         if (Build.VERSION.SDK_INT >= 33) {
             requestPermissions(new String[]{
@@ -100,76 +99,76 @@ public class MainActivity extends AppCompatActivity {
         CrashReport.initCrashReport(getApplicationContext(), "0f462b0f1b", false);
     }
 
-    private String getFallbackGaid() {
-        return Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
-    }
-    private String getAdIdSync() {
-        try {
-            // 需要在子线程调用，不能在主线程
-            AdvertisingIdClient.Info adInfo = AdvertisingIdClient.getAdvertisingIdInfo(MainActivity.this);
-            return adInfo.getId();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
-    }
-    private void processOpenInstallWithGaid(String gaid) {
-        OpenInstall.init(this);
-        OpenInstall.getInstall(new AppInstallListener() {
-            @Override
-            public void onInstallFinish(AppData appData, Error error) {
-                System.out.println("===openinstall 开始开始4");
-                if (error != null && error.shouldRetry()) {
-                    handleDirectInstall();
-                } else {
-                    if (appData == null || appData.getData().isEmpty()) {
-                        handleDirectInstall();
-                        return;
-                    }
-                    String promotionText = appData.getData();
-                    System.out.println("===openinstall getData" + promotionText + "||" + !promotionText.isEmpty());
+//    private String getFallbackGaid() {
+//        return Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+//    }
+//    private String getAdIdSync() {
+//        try {
+//            // 需要在子线程调用，不能在主线程
+//            AdvertisingIdClient.Info adInfo = AdvertisingIdClient.getAdvertisingIdInfo(MainActivity.this);
+//            return adInfo.getId();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            return null;
+//        }
+//    }
+//    private void processOpenInstallWithGaid(String gaid) {
+//        OpenInstall.init(this);
+//        OpenInstall.getInstall(new AppInstallListener() {
+//            @Override
+//            public void onInstallFinish(AppData appData, Error error) {
+//                System.out.println("===openinstall 开始开始4");
+//                if (error != null && error.shouldRetry()) {
+//                    handleDirectInstall();
+//                } else {
+//                    if (appData == null || appData.getData().isEmpty()) {
+//                        handleDirectInstall();
+//                        return;
+//                    }
+//                    String promotionText = appData.getData();
+//                    System.out.println("===openinstall getData" + promotionText + "||" + !promotionText.isEmpty());
+//
+//                    if (openshow) {
+//                        return;
+//                    }
+//                    openshow = true;
+//
+//                    Gson gson = new Gson();
+//                    OpeninStallQo qo = gson.fromJson(promotionText, OpeninStallQo.class);
+//                    PrefsUtil.saveOpenInstallInfo(MainActivity.this, qo);
+//                    System.out.println("===openinstall qo" + "||" + "||" + qo.getChannel() + "||" + qo.getSessionId() + "||" + qo.getFbclid() + "||" + qo.getCurrency());
+//                    AppConfig.setFromOpenInstall(qo.getChannel(), qo.getCurrency());
+//                    String adId = getAdIdSync();
+//                    openTheAppQo data = openTheAppQo.builder().adId(adId).sessionId(qo.getSessionId()).channel(qo.getChannel()).gaid(gaid).build();
+//                    apiService.openTheApp(data).enqueue(new Callback<ResultData<Object>>() {
+//                        @Override
+//                        public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+//                            if (Common.isValidReq(response)) {
+//                                System.out.println("===openinstall onResponse");
+//                            }
+//                        }
+//
+//                        @Override
+//                        public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+//                            System.out.println("===onFailure");
+//                        }
+//                    });
+//                }
+//            }
+//        });
+//    }
 
-                    if (openshow) {
-                        return;
-                    }
-                    openshow = true;
-
-                    Gson gson = new Gson();
-                    OpeninStallQo qo = gson.fromJson(promotionText, OpeninStallQo.class);
-                    PrefsUtil.saveOpenInstallInfo(MainActivity.this, qo);
-                    System.out.println("===openinstall qo" + "||" + "||" + qo.getChannel() + "||" + qo.getSessionId() + "||" + qo.getFbclid() + "||" + qo.getCurrency());
-                    AppConfig.setFromOpenInstall(qo.getChannel(), qo.getCurrency());
-                    String adId = getAdIdSync();
-                    openTheAppQo data = openTheAppQo.builder().adId(adId).sessionId(qo.getSessionId()).channel(qo.getChannel()).gaid(gaid).build();
-                    apiService.openTheApp(data).enqueue(new Callback<ResultData<Object>>() {
-                        @Override
-                        public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
-                            if (Common.isValidReq(response)) {
-                                System.out.println("===openinstall onResponse");
-                            }
-                        }
-
-                        @Override
-                        public void onFailure(Call<ResultData<Object>> call, Throwable t) {
-                            System.out.println("===onFailure");
-                        }
-                    });
-                }
-            }
-        });
-    }
-
-    private void handleDirectInstall() {
-        System.out.println("===openinstall 开始开始3");
-        OpeninStallQo qo = PrefsUtil.getOpenInstallInfo(MainActivity.this);
-        if (qo == null) {
-            System.out.println("===openinstall no qo");
-            AppConfig.setFromOpenInstall("", "PK");
-        } else {
-            System.out.println("===openinstall yes qo" + "||" + qo.getChannel() + "||" + qo.getSessionId() + "||" + qo.getFbclid() + "||" + qo.getCurrency());
-            AppConfig.setFromOpenInstall(qo.getChannel(), qo.getCurrency());
-        }
-    }
+//    private void handleDirectInstall() {
+//        System.out.println("===openinstall 开始开始3");
+//        OpeninStallQo qo = PrefsUtil.getOpenInstallInfo(MainActivity.this);
+//        if (qo == null) {
+//            System.out.println("===openinstall no qo");
+//            AppConfig.setFromOpenInstall("", "PK");
+//        } else {
+//            System.out.println("===openinstall yes qo" + "||" + qo.getChannel() + "||" + qo.getSessionId() + "||" + qo.getFbclid() + "||" + qo.getCurrency());
+//            AppConfig.setFromOpenInstall(qo.getChannel(), qo.getCurrency());
+//        }
+//    }
 
     private final BroadcastReceiver logoutReceiver = new BroadcastReceiver() {
         @Override

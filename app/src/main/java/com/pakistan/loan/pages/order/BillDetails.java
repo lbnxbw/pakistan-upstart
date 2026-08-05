@@ -125,7 +125,7 @@ public class BillDetails extends AppCompatActivity {
 
         // 切换还款末世模式  ============================================================================================
         // 重新提交 =============================================================================================
-        binding.btnResubmit.setOnClickListener(view -> {
+        findViewById(R.id.btn_resubmit).setOnClickListener(view -> {
             if (ClickUtils.isFastClick(1000)) {
                 return;
             }
@@ -540,7 +540,7 @@ public class BillDetails extends AppCompatActivity {
                             binding.loanType.setBackgroundResource(R.drawable.bill_btn3);
                             binding.btnNextstep.setVisibility(View.GONE);
                             binding.rewardText.setVisibility(View.GONE);
-                            binding.btnResubmit.setVisibility(View.VISIBLE);
+                            findViewById(R.id.btn_resubmit).setVisibility(View.VISIBLE);
                         }
                     } else if (detail.getStatus() == 2) {
                         binding.loanPrompt.setText(getString(R.string.loan_prompt_repayment));
