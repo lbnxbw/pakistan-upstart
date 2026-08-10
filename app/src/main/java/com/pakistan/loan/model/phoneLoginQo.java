@@ -17,4 +17,5 @@ public class phoneLoginQo {
     private String adId;
     private String sessionId;
     private String country;
+    private String appsflyerId;
 }

@@ -34,7 +34,6 @@ public class AppConfig {
 //    /* 手机号开头 */
 //    public static String MOBILE_PHONE = BuildConfig.MOBILE_PHONE;
 //    public static String CHANNEL = BuildConfig.CHANNEL;
-//    public static String COUNTRY_PHONE = BuildConfig.COUNTRY_PHONE;
 //    public static String COUNTRY_MONEY = BuildConfig.COUNTRY_MONEY;
     public static String COUNTRY = "PK";
     /*APP_ID -> 巴基斯坦-UpStart 1000001 菲律宾 1000002*/
@@ -54,7 +53,7 @@ public class AppConfig {
      * @return 接口地址
      */
     public static String getBaseUrl(String env){
-        String url = env.equals(PRO) ? "http://192.168.10.114:9090/api/" : "https://loanapi.upstart.fit/api/";
+        String url = env.equals(PRO) ? "http://192.168.10.118:9090/api/" : "https://loanapi.upstart.fit/api/";
         System.out.println("当前环境--------" + url);
         return url;
     }

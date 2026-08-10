@@ -24,6 +24,10 @@ import com.pakistan.loan.api.RetrofitClient;
 import com.pakistan.loan.model.openTheAppQo;
 import com.pakistan.loan.utils.Common;
 
+import android.app.Application;
+import com.appsflyer.AppsFlyerLib;
+import com.pakistan.loan.utils.PrefsUtil;
+
 import java.io.InputStream;
 
 import retrofit2.Call;
@@ -32,24 +36,69 @@ import retrofit2.Response;
 
 public class MyApp extends Application implements DFTransferResultInterface {
 
+    private static final String AF_DEV_KEY = "rRMgAKz7TUkbYdyoxFWvhV";
     private DFProductResult mResult;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        initAdjustSdk();
-
+        // 网络请求
         RetrofitClient.createService(this);
-        // 只在主进程初始化 SDK
-        if (isMainProcess(this)) {
-            // 开启 SDK 调试模式
-//            MTCorePrivatesApi.configDebugMode(this, true);
-//            // 初始化推送 SDK
-//            MTPushPrivatesApi.init(this);
-
-        }
+        // 极光推送
+        PrivatesApi();
+        // OpenInstall 归因
+        // OpenInstall.preInit(this);
+        // 人脸活体检测 SDK
         initDFSDK();
-//        OpenInstall.preInit(this);
+        // Adjust 归因
+//        initAdjustSdk();
+        // AppsFlyer 归因
+        initAppsFlyerSdk();
+    }
+    public void initAppsFlyerSdk() {
+        // 开启调试日志（测试阶段建议开启）
+        AppsFlyerLib.getInstance().setDebugLog(true);
+        // 初始化 SDK
+        AppsFlyerLib.getInstance().init(AF_DEV_KEY, null, this);
+        // 启动 SDK（OAID 会自动采集）
+        AppsFlyerLib.getInstance().start(this, AF_DEV_KEY);
+
+        String appsflyerId = AppsFlyerLib.getInstance().getAppsFlyerUID(this);
+        PrefsUtil.saveAppsFlyerId(this, appsflyerId);
+        System.out.println("===appsflyerId" + appsflyerId);
+        new Thread(() -> {
+            String adId = null;
+            try {
+                // 需要在子线程调用，不能在主线程
+                AdvertisingIdClient.Info adInfo = AdvertisingIdClient.getAdvertisingIdInfo(MyApp.this);
+                adId = adInfo.getId();
+            } catch (Exception e) {
+                e.printStackTrace();
+                adId = null;
+            }
+            openTheAppQo data = openTheAppQo.builder().adId(adId).sessionId("").channel("").gaid(adId).appsflyerId(appsflyerId).build();
+            apiService.openTheApp(data).enqueue(new Callback<ResultData<Object>>() {
+                @Override
+                public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                    if (Common.isValidReq(response)) {
+                        System.out.println("===openinstall onResponse");
+                    }
+                }
+                @Override
+                public void onFailure(Call<ResultData<Object>> call, Throwable t) {
+                    System.out.println("===onFailure");
+                }
+            });
+        }).start();
+    }
+    public void PrivatesApi() {
+        // // 只在主进程初始化 SDK
+        // if (isMainProcess(this)) {
+        // // 开启 SDK 调试模式
+        // MTCorePrivatesApi.configDebugMode(this, true);
+        // // 初始化推送 SDK
+        // MTPushPrivatesApi.init(this);
+        // }
     }
     private void initAdjustSdk() {
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {

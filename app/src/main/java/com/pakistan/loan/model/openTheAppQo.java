@@ -13,4 +13,5 @@ public class openTheAppQo {
     private String sessionId;
     private String channel; //渠道
     private String gaid;
+    private String appsflyerId;
 }

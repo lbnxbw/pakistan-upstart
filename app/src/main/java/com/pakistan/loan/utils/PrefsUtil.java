@@ -20,6 +20,9 @@ public class PrefsUtil {
     private static final String PREF_APP_DATA = "app_data";
     private static final String KEY_SELECTED_APP_ID = "selected_app_id";
 
+    private static final String PREF_APPSFLYER = "appsflyer_prefs";
+    private static final String KEY_APPSFLYER_ID = "appsflyer_id";
+
     // 保存 token 和 userId
     public static void saveShow(Context context, String text) {
         SharedPreferences sp = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
@@ -61,6 +64,32 @@ public class PrefsUtil {
     public static void clearCachedId(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         prefs.edit().remove(KEY_GENERATED_ID).apply();
+    }
+    /**
+     * 保存 appsflyer_id 到缓存
+     */
+    public static void saveAppsFlyerId(Context context, String appsflyerId) {
+        if (context == null || appsflyerId == null) return;
+        SharedPreferences sp = context.getSharedPreferences(PREF_APPSFLYER, Context.MODE_PRIVATE);
+        sp.edit().putString(KEY_APPSFLYER_ID, appsflyerId).apply();
+    }
+
+    /**
+     * 获取缓存的 appsflyer_id
+     */
+    public static String getAppsFlyerId(Context context) {
+        if (context == null) return null;
+        SharedPreferences sp = context.getSharedPreferences(PREF_APPSFLYER, Context.MODE_PRIVATE);
+        return sp.getString(KEY_APPSFLYER_ID, null);
+    }
+
+    /**
+     * 清除缓存的 appsflyer_id
+     */
+    public static void clearAppsFlyerId(Context context) {
+        if (context == null) return;
+        SharedPreferences sp = context.getSharedPreferences(PREF_APPSFLYER, Context.MODE_PRIVATE);
+        sp.edit().remove(KEY_APPSFLYER_ID).apply();
     }
     /**
      * 保存选择的 App ID

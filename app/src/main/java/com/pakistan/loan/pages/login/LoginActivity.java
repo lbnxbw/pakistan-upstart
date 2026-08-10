@@ -25,6 +25,7 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException;
 import com.google.android.gms.common.GooglePlayServicesRepairableException;
+import com.google.gson.Gson;
 import com.pakistan.loan.base.BaseActivity;
 import com.pakistan.loan.config.AppConfig;
 import com.pakistan.loan.model.OpeninStallQo;
@@ -205,11 +206,12 @@ public class LoginActivity extends AppCompatActivity {
 //        String channel = BuildConfig.CHANNEL;
         Integer appid = AppConfig.APP_ID;
 
-        System.out.println("===channel" + channel + "||" + appid);
+        System.out.println("===channel" + phone + "||" + channel + "||" + appid);
         loadingDialog.show();
         apiService.sendEmail("","",phone,channel,appid).enqueue(new Callback<ResultData<Object>>() {
             @Override
             public void onResponse(Call<ResultData<Object>> call, Response<ResultData<Object>> response) {
+                System.out.println("==out" + new Gson().toJson(response.body()));
                 if (Common.isValidReq(response)) {
                     loadingDialog.dismiss();
                     startCountDown();
@@ -431,8 +433,9 @@ public class LoginActivity extends AppCompatActivity {
                     System.out.println("Google Play 服务不可用");
                     debugText = "Google Play 服务不可用";
                 }
+                String appsflyerId = PrefsUtil.getAppsFlyerId(this);
                 System.out.println("adid===" +  adIds);
-                phoneLoginQo data = phoneLoginQo.builder().phone(phone).code(code).appId(AppConfig.APP_ID).phoneModel(phoneModel).channel(AppConfig.CHANNEL).adId(adIds).sessionId(getSessionId).country(networkCountry).build();
+                phoneLoginQo data = phoneLoginQo.builder().phone(phone).appsflyerId(appsflyerId).code(code).appId(AppConfig.APP_ID).phoneModel(phoneModel).channel(AppConfig.CHANNEL).adId(adIds).sessionId(getSessionId).country(networkCountry).build();
                 apiService.phoneLogin(data).enqueue(new Callback<ResultData<LoginToken>>() {
                     @Override
                     public void onResponse(Call<ResultData<LoginToken>> call, Response<ResultData<LoginToken>> response) {

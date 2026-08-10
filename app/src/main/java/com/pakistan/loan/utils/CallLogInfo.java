@@ -5,7 +5,7 @@ public class CallLogInfo {
     private String name;        // 联系人姓名（可能为null）
     private long date;          // 通话时间戳
     private int duration;       // 通话时长（秒）
-    private int type;           // 通话类型：1=来电, 2=去电, 3=未接
+    private int type;           // 通话类型：1=来电, 2=去电, 3=未接 5=拒接
     private int isNew;          // 是否新记录
 
     public CallLogInfo(String number, String name, long date, int duration, int type, int isNew) {

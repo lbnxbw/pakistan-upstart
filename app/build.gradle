@@ -14,8 +14,8 @@ android {
 
         minSdk 23
         targetSdk 34
-        versionCode 271
-        versionName "2.7.1"
+        versionCode 272
+        versionName "2.7.2"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
@@ -312,6 +312,12 @@ dependencies {
 
     implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
 
+    // AppsFlyer 主 SDK
+    implementation 'com.appsflyer:af-android-sdk:6.12.1'
+    // AppsFlyer OAID 插件
+//    implementation 'com.appsflyer:oaid:6.9.0'
+    // MSA SDK（本地 aar 文件）
+//    implementation files('libs/oaid_sdk_2.0.0.aar')
 //    文字换行
 //    implementation 'com.google.android.flexbox:flexbox:3.0.0'
 }
